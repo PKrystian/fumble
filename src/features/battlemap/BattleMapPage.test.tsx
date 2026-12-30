@@ -10,6 +10,7 @@ import { useBattleMapStore } from './store';
 
 const image = vi.hoisted(() => ({ error: '', aspect: 2 }));
 vi.mock('./image', () => ({
+  useImageAspect: () => null,
   imageAspect: () =>
     image.aspect ? Promise.resolve(image.aspect) : Promise.reject(new Error('read')),
   loadMapImage: () =>
@@ -596,6 +597,17 @@ describe('battle map', () => {
     await user.click(screen.getByRole('button', { name: 'Set scale' }));
     await user.click(screen.getByRole('button', { name: 'Remove background' }));
     expect(screen.getByRole('button', { name: 'Move', pressed: true })).toBeVisible();
+  });
+
+  it('says when the map image cannot be loaded', () => {
+    useBattleMapStore.setState({ image: 'data:image/png;base64,AA' });
+    mount(true);
+    expect(screen.queryByText('The map image could not be loaded.')).toBeNull();
+    fireEvent.error(map().querySelector('image')!);
+    expect(map().querySelector('image')).toBeNull();
+    expect(screen.getByText('The map image could not be loaded.')).toBeVisible();
+    act(() => useBattleMapStore.setState({ image: 'data:image/png;base64,BB' }));
+    expect(map().querySelector('image')).toBeInTheDocument();
   });
 
   it('draws hex fog for the players', () => {

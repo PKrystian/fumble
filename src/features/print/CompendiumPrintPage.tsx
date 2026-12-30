@@ -91,6 +91,7 @@ function CompendiumPrint({
         onColumns={setColumns}
         canPrint={Boolean(selected)}
       />
+      {!selected && <h1 className="sr-only">{categoryName}</h1>}
       <DataStatusNotice status={status} retry={() => setRetry((value) => value + 1)} />
       {missing && (
         <p role="alert" className="notice notice-error">

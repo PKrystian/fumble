@@ -1,4 +1,12 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DataManagementPage } from './DataManagementPage';
@@ -377,6 +385,21 @@ describe('data management page', () => {
       expect(mocks.restoreBackup).toHaveBeenCalledWith(localStorage, backup),
     );
     navigationError.mockRestore();
+    cleanup();
+    const again = renderPage();
+    expect(screen.getByText('data.restored')).toBeInTheDocument();
+    again.unmount();
+    renderPage();
+    expect(screen.queryByText('data.restored')).toBeNull();
+  });
+
+  it('works without session storage', () => {
+    const blocked = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('blocked');
+    });
+    renderPage();
+    expect(screen.queryByText('data.restored')).toBeNull();
+    blocked.mockRestore();
   });
 
   it('requires acknowledgement and a specific confirmation for empty backups', async () => {

@@ -55,6 +55,11 @@ export function prepareWikiRoot(
     if (paragraph.textContent?.trim().toLowerCase() === 'nothing here')
       paragraph.textContent = labels.empty;
   }
+  for (const title of root.querySelectorAll('.wiki-infobox > h3')) {
+    const heading = root.ownerDocument.createElement('h2');
+    heading.innerHTML = title.innerHTML;
+    title.replaceWith(heading);
+  }
   for (const row of root.querySelectorAll('.wiki-infobox tr, .wiki-box tr')) {
     if (!row.querySelector('td')?.textContent?.trim()) row.remove();
   }

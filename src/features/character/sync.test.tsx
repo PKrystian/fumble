@@ -24,7 +24,10 @@ const lists = vi.hoisted(() => ({
 vi.mock('./compendiumSync', () => ({
   useClassLists: () => (mocks.ready ? lists.ready : lists.waiting),
   resolvePair: (state: { ready: boolean }, value: string) => ({
-    localized: value ? { name: value === 'wizard' ? 'Wizard' : 'Barbarian' } : undefined,
+    localized:
+      value && !value.startsWith('hb-')
+        ? { name: value === 'wizard' ? 'Wizard' : 'Barbarian' }
+        : undefined,
     english: value ? { name: value === 'wizard' ? 'Wizard' : 'Barbarian' } : undefined,
     ready: !value || state.ready,
   }),
@@ -203,5 +206,17 @@ describe('class synchronization', () => {
       shields: 'Shield',
     });
     expect(syncSignature(character)).toContain('wizard');
+  });
+
+  it('leaves a sheet alone when its own class is not in this browser', async () => {
+    const update = vi.fn();
+    const { result } = renderHook(
+      () => useSheetSync(hero({ className: 'hb-rune-1' }), update),
+      { wrapper: MemoryRouter },
+    );
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    expect(result.current).toMatchObject({ missing: ['hb-rune-1'], computed: null });
+    expect(mocks.sync).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
   });
 });

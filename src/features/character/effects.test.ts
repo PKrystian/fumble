@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
 import { readCharacter } from './characterData';
 import {
+  castsPreset,
   cleanEffect,
   describeEffect,
   describeModifier,
   EFFECT_PRESETS,
   modifier,
+  presetConcentrates,
   presetEffect,
   rageDamage,
   removeEffect,
@@ -73,7 +75,9 @@ describe('character effects', () => {
       abilities: { str: 10, dex: 16, con: 10, int: 16, wis: 10, cha: 10 },
     };
     const preset = EFFECT_PRESETS.find((entry) => entry.id === 'mageArmor')!;
-    expect(preset.modifiers(bare)).toEqual([modifier('ac', { bonus: 3 })]);
+    expect(preset.modifiers(bare)).toEqual([
+      modifier('ac', { bonus: 3, unarmored: true }),
+    ]);
   });
 
   it('works only while active and, for concentration, while concentrating', () => {
@@ -136,7 +140,7 @@ describe('character effects', () => {
       }),
     ]);
     expect(armorClass(boosted)).toBe(armorClass(base) + 2);
-    expect(armorClassBreakdown(boosted).parts).toContain('Boost +2');
+    expect(armorClassBreakdown(boosted).parts).toContain('Boost: +2');
     expect(savingThrowBonus(boosted, 'wis')).toBe(savingThrowBonus(base, 'wis') + 1);
     expect(abilityCheckBonus(boosted, 'str')).toBe(abilityCheckBonus(base, 'str') + 1);
     expect(skillBonus(boosted, SKILLS[0]!)).toBe(skillBonus(base, SKILLS[0]!) + 1);
@@ -179,7 +183,7 @@ describe('character effects', () => {
     );
     expect(armorClassBreakdown(character)).toEqual({
       total: 19,
-      parts: ['manual', 'Shield +5'],
+      parts: ['manual', 'Shield: +5'],
       manual: true,
     });
   });
@@ -277,9 +281,16 @@ describe('character effects', () => {
       describeModifier(
         modifier('save', { scope: 'str', bonus: 2, dice: '1d4', roll: 'advantage' }),
         t,
+        'en',
       ),
     ).toBe(
       'character.effects.targets.save (character.sheet.abilityAbbr.str) +2 +1d4 character.effects.rolls.advantage',
+    );
+    expect(describeModifier(modifier('attack', { dice: '1d4' }), t, 'pl')).toBe(
+      'character.effects.targets.attack +1k4',
+    );
+    expect(describeModifier(modifier('ac', { bonus: 3, unarmored: true }), t, 'en')).toBe(
+      'character.effects.targets.ac +3 character.effects.unarmored',
     );
     expect(
       describeEffect(
@@ -290,6 +301,7 @@ describe('character effects', () => {
           ],
         }),
         t,
+        'en',
       ),
     ).toBe('character.effects.targets.attack -1d4, character.effects.targets.ac -1');
   });
@@ -328,5 +340,19 @@ describe('sheet rolls with effects', () => {
     result.current.rollCheck('Check', 0);
     expect(roll).toHaveBeenLastCalledWith('1d20', 'normal', 'Ayla: Check');
     roll.mockRestore();
+  });
+
+  it('holds concentration only for spells the character casts', () => {
+    const hero = createCharacter('Ayla');
+    expect(presetConcentrates('bless')).toBe(true);
+    expect(presetConcentrates('mageArmor')).toBe(false);
+    expect(castsPreset(hero, 'bless')).toBe(false);
+    const spell = { id: 's', name: 'Bless', level: 1, prepared: true };
+    expect(castsPreset({ ...hero, spells: [spell] }, 'bless')).toBe(false);
+    expect(
+      castsPreset({ ...hero, spells: [{ ...spell, spellId: 'bless-phb' }] }, 'bless'),
+    ).toBe(true);
+    expect(presetEffect('bless', hero, 'Bless').concentration).toBe(true);
+    expect(presetEffect('bless', hero, 'Bless', true).concentration).toBe(false);
   });
 });

@@ -152,7 +152,9 @@ describe('companions', () => {
     const card = screen.getByRole('listitem');
     fireEvent.click(within(card).getByRole('button', { name: 'Take this form' }));
     expect(currentCharacter().activeForm).toBe('c1');
-    expect(within(card).getByText('You are in this form now.')).toBeVisible();
+    expect(
+      within(card).getByText(/^You are in this form now\. .*temporary/),
+    ).toBeVisible();
     fireEvent.click(
       within(card).getByRole('button', { name: 'Return to your own form' }),
     );
@@ -172,6 +174,36 @@ describe('companions', () => {
     ).toBeVisible();
     fireEvent.click(within(card).getByRole('button', { name: 'Remove Wolf' }));
     expect(currentCharacter()).toMatchObject({ companions: [], activeForm: null });
+  });
+
+  it('spends Wild Shape uses and keeps them for forms from spells', () => {
+    const uses = (used: number) => ({
+      id: 'ws',
+      key: 'wild-shape',
+      name: 'Wild Shape',
+      used,
+      max: 2,
+      reset: 'short' as const,
+    });
+    mount({ className: 'Druid', companions: [companion()], resources: [uses(1)] });
+    const card = screen.getByRole('listitem');
+    const take = () => within(card).getByRole('button', { name: 'Take this form' });
+    const back = () =>
+      fireEvent.click(
+        within(card).getByRole('button', { name: 'Return to your own form' }),
+      );
+    const free = 'Take it without spending Wild Shape';
+    expect(within(card).getByText(/Uses left: 1 of 2\./)).toBeVisible();
+    fireEvent.click(take());
+    expect(currentCharacter()).toMatchObject({ activeForm: 'c1', resources: [uses(2)] });
+    expect(within(card).queryByRole('button', { name: free })).toBeNull();
+    back();
+    expect(within(card).getByText(/Uses left: 0 of 2\./)).toBeVisible();
+    expect(take()).toBeDisabled();
+    fireEvent.click(within(card).getByRole('button', { name: free }));
+    expect(currentCharacter()).toMatchObject({ activeForm: 'c1', resources: [uses(2)] });
+    back();
+    expect(currentCharacter().activeForm).toBeNull();
   });
 
   it('keeps other companions when one is removed and names unnamed ones', async () => {
@@ -220,7 +252,7 @@ describe('companions', () => {
       />,
     );
     const list = screen.getByRole('list', { name: 'Active effects' });
-    expect(within(list).getByText('Form: Wolf, HP 5/11')).toBeVisible();
+    expect(within(list).getByText('Form: Wolf')).toBeVisible();
     fireEvent.click(
       within(list).getByRole('button', { name: 'Return to your own form' }),
     );
@@ -233,6 +265,7 @@ describe('companions', () => {
       <SheetHarness
         initial={{
           ...createCharacter('Kira'),
+          edition: '2014' as const,
           companions: [companion({ name: '' }), companion({ id: 'c2', kind: 'mount' })],
           activeForm: 'c1',
         }}

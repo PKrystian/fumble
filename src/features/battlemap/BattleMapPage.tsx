@@ -19,7 +19,7 @@ import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { boardTokens, type BoardToken } from './boardTokens';
 import { boardSize, pointOnBoard, pointToCell } from './geometry';
-import { imageAspect, loadMapImage } from './image';
+import { imageAspect, loadMapImage, useImageAspect } from './image';
 import { MapBoard } from './MapBoard';
 import {
   FREE_STEP,
@@ -54,7 +54,8 @@ const TOOL_ICONS = {
   cover: Grid3x3,
   scale: RulerDimensionLine,
 } as const;
-const ZOOMS = [24, 32, 40, 56] as const;
+const FIT_WIDTH = 0;
+const ZOOMS = [FIT_WIDTH, 24, 32, 40, 56] as const;
 const RADII = [1, 2, 3, 4, 6, 8, 12] as const;
 
 type Gesture =
@@ -80,6 +81,7 @@ export function BattleMapPage() {
     stored.status === 'ready' ? stored.data : { combatants: [], round: 0, turnId: null };
   const [chosenTool, setTool] = useState<Tool>('move');
   const free = store.grid === 'none';
+  const aspect = useImageAspect(store.image);
   const tools = TOOLS.filter((value) => value !== 'scale' || (free && store.image));
   const tool = tools.includes(chosenTool) ? chosenTool : 'move';
   const [span, setSpan] = useState<number>(SCALE_SPANS[0]);
@@ -153,6 +155,7 @@ export function BattleMapPage() {
         const exact = Math.abs(size.columns - across) <= 1;
         setMeasure(null);
         setTool('move');
+        setZoom(FIT_WIDTH);
         setStatus(t(exact ? 'battleMap.scaleSet' : 'battleMap.scaleLimit', size));
       },
       () => setStatus(t('battleMap.imageErrors.read')),
@@ -162,7 +165,7 @@ export function BattleMapPage() {
   const cellAt = (event: PointerEvent<SVGSVGElement>, exact: boolean): Cell | null => {
     const rect = event.currentTarget.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
-    const board = boardSize(store.grid, store.columns, store.rows);
+    const board = boardSize(store.grid, store.columns, store.rows, aspect);
     const px = ((event.clientX - rect.left) / rect.width) * board.width;
     const py = ((event.clientY - rect.top) / rect.height) * board.height;
     return exact
@@ -330,6 +333,7 @@ export function BattleMapPage() {
                 aria-pressed={tool === value}
                 onClick={() => {
                   setTool(value);
+                  setMeasure(null);
                   setStatus('');
                 }}
               >
@@ -391,7 +395,9 @@ export function BattleMapPage() {
           >
             {ZOOMS.map((value) => (
               <option key={value} value={value}>
-                {t('battleMap.zoomValue', { size: value })}
+                {value === FIT_WIDTH
+                  ? t('battleMap.zoomFit')
+                  : t('battleMap.zoomValue', { size: value })}
               </option>
             ))}
           </Select>
@@ -587,21 +593,25 @@ export function BattleMapPage() {
                         </label>
                         {store.fog && (
                           <>
-                            <Select
-                              size="sm"
-                              value={String(radius)}
-                              aria-label={t('battleMap.radius')}
-                              onChange={(event) => setRadius(Number(event.target.value))}
-                            >
-                              {RADII.map((value) => (
-                                <option key={value} value={value}>
-                                  {t('battleMap.radiusValue', {
-                                    squares: value,
-                                    feet: feet(value),
-                                  })}
-                                </option>
-                              ))}
-                            </Select>
+                            <div className="col-span-2">
+                              <Select
+                                size="sm"
+                                value={String(radius)}
+                                aria-label={t('battleMap.radius')}
+                                onChange={(event) =>
+                                  setRadius(Number(event.target.value))
+                                }
+                              >
+                                {RADII.map((value) => (
+                                  <option key={value} value={value}>
+                                    {t('battleMap.radiusValue', {
+                                      squares: value,
+                                      feet: feet(value),
+                                    })}
+                                  </option>
+                                ))}
+                              </Select>
+                            </div>
                             <Button
                               size="sm"
                               onClick={() => {

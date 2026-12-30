@@ -108,31 +108,34 @@ const textFields = {
   items:
     'type rarity attunement weight value _englishValue damage ac properties range weaponCategory mastery',
   conditions: 'kind',
-  species: 'size speed creatureType parentRace',
+  species: 'size sizeText speed creatureType parentRace',
   feats: 'category prerequisite',
-  backgrounds: 'abilityScores skills tools feat',
+  backgrounds: 'prerequisite abilityScores skills tools feat',
   rules: 'ruleType',
   classes:
     'hitDie primaryAbility savingThrows proficiencies armorProficiencies weaponProficiencies toolProficiencies subclassTitle',
   bestiary:
-    'size creatureType alignment ac initiative hp speed saves skills vulnerabilities resistances immunities conditionImmunities senses languages cr crDisplay habitat _englishHabitat _englishSaves treasure legendaryIntro',
+    'size creatureType swarmSize alignment ac initiative hp speed saves skills vulnerabilities resistances immunities conditionImmunities senses languages cr crDisplay habitat _englishHabitat _englishSaves treasure gear actionIntro reactionIntro legendaryIntro mythicIntro',
   actions: 'time',
   optionalfeatures: 'featureType prerequisite',
-  deities: 'pantheon alignment domains symbol',
-  hazards: 'hazardType',
-  boons: 'boonType',
+  deities:
+    'pantheon alignment domains symbol title category province altNames worshipers plane',
+  hazards: 'hazardType rating',
+  boons: 'boonType rarity',
   skills: 'ability',
-  languages: 'languageType script typicalSpeakers',
+  languages: 'languageType script typicalSpeakers origin dialects',
   cultsboons: 'kind category',
   facilities: 'facilityType level prerequisite space orders',
-  recipes: 'recipeType serves diet',
-  objects: 'size objectType ac hp immune senses',
-  vehicles: 'vehicleType size dimensions terrain capacity pace speed cost ac hp immune',
+  recipes: 'recipeType serves makes diet allergens dishTypes',
+  objects:
+    'size objectType ac hp speed vulnerabilities resistances immune conditionImmunities senses',
+  vehicles:
+    'vehicleType size weight dimensions terrain capacity pace speed cost ac hp immune conditionImmunities',
   charoptions: 'optionType prerequisite',
   tables: 'caption',
 } satisfies Partial<Record<CompendiumCategoryId, string>>;
 
-const categoryTextFields: Partial<Record<CompendiumCategoryId, string[]>> =
+export const categoryTextFields: Partial<Record<CompendiumCategoryId, string[]>> =
   Object.fromEntries(
     Object.entries(textFields).map(([category, fields]) => [category, fields.split(' ')]),
   );
@@ -142,6 +145,8 @@ const numberFields: Partial<Record<CompendiumCategoryId, string[]>> = {
   species: ['walkSpeed', 'flySpeed', 'swimSpeed', 'climbSpeed'],
   bestiary: ['str', 'dex', 'con', 'int', 'wis', 'cha'],
   objects: ['str', 'dex', 'con', 'int', 'wis', 'cha'],
+  vehicles: ['str', 'dex', 'con', 'int', 'wis', 'cha'],
+  items: ['shots'],
   decks: ['cardCount'],
 };
 
@@ -153,6 +158,11 @@ const monsterSections = [
   'reactions',
   'legendaryActions',
 ];
+
+const optionalMonsterSections = ['mythicActions', 'variants'];
+
+const numbers = (value: unknown) =>
+  value === undefined || (record(value) && Object.values(value).every(number));
 
 function hasSupportedDepth(value: unknown, depth = 0): boolean {
   if (value === null || typeof value !== 'object') return true;
@@ -228,13 +238,25 @@ export function canRenderHomebrew(category: CompendiumCategoryId, value: unknown
     case 'bestiary':
       return (
         monsterSections.every((key) => sections(value[key])) &&
+        optionalMonsterSections.every(
+          (key) => value[key] === undefined || sections(value[key]),
+        ) &&
         text(value.cr) &&
         number(value.str)
       );
     case 'objects':
       return sections(value.actions);
     case 'vehicles':
-      return sections(value.weapons);
+      return (
+        sections(value.weapons) &&
+        (value.groups === undefined ||
+          (Array.isArray(value.groups) &&
+            value.groups.every(
+              (group) => record(group) && text(group.kind) && sections(group.sections),
+            )))
+      );
+    case 'items':
+      return numbers(value.mount) && numbers(value.ship);
     case 'tables':
       return (
         texts(value.colLabels) &&

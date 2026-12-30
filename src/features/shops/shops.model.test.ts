@@ -15,6 +15,8 @@ import {
 import {
   generateShop,
   magicPrice,
+  MEALS,
+  MEALS_2014,
   pick,
   uniquePrintings,
   type Rng,
@@ -350,5 +352,24 @@ describe('shops store', () => {
     expect(names(unique)).not.toContain('Acid (vial)');
     const magic = catalog.items.filter((item) => item.rarity);
     expect(uniquePrintings(magic)).toEqual(magic);
+  });
+
+  it('prices tavern meals by the rules in use', () => {
+    const meals = (classic: boolean) =>
+      generateShop(
+        settings({ kind: 'tavern', settlement: 'city' }),
+        catalog,
+        flavor,
+        labels,
+        {
+          id: 's1',
+          now: 1,
+          rng: seeded(3),
+          classic,
+        },
+      ).lines.flatMap(({ name, price }) => (name.endsWith(' meals') ? [price] : []));
+    expect(meals(false)).toEqual(MEALS.slice(0, meals(false).length));
+    expect(meals(true)).toEqual(MEALS_2014.slice(0, meals(true).length));
+    expect(meals(true)).not.toEqual(meals(false));
   });
 });

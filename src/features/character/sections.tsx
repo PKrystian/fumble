@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, useMemo, useRef, useState, type CSSProperties } from 'react';
 import {
   ChevronDown,
   ChevronRight,
@@ -19,8 +19,11 @@ import { useLightbox } from '@/features/ui/lightboxStore';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
+import { useMulticlassNote } from '@/features/campaign/useMulticlassNote';
 import { useT } from '@/i18n/useT';
 import {
+  activeForm,
+  type FormAbilities,
   ABILITY_KEYS,
   LIMITS,
   SKILLS,
@@ -41,17 +44,26 @@ import {
   abilityBonusItems,
   abilityScore,
   castingSources,
+  abilitiesPatch,
+  classHitDice,
+  recalculatedHp,
 } from './model';
+import { ownNameFor } from './ownContent';
 import { situationNotes, walkingSpeed } from './situations';
 import { NumberField, Panel, TextField } from './fields';
 import { CompendiumSelectField } from './CompendiumPicker';
 import {
   findSubclass,
+  resolvePair,
   subclassKey,
   useClassEntry,
   useClassEntryPair,
+  useClassLists,
 } from './compendiumSync';
+import { allowsEntry } from '@/features/campaign/model';
+import { applyContentMode } from '@/features/compendium/contentFilter';
 import { subclassChoices } from './subclassChoices';
+import { dieSize } from '@/features/planner/model';
 import { meetsRequirement, multiclassRequirement } from './multiclass';
 import { markManual, restoreSyncedField, useSyncedComputed } from './sync';
 import { useSheetRoll } from './rolls';
@@ -75,24 +87,33 @@ function ClassSelect({
   id,
   label,
   value,
+  names,
   onChange,
 }: {
   id: string;
   label: string;
   value: string;
+  names: Character['ownNames'];
   onChange: (value: string) => void;
 }) {
   const { t, locale } = useT();
   const cls = useClassEntry(value);
   const { items } = useCategoryItems(getCategory('classes'), true, cls?.id);
+  const filter = useContentFilter();
+  const visible = useFumbleVisible();
+  const chosenId = cls?.id;
   const options = useMemo(() => {
     const collator = new Intl.Collator(locale);
-    return items
-      .filter((item) => !item.hidden)
-      .sort((a, b) => collator.compare(a.name, b.name));
-  }, [items, locale]);
+    const listed = applyContentMode(items, filter, visible);
+    const chosen = items.find((item) => item.id === chosenId);
+    return [
+      ...listed,
+      ...(chosen && !listed.some((item) => item.id === chosenId) ? [chosen] : []),
+    ].sort((a, b) => collator.compare(a.name, b.name));
+  }, [items, locale, filter, visible, chosenId]);
   const regular = options.filter((item) => !isExtraClass(item));
   const extra = options.filter(isExtraClass);
+  const missing = cls ? undefined : ownNameFor(value, names);
 
   return (
     <div className="flex min-w-0 flex-col gap-1 text-sm">
@@ -101,10 +122,11 @@ function ClassSelect({
       </label>
       <Select
         id={id}
-        value={cls?.id ?? ''}
+        value={cls?.id ?? (missing ? value : '')}
         onChange={(event) => onChange(event.target.value)}
       >
         <option value="">{t('character.sheet.fields.noneSelected')}</option>
+        {missing && <option value={value}>{missing}</option>}
         {regular.map((item) => (
           <option key={item.id} value={item.id}>
             {item.name}
@@ -128,25 +150,30 @@ function SubclassSelect({
   id,
   className,
   value,
+  names,
   onChange,
 }: {
   id: string;
   className: string;
   value: string;
+  names: Character['ownNames'];
   onChange: (value: string) => void;
 }) {
   const { t, locale } = useT();
   const pair = useClassEntryPair(className);
   const cls = pair.localized;
   const visible = useFumbleVisible();
-  const { mode } = useContentFilter();
+  const { mode, profile } = useContentFilter();
   const collator = new Intl.Collator(locale);
   const selected = findSubclass(cls, value);
   const options = subclassChoices(cls, pair.english, {
     mode,
     selected,
-    allowed: (subclass) => visible(subclass.id),
+    allowed: (subclass) =>
+      visible(subclass.id) &&
+      allowsEntry({ id: subclass.id ?? '', source: subclass.source }, profile),
   }).sort((a, b) => collator.compare(a.label, b.label));
+  const missing = selected ? undefined : ownNameFor(value, names);
 
   return (
     <div className="flex min-w-0 flex-col gap-1 text-sm">
@@ -155,11 +182,12 @@ function SubclassSelect({
       </label>
       <Select
         id={id}
-        value={selected ? subclassKey(selected) : ''}
+        value={selected ? subclassKey(selected) : missing ? value : ''}
         onChange={(event) => onChange(event.target.value)}
-        disabled={options.length === 0}
+        disabled={options.length === 0 && !missing}
       >
         <option value="">{t('character.sheet.fields.noneSelected')}</option>
+        {missing && <option value={value}>{missing}</option>}
         {options.map((item) => (
           <option key={item.key} value={item.key}>
             {item.label}
@@ -175,6 +203,7 @@ function MulticlassFields({
   update,
   onAddClass,
 }: SectionProps & { onAddClass: () => void }) {
+  const blocked = useMulticlassNote();
   const { t } = useT();
   const primary = classLevel(character);
   const total = character.level;
@@ -212,12 +241,14 @@ function MulticlassFields({
             id={`multiclass-${entry.id}`}
             label={t('character.multiclass.class', { number: index + 2 })}
             value={entry.className}
+            names={character.ownNames}
             onChange={(className) => patchRow(entry.id, { className, subclass: '' })}
           />
           <SubclassSelect
             id={`multiclass-sub-${entry.id}`}
             className={entry.className}
             value={entry.subclass}
+            names={character.ownNames}
             onChange={(subclass) => patchRow(entry.id, { subclass })}
           />
           <NumberField
@@ -225,6 +256,7 @@ function MulticlassFields({
             value={entry.level}
             min={1}
             max={entry.level + room}
+            commitOnBlur
             onChange={(level) => patchRow(entry.id, { level })}
           />
           <IconButton
@@ -242,11 +274,12 @@ function MulticlassFields({
       <Button
         size="sm"
         className="self-start"
-        disabled={!character.className || room < 1}
+        disabled={!character.className || room < 1 || Boolean(blocked)}
         onClick={onAddClass}
       >
         <Plus size={16} aria-hidden="true" /> {t('character.multiclass.add')}
       </Button>
+      {blocked && <p className="text-xs text-ink-400">{blocked}</p>}
     </div>
   );
 }
@@ -378,7 +411,19 @@ export function IdentityHeader({
 }: SectionProps & { onAddClass: () => void }) {
   const { t } = useT();
   const wide = useWideLayout();
+  const classLists = useClassLists();
   const [open, setOpen] = useState(!character.className);
+  const withHitDice = (entry: Character): Character => ({
+    ...entry,
+    hitDice: classHitDice(entry, (name) =>
+      dieSize(resolvePair(classLists, name).english?.hitDie ?? ''),
+    ),
+  });
+  const updateLevels: UpdateCharacter = (patch) =>
+    update({
+      ...patch,
+      hp: recalculatedHp(withHitDice(character), withHitDice({ ...character, ...patch })),
+    });
   if (!wide && !open) {
     return (
       <section aria-label={t('character.sheet.identity')} className={panelClass('p-2')}>
@@ -429,12 +474,14 @@ export function IdentityHeader({
             id={`class-${character.id}`}
             label={t('character.sheet.fields.class')}
             value={character.className}
-            onChange={(className) => update({ className, subclass: '' })}
+            names={character.ownNames}
+            onChange={(className) => updateLevels({ className, subclass: '' })}
           />
           <SubclassSelect
             id={`subclass-${character.id}`}
             className={character.className}
             value={character.subclass}
+            names={character.ownNames}
             onChange={(subclass) => update({ subclass })}
           />
           <NumberField
@@ -446,7 +493,10 @@ export function IdentityHeader({
             value={classLevel(character)}
             min={LIMITS.level.min}
             max={LIMITS.level.max - multiclassLevels(character)}
-            onChange={(level) => update({ level: level + multiclassLevels(character) })}
+            commitOnBlur
+            onChange={(level) =>
+              updateLevels({ level: level + multiclassLevels(character) })
+            }
           />
           <CompendiumSelectField
             label={t('character.sheet.fields.species')}
@@ -463,7 +513,11 @@ export function IdentityHeader({
             placeholder={t('character.sheet.fields.searchBackgrounds')}
           />
         </div>
-        <MulticlassFields character={character} update={update} onAddClass={onAddClass} />
+        <MulticlassFields
+          character={character}
+          update={updateLevels}
+          onAddClass={onAddClass}
+        />
       </div>
     </section>
   );
@@ -542,7 +596,14 @@ function ArmorClassField({ character, update }: SectionProps) {
         hint={
           breakdown.manual
             ? t('character.sheet.fields.acManualHint')
-            : breakdown.parts.join(' + ')
+            : breakdown.parts.map((part, index) => (
+                <Fragment key={index}>
+                  {index > 0 && ' '}
+                  <span className="inline-block">
+                    {index < breakdown.parts.length - 1 ? `${part},` : part}
+                  </span>
+                </Fragment>
+              ))
         }
       />
       {breakdown.manual && (
@@ -562,6 +623,7 @@ function ArmorClassField({ character, update }: SectionProps) {
 export function AbilityScoresPanel({ character, update }: SectionProps) {
   const { t } = useT();
   const { rollCheck } = useSheetRoll(character, t('character.unnamed'));
+  const form = activeForm(character);
   return (
     <Panel title={t('character.sheet.panels.abilityScores')}>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,6rem),1fr))] gap-2">
@@ -593,17 +655,23 @@ export function AbilityScoresPanel({ character, update }: SectionProps) {
                 max={LIMITS.ability.max}
                 inputClassName="text-center"
                 className="w-full max-w-20"
+                commitOnBlur={key === 'con'}
                 onChange={(value) =>
-                  update({ abilities: { ...character.abilities, [key]: value } })
+                  update(
+                    abilitiesPatch(character, { ...character.abilities, [key]: value }),
+                  )
                 }
               />
               {score !== character.abilities[key] && (
                 <span className="text-xs text-ink-300 [overflow-wrap:anywhere]">
                   {t('character.sheet.raisedScore', {
                     score,
-                    sources: abilityBonusItems(character, key)
-                      .map((item) => item.name)
-                      .join(', '),
+                    sources:
+                      form?.abilities?.[key as keyof FormAbilities] === undefined
+                        ? abilityBonusItems(character, key)
+                            .map((item) => item.name)
+                            .join(', ')
+                        : form.name,
                   })}
                 </span>
               )}
@@ -611,7 +679,10 @@ export function AbilityScoresPanel({ character, update }: SectionProps) {
           );
         })}
       </div>
-      <StatgenImport character={character} apply={(abilities) => update({ abilities })} />
+      <StatgenImport
+        character={character}
+        apply={(abilities) => update(abilitiesPatch(character, abilities))}
+      />
     </Panel>
   );
 }

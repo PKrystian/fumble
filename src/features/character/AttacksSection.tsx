@@ -3,7 +3,9 @@ import { Dices, Zap } from 'lucide-react';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
 import { attackRows } from './attacks';
-import type { Character } from './model';
+import { FormActions } from './FormActions';
+import { useFormActions } from './useFormActions';
+import { activeForm, type Character } from './model';
 import { RollValue } from './sections';
 import { useSheetRoll } from './rolls';
 
@@ -11,6 +13,10 @@ export function AttacksSection({ character }: { character: Character }) {
   const { t, locale } = useT();
   const { rollCheck, rollExpression } = useSheetRoll(character, t('character.unnamed'));
   const rows = attackRows(character, t);
+  const form = activeForm(character);
+  const formActions = useFormActions(form);
+  if (form && formActions.length)
+    return <FormActions form={form} actions={formActions} />;
 
   return (
     <section className="flex flex-col gap-2" aria-labelledby="sheet-attacks-title">

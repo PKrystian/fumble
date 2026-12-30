@@ -5,6 +5,9 @@ import { createCharacter, type Character } from '@/features/character/model';
 import type { ItemEntry } from '@/data/compendium/types';
 import { translate } from '@/i18n/translate';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { profileName } from '@/features/campaign/labels';
+import { blankProfile, EXAMPLE_PROFILES } from '@/features/campaign/model';
+import { useCampaignStore } from '@/features/campaign/store';
 import { useDiscordSettings } from '@/features/discord/settings';
 import { LootGeneratorPage } from './LootGeneratorPage';
 import { emptyLootData } from './lootData';
@@ -465,7 +468,7 @@ describe('loot generator workflow', () => {
     const view = renderPage();
     fireEvent.click(button('Saved characters'));
     fireEvent.click(button('Minor Reward'));
-    expect(screen.getByText(/Their matches are provisional/)).toBeVisible();
+    expect(screen.queryByText(/Their matches are provisional/)).toBeNull();
     expect(screen.getByText('Check attunement and other requirements.')).toBeVisible();
     const select = screen.getByRole('combobox', { name: 'Base item for Magic weapon' });
     expect(screen.queryByRole('option', { name: /^Sword/ })).not.toBeInTheDocument();
@@ -580,5 +583,18 @@ describe('loot generator workflow', () => {
       }),
     );
     expect(screen.getByText('Proficiency matches: none')).toBeVisible();
+  });
+
+  it('names the campaign in use', () => {
+    const example = EXAMPLE_PROFILES[0]!;
+    const t = (key: string) => translate('en', key);
+    for (const profile of [example, { ...blankProfile(''), id: 'own', updatedAt: 1 }]) {
+      act(() => useCampaignStore.setState({ profiles: [profile], activeId: profile.id }));
+      const { unmount } = renderPage();
+      expect(profileName(profile, t)).not.toBe('');
+      expect(screen.getByText(/Campaign:/)).toHaveTextContent(profileName(profile, t));
+      unmount();
+    }
+    act(() => useCampaignStore.setState({ profiles: [], activeId: null }));
   });
 });

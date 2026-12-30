@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ArrowDownWideNarrow,
   ArrowUpNarrowWide,
@@ -449,87 +450,89 @@ export function FilterBar({
           </Button>
         </div>
       )}
-      {modalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t('compendium.filters.dialog')}
-          ref={dialogRef}
-          tabIndex={-1}
-          onClick={() => setModalOpen(false)}
-          className="dialog-overlay"
-        >
-          <div className="dialog-panel" onClick={(event) => event.stopPropagation()}>
-            <div className="flex flex-col gap-2 border-b border-ink-700 p-3">
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
-                <SearchField
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  onClear={() => setSearch('')}
-                  placeholder={t('compendium.filters.searchPlaceholder')}
-                  label={t('compendium.filters.searchAria')}
-                  clearLabel={t('common.clearSearch')}
-                />
-                <IconButton
-                  variant="ghost"
-                  size="sm"
-                  label={t('compendium.filters.close')}
-                  onClick={() => setModalOpen(false)}
-                >
-                  <X size={16} />
-                </IconButton>
-              </div>
-              {activeCount > 0 && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="self-start"
-                  onClick={onClear}
-                >
-                  {t('compendium.filters.clearAll')}
-                </Button>
-              )}
-            </div>
-            <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-4" id={id}>
-              {matchingGroups
-                .filter((group) => group.filter.id !== 'source')
-                .map((group) => renderGroup(group))}
-              {sourceGroup && (
-                <div className="flex flex-col gap-2">
-                  <p className="field-label">{t('compendium.filters.sourceHeading')}</p>
-                  {coreValues.length > 0 && (
-                    <>
-                      <p className="text-xs text-ink-400">
-                        {t('compendium.filters.coreSupplements')}
-                      </p>
-                      {renderGroup({ ...sourceGroup, values: coreValues }, true)}
-                    </>
-                  )}
-                  {homebrewValues.length > 0 && (
-                    <>
-                      <p className="text-xs text-ink-400">
-                        {t('compendium.homebrewLabel')}
-                      </p>
-                      {renderGroup({ ...sourceGroup, values: homebrewValues }, true)}
-                    </>
-                  )}
+      {modalOpen &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('compendium.filters.dialog')}
+            ref={dialogRef}
+            tabIndex={-1}
+            onClick={() => setModalOpen(false)}
+            className="dialog-overlay"
+          >
+            <div className="dialog-panel" onClick={(event) => event.stopPropagation()}>
+              <div className="flex flex-col gap-2 border-b border-ink-700 p-3">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+                  <SearchField
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    onClear={() => setSearch('')}
+                    placeholder={t('compendium.filters.searchPlaceholder')}
+                    label={t('compendium.filters.searchAria')}
+                    clearLabel={t('common.clearSearch')}
+                  />
+                  <IconButton
+                    variant="ghost"
+                    size="sm"
+                    label={t('compendium.filters.close')}
+                    onClick={() => setModalOpen(false)}
+                  >
+                    <X size={16} />
+                  </IconButton>
                 </div>
-              )}
-              {matchingGroups.length === 0 && (
-                <p className="empty-state">{t('compendium.catalog.noFilterMatches')}</p>
-              )}
+                {activeCount > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="self-start"
+                    onClick={onClear}
+                  >
+                    {t('compendium.filters.clearAll')}
+                  </Button>
+                )}
+              </div>
+              <div className="flex min-h-0 flex-col gap-4 overflow-y-auto p-4" id={id}>
+                {matchingGroups
+                  .filter((group) => group.filter.id !== 'source')
+                  .map((group) => renderGroup(group))}
+                {sourceGroup && (
+                  <div className="flex flex-col gap-2">
+                    <p className="field-label">{t('compendium.filters.sourceHeading')}</p>
+                    {coreValues.length > 0 && (
+                      <>
+                        <p className="text-xs text-ink-400">
+                          {t('compendium.filters.coreSupplements')}
+                        </p>
+                        {renderGroup({ ...sourceGroup, values: coreValues }, true)}
+                      </>
+                    )}
+                    {homebrewValues.length > 0 && (
+                      <>
+                        <p className="text-xs text-ink-400">
+                          {t('compendium.homebrewLabel')}
+                        </p>
+                        {renderGroup({ ...sourceGroup, values: homebrewValues }, true)}
+                      </>
+                    )}
+                  </div>
+                )}
+                {matchingGroups.length === 0 && (
+                  <p className="empty-state">{t('compendium.catalog.noFilterMatches')}</p>
+                )}
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-700 p-3">
+                <p role="status" aria-atomic="true" className="text-sm text-ink-300">
+                  {t('compendium.catalog.resultCount', { count: resultCount })}
+                </p>
+                <Button variant="primary" onClick={() => setModalOpen(false)}>
+                  {t('compendium.catalog.showResults', { count: resultCount })}
+                </Button>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-700 p-3">
-              <p role="status" aria-atomic="true" className="text-sm text-ink-300">
-                {t('compendium.catalog.resultCount', { count: resultCount })}
-              </p>
-              <Button variant="primary" onClick={() => setModalOpen(false)}>
-                {t('compendium.catalog.showResults', { count: resultCount })}
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

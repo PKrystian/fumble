@@ -44,7 +44,7 @@ import {
   useLayoutStore,
 } from './layoutStore';
 import { attackRows } from './attacks';
-import { ABILITY_KEYS, type AbilityKey, type Character } from './model';
+import { ownShape, ABILITY_KEYS, type AbilityKey, type Character } from './model';
 import {
   AbilityScoresPanel,
   CombatPanel,
@@ -68,6 +68,7 @@ import { SheetSyncContext, useSheetSync } from './sync';
 import { useLinkedSpellbook } from './spellbookLink';
 import { SheetTabs } from './tabs';
 import { useCharacter, useCharacterStore } from './store';
+import { ownNameFor } from './ownContent';
 import { useCharacterLabels } from './useCharacterLabels';
 import { useRelocalizedContent } from './relocalize';
 import { ShareButton } from '@/features/share/ShareButton';
@@ -110,6 +111,7 @@ export function CharacterSheetPage() {
         computed={sync.computed}
         classResources={sync.resources}
         spellIndex={sync.spellIndex}
+        missing={sync.missing}
       />
     </SheetSyncContext.Provider>
   );
@@ -121,12 +123,14 @@ function CharacterSheetBody({
   computed,
   classResources,
   spellIndex,
+  missing,
 }: {
   character: Character;
   update: UpdateCharacter;
   computed: Partial<Character> | null;
   classResources: readonly ClassResource[];
   spellIndex: SpellIndex;
+  missing: readonly string[];
 }) {
   const { t, locale } = useT();
   const labels = useCharacterLabels();
@@ -191,7 +195,11 @@ function CharacterSheetBody({
     useMonsterBuilderStore
       .getState()
       .load(
-        characterStatblock(character, { species: label.species, size: currentSize() }, t),
+        characterStatblock(
+          ownShape(character),
+          { species: label.species, size: currentSize() },
+          t,
+        ),
       );
     navigate('/dm/monster-builder');
   };
@@ -213,8 +221,9 @@ function CharacterSheetBody({
     setMessage({ text: t('character.sheet.filling'), error: false });
     try {
       const { fillCharacterSheetPdf } = await import('./pdfExport');
+      const own = ownShape(character);
       const blob = await fillCharacterSheetPdf(
-        character,
+        own,
         edition,
         {
           className: label.className,
@@ -223,7 +232,7 @@ function CharacterSheetBody({
           background: label.background,
         },
         {
-          attacks: attackRows(character, t),
+          attacks: attackRows(own, t),
           spells: spellIndex,
           size: currentSize(),
           labels: {
@@ -273,7 +282,7 @@ function CharacterSheetBody({
           <h1 className="page-title">{name}</h1>
           {summary && <p className="page-description mt-1">{summary}</p>}
         </div>
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap lg:justify-end">
+        <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-2 sm:flex sm:w-auto sm:flex-wrap lg:justify-end">
           <Button
             variant="primary"
             disabled={character.level >= MAX_CHARACTER_LEVEL}
@@ -324,6 +333,18 @@ function CharacterSheetBody({
       </header>
 
       <CharacterDataNotice />
+      {missing.length > 0 && (
+        <p role="status" className="notice mb-4">
+          {t('character.sheet.missingOwn', {
+            names: missing
+              .map(
+                (value) =>
+                  ownNameFor(value, character.ownNames) ?? value.replace(/\|.*$/, ''),
+              )
+              .join(', '),
+          })}
+        </p>
+      )}
       {message && (
         <p
           role={message.error ? 'alert' : 'status'}

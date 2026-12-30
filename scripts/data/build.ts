@@ -1,10 +1,9 @@
 import { toBookSources } from '../../src/data/transform/bookSources';
-import { itemMechanics } from '../../src/data/transform/itemMechanics';
 import {
   expandItemEntries,
   type ItemEntryTemplate,
 } from '../../src/data/transform/itemEntries';
-import { readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Entry } from '../../src/data/compendium/entry';
 import type {
@@ -40,58 +39,11 @@ import type {
   SpeciesEntry,
   SpellEntry,
   SourceDataEntry,
-  StatBlockSection,
   VehicleEntry,
 } from '../../src/data/compendium/types';
 import {
-  FEAT_CATEGORIES,
-  RULE_TYPES,
-  formatAbilityChoices,
-  formatAbilityList,
-  formatAttunement,
-  formatCastingTime,
-  formatComponents,
-  formatDuration,
-  formatAlignment,
-  formatCostGp,
-  formatDiet,
-  formatDimensions,
-  formatDomains,
-  formatFacilityPrereq,
-  formatFacilityType,
-  formatFeatRefs,
-  formatHazardType,
-  formatImmunities,
-  formatPace,
-  formatVehicleCapacity,
-  formatVehicleType,
-  formatItemReferenceNames,
-  formatItemReferences,
-  formatItemProperties,
-  formatItemType,
-  formatLanguageType,
-  formatMonsterHp,
-  formatObjectType,
-  formatOptionalFeatureType,
-  formatPrerequisite,
-  formatSenses,
-  formatServes,
-  formatStringList,
-  formatProficiencies,
-  formatRange,
-  formatRarity,
-  formatSize,
-  formatSpeed,
-  formatValue,
-  formatWeaponDamage,
-  formatWeaponRange,
-  formatWeight,
-  hasConcentration,
-} from '../../src/data/transform/format';
-import {
   type FluffData,
   SOURCE_REPO,
-  SPELL_SCHOOLS,
   fluffFilesIn,
   keepEntry,
   loadAllFluffImages,
@@ -126,7 +78,6 @@ import {
   normalizeCharOption,
   normalizeClasses,
   cardKey,
-  facilityBastion,
   normalizeDeckCards,
   normalizeMastery,
   normalizeMonster,
@@ -134,9 +85,49 @@ import {
   findParentRace,
   normalizeSubrace,
   normalizeTable,
+  type RawAction,
+  type RawBackground,
+  type RawCondition,
+  type RawCultBoon,
+  type RawDeity,
+  type RawFeat,
+  type RawHazard,
+  type RawItem,
+  type RawLanguage,
+  type RawObject,
+  type RawOptionalFeature,
+  type RawRecipe,
+  type RawReward,
+  type RawRule,
+  type RawSense,
+  type RawSkill,
+  type RawSpell,
+  type RawVehicle,
+  mergeUnnamedSubraces,
+  normalizeAction,
+  normalizeBackground,
+  normalizeBoon,
+  normalizeCondition,
+  normalizeCultBoon,
+  normalizeDeity,
+  normalizeFacility,
+  normalizeFeat,
+  normalizeHazard,
+  normalizeItem,
+  normalizeLanguage,
+  normalizeObject,
+  normalizeOptionalFeature,
+  normalizeRecipe,
+  normalizeRule,
+  normalizeSense,
+  normalizeSkill,
+  normalizeSpell,
+  normalizeVehicle,
 } from '../../src/data/transform/normalize';
 import { writeBuilder } from './builder';
 import { classCopyKey, resolveCopies } from './copy';
+import { reportUnreadFields, tracked } from './fieldAudit';
+import { keepCommittedText } from './stable';
 
 function attachFluff<
   T extends {
@@ -162,29 +153,20 @@ function attachFluff<
 
 const OUTPUT_DIR = 'src/data/generated';
 
-function imageField(
-  map: Map<string, string>,
-  name: string,
-  source: string,
-): { image?: string } {
-  const path = map.get(`${name.toLowerCase()}|${source}`);
-  return path ? { image: path } : {};
-}
+type Normalize<R, T> = (raw: R) => T;
 
-interface RawSpell {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  level: number;
-  school: string;
-  time?: Parameters<typeof formatCastingTime>[0];
-  range?: Parameters<typeof formatRange>[0];
-  components?: Parameters<typeof formatComponents>[0];
-  duration?: Parameters<typeof formatDuration>[0];
-  meta?: { ritual?: boolean };
-  entries: Entry[];
-  entriesHigherLevel?: Entry[];
+function buildList<
+  R extends { name: string; source: string },
+  T extends { name: string },
+>(inputDir: string, file: string, parts: Record<string, Normalize<R, T>>): T[] {
+  const data = readDataFile<Record<string, R[] | undefined>>(inputDir, file);
+  return Object.entries(parts)
+    .flatMap(([key, normalize]) =>
+      resolveCopies(data[key] ?? [])
+        .filter((raw) => keepEntry(raw))
+        .map((raw) => normalize(tracked(key, raw))),
+    )
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 interface SpellLookupEntry {
@@ -226,23 +208,9 @@ function transformSpell(raw: RawSpell, lookup?: SpellLookupEntry): SpellEntry {
   const classes = spellClasses(lookup);
   const subclasses = spellSubclasses(lookup);
   return {
-    id: slugify(raw.name),
-    name: raw.name,
-    source: raw.source,
-    ...(raw.page != null ? { page: raw.page } : {}),
-    srd: Boolean(raw.srd52),
-    level: raw.level,
-    school: SPELL_SCHOOLS[raw.school] ?? raw.school,
-    castingTime: formatCastingTime(raw.time),
-    range: formatRange(raw.range),
-    components: formatComponents(raw.components),
-    duration: formatDuration(raw.duration),
-    concentration: hasConcentration(raw.duration),
-    ritual: Boolean(raw.meta?.ritual),
+    ...normalizeSpell(tracked('spell', raw)),
     ...(classes.length ? { classes } : {}),
     ...(subclasses.length ? { subclasses } : {}),
-    entries: raw.entries,
-    ...(raw.entriesHigherLevel ? { entriesHigherLevel: raw.entriesHigherLevel } : {}),
   };
 }
 
@@ -267,36 +235,15 @@ function buildSpells(inputDir: string): SpellEntry[] {
   return spells.sort((a, b) => a.level - b.level || a.name.localeCompare(b.name));
 }
 
-interface RawCondition {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  entries: Entry[];
-}
-
 function buildConditions(inputDir: string): ConditionEntry[] {
-  const data = readDataFile<Record<ConditionKind, RawCondition[]>>(
+  const kinds: ConditionKind[] = ['condition', 'disease', 'status'];
+  return buildList(
     inputDir,
     'conditionsdiseases.json',
+    Object.fromEntries(
+      kinds.map((kind) => [kind, (raw: RawCondition) => normalizeCondition(raw, kind)]),
+    ),
   );
-  const kinds: ConditionKind[] = ['condition', 'disease', 'status'];
-  const out: ConditionEntry[] = [];
-  for (const kind of kinds) {
-    for (const raw of resolveCopies(data[kind] ?? [])) {
-      if (!keepEntry(raw)) continue;
-      out.push({
-        id: slugify(raw.name),
-        name: raw.name,
-        source: raw.source,
-        ...(raw.page != null ? { page: raw.page } : {}),
-        srd: Boolean(raw.srd52),
-        kind,
-        entries: raw.entries,
-      });
-    }
-  }
-  return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function buildSpecies(inputDir: string): SpeciesEntry[] {
@@ -305,88 +252,36 @@ function buildSpecies(inputDir: string): SpeciesEntry[] {
     'races.json',
   );
   const fluff = loadFluffImages(inputDir, 'fluff-races.json', 'raceFluff');
+  const rawSubraces = resolveCopies(data.subrace ?? []);
   const rawRaces = resolveCopies(data.race ?? []);
-  const races = rawRaces
+  const races = mergeUnnamedSubraces(rawRaces, rawSubraces)
     .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeSpecies(raw, fluff));
-  const subraces = resolveCopies(data.subrace ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeSubrace(raw, fluff, 'en', findParentRace(rawRaces, raw)));
+    .map((raw) => normalizeSpecies(tracked('race', raw), fluff));
+  const subraces = rawSubraces
+    .filter((raw) => raw.name && keepEntry(raw))
+    .map((raw) =>
+      normalizeSubrace(
+        tracked('subrace', raw),
+        fluff,
+        'en',
+        findParentRace(rawRaces, raw),
+      ),
+    );
   return [...races, ...subraces].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-interface RawFeat {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  category?: string;
-  prerequisite?: Array<Record<string, unknown>>;
-  entries?: Entry[];
-}
-
 function buildFeats(inputDir: string): FeatEntry[] {
-  const data = readDataFile<{ feat?: RawFeat[] }>(inputDir, 'feats.json');
   const fluff = loadFluffImages(inputDir, 'fluff-feats.json', 'featFluff');
-  return resolveCopies(data.feat ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      ...imageField(fluff, raw.name, raw.source),
-      srd: Boolean(raw.srd52),
-      category: raw.category ? (FEAT_CATEGORIES[raw.category] ?? raw.category) : 'Feat',
-      prerequisite: formatPrerequisite(raw.prerequisite),
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawBackground {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  ability?: Array<Record<string, unknown>>;
-  feats?: Array<Record<string, unknown>>;
-  skillProficiencies?: Array<Record<string, unknown>>;
-  toolProficiencies?: Array<Record<string, unknown>>;
-  entries?: Entry[];
+  return buildList(inputDir, 'feats.json', {
+    feat: (raw: RawFeat) => normalizeFeat(raw, fluff),
+  });
 }
 
 function buildBackgrounds(inputDir: string): BackgroundEntry[] {
-  const data = readDataFile<{ background?: RawBackground[] }>(
-    inputDir,
-    'backgrounds.json',
-  );
   const fluff = loadFluffImages(inputDir, 'fluff-backgrounds.json', 'backgroundFluff');
-  return resolveCopies(data.background ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      ...imageField(fluff, raw.name, raw.source),
-      srd: Boolean(raw.srd52),
-      abilityScores: formatAbilityChoices(raw.ability),
-      skills: formatProficiencies(raw.skillProficiencies),
-      tools: formatProficiencies(raw.toolProficiencies),
-      feat: formatFeatRefs(raw.feats),
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawRule {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  ruleType?: string;
-  entries?: Entry[];
+  return buildList(inputDir, 'backgrounds.json', {
+    background: (raw: RawBackground) => normalizeBackground(raw, fluff),
+  });
 }
 
 function buildRules(inputDir: string): RuleEntry[] {
@@ -397,42 +292,14 @@ function buildRules(inputDir: string): RuleEntry[] {
   );
   return resolveCopies([...(data.variantrule ?? []), ...(generated.variantrule ?? [])])
     .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      ruleType: raw.ruleType ? (RULE_TYPES[raw.ruleType] ?? raw.ruleType) : 'Rule',
-      entries: raw.entries ?? [],
-    }))
+    .map((raw) => normalizeRule(tracked('variantrule', raw)))
     .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawItem {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  type?: string;
-  rarity?: string;
-  reqAttune?: boolean | string;
-  weight?: number;
-  value?: number;
-  dmg1?: string;
-  dmgType?: string;
-  range?: string;
-  property?: Array<string | { uid?: string }>;
-  mastery?: Array<string | { uid?: string }>;
-  ac?: number;
-  weaponCategory?: 'simple' | 'martial';
-  entries?: Entry[];
 }
 
 interface RawMagicVariant {
   name: string;
   type?: string;
-  inherits: Omit<RawItem, 'name'> & Record<string, unknown>;
+  inherits: RawItem;
   [key: string]: unknown;
 }
 
@@ -465,35 +332,6 @@ interface ItemPropertyEntry {
   entries: Entry[];
 }
 
-function normalizeItem(raw: RawItem): ItemEntry {
-  return {
-    id: slugify(raw.name),
-    name: raw.name,
-    source: raw.source,
-    ...(raw.page != null ? { page: raw.page } : {}),
-    srd: Boolean(raw.srd52),
-    type: formatItemType(raw.type, raw.rarity),
-    rarity: formatRarity(raw.rarity),
-    attunement: formatAttunement(raw.reqAttune),
-    weight: formatWeight(raw.weight),
-    value: formatValue(raw.value),
-    damage: formatWeaponDamage(raw.dmg1, raw.dmgType),
-    ac: raw.ac != null ? `${raw.ac}` : '',
-    properties: formatItemProperties(raw.property),
-    range: formatWeaponRange(raw.range),
-    ...(raw.weaponCategory ? { weaponCategory: raw.weaponCategory } : {}),
-    ...(raw.property?.length ? { propertyRefs: formatItemReferences(raw.property) } : {}),
-    ...(raw.mastery?.length
-      ? {
-          mastery: formatItemReferenceNames(raw.mastery),
-          masteryRefs: formatItemReferences(raw.mastery),
-        }
-      : {}),
-    ...itemMechanics(raw as unknown as Record<string, unknown>),
-    entries: raw.entries ?? [],
-  };
-}
-
 function buildMagicVariantItems(
   inputDir: string,
   fluff: Map<string, string>,
@@ -523,8 +361,8 @@ function buildMagicVariantItems(
         inherits,
       );
       const item: RawItem = {
-        name: raw.name,
         ...raw.inherits,
+        name: raw.name,
         ...(raw.type ? { type: raw.type } : {}),
         entries,
       };
@@ -538,9 +376,8 @@ function buildMagicVariantItems(
         ),
       } as unknown as JsonObject;
       return {
-        ...normalizeItem(item),
+        ...normalizeItem(item, fluff),
         variant,
-        ...imageField(fluff, item.name, item.source),
       };
     });
 }
@@ -656,17 +493,19 @@ function buildItems(inputDir: string): ItemEntry[] {
   const usableBase = base.filter((raw) => keepEntry(raw));
   const standardItems = [...usableBase, ...magic]
     .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      ...normalizeItem({
-        ...raw,
-        entries: expandItemEntries(
-          raw.entries,
-          raw as unknown as Record<string, unknown>,
-          templates,
-        ),
-      }),
-      ...imageField(fluff, raw.name, raw.source),
-    }))
+    .map((raw) =>
+      normalizeItem(
+        tracked('item', {
+          ...raw,
+          entries: expandItemEntries(
+            raw.entries,
+            raw as unknown as Record<string, unknown>,
+            templates,
+          ),
+        }),
+        fluff,
+      ),
+    )
     .sort((a, b) => a.name.localeCompare(b.name));
   return [
     ...standardItems,
@@ -738,20 +577,6 @@ function buildClasses(inputDir: string): ClassEntry[] {
   return classes.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-interface RawSection {
-  name?: string;
-  entries?: Entry[];
-  headerEntries?: Entry[];
-}
-
-function toSections(sections: RawSection[] | undefined): StatBlockSection[] {
-  if (!sections?.length) return [];
-  return sections.map((s) => ({
-    name: s.name ?? '',
-    entries: s.entries ?? s.headerEntries ?? [],
-  }));
-}
-
 function buildMonsters(inputDir: string): MonsterEntry[] {
   const bestiaryDir = join(inputDir, 'data', 'bestiary');
   const files = readdirSync(bestiaryDir).filter(
@@ -774,7 +599,8 @@ function buildMonsters(inputDir: string): MonsterEntry[] {
   }
   const monsters: MonsterEntry[] = [];
   for (const raw of resolveCopies(rawMonsters)) {
-    if (keepEntry(raw)) monsters.push(normalizeMonster(raw, fluffImages, legendary));
+    if (keepEntry(raw))
+      monsters.push(normalizeMonster(tracked('monster', raw), fluffImages, legendary));
   }
   const fluff = loadFluff(
     inputDir,
@@ -785,513 +611,92 @@ function buildMonsters(inputDir: string): MonsterEntry[] {
   return monsters.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-interface RawAction {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  time?: Parameters<typeof formatCastingTime>[0];
-  entries?: Entry[];
-}
-
 function buildActions(inputDir: string): ActionEntry[] {
-  const data = readDataFile<{ action?: RawAction[] }>(inputDir, 'actions.json');
-  return resolveCopies(data.action ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      time: raw.time ? formatCastingTime(raw.time) : '',
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawOptionalFeature {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  featureType?: string[];
-  prerequisite?: Array<Record<string, unknown>>;
-  entries?: Entry[];
+  return buildList(inputDir, 'actions.json', {
+    action: (raw: RawAction) => normalizeAction(raw),
+  });
 }
 
 function buildOptionalFeatures(inputDir: string): OptionalFeatureEntry[] {
-  const data = readDataFile<{ optionalfeature?: RawOptionalFeature[] }>(
-    inputDir,
-    'optionalfeatures.json',
-  );
-  return resolveCopies(data.optionalfeature ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      featureType: formatOptionalFeatureType(raw.featureType),
-      prerequisite: formatPrerequisite(raw.prerequisite),
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawDeity {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  pantheon?: string;
-  alignment?: unknown[];
-  domains?: string[];
-  symbol?: string;
-  entries?: Entry[];
+  return buildList(inputDir, 'optionalfeatures.json', {
+    optionalfeature: (raw: RawOptionalFeature) => normalizeOptionalFeature(raw),
+  });
 }
 
 function buildDeities(inputDir: string): DeityEntry[] {
-  const data = readDataFile<{ deity?: RawDeity[] }>(inputDir, 'deities.json');
-  return resolveCopies(data.deity ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      pantheon: raw.pantheon ?? '',
-      alignment: formatAlignment(raw.alignment),
-      domains: formatDomains(raw.domains),
-      symbol: raw.symbol ?? '',
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawHazard {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  trapHazType?: string;
-  entries?: Entry[];
+  return buildList(inputDir, 'deities.json', {
+    deity: (raw: RawDeity) => normalizeDeity(raw),
+  });
 }
 
 function buildHazards(inputDir: string): HazardEntry[] {
-  const data = readDataFile<{ trap?: RawHazard[]; hazard?: RawHazard[] }>(
-    inputDir,
-    'trapshazards.json',
-  );
-  const normalize = (raw: RawHazard, fallback: string): HazardEntry => ({
-    id: slugify(raw.name),
-    name: raw.name,
-    source: raw.source,
-    ...(raw.page != null ? { page: raw.page } : {}),
-    srd: Boolean(raw.srd52),
-    hazardType: formatHazardType(raw.trapHazType, fallback),
-    entries: raw.entries ?? [],
+  return buildList(inputDir, 'trapshazards.json', {
+    trap: (raw: RawHazard) => normalizeHazard(raw, 'Trap'),
+    hazard: (raw: RawHazard) => normalizeHazard(raw, 'Hazard'),
   });
-  return [
-    ...resolveCopies(data.trap ?? [])
-      .filter((r) => keepEntry(r))
-      .map((r) => normalize(r, 'Trap')),
-    ...resolveCopies(data.hazard ?? [])
-      .filter((r) => keepEntry(r))
-      .map((r) => normalize(r, 'Hazard')),
-  ].sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawReward {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  type?: string;
-  entries?: Entry[];
 }
 
 function buildBoons(inputDir: string): BoonEntry[] {
-  const data = readDataFile<{ reward?: RawReward[] }>(inputDir, 'rewards.json');
-  return resolveCopies(data.reward ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      boonType: raw.type ?? 'Boon',
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawSkill {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  ability?: string;
-  entries?: Entry[];
+  return buildList(inputDir, 'rewards.json', {
+    reward: (raw: RawReward) => normalizeBoon(raw),
+  });
 }
 
 function buildSkills(inputDir: string): SkillEntry[] {
-  const data = readDataFile<{ skill?: RawSkill[] }>(inputDir, 'skills.json');
-  return resolveCopies(data.skill ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      ability: formatAbilityList(raw.ability ? [raw.ability] : []),
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawSense {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  entries?: Entry[];
+  return buildList(inputDir, 'skills.json', {
+    skill: (raw: RawSkill) => normalizeSkill(raw),
+  });
 }
 
 function buildSenses(inputDir: string): SenseEntry[] {
-  const data = readDataFile<{ sense?: RawSense[] }>(inputDir, 'senses.json');
-  return resolveCopies(data.sense ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawLanguage {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  type?: string;
-  script?: string;
-  typicalSpeakers?: string[];
-  entries?: Entry[];
+  return buildList(inputDir, 'senses.json', {
+    sense: (raw: RawSense) => normalizeSense(raw),
+  });
 }
 
 function buildLanguages(inputDir: string): LanguageEntry[] {
-  const data = readDataFile<{ language?: RawLanguage[] }>(inputDir, 'languages.json');
-  return resolveCopies(data.language ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      languageType: formatLanguageType(raw.type),
-      script: raw.script ?? '',
-      typicalSpeakers: formatStringList(raw.typicalSpeakers),
-      entries: raw.entries ?? [],
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawCultBoon {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  type?: string;
-  entries?: Entry[];
+  return buildList(inputDir, 'languages.json', {
+    language: (raw: RawLanguage) => normalizeLanguage(raw),
+  });
 }
 
 function buildCultsBoons(inputDir: string): CultBoonEntry[] {
-  const data = readDataFile<{ cult?: RawCultBoon[]; boon?: RawCultBoon[] }>(
-    inputDir,
-    'cultsboons.json',
-  );
-  const make = (raw: RawCultBoon, kind: string): CultBoonEntry => ({
-    id: slugify(raw.name),
-    name: raw.name,
-    source: raw.source,
-    ...(raw.page != null ? { page: raw.page } : {}),
-    srd: Boolean(raw.srd52),
-    kind,
-    category: raw.type ?? kind,
-    entries: raw.entries ?? [],
+  return buildList(inputDir, 'cultsboons.json', {
+    cult: (raw: RawCultBoon) => normalizeCultBoon(raw, 'Cult'),
+    boon: (raw: RawCultBoon) => normalizeCultBoon(raw, 'Boon'),
   });
-  return [
-    ...resolveCopies(data.cult ?? [])
-      .filter((r) => keepEntry(r))
-      .map((r) => make(r, 'Cult')),
-    ...resolveCopies(data.boon ?? [])
-      .filter((r) => keepEntry(r))
-      .map((r) => make(r, 'Boon')),
-  ].sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function buildFacilities(inputDir: string): FacilityEntry[] {
-  const data = readDataFile<{ facility?: RawFacility[] }>(inputDir, 'bastions.json');
-  return resolveCopies(data.facility ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      facilityType: formatFacilityType(raw.facilityType),
-      level: raw.level != null ? `${raw.level}` : '',
-      prerequisite: formatFacilityPrereq(raw.prerequisite),
-      space: formatStringList(raw.space),
-      orders: formatStringList(raw.orders),
-      entries: raw.entries ?? [],
-      bastion: facilityBastion(raw),
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawRecipe {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  type?: string;
-  serves?: { exact?: number; min?: number; max?: number; note?: string };
-  diet?: string | string[];
-  ingredients?: Array<string | ({ entry?: string } & Record<string, unknown>)>;
-  instructions?: Entry[];
-  entries?: Entry[];
-}
-
-function resolveIngredient(
-  ing: string | ({ entry?: string } & Record<string, unknown>),
-): Entry {
-  if (typeof ing === 'string') return ing;
-  const text = ing.entry ?? '';
-  return text.replace(/\{=(\w+)[^}]*\}/g, (_, key: string) => {
-    const value = ing[key];
-    return value == null ? '' : String(value);
+  return buildList(inputDir, 'bastions.json', {
+    facility: (raw: RawFacility) => normalizeFacility(raw),
   });
 }
 
-function recipeEntries(raw: RawRecipe): Entry[] {
-  const out: Entry[] = [];
-  if (raw.ingredients?.length) {
-    out.push({
-      type: 'entries',
-      name: 'Ingredients',
-      entries: [{ type: 'list', items: raw.ingredients.map(resolveIngredient) }],
-    });
-  }
-  if (raw.instructions?.length) {
-    out.push({
-      type: 'entries',
-      name: 'Instructions',
-      entries: [{ type: 'list', items: raw.instructions }],
-    });
-  }
-  if (raw.entries?.length) out.push(...raw.entries);
-  return out;
-}
-
 function buildRecipes(inputDir: string): RecipeEntry[] {
-  const data = readDataFile<{ recipe?: RawRecipe[] }>(inputDir, 'recipes.json');
-  return resolveCopies(data.recipe ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => ({
-      id: slugify(raw.name),
-      name: raw.name,
-      source: raw.source,
-      ...(raw.page != null ? { page: raw.page } : {}),
-      srd: Boolean(raw.srd52),
-      recipeType: raw.type ?? 'Recipe',
-      serves: formatServes(raw.serves),
-      diet: formatDiet(raw.diet),
-      entries: recipeEntries(raw),
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawObject {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  size?: string[];
-  objectType?: string;
-  ac?: number | { ac?: number };
-  hp?: number | { average?: number; formula?: string; special?: string };
-  str?: number;
-  dex?: number;
-  con?: number;
-  int?: number;
-  wis?: number;
-  cha?: number;
-  immune?: unknown[];
-  senses?: string[];
-  passive?: number;
-  actionEntries?: RawSection[];
-  hasToken?: boolean;
+  return buildList(inputDir, 'recipes.json', {
+    recipe: (raw: RawRecipe) => normalizeRecipe(raw),
+  });
 }
 
 function buildObjects(inputDir: string): ObjectEntry[] {
-  const data = readDataFile<{ object?: RawObject[] }>(inputDir, 'objects.json');
-  return resolveCopies(data.object ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => {
-      const ac =
-        typeof raw.ac === 'number'
-          ? `${raw.ac}`
-          : raw.ac?.ac != null
-            ? `${raw.ac.ac}`
-            : '';
-      const hp =
-        typeof raw.hp === 'number'
-          ? `${raw.hp}`
-          : raw.hp != null
-            ? formatMonsterHp(raw.hp)
-            : '';
-      const image = raw.hasToken
-        ? `objects/tokens/${raw.source}/${raw.name}.webp`
-        : undefined;
-      return {
-        id: slugify(raw.name),
-        name: raw.name,
-        source: raw.source,
-        ...(raw.page != null ? { page: raw.page } : {}),
-        ...(image ? { image, token: image } : {}),
-        srd: Boolean(raw.srd52),
-        size: formatSize(raw.size),
-        objectType: formatObjectType(raw.objectType),
-        ac,
-        hp,
-        str: raw.str ?? 10,
-        dex: raw.dex ?? 10,
-        con: raw.con ?? 10,
-        int: raw.int ?? 10,
-        wis: raw.wis ?? 10,
-        cha: raw.cha ?? 10,
-        immune: formatImmunities(raw.immune),
-        senses: formatSenses(raw.senses, raw.passive),
-        actions: toSections(raw.actionEntries),
-      };
-    })
-    .sort((a, b) => a.name.localeCompare(b.name));
-}
-
-interface RawWeapon {
-  name?: string;
-  count?: number;
-  crew?: number;
-  ac?: number;
-  hp?: number;
-  entries?: Entry[];
-  action?: RawSection[];
-}
-
-interface RawVehicle {
-  name: string;
-  source: string;
-  page?: number;
-  srd52?: boolean;
-  vehicleType?: string;
-  size?: string | string[];
-  dimensions?: string[];
-  terrain?: string[];
-  capCrew?: number;
-  capPassenger?: number;
-  capCargo?: number | string;
-  pace?: number | Record<string, number>;
-  speed?: Parameters<typeof formatSpeed>[0];
-  cost?: number;
-  ac?: number | { ac?: number };
-  hp?: number | { hp?: number; average?: number; formula?: string; special?: string };
-  hull?: { ac?: number; hp?: number };
-  immune?: unknown[];
-  entries?: Entry[];
-  weapon?: RawWeapon[];
-  hasToken?: boolean;
-}
-
-function weaponSection(weapon: RawWeapon): StatBlockSection {
-  const label = weapon.count && weapon.count > 1 ? ` (x${weapon.count})` : '';
-  const statBits: string[] = [];
-  if (weapon.ac != null) statBits.push(`AC ${weapon.ac}`);
-  if (weapon.hp != null) statBits.push(`HP ${weapon.hp}`);
-  if (weapon.crew != null) statBits.push(`Crew ${weapon.crew}`);
-  const entries: Entry[] = [];
-  if (statBits.length) entries.push(statBits.join(', '));
-  if (weapon.entries?.length) entries.push(...weapon.entries);
-  for (const action of weapon.action ?? []) {
-    entries.push({
-      type: 'entries',
-      name: action.name ?? '',
-      entries: action.entries ?? action.headerEntries ?? [],
-    });
-  }
-  return { name: `${weapon.name ?? 'Weapon'}${label}`, entries };
-}
-
-function normalizeVehicle(raw: RawVehicle, fluff: Map<string, string>): VehicleEntry {
-  const size = Array.isArray(raw.size) ? raw.size : raw.size ? [raw.size] : undefined;
-  const acValue = raw.hull?.ac ?? (typeof raw.ac === 'number' ? raw.ac : raw.ac?.ac);
-  const hpValue =
-    raw.hull?.hp ??
-    (typeof raw.hp === 'number' ? raw.hp : (raw.hp?.hp ?? raw.hp?.average));
-  const fluffImage = fluff.get(`${raw.name.toLowerCase()}|${raw.source}`);
-  const tokenImage = raw.hasToken
-    ? `vehicles/tokens/${raw.source}/${raw.name}.webp`
-    : undefined;
-  const image = fluffImage ?? tokenImage;
-  return {
-    id: slugify(raw.name),
-    name: raw.name,
-    source: raw.source,
-    ...(raw.page != null ? { page: raw.page } : {}),
-    ...(image ? { image } : {}),
-    ...(tokenImage ? { token: tokenImage } : {}),
-    srd: Boolean(raw.srd52),
-    vehicleType: formatVehicleType(raw.vehicleType),
-    size: size ? formatSize(size) : '',
-    dimensions: formatDimensions(raw.dimensions),
-    terrain: formatStringList(raw.terrain),
-    capacity: formatVehicleCapacity(raw.capCrew, raw.capPassenger, raw.capCargo),
-    pace: formatPace(raw.pace),
-    speed: formatSpeed(raw.speed),
-    cost: formatCostGp(raw.cost),
-    ac: acValue != null ? `${acValue}` : '',
-    hp: hpValue != null ? `${hpValue}` : '',
-    immune: formatImmunities(raw.immune),
-    entries: raw.entries ?? [],
-    weapons: (raw.weapon ?? []).map(weaponSection),
-  };
+  return buildList(inputDir, 'objects.json', {
+    object: (raw: RawObject) => normalizeObject(raw),
+  });
 }
 
 function buildVehicles(inputDir: string): VehicleEntry[] {
-  const data = readDataFile<{ vehicle?: RawVehicle[] }>(inputDir, 'vehicles.json');
   const fluff = loadFluffImages(inputDir, 'fluff-vehicles.json', 'vehicleFluff');
-  return resolveCopies(data.vehicle ?? [])
-    .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeVehicle(raw, fluff))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  return buildList(inputDir, 'vehicles.json', {
+    vehicle: (raw: RawVehicle) => normalizeVehicle(raw, fluff),
+  });
 }
 
 function buildMasteries(inputDir: string): MasteryEntry[] {
   const data = readDataFile<{ itemMastery?: RawMastery[] }>(inputDir, 'items-base.json');
   return resolveCopies(data.itemMastery ?? [])
     .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeMastery(raw))
+    .map((raw) => normalizeMastery(tracked('itemMastery', raw)))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -1302,7 +707,7 @@ function buildCharOptions(inputDir: string): CharOptionEntry[] {
   );
   return resolveCopies(data.charoption ?? [])
     .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeCharOption(raw))
+    .map((raw) => normalizeCharOption(tracked('charoption', raw)))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -1310,7 +715,7 @@ function buildTables(inputDir: string): TableEntry[] {
   const data = readDataFile<{ table?: RawTable[] }>(inputDir, 'tables.json');
   return resolveCopies(data.table ?? [])
     .filter((raw) => keepEntry(raw))
-    .map((raw) => normalizeTable(raw))
+    .map((raw) => normalizeTable(tracked('table', raw)))
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -1616,7 +1021,11 @@ function finalize<
 function writeCategory<
   T extends { id: string; name: string; source: string; entries?: unknown[] },
 >(category: string, items: T[], sourceCommit: string, dropEmpty = false): void {
-  const finalItems = dedupeIds(finalize(items, dropEmpty));
+  const finalItems = keepCommittedText(
+    category,
+    dedupeIds(finalize(items, dropEmpty)),
+    committedItems(category),
+  );
   const file: CompendiumFile<T> = {
     meta: {
       category,
@@ -1630,6 +1039,12 @@ function writeCategory<
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(join(OUTPUT_DIR, `${category}.json`), JSON.stringify(file));
   console.log(`  ${category}: ${finalItems.length} entries`);
+}
+
+function committedItems(category: string): Array<{ id: string }> {
+  const path = join(OUTPUT_DIR, `${category}.json`);
+  if (!existsSync(path)) return [];
+  return (JSON.parse(readFileSync(path, 'utf8')) as CompendiumFile<{ id: string }>).items;
 }
 
 interface RawBookMeta {
@@ -1864,6 +1279,7 @@ function main(): void {
   }
   writeBuilder(inputDir, sourceCommit);
   buildBooks(inputDir);
+  reportUnreadFields();
 
   console.log('Done.');
 }

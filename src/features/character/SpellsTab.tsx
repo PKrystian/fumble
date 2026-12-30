@@ -503,11 +503,14 @@ function SpellRow({
   const [open, setOpen] = useState(Boolean(onPatch) && !spell.name.trim());
   const name = spell.name.trim() || t('character.sheet.rows.unnamed');
   const concentrating = character.concentration === spell.name;
+  const always = Boolean(spell.auto || spell.extra);
   const facts = [
-    ...(spell.source && (spell.auto || spell.extra)
+    ...(spell.source && always
       ? [t('character.sheet.spellsTab.grantedBy', { source: spell.source })]
       : []),
-    ...(spell.auto ? [t('character.sheet.spellsTab.alwaysPrepared')] : []),
+    ...(spell.auto || (always && spell.level > 0)
+      ? [t('character.sheet.spellsTab.alwaysPrepared')]
+      : []),
     ...(spell.ability
       ? [
           t('character.sheet.spellsTab.castsWith', {
@@ -524,7 +527,7 @@ function SpellRow({
       className="flex flex-col gap-2 rounded-lg border border-ink-700 px-3 py-2"
     >
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        {onPrepared && (
+        {onPrepared && !always && (
           <label
             className="flex min-h-8 items-center"
             title={t('character.sheet.spellsTab.prep')}

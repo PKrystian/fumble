@@ -94,7 +94,7 @@
                 ],
                 [
                   "2-4",
-                  "Wrogie stworzenia grasują w pobliżu! MG wybiera stworzenia, wybierając pięć z skalą wyzwania równym poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
+                  "Wrogie stworzenia grasują w pobliżu! MG wybiera stworzenia, wybierając pięć ze skalą wyzwania równą poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
                 ],
                 [
                   "5-6",
@@ -213,7 +213,7 @@
             ],
             [
               "5",
-              "Kryształowa jaskinia, która w tajemniczy sposób odpowiada na pytania"
+              "Kryształowa jaskinia, która w mistyczny sposób odpowiada na pytania"
             ],
             [
               "6",
@@ -351,7 +351,7 @@
               "type": "entries",
               "name": "Śledzenie materiałów eksploatacyjnych",
               "entries": [
-                "Skorzystaj z dołączonego narzędzia do śledzenia dostaw, aby sprawdzić, czy wybierasz się na krótką czy długą podróż rowerową oraz ile jednostek żywności i wody przewozisz. Na etapie Zaopatrzenia w każdym cyklu zaznacz pole dla każdej jednostki spożytej żywności lub wody.",
+                "Na załączonym arkuszu zapasów zaznaczaj, czy podróż ma krótki, czy długi cykl oraz ile jednostek jedzenia i wody niesiecie. Na etapie Zaopatrzenia w każdym cyklu zaznacz pole dla każdej jednostki spożytej żywności lub wody.",
                 "Postać, która nie może jeść ani pić, zyskuje 1 poziom {@condition exhaustion} za każdy wymóg, którego nie spełniają. Zdobyte w ten sposób wyczerpanie nie może zostać usunięte, dopóki postać nie będzie w stanie spożyć wystarczającej ilości jedzenia i wody."
               ],
               "id": "006"
@@ -459,7 +459,7 @@
             ],
             [
               "2-4",
-              "Wrogie stworzenia grasują w pobliżu! MG wybiera stworzenia, wybierając pięć z skalą wyzwania równym poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
+              "Wrogie stworzenia grasują w pobliżu! MG wybiera stworzenia, wybierając pięć ze skalą wyzwania równą poziomowi grupy. Te stworzenia to albo potwory zamieszkujące dany obszar, albo wrodzy podróżnicy"
             ],
             [
               "5-6",
@@ -564,7 +564,7 @@
           "type": "entries",
           "name": "Śledzenie materiałów eksploatacyjnych",
           "entries": [
-            "Skorzystaj z dołączonego narzędzia do śledzenia dostaw, aby sprawdzić, czy wybierasz się na krótką czy długą podróż rowerową oraz ile jednostek żywności i wody przewozisz. Na etapie Zaopatrzenia w każdym cyklu zaznacz pole dla każdej jednostki spożytej żywności lub wody.",
+            "Na załączonym arkuszu zapasów zaznaczaj, czy podróż ma krótki, czy długi cykl oraz ile jednostek jedzenia i wody niesiecie. Na etapie Zaopatrzenia w każdym cyklu zaznacz pole dla każdej jednostki spożytej żywności lub wody.",
             "Postać, która nie może jeść ani pić, zyskuje 1 poziom {@condition exhaustion} za każdy wymóg, którego nie spełniają. Zdobyte w ten sposób wyczerpanie nie może zostać usunięte, dopóki postać nie będzie w stanie spożyć wystarczającej ilości jedzenia i wody."
           ],
           "id": "006"
@@ -663,7 +663,7 @@
       "type": "entries",
       "name": "Śledzenie materiałów eksploatacyjnych",
       "entries": [
-        "Skorzystaj z dołączonego narzędzia do śledzenia dostaw, aby sprawdzić, czy wybierasz się na krótką czy długą podróż rowerową oraz ile jednostek żywności i wody przewozisz. Na etapie Zaopatrzenia w każdym cyklu zaznacz pole dla każdej jednostki spożytej żywności lub wody.",
+        "Na załączonym arkuszu zapasów zaznaczaj, czy podróż ma krótki, czy długi cykl oraz ile jednostek jedzenia i wody niesiecie. Na etapie Zaopatrzenia w każdym cyklu zaznacz pole dla każdej jednostki spożytej żywności lub wody.",
         "Postać, która nie może jeść ani pić, zyskuje 1 poziom {@condition exhaustion} za każdy wymóg, którego nie spełniają. Zdobyte w ten sposób wyczerpanie nie może zostać usunięte, dopóki postać nie będzie w stanie spożyć wystarczającej ilości jedzenia i wody."
       ],
       "id": "006"
@@ -802,7 +802,7 @@
           "entries": [
             "Pościg kończy się, gdy jedna lub druga strona zatrzyma się, gdy ofiara ucieknie lub gdy przynajmniej jeden prześladowca znajdzie się w promieniu 5 stóp od ofiary.",
             "Jeśli żadna ze stron nie zrezygnuje z pościgu, ofiara może wykonać Zręczność ({@skill Stealth}) na koniec każdej rundy, gdy każdy uczestnik pościgu wykona swoją turę. Jakiś {@condition incapacitated} kamieniołom nie może tego sprawdzić, ani kamieniołom, który nie ma za czym się ukryć. Suma testu jest porównywana z pasywną Mądrością ({@skill Perception}) Wyniki prześladowców. Jeśli kamieniołom składa się z wielu stworzeń, wszystkie one wykonują test. Jeśli suma testów kamieniołomu jest większa niż najwyższy wynik pasywny, kamieniołom ucieka i nie uczestniczy już w pościgu.",
-            "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub utrudnienie, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub więcej czynników daje kamieniołomowi zarówno przewagę, jak i utrudnienie, to kamieniołom, jak zwykle, nie ma żadnego.",
+            "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub utrudnienie, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub kilka czynników daje ściganemu w teście i przewagę, i utrudnienie, jak zwykle nie ma on ani jednego, ani drugiego.",
             {
               "type": "table",
               "caption": "Czynniki ucieczki",
@@ -998,7 +998,7 @@
       "entries": [
         "Pościg kończy się, gdy jedna lub druga strona zatrzyma się, gdy ofiara ucieknie lub gdy przynajmniej jeden prześladowca znajdzie się w promieniu 5 stóp od ofiary.",
         "Jeśli żadna ze stron nie zrezygnuje z pościgu, ofiara może wykonać Zręczność ({@skill Stealth}) na koniec każdej rundy, gdy każdy uczestnik pościgu wykona swoją turę. Jakiś {@condition incapacitated} kamieniołom nie może tego sprawdzić, ani kamieniołom, który nie ma za czym się ukryć. Suma testu jest porównywana z pasywną Mądrością ({@skill Perception}) Wyniki prześladowców. Jeśli kamieniołom składa się z wielu stworzeń, wszystkie one wykonują test. Jeśli suma testów kamieniołomu jest większa niż najwyższy wynik pasywny, kamieniołom ucieka i nie uczestniczy już w pościgu.",
-        "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub utrudnienie, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub więcej czynników daje kamieniołomowi zarówno przewagę, jak i utrudnienie, to kamieniołom, jak zwykle, nie ma żadnego.",
+        "W wyniku sprawdzenia, w oparciu o panujące okoliczności, kamieniołom zyskuje przewagę lub utrudnienie, jak pokazano w tabeli Współczynników ucieczki. Jeśli jeden lub kilka czynników daje ściganemu w teście i przewagę, i utrudnienie, jak zwykle nie ma on ani jednego, ani drugiego.",
         {
           "type": "table",
           "caption": "Czynniki ucieczki",

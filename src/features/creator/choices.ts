@@ -14,6 +14,7 @@ import type {
   EquipmentChoice,
   ToolChoice,
 } from '@/data/transform/builder';
+import { choiceKind, type ChoiceKind } from '@/features/character/levelUp';
 import { ABILITY_KEYS, SKILLS, type AbilityKey } from '@/features/character/model';
 import { onClassList } from './grants';
 import type { Entry, EntryNode } from '@/data/compendium/entry';
@@ -132,6 +133,7 @@ const TOOL_TYPES: Readonly<Partial<Record<EquipmentChoice, readonly string[]>>> 
 };
 
 export const WEAPON_SOURCE = 'XPHB';
+const PSYCHIC_BLADE = 'psychic-blade';
 
 export function mundane(item: ItemEntry): boolean {
   return !item.rarity || item.rarity === 'none';
@@ -195,6 +197,8 @@ export type StrikeFeature = (typeof STRIKE_FEATURES)[number];
 
 const ARCANUM_LEVELS: Readonly<Record<number, number>> = { 11: 6, 13: 7, 15: 8, 17: 9 };
 
+const IMPROVEMENTS: ReadonlySet<ChoiceKind | undefined> = new Set(['asi', 'epicBoon']);
+
 const SCHOLAR_SKILLS = [
   'arcana',
   'history',
@@ -229,8 +233,7 @@ export function classChoices(cls: ClassEntry | undefined, level: number): ClassC
     strike: null,
     arcana: [],
   };
-  if (!cls || (sourceEdition(cls.source) !== '2024' && !isCampaignClass(cls)))
-    return none;
+  if (!cls || (sourceEdition(cls.source) !== '2024' && !isOwnClass(cls))) return none;
   const features = cls.features.filter((feature) => feature.level <= level);
   const has = (name: string) => features.some((feature) => feature.name === name);
   const count = (name: string) =>
@@ -240,9 +243,7 @@ export function classChoices(cls: ClassEntry | undefined, level: number): ClassC
   const extraStyle = STYLE_CATEGORIES[className];
   return {
     improvements: features
-      .filter((feature) =>
-        ['Ability Score Improvement', 'Epic Boon'].includes(feature.name),
-      )
+      .filter((feature) => IMPROVEMENTS.has(choiceKind(feature.name)))
       .map((feature) => feature.level),
     masteries: has('Weapon Mastery')
       ? (tableValue(cls, 'Weapon Mastery', level) ?? 2)
@@ -264,8 +265,12 @@ export function classChoices(cls: ClassEntry | undefined, level: number): ClassC
   };
 }
 
-function isCampaignClass(cls: ClassEntry): boolean {
-  return (cls as ClassEntry & { _fumble?: boolean })._fumble === true;
+function isOwnClass(cls: ClassEntry): boolean {
+  const { _fumble, _homebrew } = cls as ClassEntry & {
+    _fumble?: boolean;
+    _homebrew?: boolean;
+  };
+  return _fumble === true || _homebrew === true;
 }
 
 export interface FeatureOption {
@@ -305,10 +310,13 @@ export function masteryWeapons(
   items: readonly ItemEntry[],
 ): Array<ItemEntry & { mastery: string }> {
   const className = englishName(cls);
+  const foci = new Set(Object.values(FOCUS_ITEMS).flat());
   return items.filter(
     (item): item is ItemEntry & { mastery: string } =>
       item.source === WEAPON_SOURCE &&
       mundane(item) &&
+      item.id !== PSYCHIC_BLADE &&
+      !foci.has(item.id) &&
       Boolean(item.mastery) &&
       (className !== 'Barbarian' || isMelee(item)) &&
       (weaponCategory(item) === 'simple' ||
@@ -332,6 +340,59 @@ export function optionList(
     return (
       rule.level <= level && (rule.requires ?? []).every((id) => chosen.includes(id))
     );
+  });
+}
+
+const REPEATABLE_OPTIONS: ReadonlySet<string> = new Set([
+  'agonizing-blast',
+  'eldritch-spear',
+  'lessons-of-the-first-ones',
+  'repelling-blast',
+]);
+
+export function optionId(pick: string): string {
+  return pick.split('#')[0]!;
+}
+
+export interface OptionPick {
+  id: string;
+  name: string;
+  entries: Entry[];
+}
+
+export function optionPicks(
+  pairs: readonly {
+    id: string;
+    en: OptionalFeatureEntry;
+    local: OptionalFeatureEntry;
+  }[],
+  type: string,
+  level: number,
+  data: Pick<BuilderData, 'options'>,
+  chosen: readonly string[],
+  owned: readonly string[] = [],
+): OptionPick[] {
+  const allowed = new Set(
+    optionList(
+      pairs.map((pair) => pair.en),
+      type,
+      level,
+      data,
+      [...owned, ...chosen].map(optionId),
+    ).map((entry) => entry.id),
+  );
+  return pairs.flatMap(({ id, local }) => {
+    const repeatable = REPEATABLE_OPTIONS.has(id);
+    let count = owned.filter((item) => item === id).length + 1;
+    if (!allowed.has(id) || (count > 1 && !repeatable)) return [];
+    const picks: OptionPick[] = [];
+    for (;;) {
+      const pick = count > 1 ? `${id}#${count}` : id;
+      const name = count > 1 ? `${local.name} (${count})` : local.name;
+      picks.push({ id: pick, name, entries: local.entries });
+      if (!repeatable || !chosen.includes(pick)) return picks;
+      count += 1;
+    }
   });
 }
 

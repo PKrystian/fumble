@@ -66,6 +66,10 @@ describe('catalog facets', () => {
       languageValues('Common, Draconic but cannot speak, telepathy 120 ft.'),
     ).toEqual(expect.arrayContaining(['Common', 'Draconic']));
     expect(languageValues('Any three languages')).toContain('Any');
+    expect(languageValues('Dowolne dwa języki')).toContain('Any');
+    expect(languageValues('Wspólny, Smoczy')).toEqual(
+      expect.arrayContaining(['Common', 'Draconic']),
+    );
     expect(languageValues('understands but cannot speak')).toEqual([]);
     expect(codeLabel('DG', 'pl')).toBe('Mroczny dar');
     expect(codeLabel('AS, FS:P', 'en')).toBe('Arcane Shot, Fighting Style (Paladin)');
@@ -101,6 +105,23 @@ describe('catalog facets', () => {
     ['1 day', 'time', 86400],
     ['1 action', 'time', 6],
     ['2 unknown', 'time', undefined],
+    ['Natychmiastowe', 'time', 0],
+    ['Do rozproszenia', 'time', 1e12],
+    ['1 akcja dodatkowa', 'time', 0.5],
+    ['1 reakcja', 'time', 0.25],
+    ['2 rundy', 'time', 12],
+    ['10 minut', 'time', 600],
+    ['8 godzin', 'time', 28800],
+    ['7 dni', 'time', 604800],
+    ['1 akcja', 'time', 6],
+    ['1 mila', 'distance', 5280],
+    ['60 stóp', 'distance', 60],
+    ['Własny', 'distance', 0],
+    ['5 ss', 'money', 0.5],
+    ['50 sz', 'money', 50],
+    ['3 sm', 'money', 0.03],
+    ['8 uncji', 'weight', 0.5],
+    ['5 funtów', 'weight', 5],
     ['Special', 'number', undefined],
     ['5', 'number', 5],
   ] as const)('normalizes %s (%s)', (value, quantity, result) =>

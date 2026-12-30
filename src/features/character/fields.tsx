@@ -61,6 +61,7 @@ interface NumberFieldProps {
   inputClassName?: string;
   hint?: ReactNode;
   decimal?: boolean;
+  commitOnBlur?: boolean;
 }
 
 export function NumberField({
@@ -75,16 +76,23 @@ export function NumberField({
   inputClassName,
   hint,
   decimal = false,
+  commitOnBlur = false,
 }: NumberFieldProps) {
   const { t } = useT();
   const id = useId();
   const parse = decimal ? parseDecimal : parseWholeNumber;
   const [draft, setDraft] = useState<string | null>(null);
+  const [keptValue, setKeptValue] = useState<number | null>(null);
   const shown = draft ?? (Number.isFinite(value) ? String(value) : '');
   const invalid = draft !== null && parse(draft, min, max) === null;
+  const commit = (text: string) => {
+    const next = parse(text, min, max);
+    if (next !== null && next !== value) onChange(next);
+  };
+  const kept = draft === null && keptValue !== null && Object.is(keptValue, value);
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
-  const describedBy = [invalid ? errorId : null, hint ? hintId : null]
+  const describedBy = [invalid || kept ? errorId : null, hint ? hintId : null]
     .filter(Boolean)
     .join(' ');
 
@@ -110,10 +118,17 @@ export function NumberField({
         onChange={(event) => {
           const text = event.target.value;
           setDraft(text);
-          const next = parse(text, min, max);
-          if (next !== null && next !== value) onChange(next);
+          setKeptValue(null);
+          if (!commitOnBlur) commit(text);
         }}
-        onBlur={() => setDraft(null)}
+        onKeyDown={(event) => {
+          if (commitOnBlur && event.key === 'Enter') commit(shown);
+        }}
+        onBlur={() => {
+          if (commitOnBlur) commit(shown);
+          if (invalid) setKeptValue(value);
+          setDraft(null);
+        }}
       />
       {invalid && (
         <span id={errorId} className="text-xs text-red-300">
@@ -121,6 +136,16 @@ export function NumberField({
             decimal
               ? 'character.sheet.validation.decimalRange'
               : 'character.sheet.validation.range',
+            { min, max },
+          )}
+        </span>
+      )}
+      {kept && (
+        <span id={errorId} role="status" className="text-xs text-red-300">
+          {t(
+            decimal
+              ? 'character.sheet.validation.decimalKept'
+              : 'character.sheet.validation.kept',
             { min, max },
           )}
         </span>

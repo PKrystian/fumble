@@ -21,7 +21,7 @@ export function SessionZeroPage() {
   const copy = () => {
     const { sheet, responses, expectations } = useSafetyStore.getState();
     void navigator.clipboard
-      .writeText(summaryText(expectations, combine([sheet, ...responses]), t))
+      .writeText(summaryText(expectations, combine([sheet, ...responses]), t, responses))
       .then(
         () => setMessage({ text: t('sessionZero.copied'), tone: 'success' }),
         () => setMessage({ text: t('sessionZero.copyFailed'), tone: 'error' }),
@@ -48,7 +48,7 @@ export function SessionZeroPage() {
           <h1 className="page-title">{t('sessionZero.title')}</h1>
           <p className="page-description">{t('sessionZero.description')}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="header-actions">
           <Button variant="primary" onClick={() => setCards(true)}>
             <ShieldAlert size={16} aria-hidden="true" /> {t('sessionZero.cards.open')}
           </Button>

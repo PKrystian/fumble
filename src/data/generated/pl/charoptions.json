@@ -165,7 +165,7 @@
                   ],
                   [
                     "4",
-                    "Postrzegasz inny czas lub miejsce nakładające się na twoje otoczenie. Twoja prędkość jest zmniejszona o połowę do końca twojej następnej tury."
+                    "Postrzegasz inny czas lub miejsce nakładające się na twoje otoczenie. Twoja szybkość jest zmniejszona o połowę do końca twojej następnej tury."
                   ],
                   [
                     "5",
@@ -188,7 +188,7 @@
   "gathered-whispers": {
     "name": "Zebrane Szepty",
     "entries": [
-      "Nawiedzają cię istoty duchowe - czy to dusze zmarłych, czy jestestwa z innego planu. Ich głosy nieustannie szepczą, drwią lub namawiają, czasem wznosząc się do nieziemskich wycia. Tylko ty potrafisz dostrzec te duchy, chyba że pozwolisz im przemawiać przez siebie. Duchy są niematerialne i niewidzialne; każdy, kto widzi istoty {@condition invisible||Niewidzialny}, dostrzega jedynie ulotne przebłyski tych duchów, gdy cię nawiedzają.",
+      "Nawiedzają cię istoty duchowe - czy to dusze zmarłych, czy jestestwa z innego planu. Ich głosy nieustannie szepczą, drwią lub namawiają, czasem wznosząc się do nieziemskiego wycia. Tylko ty potrafisz dostrzec te duchy, chyba że pozwolisz im przemawiać przez siebie. Duchy są niematerialne i niewidzialne; każdy, kto widzi istoty {@condition invisible||Niewidzialne}, dostrzega jedynie ulotne przebłyski tych duchów, gdy cię nawiedzają.",
       "Rzuć kością lub wybierz opcję z tabeli Szepczące Duchy, by określić, co cię nawiedza. Dodatkowo zyskujesz poniższe cechy.",
       {
         "type": "table",
@@ -272,7 +272,7 @@
                   ],
                   [
                     "3",
-                    "Jesteś {@condition frightened||Przestraszony} stworzenia najbliżej ciebie, innego niż ty, aż do końca twojej następnej tury. Jeśli najbliżej jest kilka stworzeń, MG wybiera, do którego stworzenia ty należysz {@condition frightened||Przestraszony}."
+                    "Jesteś {@condition frightened||Przestraszonego} stworzenia najbliżej ciebie, innego niż ty, aż do końca twojej następnej tury. Jeśli najbliżej jest kilka stworzeń, MG wybiera, do którego stworzenia ty należysz {@condition frightened||Przestraszony}."
                   ],
                   [
                     "4",
@@ -407,7 +407,7 @@
             "name": "Oświecona Ochrona",
             "page": 12,
             "entries": [
-              "Dzięki tej cesze możesz rzucić {@spell protection from evil and good||Ochrona przed Złem i Dobrem}, celując wyłącznie w siebie i nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku. Mądrość jest twoją cechą rzucania zaklęć dla tej cechy."
+              "Dzięki tej cesze możesz rzucić {@spell protection from evil and good||Ochronę przed Złem i Dobrem}, celując wyłącznie w siebie i nie potrzebując komponentów materialnych. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku. Mądrość jest twoją cechą rzucania zaklęć dla tej cechy."
             ]
           },
           {
@@ -537,7 +537,7 @@
                   ],
                   [
                     "2",
-                    "Jestem żarliwym wyznawcą jednej ze szkół filozoficznych Meletis (opisanych w {@book chapter 3|MOT|3|Meletis})."
+                    "Jestem żarliwym wyznawcą jednej ze szkół filozoficznych Meletis (opisanych w {@book rozdziale 3|MOT|3|Meletis})."
                   ],
                   [
                     "3",
@@ -772,7 +772,7 @@
   "mist-wanderer": {
     "name": "Wędrowiec Mgieł",
     "entries": [
-      "Mgły szepczą do ciebie i prowadzą cię przez swoje tajemnicze wiry. Natychmiast wiesz, czy dotykany przez ciebie przedmiot jest talizmanem Mgły (opisanym w {@book chapter 3|VRGR|3|Talizmany mgły}). Rozpoznajesz, skąd pochodzi talizman, jeśli byłeś w jego domenie pochodzenia."
+      "Mgły szepczą do ciebie i prowadzą cię przez swoje tajemnicze wiry. Natychmiast wiesz, czy dotykany przez ciebie przedmiot jest talizmanem Mgły (opisanym w {@book rozdziale 3|VRGR|3|Talizmany mgły}). Rozpoznajesz, skąd pochodzi talizman, jeśli byłeś w jego domenie pochodzenia."
     ],
     "prerequisite": "",
     "optionType": "Cecha gatunku pochodzenia"
@@ -911,7 +911,7 @@
             "name": "Pobożność Wyroczni",
             "page": 16,
             "entries": [
-              "Twoje wyroczniane zdolności poprawiają się wraz ze wzrostem wyniku pobożności. Zamiast zyskiwać korzyści pobożności związane z jakimkolwiek bogiem (opisane w {@book chapter 2|MOT|2|Pobożność}), zyskujesz poniższe cechy po osiągnięciu podanego wyniku pobożności.",
+              "Twoje wyroczniane zdolności poprawiają się wraz ze wzrostem wyniku pobożności. Zamiast zyskiwać korzyści pobożności związane z jakimkolwiek bogiem (opisane w {@book rozdziale 2|MOT|2|Pobożność}), zyskujesz poniższe cechy po osiągnięciu podanego wyniku pobożności.",
               "Mądrość jest twoją cechą rzucania zaklęć dla każdego zaklęcia rzucanego dzięki tym cechom."
             ]
           }
@@ -923,7 +923,7 @@
         "page": 16,
         "entries": [
           "{@i Cecha Wyroczni przy Pobożności 3+}",
-          "Dzięki tej cesze możesz rzucić {@spell augury||Wróżba} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
+          "Dzięki tej cesze możesz rzucić {@spell augury||Wróżbę} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku."
         ]
       },
       {
@@ -941,7 +941,7 @@
         "page": 16,
         "entries": [
           "{@i Cecha Wyroczni przy Pobożności 25+}",
-          "Dzięki tej cesze możesz rzucić {@spell commune||Komunia} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
+          "Dzięki tej cesze możesz rzucić {@spell commune||Komunię} jako rytuał. Gdy to zrobisz, nie możesz ponownie rzucić go w ten sposób, dopóki nie skończysz długiego odpoczynku.",
           "Nie możesz też zostać {@status surprised||Zaskoczony}, pod warunkiem że nie masz stanu {@condition incapacitated||Bezradny}."
         ]
       },
@@ -1112,7 +1112,7 @@
           ],
           [
             "5",
-            "Forma podobna do wróżki, ponura lub namiętna"
+            "Forma podobna do feja, ponura lub namiętna"
           ],
           [
             "6",
@@ -1128,14 +1128,14 @@
             "name": "Transformacja",
             "entries": [
               "Możesz rzucić zaklęcie {@spell alter self||Zmiana Postaci}, by przybrać swoją drugą formę. Gdy to robisz, zyskujesz efekty opcji Zmiana Wyglądu tego zaklęcia i nie możesz zakończyć jej, by uzyskać korzyści innej opcji. Rzucenie {@spell alter self||Zmiana Postaci} w ten sposób nie wymaga miejsca zaklęcia, i musisz skończyć długi odpoczynek, zanim ponownie rzucisz je w ten sposób. Twoją cechą rzucania zaklęć dla tego zaklęcia jest Inteligencja, Mądrość lub Charyzma (wybierasz w momencie zdobycia tego Mrocznego Daru). Jeśli masz miejsca zaklęć 2. poziomu lub wyższe, możesz rzucić to zaklęcie, korzystając z nich.",
-              "Gdy rzucasz {@spell alter self||Zmiana Postaci} dzięki tej cesze, jakiś kosmetyczny aspekt twojej drugiej formy pozostaje po zakończeniu zaklęcia. Widocznie cię naznacza, chyba że aktywnie go ukryjesz lub zamaskujesz. Znak jest dostrzegalną zmianą, taką jak łuskowata skóra, uwstecznione skrzydła, oczy bez źrenic lub rogi. Znak znika po zakończeniu długiego odpoczynku."
+              "Gdy rzucasz {@spell alter self||Zmianę Postaci} dzięki tej cesze, jakiś kosmetyczny aspekt twojej drugiej formy pozostaje po zakończeniu zaklęcia. Widocznie cię naznacza, chyba że aktywnie go ukryjesz lub zamaskujesz. Znak jest dostrzegalną zmianą, taką jak łuskowata skóra, uwstecznione skrzydła, oczy bez źrenic lub rogi. Znak znika po zakończeniu długiego odpoczynku."
             ]
           },
           {
             "type": "entries",
             "name": "Mimowolna Zmiana",
             "entries": [
-              "Pewne okoliczności mogą aktywować twój Mroczny Dar. Po doświadczeniu tego katalizatora, na początku swojej następnej tury musisz wykonać udany rzut obronny na Charyzmę o {@dc 15} lub użyć swojej akcji, by rzucić {@spell alter self||Zmiana Postaci} zgodnie z opisem cechy Transformacja, nawet jeśli już jej użyłeś.",
+              "Pewne okoliczności mogą aktywować twój Mroczny Dar. Po doświadczeniu tego katalizatora, na początku swojej następnej tury musisz wykonać udany rzut obronny na Charyzmę o {@dc 15} lub użyć swojej akcji, by rzucić {@spell alter self||Zmianę Postaci} zgodnie z opisem cechy Transformacja, nawet jeśli już jej użyłeś.",
               "Rzuć kością lub wybierz opcję z tabeli Katalizator Zmiany, by określić, co wywołuje twoją mimowolną zmianę.",
               {
                 "type": "table",
@@ -1258,7 +1258,7 @@
             "type": "entries",
             "name": "Cel Symbionta",
             "entries": [
-              "Twój symbiont kieruje się własnym celem i oczekuje, że pomożesz mu go osiągnąć. To, jak wyrozumiały lub cierpliwy jest w dążeniu do swojego celu, zależy od jego osobowości (ustal te szczegóły z MG). Jeśli masz okazję wspomóc jego cel i tego nie zrobisz, symbiont może spróbować wymusić na tobie działanie. Musisz wykonać udany rzut obronny na Charyzmę ({@dc 12} + modyfikator Charyzmy symbionta) lub otrzymać od symbionta stan {@condition charmed||Oczarowany} na {@dice 1d12} godzin. Będąc {@condition charmed||Oczarowany}, musisz starać się wykonywać polecenia symbionta. Jeśli otrzymasz obrażenia, które nie są zadane przez ciebie samego, możesz powtórzyć rzut obronny, kończąc efekt przy sukcesie.",
+              "Twój symbiont kieruje się własnym celem i oczekuje, że pomożesz mu go osiągnąć. To, jak wyrozumiały lub cierpliwy jest w dążeniu do swojego celu, zależy od jego osobowości (ustal te szczegóły z MG). Jeśli masz okazję wspomóc jego cel i tego nie zrobisz, symbiont może spróbować wymusić na tobie działanie. Musisz wykonać udany rzut obronny na Charyzmę ({@dc 12} + modyfikator Charyzmy symbionta) lub otrzymać od symbionta stan {@condition charmed||Oczarowany} na {@dice 1d12} godzin. Będąc {@condition charmed||Oczarowanym}, musisz starać się wykonywać polecenia symbionta. Jeśli otrzymasz obrażenia, które nie są zadane przez ciebie samego, możesz powtórzyć rzut obronny, kończąc efekt przy sukcesie.",
               "Rzuć na tabelę Cel Symbionta lub wybierz z niej opcję, by określić cel symbionta, współpracując z MG przy ustalaniu szczegółów lub tworzeniu innego celu.",
               {
                 "type": "table",
@@ -1329,7 +1329,7 @@
           ],
           [
             "2",
-            "Magia obrażonego druida lub wróżki sprawia, że małe rośliny więdną, a owady zdychają w twojej obecności."
+            "Magia obrażonego druida lub feje sprawia, że małe rośliny więdną, a owady zdychają w twojej obecności."
           ],
           [
             "3",
@@ -1533,7 +1533,7 @@
     "entries": [
       "Jestem potomkiem rodu Alagondarów i jedynym znanym dziedzicem korony Neverwinter. Jeśli Dagult Neverember, lord-regent miasta, dowie się, że żyję, wyśle skrytobójców, by mnie zabili."
     ],
-    "prerequisite": "",
+    "prerequisite": "Człowiek lub Półelf lub Półork",
     "optionType": "Sekret postaci"
   },
   "cult-of-the-dragon-infiltrator": {
@@ -1588,7 +1588,7 @@
   "escaped-prisoner": {
     "name": "Zbiegły Więzień",
     "entries": [
-      "Zostałem sprowadzony tutaj z innego świata przez podróżujące w przestworzach ilithidy. Statek, w którym byłem uwięziony, rozbił się w górach na południe od Dziesięciu Miast. Przeżywszy katastrofę, o mało nie zamarzłem na śmierć, przemierzając tundrę, by dotrzeć do Dziesięciu Miast. Gdyby nie znaleźli mnie życzliwi traperzy, zginąłbym. Obawiam się, że niektórzy z moich porywaczy również przeżyli katastrofę i mogą przyjść mnie szukać."
+      "Zostałem sprowadzony tutaj z innego świata przez podróżujące w przestworzach illithidy. Statek, w którym byłem uwięziony, rozbił się w górach na południe od Dziesięciu Miast. Przeżywszy katastrofę, o mało nie zamarzłem na śmierć, przemierzając tundrę, by dotrzeć do Dziesięciu Miast. Gdyby nie znaleźli mnie życzliwi traperzy, zginąłbym. Obawiam się, że niektórzy z moich porywaczy również przeżyli katastrofę i mogą przyjść mnie szukać."
     ],
     "prerequisite": "",
     "optionType": "Sekret postaci"
@@ -1649,7 +1649,7 @@
     "entries": [
       "Jestem potomkiem królowej Bjornhild Solvigsdottir, przywódczyni Plemienia Tygrysa. Moja matka wrzuciła mnie do Morza Ruchomego Lodu, gdy byłem małym dzieckiem, jako ofiarę dla Auril Mroźnej Panny. Niedźwiedź polarny wyciągnął mnie z wody i oszczędził mi śmierci z zimna. Ów niedźwiedź przemienił się następnie w goliata, który bezpiecznie zaniósł mnie do Dziesięciu Miast. Pamiętam imię goliata - Oyaminartok - ale nie widziałem jej od tamtej pory. Zawdzięczam jej życie, tak jak zawdzięczam mojej matce bezlitosną śmierć."
     ],
-    "prerequisite": "",
+    "prerequisite": "Człowiek lub Półelf lub Półork",
     "optionType": "Sekret postaci"
   },
   "reincarnation": {

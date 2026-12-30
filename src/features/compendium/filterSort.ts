@@ -37,9 +37,14 @@ export function matchesFilters(
   selected: Record<string, string[]>,
   includeAny: Record<string, boolean> = {},
 ): boolean {
+  const narrowed = Object.values(selected).some((values) => values.length > 0);
   return filters.every((filter) => {
     const chosen = selected[filter.id];
-    if (!chosen || chosen.length === 0) return filter.defaultVisible?.(item) ?? true;
+    if (!chosen || chosen.length === 0)
+      return (
+        (narrowed && filter.shownByOtherFilters) ||
+        (filter.defaultVisible?.(item) ?? true)
+      );
     return filterValuesFor(filter, item).some(
       (value) => chosen.includes(value) || (includeAny[filter.id] && value === 'Any'),
     );
@@ -72,7 +77,9 @@ export function facetCounts(
   const counts = new Map(filters.map((filter) => [filter.id, new Map<string, number>()]));
   for (const item of items) {
     const failed = filters.filter(
-      (filter) => !matchesFilters(item, [filter], selected, includeAny),
+      (filter) =>
+        !(filter.shownByOtherFilters && !selected[filter.id]?.length) &&
+        !matchesFilters(item, [filter], selected, includeAny),
     );
     if (failed.length > 1) continue;
     for (const filter of filters) {

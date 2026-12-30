@@ -431,6 +431,13 @@ function HomebrewFileDialog({
               {selected.preview.invalid > 0 && (
                 <p>{t('homebrew.importInvalid', { count: selected.preview.invalid })}</p>
               )}
+              {selected.preview.rejected.length > 0 && (
+                <p className="[overflow-wrap:anywhere]">
+                  {t('homebrew.importRejected', {
+                    names: selected.preview.rejected.slice(0, 10).join(', '),
+                  })}
+                </p>
+              )}
               {selected.preview.unsupported > 0 && (
                 <p>
                   {t('homebrew.importUnsupported', {

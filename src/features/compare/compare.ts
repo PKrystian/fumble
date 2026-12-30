@@ -107,12 +107,13 @@ const FIELDS: Readonly<Record<CompareCategory, readonly string[]>> = {
 };
 
 function row(field: string, legacy: string, modern: string, label?: string): CompareRow {
+  const parts = (value: string) => value.split(', ').sort().join(', ');
   return {
     field,
     ...(label ? { label } : {}),
     legacy,
     modern,
-    changed: legacy !== modern,
+    changed: parts(legacy) !== parts(modern),
   };
 }
 

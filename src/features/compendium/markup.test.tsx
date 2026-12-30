@@ -55,7 +55,7 @@ describe('parseMarkup', () => {
 
   it('links book and adventure references to the matching reader route', () => {
     renderMarkup('{@adventure Curse of Strahd|CoS|0|Death House}');
-    expect(screen.getByRole('link', { name: 'Death House' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Curse of Strahd' })).toHaveAttribute(
       'href',
       '/books/cos/0/#name=Death+House',
     );
@@ -65,7 +65,7 @@ describe('parseMarkup', () => {
     const { container } = renderMarkup(
       '{@adventure Unknown Adventure|UNKNOWN|0|Chapter}',
     );
-    expect(container).toHaveTextContent('Chapter');
+    expect(container).toHaveTextContent('Unknown Adventure');
     expect(screen.queryByRole('link')).toBeNull();
   });
 
@@ -193,6 +193,30 @@ describe('parseMarkup', () => {
     );
   });
 
+  it('names both failures of a save made twice and Wisdom in Polish', () => {
+    const twice = '{@actSaveFail 1} Restrained. {@actSaveFail 2} Petrified.';
+    expect(renderMarkup(twice).container).toHaveTextContent(
+      'First Failure: Restrained. Second Failure: Petrified.',
+    );
+    expect(renderMarkup(twice, 'pl').container).toHaveTextContent(
+      'Pierwsze niepowodzenie: Restrained. Drugie niepowodzenie: Petrified.',
+    );
+    expect(renderMarkup('{@actSave wis}', 'pl').container).toHaveTextContent(
+      'Rzut Obronny Mądrości:',
+    );
+  });
+
+  it('shows the name of a deity and not its source', () => {
+    renderMarkup(
+      "{@deity Umberlee|Forgotten Realms|SCAG} {@deity Dendar|yuan-ti|VGM|Dendar's} {@deity Gond}",
+    );
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Umberlee',
+      "Dendar's",
+      'Gond',
+    ]);
+  });
+
   it('handles nested tags inside formatting tags', () => {
     const { container } = renderMarkup('{@i deals {@damage 1d6} cold}');
     const emphasis = container.querySelector('em');
@@ -223,6 +247,9 @@ describe('parseMarkup', () => {
   it('renders attack helpers and localized attack types', () => {
     expect(renderMarkup('{@hit -2}').container).toHaveTextContent('-2');
     expect(renderMarkup('{@atk mw}').container).toHaveTextContent('Melee Weapon Attack:');
+    expect(renderMarkup('{@atk mp,rp}').container).toHaveTextContent(
+      'Melee or Ranged Power Attack:',
+    );
     expect(renderMarkup('{@atkr custom}').container).toHaveTextContent('custom');
     expect(renderMarkup('{@h}').container).toHaveTextContent('Hit:');
     expect(renderMarkup('{@dcYourSpellSave}').container).toHaveTextContent(
@@ -359,7 +386,7 @@ describe('parseMarkup', () => {
         '{@feat Fey-Touched|XPHB|Fey Dotknął} {@class Ranger|XPHB|Fey Wędrowiec}',
         'pl',
       ).container,
-    ).toHaveTextContent('Dotknięty przez Wróżki Wróżkowy Wędrowiec');
+    ).toHaveTextContent('Dotknięty przez Feerie Feeryczny Wędrowiec');
   });
 
   it('localizes remaining mixed creature display labels', () => {
@@ -440,7 +467,7 @@ describe('parseMarkup', () => {
       'pl',
     );
     expect(container).toHaveTextContent(
-      'Pancerne Koszmary Tarczownicy Kamienne Golemy Modrony Kwaśna Strzała Wróżkowy Wędrowiec Wróżbita Patron Arcyfeja Dzika Magia Podręcznik Potworów mumie przebudzone drzewa zbroi średniej Góry Podmrok',
+      'Pancerne Koszmary Tarczownicy Kamienne Golemy Modrony Kwaśna Strzała Feeryczny Wędrowiec Wróżbita Patron Arcyfeja Dzika Magia Podręcznik Potworów mumie przebudzone drzewa zbroi średniej Góry Podmrok',
     );
   });
 

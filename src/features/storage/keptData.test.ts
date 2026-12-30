@@ -13,6 +13,7 @@ import {
 import { useCalendarStore } from '@/features/calendar/store';
 import { useFactionsStore } from '@/features/factions/store';
 import { useNpcsStore } from '@/features/npcs/store';
+import { useEffectVolume } from '@/features/soundboard/effects/volumeStore';
 import { useTreasuryStore } from '@/features/treasury/store';
 
 const KEY = 'fumble-kept-test';
@@ -165,6 +166,15 @@ describe('protected storage', () => {
     await store.rehydrate();
   });
 
+  it('keeps the original of damaged sound effect volumes', async () => {
+    for (const raw of ['{broken', saved({ volume: 5 }, 1)]) {
+      localStorage.clear();
+      localStorage.setItem('fumble-sound-effects', raw);
+      await useEffectVolume.persist.rehydrate();
+      expect(keptCopies().map(({ text }) => text)).toEqual([raw]);
+    }
+  });
+
   it('protects every store except plain preferences', () => {
     const root = join(process.cwd(), 'src');
     const plain = readdirSync(root, { recursive: true, encoding: 'utf8' })
@@ -179,7 +189,6 @@ describe('protected storage', () => {
       'features/dice/animationStore.ts',
       'features/dice/rollStore.ts',
       'features/discord/settings.ts',
-      'features/soundboard/effects/volumeStore.ts',
       'features/ui/contentModeStore.ts',
       'features/ui/readingStore.ts',
       'features/ui/sidebarStore.ts',

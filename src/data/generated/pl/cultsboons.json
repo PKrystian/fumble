@@ -2,7 +2,7 @@
   "cult-of-asmodeus": {
     "name": "Kult Asmodeusza",
     "entries": [
-      "{@deity Asmodeus|Faerûnian||łup} żąda lojalności od wszystkich kultystów, którzy zyskują władzę i przywództwo w kultach Dziewięciu. Jego kult wchłania wszystkie pozostałe",
+      "{@deity Asmodeus|Faerûnian} żąda lojalności od wszystkich kultystów, którzy zyskują władzę i przywództwo w kultach Dziewięciu. Jego kult wchłania wszystkie pozostałe",
       "Każdy BN, który przewodzi diabolicznemu kultowi, musi uznać potęgę Asmodeusza. W zamian najgodniejsi z tych przywódców zyskują cechę Żądania Nessus.",
       {
         "type": "entries",
@@ -32,6 +32,27 @@
   "cult-of-baalzebul": {
     "name": "Kult Baalzebula",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Odzyskanie honoru i szacunku kosztem tych, którzy je odebrali"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "Dowolny BN lub potwór, który popadł w niełaskę"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Minor illusion||Drobna Iluzja} (sztuczka), {@spell disguise self||przebranie} (1. krąg), {@spell phantasmal force||widmowa Siła} (2. krąg), {@spell major image||wielka Iluzja} (3. krąg)"
+          }
+        ]
+      },
       "Baalzebul zwykle rekrutuje pojedyncze osoby, a nie kulty. Oferuje nadzieję tym, których porażki popychają do poszukiwania odkupienia.",
       "Udziela daru, cechy Ścieżka Baalzebula, która pozwala faworyzowanemu kultyście dobrze wypaść w następstwie porażki sojusznika.",
       {
@@ -82,6 +103,22 @@
   "cult-of-belzenlok": {
     "name": "Kult Belzenloka",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature acolyte||akolici}, {@creature cultist||kultyści}, {@creature cult fanatic||fanatycy kultu}, {@creature mage||magowie} lub {@creature priest||kapłani} jako Kultyści, Wtajemniczeni i Kapłani; {@creature gladiator||gladiatorzy}, {@creature guard||strażnicy}, {@creature knight||rycerze}, {@creature veteran||weterani} lub, rzadko, {@creature wight||upiory} na nieumarłych koniach o statystykach dużych {@creature zombie||zombie} jako Grimnanci; oraz {@creature assassin||zabójcy}, {@creature bandit||bandyci}, {@creature bandit captain||kapitanowie bandytów}, {@creature spy||szpiedzy} lub {@creature thug||zbiry} jako Infiltratorzy i Skrytobójcy."
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Chill touch||Lodowaty Dotyk} (sztuczka), {@spell hex||urok} (1. krąg), {@spell phantasmal force||widmowa Siła} (2. krąg), {@spell fear||strach} (3. krąg)"
+          }
+        ]
+      },
       {
         "type": "entries",
         "name": "Kultyści Belzenloka",
@@ -137,7 +174,7 @@
         "type": "entries",
         "name": "Uścisk Borema (1/dzień)",
         "entries": [
-          "Kultysta dotyka jednego stworzenia w promieniu 5 stóp od siebie. Cel musi zdać rzut obronny na Zręczność ({@dc 15}) albo zostanie pokryty lepkim, parującym błotem. Podczas gdy jest tak pokryty, prędkość celu zostaje zmniejszona o połowę, nie może wykonywać reakcji i otrzymuje 10 ({@damage 3d6}) obrażeń od ognia na początku każdej swojej tury. Efekt trwa 1 minutę, dopóki kultysta nie otrzyma stanu {@condition incapacitated||Bezradny} lub nie umrze, albo dopóki cel nie zostanie zanurzony w wodzie."
+          "Kultysta dotyka jednego stworzenia w promieniu 5 stóp od siebie. Cel musi zdać rzut obronny na Zręczność ({@dc 15}) albo zostanie pokryty lepkim, parującym błotem. Podczas gdy jest tak pokryty, szybkość celu zostaje zmniejszona o połowę, nie może wykonywać reakcji i otrzymuje 10 ({@damage 3d6}) obrażeń od ognia na początku każdej swojej tury. Efekt trwa 1 minutę, dopóki kultysta nie otrzyma stanu {@condition incapacitated||Bezradny} lub nie umrze, albo dopóki cel nie zostanie zanurzony w wodzie."
         ]
       }
     ],
@@ -167,6 +204,27 @@
   "cult-of-dispater": {
     "name": "Kult Dispatera",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Władza zdobywana i sprawowana w sekrecie, wpływy uzyskane szantażem, kontrola nad ludźmi i organizacjami dzięki znajomości ich słabości i wstydliwych tajemnic"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Acolyte||Akolita}, {@creature bandit||bandyta}, {@creature bandit captain||kapitan Bandytów}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature mage||mag}, {@creature noble||szlachcic}, {@creature spy||szpieg}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Guidance||Wskazówka} (sztuczka), {@spell identify||identyfikacja} (1. krąg), {@spell see invisibility||widzenie Niewidzialności} (2. krąg), {@spell clairvoyance||jasnowidzenie} (3. krąg)"
+          }
+        ]
+      },
       "Dispater handluje sekretami, oferując je w zamian za duszę stworzenia. Jego kulty zwykle wymieniają sekrety z diabłami w zamian za inne informacje. Często wysnuwają spiski mające na celu obalenie i zastąpienie rządów lub zakonów religijnych.",
       "Zbuntowani {@creature mind flayer||pożeracze umysłów} czasem zawierają pakty z Dispaterem w poszukiwaniu sekretów potrzebnych, by na zawsze uciec spod dominacji {@creature Elder Brain|vgm|Starszy Mózg}.",
       "Kultyści mogą zyskać cechę Piekielny Intuicja. Przywódcy kultu mogą też posiadać cechę Frustrująca Ucieczka.",
@@ -191,6 +249,27 @@
   "cult-of-fierna": {
     "name": "Kult Fierny",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Panowanie nad emocjami innych i zamienianie ich w marionetki i zabawki"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Acolyte||Akolita}, {@creature archmage||arcymag}, {@creature bandit captain||kapitan Bandytów}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature knight||rycerz}, {@creature noble||szlachcic}, {@creature priest||duchowny}, {@creature spy||szpieg}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Friends||Przyjaciele} (sztuczka), {@spell charm person||oczarowanie Osoby} (1. krąg), {@spell suggestion||sugestia} (2. krąg), {@spell hypnotic pattern||hipnotyczny Wzór} (3. krąg)"
+          }
+        ]
+      },
       "Fierna jest mistrzynią manipulacji. Śmiertelnicy pragnący sukcesu w miłości lub dążący do zostania uwielbianymi przywódcami na czele bandy fanatyków są przyciągani do zawierania z nią umów.",
       "Jej kultyści mogą zyskać cechę Piekielna Lojalność. Przywódcy kultu mogą też zyskać cechę Lojalność Poza Śmierć.",
       {
@@ -263,6 +342,27 @@
   "cult-of-geryon-mtf": {
     "name": "Kult Geryona",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Sprawność fizyczna, dominacja nad innymi dzięki sile, zniszczenie wszelkiej opozycji"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Bandit||Bandyta}, {@creature bandit captain||kapitan Bandytów}, {@creature berserker||berserker}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature gladiator||gladiator}, {@creature thug||zbir}, {@creature tribal warrior||plemienny Wojownik}, {@creature veteran||veterans}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Shillelagh} (sztuczka), {@spell wrathful smite||gniewne Uderzenie} (1. krąg), {@spell enhance ability||wzmocnienie Cechy} (2. krąg), {@spell aura of vitality||aura Witalności} (3. krąg)"
+          }
+        ]
+      },
       "Mimo detronizacji, Geryon wciąż potrafi zawierać umowy. Ma szczególnie do czynienia z tymi, którzy poszukują siły fizycznej. Każdy wojowniczy potwór - taki jak {@creature orc||orkowie}, {@creature ogre||ogry} i {@creature troll||trolle} - może zostać zwabiony do kultu Geryona.",
       "Jego kultyści zwykle tworzą kompanie bojowe i bandy rozbójników, dowodząc swojej siły, pokonując innych w walce i biorąc to, czego pragną, jako łup.",
       "Członkowie kultu mogą zyskać cechę Miażdżące Uderzenie. Przywódcy kultu mogą też zyskać cechę Niezłomna Siła.",
@@ -293,6 +393,27 @@
   "cult-of-glasya": {
     "name": "Kult Glasyi",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Władza zdobyta przez obrócenie systemu przeciwko niemu samemu; władza nie tylko absolutna, ale też uprawniona kulturowo i prawnie"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Bandit||Bandyta}, {@creature bandit captain||kapitan Bandytów}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature knight||rycerz}, {@creature noble||szlachcic}, {@creature spy||szpieg}, {@creature thug||zbir}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Friends||Przyjaciele} (sztuczka), {@spell charm person||oczarowanie Osoby} (1. krąg), {@spell invisibility||niewidzialność} (2. krąg), {@spell haste||przyspieszenie} (3. krąg)"
+          }
+        ]
+      },
       "Jako ekspertka w wyszukiwaniu luk i wykorzystywaniu prawa dla własnej korzyści, Glasya jest patronką złodziei i innych przestępców, zwłaszcza skorumpowanych szlachciców. Jej wpływ ma rzekomo wzmacniać więzy rodzinne, ale ona przyjęła liberalną interpretację tej idei i oferuje dary, które można obrócić przeciwko członkom rodziny.",
       "{@creature goblin||Gobliny} ryzykujące bunt przeciwko swoim panom {@creature hobgoblin} zawierają pakty z Glasyą, podobnie jak {@creature kenku}, które tworzą przestępcze gangi",
       "Glasya udziela cechy Krok w Cienie. Przywódcy kultu mogą też zyskać cechę Piekielny Herszt.",
@@ -386,6 +507,27 @@
   "cult-of-levistus": {
     "name": "Kult Levistusa",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Przetrwanie i ostateczna zemsta na tych, którzy ich skrzywdzili"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Assassin||Zabójca}, {@creature bandit captain||kapitan Bandytów}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature mage||mag}, {@creature noble||szlachcic}, {@creature spy||szpieg}, {@creature thug||zbir}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Blade ward||Straż Ostrza} (sztuczka), {@spell expeditious retreat||szybki Odwrót} (1. krąg), {@spell spider climb||pajęcza Wspinaczka} (2. krąg), {@spell gaseous form||gazowa Forma} (3. krąg)"
+          }
+        ]
+      },
       "Levistus nie posiada kultu w tradycyjnym sensie. Zamiast tego oferuje przysługi tym, którzy desperacko pragną uciec przed pozornie nieuniknionym losem.",
       "{@creature Drow} są czasem czcicielami Levistusa, gdyż ich okrutne społeczeństwo często wpycha ich w sytuacje, z których czują, że nie mogą uciec.",
       "Levistus zazwyczaj udziela tym, którzy zaprzysięgają mu swoje dusze, pojedynczej szansy na ucieczkę przed niebezpieczeństwem, ale niektórzy przebiegli osobnicy zawierają z Levistusem umowę, zaprzysięgając mu swoje dusze w zamian za ucieczkę w przyszłości. Ten dar przyjmuje formę cechy Ścieżka Levistusa.",
@@ -403,6 +545,27 @@
   "cult-of-mammon": {
     "name": "Kult Mammona",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Bogactwo, które ma nie tylko zapewnić osobistą wygodę i władzę, ale też pozbawić innych majątku i płynących z niego korzyści."
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Bandit||Bandyta}, {@creature bandit captain||kapitan Bandytów}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature noble||szlachcic}, {@creature spy||szpieg}, {@creature thug||zbir}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Mending||Naprawa} (sztuczka), {@spell Tenser's floating disk||Unoszący się Dysk Tensera} (1. krąg), {@spell arcane lock||arkaniczny Zamek} (2. krąg), {@spell glyph of warding||glif Ochronny} (3. krąg)"
+          }
+        ]
+      },
       "Chciwość Mammona przytłacza wszystko inne. Ma do czynienia ze śmiertelnikami pragnącymi materialnego bogactwa i zapewnia im zdolność szerzenia tej chciwości niczym zarazy.",
       "Chciwi {@creature duergar} a nawet niektóre smoki są podatne na pokusy Mammona, a kupcy i cechy kupieckie są bezbronni wobec jego umów.",
       "Kultyści Mammona mogą zyskać cechę Chwytające Dłonie. Przywódcy kultu mogą też zyskać cechę Obietnica Bogactwa.",
@@ -427,6 +590,27 @@
   "cult-of-mephistopheles": {
     "name": "Kult Mefistofelesa",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Biegłość i potęga magiczna, poparte wolą użycia ich do zmiażdżenia rywali"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Archmage||Arcymag}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature mage||mag}, {@creature priest||duchowny}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Fire bolt||Płomienny Pocisk} (sztuczka), {@spell burning hands||płonące Dłonie} (1. krąg), {@spell flaming sphere||ognista Kula} (2. krąg), {@spell fireball||kula Ognia} (3. krąg)"
+          }
+        ]
+      },
       "Jako mistrz sztuk tajemnych, Mefistofeles znajduje chętnych rekrutów wśród tych, którzy studiują magię. Mogą go czcić dowolne potwory posługujące się zaklęciami, takie jak {@creature storm giant||olbrzymy sztormowe} i {@creature oni}, a gildie czarodziejów i konklawe mędrców najczęściej podlegają jego wpływowi.",
       "Kultyści Mefistofelesa mogą zyskać cechę Tarcza Zaklęć. Przywódcy kultu mogą też zyskać cechę Pijawka Zaklęć.",
       {
@@ -520,7 +704,7 @@
             "type": "entries",
             "name": "Szał",
             "entries": [
-              "Gdy to stworzenie zredukuje stworzenie do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej prędkości i wykonać jeden atak Szczękające Szczęki."
+              "Gdy to stworzenie zredukuje stworzenie do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej szybkości i wykonać jeden atak Szczękające Szczęki."
             ]
           },
           {
@@ -554,7 +738,7 @@
             "type": "entries",
             "name": "Piekielna Taktyka",
             "entries": [
-              "Natychmiast po rzucie na inicjatywę, ta istota może wybrać siebie i maksymalnie trzech sojuszników, których może zobaczyć, jeśli nie ma stanu {@condition incapacitated||Bezradny} .Może zamieniać między sobą wyniki inicjatywy wybranych stworzeń."
+              "Natychmiast po rzucie na inicjatywę, ta istota może wybrać siebie i maksymalnie trzech sojuszników, których może zobaczyć, jeśli nie ma stanu {@condition incapacitated||Bezradny}. Może zamieniać między sobą wyniki inicjatywy wybranych stworzeń."
             ]
           }
         ]
@@ -572,6 +756,27 @@
   "cult-of-zariel-mtf": {
     "name": "Kult Zariel",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Cele:",
+            "entry": "Podbój, chwała w bitwie, sława i majątek płynące z militarnych zwycięstw"
+          },
+          {
+            "type": "item",
+            "name": "Typowi kultyści:",
+            "entry": "{@creature Berserker}, {@creature cult fanatic||fanatyk Kultu}, {@creature cultist||kultysta}, {@creature gladiator||gladiator}, {@creature guard||strażnik}, {@creature knight||rycerz}, {@creature veteran||weteran}"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell True strike||Bezbłędne Uderzenie} (sztuczka), {@spell heroism||heroizm} (1. krąg), {@spell spiritual weapon||duchowa Broń} (2. krąg), {@spell crusader's mantle||płaszcz Krzyżowca} (3. krąg)"
+          }
+        ]
+      },
       "Kult Zariel oferuje wojskowy trening i talent. Rozkwita na obszarach dotkniętych wojną. Uchodźcy z wolą walki, ale bez doświadczenia, są przyciągani do Zariel, gdyż może zapewnić im umiejętności potrzebne do przetrwania. Doświadczeni wojownicy szukający przewagi to poza tym jej najczęstsi rekruci.",
       "Zakony rycerskie, gildie wojowników i kompanie najemników najczęściej podlegają jej wpływowi. {@creature hobgoblin||Hobgobliny} czasem zwracają się do niej, ale tylko jeśli uciekły spod wpływu Maglubiyeta i jego kapłanów.",
       "Kultyści Zariel mogą zyskać cechę Zajadły Zryw. Przywódcy kultu mogą też zyskać cechę Piekielna Taktyka.",
@@ -637,6 +842,22 @@
   "demonic-boon-of-baphomet": {
     "name": "Demoniczny Dar Baphometa",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +4 premii do Siły, Mądrości lub obu tych cech"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Hunter's mark||Znak Łowcy} (1. krąg), {@spell beast sense||zmysł Zwierzęcia} (2. krąg), {@spell slow||spowolnienie} (3. krąg)"
+          }
+        ]
+      },
       "Baphomet udziela darów przebiegłości i siły fizycznej. Swoim szeregowym wyznawcom udziela cechy Nieomylny Tropiciel, a przywódcy kultu zyskują cechę Podburzenie Łowców. Wszyscy jego wyznawcy zyskują też cechę Labiryntowa Pamięć.",
       {
         "type": "entries",
@@ -666,6 +887,22 @@
   "demonic-boon-of-demogorgon": {
     "name": "Demoniczny Dar Demogorgona",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +4 premii do Siły, Charyzmy lub obu tych cech"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Charm person||Oczarowanie Osoby} (1. krąg), {@spell enlarge/reduce||powiększenie/Zmniejszenie} (2. krąg), {@spell vampiric touch||wampiryczny Dotyk} (3. krąg)"
+          }
+        ]
+      },
       "Wyznawcy Demogorgona to zazwyczaj samotni mordercy prowadzeni szeptem głosu swego pana. Jego najbardziej błogosławieni wyznawcy zyskują cechę Dwa Umysły Szaleństwa.",
       {
         "type": "entries",
@@ -681,6 +918,22 @@
   "demonic-boon-of-fraz-urb-luu": {
     "name": "Demoniczny Dar Fraz-Urb'luu",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +4 premii do Mądrości, Charyzmy lub obu tych cech"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Minor illusion||Drobna Iluzja} (sztuczka), {@spell disguise self||przebranie} (1. krąg), {@spell invisibility||niewidzialność} (2. krąg), {@spell hypnotic pattern||hipnotyczny Wzór} (3. krąg)"
+          }
+        ]
+      },
       "Jako mistrz oszustwa, Fraz-Urb'luu naucza swoich wtajemniczonych sekretów kłamstw i iluzji. Mogą też zyskać cechę Oko Kłamcy.",
       {
         "type": "entries",
@@ -712,6 +965,22 @@
   "demonic-boon-of-graz-zt": {
     "name": "Demoniczny Dar Graz'zta",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +4 premii do Kondycji, Charyzmy lub obu tych cech"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell False life||Fałszywe Życie} (1. krąg), {@spell hold person||spętanie Osoby} (2. krąg), {@spell fear||strach} (3. krąg)"
+          }
+        ]
+      },
       "Pan Zakazanych Przyjemności udziela swoim kultystom zdolności przemiany nawet najbardziej odrażającego bólu w przyjemność. Jego kultyści zyskują cechę Radość z Bólu, podczas gdy przywódcy jego kultu zyskują cechę Mistrz Przyjemności.",
       {
         "type": "entries",
@@ -734,6 +1003,22 @@
   "demonic-boon-of-juiblex": {
     "name": "Demoniczny Dar Juibleksa",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +8 premii do Kondycji, z taką samą karą do Inteligencji, Mądrości i Charyzmy"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Grease||Smar} (1. krąg), {@spell web||pajęczyna} (2. krąg), {@spell gaseous form||gazowa Forma} (3. krąg)"
+          }
+        ]
+      },
       "Wyznawcy Bezlicego Władcy to osobliwi samotnicy, którzy wolą towarzystwo mazi i oślizgów niż innych stworzeń. Zyskują wytrzymałość mazi kosztem swoich umysłów. Mniej oddani wyznawcy zyskują cechę Płynny Ruch. Najbardziej oddani czciciele mazi zyskują też cechę Śluzowate Organy.",
       {
         "type": "entries",
@@ -787,6 +1072,22 @@
   "demonic-boon-of-orcus": {
     "name": "Demoniczny Dar Orkusa",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +4 premii do Inteligencji, Mądrości lub obu tych cech"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell False life||Fałszywe Życie} (1. krąg), {@spell ray of enfeeblement||promień Osłabienia} (2. krąg), {@spell animate dead||ożyw Zmarłego} (3. krąg)"
+          }
+        ]
+      },
       "W większości przypadków Orkus przemienia swoich wyznawców w nieumarłe stworzenia, takie jak ghule i widma. Czasem potrzebuje, by jego wyznawcy zachowali swoje śmiertelne formy, by łatwiej infiltrować królestwo lub miasto. Udziela szeregowym kultystom cechy Nieśmiertelna Dusza, a przywódcy jego kultu zyskują cechę Aura Śmierci.",
       {
         "type": "entries",
@@ -809,6 +1110,22 @@
   "demonic-boon-of-yeenoghu": {
     "name": "Demoniczny Dar Yeenoghu",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +4 premii do Siły i Zręczności, z taką samą karą do Inteligencji i Charyzmy"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Tasha's hideous laughter||Ohydny Śmiech Tashy} (1. krąg), {@spell crown of madness||korona Szaleństwa} (2. krąg), {@spell fear||strach} (3. krąg)"
+          }
+        ]
+      },
       "Wyznawcy Yeenoghu tworzą watahy kanibalistycznych maruderów. Z każdym dniem stają się coraz bardziej podobni charakterem do {@creature gnoll||gnolli}. Jego najbardziej oddani wyznawcy zyskują opcję akcji Szczękające Szczęki i cechę Szał, podczas gdy przywódcy kultu zyskują cechę Aura Krwiożerczości.",
       {
         "type": "entries",
@@ -821,7 +1138,7 @@
         "type": "entries",
         "name": "Szał",
         "entries": [
-          "Gdy to stworzenie zredukuje stworzenie do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej prędkości i wykonać swój atak Szczękające Szczęki raz."
+          "Gdy to stworzenie zredukuje stworzenie do 0 punktów wytrzymałości atakiem wręcz w swojej turze, może wykorzystać akcję dodatkową, by przemieścić się o maksymalnie połowę swojej szybkości i wykonać swój atak Szczękające Szczęki raz."
         ]
       },
       {
@@ -838,6 +1155,22 @@
   "demonic-boon-of-zuggtmoy": {
     "name": "Demoniczny Dar Zuggtmoy",
     "entries": [
+      {
+        "type": "list",
+        "style": "list-hang-notitle",
+        "items": [
+          {
+            "type": "item",
+            "name": "Zmiana wartości cech:",
+            "entry": "Do +4 premii do Kondycji, z taką samą karą do Inteligencji, Mądrości i Charyzmy"
+          },
+          {
+            "type": "item",
+            "name": "Zaklęcia sygnaturowe:",
+            "entry": "{@spell Ray of sickness||Promień Choroby} (1. krąg), {@spell suggestion||sugestia} (2. krąg), {@spell plant growth||wzrost Roślin} (3. krąg)"
+          }
+        ]
+      },
       "Wyznawcy Zuggtmoy to głównie bezmyślne ofiary dziwnych zarodników jej dzieci. Zarodniki wwiercają się w mózg ofiary, zamieniając ją w fanatycznego sługę. Każda ofiara zyskuje cechę Ucałowany Zarodnikiem.",
       {
         "type": "entries",
@@ -1014,7 +1347,7 @@
                 "type": "entries",
                 "name": "Prorok Ognia",
                 "entries": [
-                  "Dzięki pochłaniającej wszystko ambicji i pragnieniu ukarania wszystkich, którzy kiedykolwiek pokrzyżowali jej marzenia, tieflingka Vanifer wzniosła się do przywództwa kultu Wiecznego Płomienia. Pod jej wytwornym wyglądem kryje się stalowe ostrze wzgardzonej dumy. A pod tą twardą dumą leży pragnienie mordu i chaosu. Vanifer żywi zaciekłą nienawiść do wszystkich, którzy uważają się za lepszych od niej, i nie cofa się przed niczym, by widzieli w niej postać, której należy się bać i którą należy szanować.",
+                  "Dzięki pochłaniającej wszystko ambicji i pragnieniu ukarania wszystkich, którzy kiedykolwiek pokrzyżowali jej marzenia, Vanifer, diabelstwo, wzniosła się do przywództwa kultu Wiecznego Płomienia. Pod jej wytwornym wyglądem kryje się stalowe ostrze wzgardzonej dumy. A pod tą twardą dumą leży pragnienie mordu i chaosu. Vanifer żywi zaciekłą nienawiść do wszystkich, którzy uważają się za lepszych od niej, i nie cofa się przed niczym, by widzieli w niej postać, której należy się bać i którą należy szanować.",
                   "Vanifer urodziła się i wychowała w przygniatającej biedzie najbiedniejszych dzielnic Calimportu, uzbrojona jedynie w swój przebiegły spryt. W młodości nauczyła się tańczyć za grosze i powoli piął się w górę z winiarni dzielnic robotniczych do eleganckich komnat miejskiej szlachty. Opanowała drobną magię ognia, by wyróżnić się spośród innych tancerek, i wplotła płomień w swój repertuar. Jej talenty rosły i wkrótce wpadła w oko paszy, stając się jego konkubiną. Lecz nawet ciesząc się darami, którymi ją obsypywał, Vanifer nienawidziła paszy za to, że widział w niej jedynie trofeum. Wkrótce odeszła, ograbiając paszę z niewielkiej fortuny w klejnotach i podpalając jego pałac.",
                   "Vanifer uciekła do Zazesspur, ale agenci jej dawnego pana wkrótce ją odnaleźli. Uciekła ponownie do Wrót Baldura, osiedlając się w biednej dzielnicy znanej jako Mały Calimshan. Tam otworzyła szkołę tańca i odkryła, że jej dar do ognia przyciąga innego rodzaju uczniów. Została przywódczynią kultu czcicieli ognia. Tam pozostała aż do kilku miesięcy temu, gdy sny i wizje popchnęły ją do odnalezienia zaginionego lochu na Północy. Na ołtarzu zapomnianej świątyni znalazła sztylet {@item Tinderstrike|PotA}, przesycony mocą Imixa, Księcia Złego Ognia. Uzbrojona w tę potężną broń, Vanifer postanowiła założyć nowy oddział swojego kultu pod Wzgórzami Sumber.",
                   {

@@ -26,7 +26,11 @@ export type ImportResult =
 const limit: ImportResult = { ok: false, reason: 'limit' };
 const storage: ImportResult = { ok: false, reason: 'storage' };
 
-export function importShared(entry: ShareEntry, characterId?: string): ImportResult {
+export function importShared(
+  entry: ShareEntry,
+  characterId?: string,
+  replaces?: string,
+): ImportResult {
   const id = crypto.randomUUID();
   const now = Date.now();
   switch (entry.kind) {
@@ -103,7 +107,7 @@ export function importShared(entry: ShareEntry, characterId?: string): ImportRes
         ? { ok: true, path: '/factions' }
         : limit;
     case 'safety':
-      return useSafetyStore.getState().addResponse(entry.data)
+      return useSafetyStore.getState().addResponse(entry.data, replaces)
         ? { ok: true, path: '/session-zero' }
         : limit;
     case 'npc':

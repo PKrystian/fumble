@@ -40,7 +40,7 @@
       "rows": [
         [
           "Atak",
-          "Jeden rzut na atak bronią lub atakiem bez broni; możesz założyć lub odłożyć jedną broń."
+          "Jeden rzut na atak bronią lub atakiem bez broni; możesz dobyć lub schować jedną broń."
         ],
         ["Bieg", "Dodatkowy ruch równy twojej szybkości w tej turze."],
         ["Wycofanie", "Twój ruch nie prowokuje ataków okazyjnych do końca tury."],
@@ -56,7 +56,7 @@
           "Ukrycie",
           "Test Zręczności (Skradanie się) ST 15, gdy jesteś silnie zasłonięty albo za osłoną trzy czwarte lub całkowitą i poza polem widzenia wrogów; ukryty jesteś niewidzialny."
         ],
-        ["Wpływ", "Test Charyzmy lub Mądrości, by nakłonić niezdecydowanego stwora."],
+        ["Wpływ", "Test Charyzmy lub Mądrości, by nakłonić niezdecydowane stworzenie."],
         [
           "Magia",
           "Rzucenie zaklęcia o czasie rzucania 1 akcji albo użycie magicznego przedmiotu lub cechy."
@@ -80,7 +80,7 @@
       "rows": [
         [
           "Połowiczna",
-          "+2 do KP i rzutów obronnych na Zręczność. Niski mur, mebel lub inny stwór."
+          "+2 do KP i rzutów obronnych na Zręczność. Niski mur, mebel lub inne stworzenie."
         ],
         [
           "Trzy czwarte",
@@ -124,7 +124,7 @@
       "rows": [
         [
           "Trudny teren",
-          "Każda stopa kosztuje dodatkową stopę. Gruz, głęboki śnieg, głęboka woda, meble lub stwór, który nie jest malutki ani nie jest twoim sojusznikiem."
+          "Każda stopa kosztuje dodatkową stopę. Gruz, głęboki śnieg, głęboka woda, meble lub stworzenie, które nie jest Malutkie ani nie jest twoim sojusznikiem."
         ],
         [
           "Powalony",
@@ -132,7 +132,7 @@
         ],
         [
           "Atak okazyjny",
-          "Reakcja: jeden atak wręcz, gdy widoczny stwór opuszcza twój zasięg."
+          "Reakcja: jeden atak wręcz, gdy widoczne stworzenie opuszcza twój zasięg."
         ],
         [
           "Dwie bronie",
@@ -161,7 +161,7 @@
         ["Stabilizacja", "Akcja: test Mądrości (Medycyna) ST 10 albo dowolne leczenie."],
         [
           "Pozbawienie przytomności",
-          "Atak wręcz, który zbiłby stwora do 0, może zostawić go z 1 PW i nieprzytomnego."
+          "Atak wręcz, który obniżyłby PW stworzenia do 0, może zostawić je z 1 PW i Nieprzytomne."
         ]
       ]
     },
@@ -280,11 +280,11 @@
       "topic": "social",
       "title": "Wpływ",
       "rows": [
-        ["Chętny", "Prośba zgadza się z tym, czego chce stwór: bez testu."],
+        ["Chętny", "Prośba zgadza się z tym, czego chce stworzenie: bez testu."],
         ["Niechętny", "Prośba jest sprzeczna z jego naturą: bez testu, odmawia."],
         [
           "Niezdecydowany",
-          "Test przeciw ST 15 lub wartości Inteligencji stwora, zależnie od tego, co wyższe. Po porażce kolejna próba w ten sam sposób po 24 godzinach."
+          "Test przeciw ST 15 lub wartości Inteligencji stworzenia, zależnie od tego, co wyższe. Po porażce kolejna próba w ten sam sposób po 24 godzinach."
         ],
         [
           "Testy",
@@ -319,7 +319,7 @@
         ["4k10", "Gruz w walącym się tunelu, kadź z kwasem"],
         ["10k10", "Zgniatające ściany, brodzenie w lawie"],
         ["18k10", "Zanurzenie w lawie"],
-        ["24k10", "Ognisty wir, szczęki boskiego stwora"]
+        ["24k10", "Ognisty wir, szczęki boskiego stworzenia"]
       ],
       "text": [
         "Uciążliwe lub śmiertelne według poziomu: 1 do 4 to 1k10 lub 2k10, 5 do 10 to 2k10 lub 4k10, 11 do 16 to 4k10 lub 10k10, 17 do 20 to 10k10 lub 18k10."
@@ -344,7 +344,7 @@
         ],
         [
           "Przerwanie",
-          "Rzut na inicjatywę albo rzucenie zaklęcia innego niż sztuczka przerywa krótki odpoczynek."
+          "Rzut na inicjatywę, rzucenie zaklęcia innego niż sztuczka albo otrzymanie obrażeń przerywa krótki odpoczynek."
         ]
       ]
     }

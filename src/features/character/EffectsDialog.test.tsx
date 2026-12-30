@@ -90,6 +90,11 @@ describe('effects on the sheet', () => {
     fireEvent.change(within(dialog).getByLabelText('character.effects.preset'), {
       target: { value: 'bless' },
     });
+    const caster = within(dialog).getByRole('checkbox', {
+      name: 'character.effects.castByOther',
+    });
+    expect(caster).toBeChecked();
+    fireEvent.click(caster);
     fireEvent.click(
       within(dialog).getByRole('button', { name: 'character.effects.addPreset' }),
     );
@@ -101,7 +106,7 @@ describe('effects on the sheet', () => {
       }),
     );
     expect(within(dialog).getByText('character.effects.suppressed')).toBeVisible();
-    const toggle = within(dialog).getByRole('checkbox');
+    const toggle = within(within(dialog).getByRole('listitem')).getByRole('checkbox');
     fireEvent.click(toggle);
     expect(latest.effects[0]!.active).toBe(false);
     fireEvent.click(toggle);

@@ -2,7 +2,7 @@ import { ruleSubtitle } from './ruleSubtitle';
 import { diceText } from '@/features/dice/diceText';
 import { subclassFilterLabel } from './subclassLabels';
 import type { ReactNode } from 'react';
-import { configureCatalog, codeLabel } from './catalogFacets';
+import { configureCatalog, codeLabel, featCategoryLabel } from './catalogFacets';
 import type {
   ActionEntry,
   BackgroundEntry,
@@ -37,7 +37,7 @@ import type {
 } from '@/data/compendium/types';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
 import { sourceName } from '@/data/compendium/sources';
-import { agreeRarity, agreeSize, sizedType } from './creatureMeta';
+import { agreeRarity, monsterKind, sizedType } from './creatureMeta';
 import type { Locale } from '@/i18n/locales';
 import { XP_BY_CR } from '@/features/dm/xp';
 import { loadJson } from '@/data/compendium/json';
@@ -94,6 +94,7 @@ export interface CategoryFilter {
   normalizeValue?: (value: string) => string;
 
   defaultVisible?: (item: CompendiumEntryBase) => boolean;
+  shownByOtherFilters?: boolean;
 
   valueLabelKey?: (value: string) => string | undefined;
 
@@ -265,9 +266,7 @@ export const categories: CompendiumCategory[] = [
     label: 'Feats',
     load: loader<FeatEntry>('feats'),
     subtitle: (item, t, locale = 'en') =>
-      t('compendium.detail.featCategory', {
-        category: codeLabel((item as FeatEntry).category, locale),
-      }),
+      featCategoryLabel((item as FeatEntry).category, t, locale),
     renderDetail: (item) => <FeatDetail feat={item as FeatEntry} />,
   },
   {
@@ -324,13 +323,8 @@ export const categories: CompendiumCategory[] = [
     load: loader<MonsterEntry>('bestiary', true),
     subtitle: (item, t, locale = 'en') => {
       const m = item as MonsterEntry;
-      const localizedSize = localizeCompendiumValue(m.size, locale, 'objectSize');
-      const localizedCreatureType =
-        localizeCompendiumValue(m.creatureType, locale, 'creatureType') ?? m.creatureType;
-      const size = localizedSize
-        ? agreeSize(localizedSize, localizedCreatureType)
-        : localizedSize;
-      return `${t('compendium.detail.crValue', { cr: m.cr })} - ${[size, localizedCreatureType].filter(Boolean).join(' ')}`;
+      const { size, type } = monsterKind(m, locale);
+      return `${t('compendium.detail.crValue', { cr: m.cr })} - ${[size, type].filter(Boolean).join(' ')}`;
     },
     renderDetail: (item) => <MonsterDetail monster={item as MonsterEntry} />,
   },
@@ -607,6 +601,7 @@ const FILTERS_BY_ID: Partial<Record<CompendiumCategoryId, CategoryFilter[]>> = {
       label: filterLabel('type'),
       valuesFor: (item) => [isSidekickClass(item) ? 'sidekick' : 'class'],
       defaultVisible: (item) => !isSidekickClass(item),
+      shownByOtherFilters: true,
       valueLabelKey: filterValueLabelKey,
     },
   ],
@@ -713,10 +708,11 @@ const FILTERS_BY_ID: Partial<Record<CompendiumCategoryId, CategoryFilter[]>> = {
       valuesFor: (i) => [(i as MonsterEntry).cr],
       sortKey: (v) => XP_BY_CR[v] ?? -1,
     },
-    field<MonsterEntry>(
+    splitField<MonsterEntry>(
       'type',
       filterLabel('type'),
       (i) => (i.creatureType ?? '').replace(/\s*\(.*\)$/, ''),
+      / (?:or|lub) /,
       undefined,
       (value, locale) =>
         localizeCompendiumValue(value, locale ?? 'en', 'creatureType') ?? value,

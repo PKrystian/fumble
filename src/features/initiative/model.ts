@@ -17,6 +17,7 @@ export const EFFECT_ROUNDS_LIMIT = 10000;
 export const USE_LIMIT = 20;
 export const SAVE_BONUS_LIMIT = 50;
 export const LAIR_INITIATIVE = 20;
+export const MAX_SPACES = 4;
 
 export type InitiativeMode = (typeof INITIATIVE_MODES)[number];
 
@@ -56,6 +57,7 @@ export interface Combatant {
   saves?: SaveBonuses | undefined;
   characterId?: string | undefined;
   monsterId?: string | undefined;
+  size?: number | undefined;
 }
 
 export const MAX_COPIES = 20;
@@ -144,6 +146,14 @@ export function isUseCounter(value: unknown): value is UseCounter {
   );
 }
 
+export function isSpaces(value: unknown): value is number {
+  return (
+    Number.isSafeInteger(value) &&
+    (value as number) >= 1 &&
+    (value as number) <= MAX_SPACES
+  );
+}
+
 function isEffect(value: unknown): value is CombatEffect {
   return (
     record(value) &&
@@ -187,6 +197,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     saves,
     characterId,
     monsterId,
+    size,
     ...rest
   } = row;
   return {
@@ -203,6 +214,7 @@ export function compactCombatant<T extends NewCombatant>(row: T): T {
     ...(saves && Object.keys(saves).length ? { saves } : {}),
     ...(characterId ? { characterId } : {}),
     ...(monsterId ? { monsterId } : {}),
+    ...(size && size > 1 ? { size } : {}),
   } as T;
 }
 
@@ -230,6 +242,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     saves,
     characterId,
     monsterId,
+    size,
   } = value;
   if (
     typeof id !== 'string' ||
@@ -267,7 +280,8 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     (characterId !== undefined &&
       (typeof characterId !== 'string' || characterId.length > CHARACTER_ID_LIMIT)) ||
     (monsterId !== undefined &&
-      (typeof monsterId !== 'string' || monsterId.length > CHARACTER_ID_LIMIT))
+      (typeof monsterId !== 'string' || monsterId.length > CHARACTER_ID_LIMIT)) ||
+    (size !== undefined && !isSpaces(size))
   )
     return null;
   return compactCombatant<Combatant>({
@@ -292,6 +306,7 @@ function readCombatant(value: unknown, legacy: boolean): Combatant | null {
     saves: saves as SaveBonuses | undefined,
     characterId: characterId as string | undefined,
     monsterId: monsterId as string | undefined,
+    size: size as number | undefined,
   });
 }
 

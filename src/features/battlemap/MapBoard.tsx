@@ -1,6 +1,7 @@
-import { useId, type KeyboardEvent, type PointerEvent } from 'react';
+import { useId, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { useT } from '@/i18n/useT';
 import { visibleToPlayers, type BoardToken } from './boardTokens';
+import { useImageAspect } from './image';
 import { CELL, boardSize, cellCenter, hexPoints, tokenCenter } from './geometry';
 import {
   TOKEN_FILL,
@@ -16,6 +17,7 @@ interface Props {
   players: boolean;
   label: string;
   zoom?: number;
+  fit?: boolean;
   selectedId?: string | null;
   paint?: { cells: ReadonlySet<number>; shown: boolean } | null;
   measure?: { from: Cell; to: Cell; text: string } | null;
@@ -32,6 +34,7 @@ export function MapBoard({
   players,
   label,
   zoom,
+  fit = false,
   selectedId = null,
   paint = null,
   measure = null,
@@ -45,6 +48,8 @@ export function MapBoard({
   const id = useId();
   const revealed = decodeRanges(data.revealed);
   const hex = data.grid === 'hex';
+  const aspect = useImageAspect(data.image);
+  const [missing, setMissing] = useState('');
   const fogRuns: { x: number; y: number; length: number }[] = [];
   if (data.fog && !hex)
     for (let y = 0; y < data.rows; y += 1) {
@@ -66,6 +71,7 @@ export function MapBoard({
     data.grid,
     data.columns,
     data.rows,
+    aspect,
   );
   const center = (cell: Cell) => cellCenter(data.grid, cell);
   const width = zoom ? (mapWidth * zoom) / CELL : undefined;
@@ -83,6 +89,7 @@ export function MapBoard({
       aria-label={label}
       viewBox={`0 0 ${mapWidth} ${mapHeight}`}
       width={width ?? '100%'}
+      height={fit ? '100%' : undefined}
       className="block touch-none select-none"
       style={width ? { width, height: (width / mapWidth) * mapHeight } : undefined}
       onPointerDown={onPointerDown}
@@ -106,8 +113,20 @@ export function MapBoard({
         </pattern>
       </defs>
       <rect width={mapWidth} height={mapHeight} fill="var(--map-board)" />
-      {data.image && (
+      {data.image && data.image === missing && (
+        <text
+          x={mapWidth / 2}
+          y={mapHeight / 2}
+          textAnchor="middle"
+          fontSize={Math.min(CELL / 2, mapWidth / 24)}
+          fill="var(--map-measure)"
+        >
+          {t('battleMap.imageMissing')}
+        </text>
+      )}
+      {data.image && data.image !== missing && (
         <image
+          onError={() => setMissing(data.image)}
           href={data.image}
           width={mapWidth}
           height={mapHeight}

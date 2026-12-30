@@ -4,10 +4,13 @@ import { normalizeSearchText } from '@/data/compendium/searchText';
 import { sourceName } from '@/data/compendium/sources';
 import { categories } from '@/features/compendium/categories';
 import { classFilterLabel } from '@/features/compendium/classNames';
+import { charactersUsing, ownNamesPatch } from '@/features/character/ownContent';
+import { useCharacterStore } from '@/features/character/store';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { Button, IconButton, SearchField, Select } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
+import { useNavigate } from '@/i18n/pathUtils';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { Link } from '@/i18n/path';
 import type { Locale } from '@/i18n/locales';
@@ -149,6 +152,7 @@ export function HomebrewPage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [notice, setNotice] = useState<{ message: string; error: boolean }>();
   const { params, update } = useUrlSearchState();
+  const navigate = useNavigate();
   const toolbar = useRef<HTMLDivElement>(null);
   const newButton = useRef<HTMLButtonElement>(null);
   const query = params.get('q') ?? '';
@@ -211,14 +215,37 @@ export function HomebrewPage() {
     toolbar.current?.scrollIntoView({ block: 'start' });
   };
 
+  const edit = (entry: HomebrewEntry) => {
+    if (entry.kind === 'imported' && entry.category === 'bestiary' && !entry.form)
+      navigate(`/dm/monster-builder?from=${encodeURIComponent(entry.id)}`);
+    else setEditor(entry);
+  };
+
   const remove = async (entry: HomebrewEntry, index: number) => {
     const name = homebrewEntryName(entry);
-    const accepted = await confirmDialog(t('homebrew.deleteConfirm', { label: name }), {
+    const { characters, order, updateCharacter } = useCharacterStore.getState();
+    const users = charactersUsing(
+      order.map((id) => characters[id]!),
+      entry,
+    );
+    const question = t('homebrew.deleteConfirm', { label: name });
+    const text = users.length
+      ? `${question} ${t('homebrew.deleteUsed', {
+          names: users
+            .map((character) => character.name.trim() || t('character.unnamed'))
+            .join(', '),
+        })}`
+      : question;
+    const accepted = await confirmDialog(text, {
       tone: 'danger',
       confirmLabel: t('common.delete'),
       initialFocus: 'cancel',
     });
     if (!accepted) return;
+    for (const character of users) {
+      const patch = ownNamesPatch(character, [entry]);
+      if (patch) updateCharacter(character.id, patch);
+    }
     if (
       await withHomebrewWrite(() => useHomebrewStore.getState().deleteEntry(entry.id))
     ) {
@@ -511,7 +538,7 @@ export function HomebrewPage() {
                       variant="ghost"
                       size="sm"
                       disabled={blocked}
-                      onClick={() => setEditor(entry)}
+                      onClick={() => edit(entry)}
                     >
                       <Pencil size={16} aria-hidden="true" />
                     </IconButton>

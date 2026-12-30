@@ -42,6 +42,8 @@ async function readStorage(): Promise<StorageInfo | null> {
   return { usage, quota, persisted };
 }
 
+const REFRESH_MS = 3000;
+
 export function OfflinePanel() {
   const { t, locale } = useT();
   const supported = useOfflineStore((state) => state.supported);
@@ -71,6 +73,21 @@ export function OfflinePanel() {
     if (available) void refresh();
     return () => abort.current?.abort();
   }, [available, refresh]);
+
+  const waiting =
+    !progress &&
+    load.status === 'ready' &&
+    OFFLINE_GROUPS.some((group) => {
+      const files = load.manifest.files.filter((file) => file.group === group);
+      const cached = files.filter((file) => load.cached.has(file.path)).length;
+      return cached > 0 && cached < files.length;
+    });
+
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setInterval(() => void refresh(), REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [waiting, refresh]);
 
   if (!available) {
     return (

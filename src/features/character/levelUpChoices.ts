@@ -1,16 +1,18 @@
+import type { Entry } from '@/data/compendium/entry';
 import { sourceEdition } from '@/data/compendium/sources';
 import type { ClassEntry, ClassSubclass, SpellEntry } from '@/data/compendium/types';
 import {
   choiceItems,
   classChoices,
   masteryWeapons,
-  optionList,
+  optionId,
+  optionPicks,
   strikeOptions,
 } from '@/features/creator/choices';
 import type { CreatorData } from '@/features/creator/data';
 import { classOrders, ORDER_GRANTS, type OrderId } from '@/features/creator/grants';
 import { englishName, normalSpellLevel } from '@/features/creator/model';
-import { entriesToPlainText } from '@/features/compendium/plainText';
+import { noteText } from '@/features/compendium/plainText';
 import { canonicalSpellSchool } from '@/features/compendium/filterValues';
 import {
   onSpellList,
@@ -20,6 +22,7 @@ import {
 import { classSpellSlugs } from './compendiumSync';
 import type { Locale } from '@/i18n/locales';
 import { spellRow } from './compendiumRows';
+import { withoutOption } from './optionGains';
 import {
   knownMasteries,
   SKILLS,
@@ -47,10 +50,29 @@ export const LEVEL_UP_CHOICES = [
 export type LevelUpChoice = (typeof LEVEL_UP_CHOICES)[number];
 export type LevelUpPicks = Partial<Record<LevelUpChoice, string[]>>;
 
+export const SWAP_KINDS = ['cantrip', 'spell', 'invocation', 'metamagic'] as const;
+export type SwapKind = (typeof SWAP_KINDS)[number];
+export type LevelUpSwaps = Partial<Record<SwapKind, string>>;
+
+const SPELL_SWAPS: Readonly<Record<string, readonly SwapKind[]>> = {
+  Bard: ['cantrip', 'spell'],
+  Cleric: ['cantrip'],
+  Druid: ['cantrip'],
+  Fighter: ['cantrip', 'spell'],
+  Rogue: ['cantrip', 'spell'],
+  Sorcerer: ['cantrip', 'spell'],
+  Warlock: ['cantrip', 'spell'],
+};
+const OPTION_SWAPS = {
+  invocation: 'Eldritch Invocation',
+  metamagic: 'Metamagic',
+} as const;
+
 export interface LevelUpOption {
   id: string;
   name: string;
   meta?: string;
+  entries?: Entry[];
 }
 
 export interface LevelUpGroup {
@@ -73,6 +95,8 @@ export interface LevelUpInput {
   before: CastingProfile | null;
   after: CastingProfile | null;
   picks: LevelUpPicks;
+  swaps: LevelUpSwaps;
+  gained: readonly string[];
   locale: Locale;
   visible: (id: string) => boolean;
   skillName: (id: string) => string;
@@ -89,6 +113,8 @@ function spellGroups(input: LevelUpInput): LevelUpGroup[] {
   const known = new Set([
     ...character.spells.map((spell) => spell.spellId),
     ...classSpellSlugs(cls, subclass, input.to),
+    ...input.gained,
+    ...Object.values(input.swaps),
   ]);
   const picked = (kind: LevelUpChoice, id: string) => input.picks[kind]?.includes(id);
   const collator = new Intl.Collator(locale);
@@ -98,13 +124,7 @@ function spellGroups(input: LevelUpInput): LevelUpGroup[] {
         !known.has(spell.id) &&
         visible(spell.id) &&
         spell.level <= after.maxSpellLevel &&
-        onSpellList(
-          spell,
-          after.listClass,
-          englishName(cls),
-          subclass && englishName(subclass),
-          after.spellList,
-        ),
+        onSpellList(spell, after, englishName(cls), subclass && englishName(subclass)),
     )
     .sort((a, b) => a.level - b.level || collator.compare(a.name, b.name));
   const group = (
@@ -130,12 +150,15 @@ function spellGroups(input: LevelUpInput): LevelUpGroup[] {
   return [
     ...group(
       'cantrip',
-      after.cantrips - (before?.cantrips ?? 0) + orderCantrips,
+      after.cantrips -
+        (before?.cantrips ?? 0) +
+        orderCantrips +
+        Number(Boolean(input.swaps.cantrip)),
       list.filter((spell) => spell.level === 0),
     ),
     ...group(
       'spell',
-      learned,
+      learned + Number(Boolean(input.swaps.spell)),
       list.filter(
         (spell) =>
           spell.level > 0 &&
@@ -193,24 +216,12 @@ export function levelUpGroups(input: LevelUpInput): LevelUpGroup[] {
     .map((id) => ({ id, name: input.skillName(id) }));
   const mastered = knownMasteries(character);
   const owned = chosenOptions(character);
-  const options = (type: string, chosen: string[]) => {
-    const allowed = new Set(
-      optionList(
-        data.options.map((pair) => pair.en),
-        type,
-        to,
-        data.builder,
-        [...owned, ...chosen],
-      ).map((entry) => entry.id),
+  const options = (type: string, chosen: string[]) =>
+    optionPicks(data.options, type, to, data.builder, chosen, owned).filter(
+      ({ id }) => !Object.values(input.swaps).includes(id),
     );
-    return data.options
-      .filter((pair) => allowed.has(pair.id) && !owned.includes(pair.id))
-      .map(({ id, local }) => ({
-        id,
-        name: local.name,
-        meta: entriesToPlainText(local.entries, locale).slice(0, 140),
-      }));
-  };
+  const gained = (kind: SwapKind, max: number) =>
+    max + Number(Boolean(input.swaps[kind]));
   const groups: LevelUpGroup[] = [
     {
       kind: 'order',
@@ -236,7 +247,7 @@ export function levelUpGroups(input: LevelUpInput): LevelUpGroup[] {
       options: strikeOptions(cls, localClass, rules.strike).map((option) => ({
         id: option.id,
         name: option.name,
-        meta: entriesToPlainText(option.entries, locale),
+        entries: option.entries,
       })),
     },
     {
@@ -254,22 +265,97 @@ export function levelUpGroups(input: LevelUpInput): LevelUpGroup[] {
     },
     {
       kind: 'invocation',
-      max: rules.invocations - earlier.invocations,
-      options:
-        rules.invocations > earlier.invocations
-          ? options('Eldritch Invocation', picks.invocation ?? [])
-          : [],
+      max: gained('invocation', rules.invocations - earlier.invocations),
+      options: options('Eldritch Invocation', picks.invocation ?? []),
     },
     {
       kind: 'metamagic',
-      max: rules.metamagic - earlier.metamagic,
-      options: rules.metamagic > earlier.metamagic ? options('Metamagic', []) : [],
+      max: gained('metamagic', rules.metamagic - earlier.metamagic),
+      options: options('Metamagic', []),
     },
   ];
   return [
     ...groups.filter((group) => group.max > 0 && group.options.length > 0),
     ...spellGroups(input),
   ];
+}
+
+type SwapInput = Pick<
+  LevelUpInput,
+  'character' | 'data' | 'cls' | 'subclass' | 'from' | 'before' | 'locale'
+>;
+
+export function swapOptions({
+  character,
+  data,
+  cls,
+  subclass,
+  from,
+  before,
+  locale,
+}: SwapInput): Partial<Record<SwapKind, LevelUpOption[]>> {
+  if (from < 1 || sourceEdition(cls.source) !== '2024') return {};
+  const collator = new Intl.Collator(locale);
+  const result: Partial<Record<SwapKind, LevelUpOption[]>> = {};
+  const add = (kind: SwapKind, options: LevelUpOption[]) => {
+    if (options.length)
+      result[kind] = options.sort((a, b) => collator.compare(a.name, b.name));
+  };
+  const spells = new Map(data.spells.map((spell) => [spell.id, spell]));
+  for (const kind of before && !character.spellbookId
+    ? (SPELL_SWAPS[englishName(cls)] ?? [])
+    : [])
+    add(
+      kind,
+      character.spells.flatMap(({ spellId, name, level, auto, extra }) => {
+        const spell = spells.get(spellId ?? '');
+        return spell &&
+          !auto &&
+          !extra &&
+          (level === 0) === (kind === 'cantrip') &&
+          onSpellList(spell, before!, englishName(cls), subclass && englishName(subclass))
+          ? [{ id: spell.id, name }]
+          : [];
+      }),
+    );
+  const owned = chosenOptions(character);
+  const required = new Set(
+    owned.flatMap((id) => data.builder.options?.[id]?.requires ?? []),
+  );
+  const own = classChoices(cls, from);
+  for (const kind of ['invocation', 'metamagic'] as const)
+    if (own[kind === 'invocation' ? 'invocations' : 'metamagic'])
+      add(
+        kind,
+        data.options
+          .filter(
+            ({ id, en }) =>
+              en.featureType === OPTION_SWAPS[kind] &&
+              owned.includes(id) &&
+              !required.has(id),
+          )
+          .map(({ id, local }) => ({ id, name: local.name })),
+      );
+  return result;
+}
+
+export function withoutSwapped(character: Character, swaps: LevelUpSwaps): Character {
+  const { cantrip, spell, invocation, metamagic } = swaps;
+  const options = [invocation, metamagic].flatMap(
+    (id) =>
+      (id && character.features.findLast((item) => item.optionalFeatureId === id)) || [],
+  );
+  const next = options.reduce(
+    (current, feature) => ({ ...current, ...withoutOption(current, feature) }),
+    character,
+  );
+  const gone = next.spells.filter(
+    ({ spellId, auto, extra }) =>
+      !auto && !extra && spellId && [cantrip, spell].includes(spellId),
+  );
+  return gone.length
+    ? { ...next, spells: next.spells.filter((item) => !gone.includes(item)) }
+    : next;
 }
 
 export interface LevelUpLabels {
@@ -321,7 +407,7 @@ export function levelUpGains(
   );
   for (const id of chosen('strike')) {
     const option = strikes.find((item) => item.id === id)!;
-    add({ name: option.name, notes: entriesToPlainText(option.entries, locale) });
+    add({ name: option.name, notes: noteText(option.entries, locale) });
   }
   const masteries = chosen('mastery');
   if (masteries.length)
@@ -330,11 +416,12 @@ export function levelUpGains(
       notes: '',
       grants: { masteries },
     });
-  for (const id of [...chosen('invocation'), ...chosen('metamagic')]) {
+  for (const pick of [...chosen('invocation'), ...chosen('metamagic')]) {
+    const id = optionId(pick);
     const { local } = data.options.find((pair) => pair.id === id)!;
     add({
       name: local.name,
-      notes: entriesToPlainText(local.entries, locale),
+      notes: noteText(local.entries, locale),
       optionalFeatureId: id,
     });
   }

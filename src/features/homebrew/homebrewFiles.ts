@@ -1,3 +1,4 @@
+import { tidyImported } from './tidyImported';
 import { normalizeSearchText } from '@/data/compendium/searchText';
 import type { Locale } from '@/i18n/locales';
 import { looks5etools, parse5etoolsHomebrew } from './import5etools';
@@ -117,6 +118,11 @@ export function previewHomebrewImport(
   let duplicates = 0;
   let copied = 0;
   let unsupported = 0;
+  const rejected: string[] = [];
+  const reject = (name: unknown) => {
+    invalid += 1;
+    if (typeof name === 'string' && name.trim()) rejected.push(name);
+  };
   const own = Array.isArray(document.entries);
   const ids = new Set(current.map((entry) => entry.id));
   const identities = new Set(current.map(entryIdentity));
@@ -137,22 +143,25 @@ export function previewHomebrewImport(
         info.version === null ? legacyHomebrewEntry(raw) : raw,
       ])?.[0];
       if (entry) add(entry);
-      else invalid += 1;
+      else reject(isRecord(raw) ? raw.name : undefined);
     }
   } else {
     if (!looks5etools(document)) throw new HomebrewFileError('invalidFormat');
     const parsed = parse5etoolsHomebrew(document, locale);
     ({ invalid, copied, unsupported } = parsed);
-    for (const { category, data } of parsed.entries) {
+    rejected.push(...parsed.rejected);
+    for (const { category, data: found } of parsed.entries) {
+      const data = tidyImported(category, found);
       if (
         isImportedData(data) &&
         canRenderHomebrew(category, data) &&
         fitsEntryLimit(data)
       )
         add(homebrewImportedEntry(category, data, locale));
-      else invalid += 1;
+      else reject(data.name);
     }
-    for (const { className, subclass } of parsed.subclasses) {
+    for (const { className, subclass: found } of parsed.subclasses) {
+      const subclass = tidyImported('classes', found);
       if (
         typeof className === 'string' &&
         className.trim() &&
@@ -160,13 +169,14 @@ export function previewHomebrewImport(
         fitsEntryLimit(subclass)
       )
         add(homebrewSubclassEntry(className, subclass));
-      else invalid += 1;
+      else reject(subclass.name);
     }
   }
 
   return {
     entries,
     invalid,
+    rejected,
     duplicates,
     copied,
     unsupported,

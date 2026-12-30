@@ -86,7 +86,7 @@ export function TravelPanel({ notify }: { notify: Notify }) {
       distance,
       mode: t(`calendar.travel.modes.${mode}`),
     });
-    store.addEvent({
+    const added = store.addEvent({
       day: store.day,
       title,
       kind: 'travel',
@@ -97,7 +97,8 @@ export function TravelPanel({ notify }: { notify: Notify }) {
       }),
     });
     store.advance(plan.elapsed);
-    notify(t('calendar.travel.started', { title }), 'success');
+    if (added) notify(t('calendar.travel.started', { title }), 'success');
+    else notify(t('calendar.travel.startedFull'), 'error');
   };
 
   return (

@@ -13,6 +13,7 @@ import {
   diceLabel,
   isTable,
   TABLE_LIMIT,
+  tableDice,
   type RandomTable,
 } from '@/features/tables/model';
 import { isLootBundle, type LootBundle } from '@/features/treasury/model';
@@ -149,7 +150,7 @@ export function shareSummary(entry: ShareEntry, t: Translate, locale = 'en'): st
       return [
         t('share.summary.table', {
           count: entry.data.rows.length,
-          dice: diceLabel(entry.data.dice, locale),
+          dice: diceLabel(tableDice(entry.data), locale),
         }),
         entry.data.linked?.length
           ? t('share.summary.tableLinked', { count: entry.data.linked.length })

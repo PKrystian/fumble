@@ -35,6 +35,7 @@ import {
   isClosed,
   nextSpace,
   readBastionBackup,
+  recruitLimit,
   serializeBastions,
   specialSlots,
   TURN_LIMIT,
@@ -914,5 +915,12 @@ describe('bastion store', () => {
     localStorage.setItem(BASTIONS_KEY, serializeBastions({ bastions: [bastion()] }));
     window.dispatchEvent(new StorageEvent('storage', { key: BASTIONS_KEY }));
     expect(store.getState().data.bastions).toEqual([]);
+  });
+
+  it('limits recruits by facility and only for the Recruit order', () => {
+    expect(recruitLimit('barrack', 'recruit')).toBe(4);
+    expect(recruitLimit('menagerie', 'recruit')).toBe(1);
+    expect(recruitLimit('library', 'recruit')).toBe(0);
+    expect(recruitLimit('barrack', 'craft')).toBe(0);
   });
 });

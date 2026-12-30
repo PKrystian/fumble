@@ -1,3 +1,4 @@
+import { placeSpellcasting } from '../../src/data/compendium/spellPlaces';
 import '../../src/i18n/allDictionaries';
 import {
   existsSync,
@@ -1336,7 +1337,13 @@ function entryBody(item: CompendiumItem): Entry[] {
   );
 }
 
-function compendiumSections(category: string, item: CompendiumItem, locale: Locale) {
+function compendiumSections(category: string, source: CompendiumItem, locale: Locale) {
+  const item =
+    category === 'bestiary'
+      ? (placeSpellcasting(
+          source as unknown as MonsterEntry,
+        ) as unknown as CompendiumItem)
+      : source;
   const fields =
     category === 'bestiary'
       ? [
@@ -2015,6 +2022,13 @@ function collectPages(locale: Locale): PageInfo[] {
 }
 
 const BROWSE_PAGE_SIZE = 200;
+const BROWSE_NAME_MAX = 36;
+
+function shortName(name: string): string {
+  return name.length > BROWSE_NAME_MAX
+    ? `${name.slice(0, BROWSE_NAME_MAX - 3).trimEnd()}...`
+    : name;
+}
 
 function addDiscoveryLinks(pages: PageInfo[], locale: Locale): PageInfo[] {
   const children = new Map<string, PageInfo[]>();
@@ -2057,10 +2071,17 @@ function addDiscoveryLinks(pages: PageInfo[], locale: Locale): PageInfo[] {
     const category = pageHeading(page);
     for (let number = 1; number <= count; number++) {
       const heading = translate(locale, 'compendium.browsePage', { category, number });
-      const links = sorted.slice(
-        (number - 1) * BROWSE_PAGE_SIZE,
-        number * BROWSE_PAGE_SIZE,
-      );
+      const first = (number - 1) * BROWSE_PAGE_SIZE;
+      const links = sorted.slice(first, first + BROWSE_PAGE_SIZE);
+      const description = links.length
+        ? translate(locale, 'compendium.browseDescription', {
+            category,
+            number,
+            count,
+            from: shortName(links[0]!.title),
+            to: shortName(links.at(-1)!.title),
+          })
+        : page.description;
       if (number > 1)
         links.unshift({
           path: `${path}/${number - 1}`,
@@ -2075,10 +2096,11 @@ function addDiscoveryLinks(pages: PageInfo[], locale: Locale): PageInfo[] {
         path: `${path}/${number}`,
         heading,
         title: `${heading} - Fumble`,
-        description: page.description,
+        description,
         parent: { path: page.path, title: category },
         kind: 'website',
         staticOnly: true,
+        ...(number === 1 ? { canonicalTo: page.path, indexable: false } : {}),
         links,
       });
     }
@@ -2173,22 +2195,19 @@ function buildSitemap(pages: PageInfo[], pagesByLocale: Map<string, PageInfo[]>)
         entry.page !== undefined && entry.page.indexable !== false,
     );
     const defaultAlternate =
-      !page.staticOnly &&
       localizedPages.length > 1 &&
       localizedPages.some(({ code }) => code === DEFAULT_LOCALE)
         ? `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absolute(page.path, DEFAULT_LOCALE))}"/>`
         : '';
-    const alternates = page.staticOnly
-      ? ''
-      : [
-          ...localizedPages.map(
-            ({ code }) =>
-              `    <xhtml:link rel="alternate" hreflang="${escapeXml(code)}" href="${escapeXml(absolute(page.path, code))}"/>`,
-          ),
-          defaultAlternate,
-        ]
-          .filter(Boolean)
-          .join('\n');
+    const alternates = [
+      ...localizedPages.map(
+        ({ code }) =>
+          `    <xhtml:link rel="alternate" hreflang="${escapeXml(code)}" href="${escapeXml(absolute(page.path, code))}"/>`,
+      ),
+      defaultAlternate,
+    ]
+      .filter(Boolean)
+      .join('\n');
     return localizedPages.map(({ code, page: localizedPage }) => {
       const lastmod = localizedPage.modified
         ? `    <lastmod>${escapeXml(localizedPage.modified)}</lastmod>\n`
@@ -2586,7 +2605,7 @@ function buildHtml(
     '',
   );
   const alternates =
-    page.indexable === false || page.staticOnly
+    page.indexable === false
       ? ''
       : [
           ...SUPPORTED_LOCALES.filter(({ code }) =>

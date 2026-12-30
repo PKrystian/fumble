@@ -28,7 +28,7 @@
   "bloodied": {
     "name": "Skrwawiony",
     "entries": [
-      "Stworzenie jest Skrwawione, gdy pozostało mu połowa lub mniej jego {@variantrule Hit Points|XPHB|punktów wytrzymałości}."
+      "Stworzenie jest Skrwawione, gdy pozostała mu połowa {@variantrule Hit Points|XPHB|punktów wytrzymałości}."
     ],
     "kind": "status"
   },
@@ -133,7 +133,7 @@
           },
           {
             "type": "entries",
-            "name": "Zmniejszona prędkość",
+            "name": "Zmniejszona szybkość",
             "entries": [
               "Twoja {@variantrule Speed|XPHB|szybkość} jest zmniejszona o liczbę stóp równą 5 razy twój poziom Wyczerpania."
             ]
@@ -185,7 +185,7 @@
         "entries": [
           {
             "type": "entries",
-            "name": "Prędkość 0",
+            "name": "Szybkość 0",
             "entries": [
               "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
@@ -220,7 +220,7 @@
             "type": "entries",
             "name": "Bezczynność",
             "entries": [
-              "Nie możesz wykonać żadnej {@variantrule Action|XPHB|Akcji}, {@variantrule Bonus Action|XPHB|Akcja Dodatkowa} ani {@variantrule Reaction|XPHB|Reakcja}."
+              "Nie możesz wykonać żadnej {@variantrule Action|XPHB|Akcji}, {@variantrule Bonus Action|XPHB|Akcji Dodatkowej} ani {@variantrule Reaction|XPHB|Reakcji}."
             ]
           },
           {
@@ -298,7 +298,7 @@
           },
           {
             "type": "entries",
-            "name": "Prędkość 0",
+            "name": "Szybkość 0",
             "entries": [
               "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
@@ -352,7 +352,7 @@
           },
           {
             "type": "entries",
-            "name": "Prędkość 0",
+            "name": "Szybkość 0",
             "entries": [
               "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
@@ -444,7 +444,7 @@
         "entries": [
           {
             "type": "entries",
-            "name": "Prędkość 0",
+            "name": "Szybkość 0",
             "entries": [
               "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
@@ -524,7 +524,7 @@
           },
           {
             "type": "entries",
-            "name": "Prędkość 0",
+            "name": "Szybkość 0",
             "entries": [
               "Twoja {@variantrule Speed|XPHB|szybkość} wynosi 0 i nie może wzrosnąć."
             ]
@@ -599,7 +599,7 @@
           {
             "type": "item",
             "name": "Niekontrolowany Śmiech",
-            "entry": "Chociaż stworzenie ma stan {@condition Exhaustion|XPHB|Wyczerpanie}, wykonuje rzut obronny na Kondycję {@dc 13} za każdym razem, gdy otrzyma obrażenia inne niż obrażenia psychiczne. W przypadku nieudanego rzutu obronnego, istota otrzymuje 5 ({@damage 1d10}) obrażeń psychicznych i ma stan {@condition Incapacitated|XPHB|Bezradny}, ponieważ śmieje się w niekontrolowany sposób. Na koniec każdej swojej tury istota powtarza rzut obronny, kończąc efekt na sobie. Po 1 minucie uda się to automatycznie."
+            "entry": "Chociaż stworzenie ma stan {@condition Exhaustion|XPHB|Wyczerpanie}, wykonuje rzut obronny na Kondycję {@dc 13} za każdym razem, gdy otrzyma obrażenia inne niż obrażenia psychiczne. W przypadku nieudanego rzutu obronnego, istota otrzymuje 5 ({@damage 1d10}) obrażeń psychicznych i ma stan {@condition Incapacitated|XPHB|Bezradny}, ponieważ śmieje się w niekontrolowany sposób. Na koniec każdej swojej tury istota powtarza rzut obronny, kończąc efekt na sobie przy sukcesie. Po 1 minucie uda się to automatycznie."
           }
         ]
       },
@@ -718,7 +718,7 @@
           ],
           [
             "2",
-            "Prędkość zmniejszona o połowę"
+            "Szybkość zmniejszona o połowę"
           ],
           [
             "3",
@@ -730,7 +730,7 @@
           ],
           [
             "5",
-            "Prędkość zmniejszona do 0"
+            "Szybkość zmniejszona do 0"
           ],
           [
             "6",
@@ -739,7 +739,7 @@
         ]
       },
       "Jeśli stworzenie, które jest już wyczerpane, doświadcza kolejnego efektu powodującego wyczerpanie, jego aktualny poziom wyczerpania wzrasta o wartość określoną w opisie efektu.",
-      "Stworzenie doświadcza efektu swojego aktualnego poziomu wyczerpania, a także wszystkich niższych poziomów. Na przykład stworzenie doświadczające wyczerpania na poziomie 2 ma zmniejszoną o połowę prędkość i utrudnienie przy testach cech.",
+      "Stworzenie doświadcza efektu swojego aktualnego poziomu wyczerpania, a także wszystkich niższych poziomów. Na przykład stworzenie doświadczające wyczerpania na poziomie 2 ma zmniejszoną o połowę szybkość i utrudnienie przy testach cech.",
       "Efekt usuwający wyczerpanie zmniejsza jego poziom zgodnie z opisem tego efektu, przy czym wszystkie efekty wyczerpania kończą się, jeśli poziom wyczerpania stworzenia spadnie poniżej 1.",
       "Zakończenie długiego odpoczynku zmniejsza poziom wyczerpania stworzenia o 1, pod warunkiem że stworzenie spożyło również jakieś jedzenie i napój. Ponadto wskrzeszenie z martwych zmniejsza poziom wyczerpania stworzenia o 1."
     ],
@@ -778,7 +778,7 @@
     "name": "Mroźny Żal",
     "entries": [
       "Mroźny żal to specjalna choroba opracowana przez magów Aeoru, której nie da się wyleczyć konwencjonalnym leczeniem ani magią. Jedynym sposobem na wyleczenie zarażonego nią stworzenia jest odnalezienie i wypicie wytworzonego antidotum, mlecznego płynu przechowywanego w złotych fiolkach znajdowanych w ruinach Eiselcross. Choroba ta została stworzona, by spowolnić siły bogów i obejść uzdrawiającą moc ich kapłanów i aniołów.",
-      "Choroba przenoszona jest poprzez wdychanie niebieskich zarodników stworzonych dawno temu przez magów Aeoru. Gdy stworzenie zetknie się z tymi zarodnikami, musi zdać rzut obronny na Kondycję o {@dc 11} lub zostaje zarażone mroźnym żalem. Objawy u zarażonego stworzenia pojawiają się po {@dice 1d4} dniach. Obejmują one zmęczenie, dreszcze i widoczne niebieskie żyły pojawiające się na ciele stworzenia. Prędkość zarażonego stworzenia zostaje zmniejszona o 5 stóp, dopóki pozostaje zarażony. Co 10 dni po pojawieniu się objawów zarażone stworzenie musi zdać rzut obronny na Kondycję o {@dc 11}, albo jego prędkość zostaje zmniejszona o kolejne 5 stóp. Jeśli prędkość stworzenia zostanie zmniejszona do 0 w wyniku tej choroby, stworzenie umiera, a jego ciało zamienia się w lodowy posąg.",
+      "Choroba przenoszona jest poprzez wdychanie niebieskich zarodników stworzonych dawno temu przez magów Aeoru. Gdy stworzenie zetknie się z tymi zarodnikami, musi zdać rzut obronny na Kondycję o {@dc 11} lub zostaje zarażone mroźnym żalem. Objawy u zarażonego stworzenia pojawiają się po {@dice 1d4} dniach. Obejmują one zmęczenie, dreszcze i widoczne niebieskie żyły pojawiające się na ciele stworzenia. Szybkość zarażonego stworzenia zostaje zmniejszona o 5 stóp, dopóki pozostaje zarażony. Co 10 dni po pojawieniu się objawów zarażone stworzenie musi zdać rzut obronny na Kondycję o {@dc 11}, albo jego szybkość zostaje zmniejszona o kolejne 5 stóp. Jeśli szybkość stworzenia zostanie zmniejszona do 0 w wyniku tej choroby, stworzenie umiera, a jego ciało zamienia się w lodowy posąg.",
       "Stworzenie może wypić antidotum jako akcję, natychmiast kończąc wszystkie objawy i efekty choroby."
     ],
     "kind": "choroba"
@@ -789,9 +789,9 @@
       {
         "type": "list",
         "items": [
-          "Prędkość chwyconego stworzenia zostaje zmniejszona do 0 i stworzenie nie może skorzystać z żadnej premii do swojej prędkości.",
+          "Szybkość chwyconego stworzenia zostaje zmniejszona do 0 i stworzenie nie może skorzystać z żadnej premii do swojej szybkości.",
           "Stan kończy się, jeśli chwytający ma stan {@condition incapacitated||Bezradny}.",
-          "Warunek kończy się również, jeśli jakiś efekt usunie chwytaną istotę z zasięgu chwytaka lub efektu chwytania, na przykład gdy istota zostanie odrzucona przez zaklęcie {@spell thunderwave||Fala Grzmotu}."
+          "Stan kończy się również, jeśli jakiś efekt usunie chwytaną istotę z zasięgu chwytającego lub efektu chwytania, na przykład gdy istota zostanie odrzucona przez zaklęcie {@spell thunderwave||Fala Grzmotu}."
         ]
       }
     ],
@@ -915,7 +915,7 @@
       {
         "type": "list",
         "items": [
-          "Sparaliżowane stworzenie jest {@condition incapacitated||Bezradny} i nie może się poruszać ani mówić.",
+          "Sparaliżowane stworzenie jest {@condition incapacitated||Bezradne} i nie może się poruszać ani mówić.",
           "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
           "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę.",
           "Każdy atak, który trafia stworzenie, jest trafieniem krytycznym, jeśli atakujący znajduje się w promieniu 5 stóp od stworzenia."
@@ -931,7 +931,7 @@
         "type": "list",
         "items": [
           "Skamieniałe stworzenie zostaje przemienione, wraz z wszelkimi niemagicznymi przedmiotami, które nosi lub niesie, w litą nieożywioną substancję (zwykle kamień). Jego waga wzrasta dziesięciokrotnie, a ono przestaje się starzeć.",
-          "Stworzenie jest {@condition incapacitated||Bezradny}, nie może się poruszać ani mówić i jest nieświadome swoje otoczenia.",
+          "Stworzenie jest {@condition incapacitated||Bezradne}, nie może się poruszać ani mówić i jest nieświadome swoje otoczenia.",
           "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę.",
           "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
           "Stworzenie ma odporność na wszystkie obrażenia.",
@@ -973,7 +973,7 @@
       {
         "type": "list",
         "items": [
-          "Prędkość unieruchomionego stworzenia zostaje zmniejszona do 0 i stworzenie nie może skorzystać z żadnej premii do swojej prędkości.",
+          "Szybkość unieruchomionego stworzenia zostaje zmniejszona do 0 i stworzenie nie może skorzystać z żadnej premii do swojej szybkości.",
           "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę, a jego rzuty ataku mają utrudnienie.",
           "Stworzenie ma utrudnienie przy rzutach obronnych na Zręczność."
         ]
@@ -1051,7 +1051,7 @@
           {
             "type": "item",
             "name": "Zmęczenie",
-            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}.Chociaż istota ma jakikolwiek poziom {@condition Exhaustion|XPHB|Wyczerpania}, ukończenie {@variantrule Long Rest|XPHB|długiego odpoczynku} nie zmniejsza poziomu {@condition Exhaustion|XPHB|Wyczerpania} istoty."
+            "entry": "Stworzenie zyskuje 1 poziom {@condition Exhaustion|XPHB|Wyczerpania}. Chociaż istota ma jakikolwiek poziom {@condition Exhaustion|XPHB|Wyczerpania}, ukończenie {@variantrule Long Rest|XPHB|długiego odpoczynku} nie zmniejsza poziomu {@condition Exhaustion|XPHB|Wyczerpania} istoty."
           },
           {
             "type": "item",
@@ -1098,7 +1098,7 @@
             "type": "entries",
             "name": "Zwalczanie Zarazy",
             "entries": [
-              "Magia taka jak zaklęcie {@spell Heal|XPHB|Uzdrowienie} lub {@spell Lesser Restoration|XPHB|Mniejsze Przywrócenie} natychmiast kończy zarazę. Postać biegła w użyciu {@item Herbalism Kit|XPHB|Zestaw Zielarski} może użyć go, by stworzyć jedną dawkę niemagicznej maści, co zajmuje 1 godzinę. Nałożona na oczy stworzenia cierpiącego na Gnicie Wzroku, maść tłumi zarazę na tym stworzeniu na 24 godziny. Jeśli zaraza zostanie w ten sposób stłumiona łącznie na 72 godziny (wymagając trzech dawek i aplikacji maści), zaraza kończy się na stworzeniu."
+              "Magia taka jak zaklęcie {@spell Heal|XPHB|Uzdrowienie} lub {@spell Lesser Restoration|XPHB|Mniejsze Przywrócenie} natychmiast kończy zarazę. Postać biegła w użyciu {@item Herbalism Kit|XPHB|Zestawu Zielarskiego} może użyć go, by stworzyć jedną dawkę niemagicznej maści, co zajmuje 1 godzinę. Nałożona na oczy stworzenia cierpiącego na Gnicie Wzroku, maść tłumi zarazę na tym stworzeniu na 24 godziny. Jeśli zaraza zostanie w ten sposób stłumiona łącznie na 72 godziny (wymagając trzech dawek i aplikacji maści), zaraza kończy się na stworzeniu."
             ]
           },
           {
@@ -1117,15 +1117,15 @@
     "name": "Gnicie Wzroku",
     "entries": [
       "Ta bolesna infekcja powoduje krwawienie z oczu i ostatecznie oślepia ofiarę.",
-      "Bestia lub humanoid, który wypije wodę skażoną gniciem wzroku, musi zdać rzut obronny na Kondycję o {@dc 15} lub zostaje zarażony. Dzień po zarażeniu wzrok stworzenia zaczyna się rozmazywać. Stworzenie otrzymuje karę -1 do rzutów ataku i testów cech opierających się na wzroku. Na koniec każdego długiego odpoczynku po pojawieniu się objawów kara pogarsza się o 1. Gdy osiągnie -5, ofiara zostaje {@condition blinded||Oślepiony}, dopóki jej wzrok nie zostanie przywrócony magią, taką jak {@spell lesser restoration||Mniejsze Przywrócenie} lub {@spell heal||Uzdrowienie}.",
-      "Gnicie wzroku można wyleczyć za pomocą rzadkiego kwiatu zwanego jasnookiem, który rośnie na niektórych bagnach. W ciągu godziny postać biegła w użyciu {@item herbalism kit|phb|Zestaw Zielarski} może przemienić kwiat w jedną dawkę maści. Nałożona na oczy przed długim odpoczynkiem, jedna dawka zapobiega pogorszeniu się choroby po tym odpoczynku. Po trzech dawkach maść całkowicie leczy chorobę."
+      "Bestia lub humanoid, który wypije wodę skażoną gniciem wzroku, musi zdać rzut obronny na Kondycję o {@dc 15} lub zostaje zarażony. Dzień po zarażeniu wzrok stworzenia zaczyna się rozmazywać. Stworzenie otrzymuje karę -1 do rzutów ataku i testów cech opierających się na wzroku. Na koniec każdego długiego odpoczynku po pojawieniu się objawów kara pogarsza się o 1. Gdy osiągnie -5, ofiara zostaje {@condition blinded||Oślepiona}, dopóki jej wzrok nie zostanie przywrócony magią, taką jak {@spell lesser restoration||Mniejsze Przywrócenie} lub {@spell heal||Uzdrowienie}.",
+      "Gnicie wzroku można wyleczyć za pomocą rzadkiego kwiatu zwanego jasnookiem, który rośnie na niektórych bagnach. W ciągu godziny postać biegła w użyciu {@item herbalism kit|phb|Zestawu Zielarskiego} może przemienić kwiat w jedną dawkę maści. Nałożona na oczy przed długim odpoczynkiem, jedna dawka zapobiega pogorszeniu się choroby po tym odpoczynku. Po trzech dawkach maść całkowicie leczy chorobę."
     ],
     "kind": "choroba"
   },
   "slimy-doom": {
     "name": "Śluzowata Zagłada",
     "entries": [
-      "Stworzenie zaczyna niekontrolowanie krwawić. Stworzenie ma utrudnienie przy testach Kondycji i rzutach obronnych na Kondycję. Dodatkowo, ilekroć stworzenie otrzymuje obrażenia, zostaje {@condition stunned||Oszołomiony} do końca swojej następnej tury.",
+      "Stworzenie zaczyna niekontrolowanie krwawić. Stworzenie ma utrudnienie przy testach Kondycji i rzutach obronnych na Kondycję. Dodatkowo, ilekroć stworzenie otrzymuje obrażenia, zostaje {@condition stunned||Oszołomione} do końca swojej następnej tury.",
       "{@note Ta choroba może zostać wywołana zaklęciem {@spell contagion|PHB|Zaraza}.}"
     ],
     "kind": "choroba"
@@ -1136,7 +1136,7 @@
       {
         "type": "list",
         "items": [
-          "Oszołomione stworzenie jest {@condition incapacitated||Bezradny}, nie może się poruszać i może mówić tylko z trudem.",
+          "Oszołomione stworzenie jest {@condition incapacitated||Bezradne}, nie może się poruszać i może mówić tylko z trudem.",
           "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
           "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę."
         ]
@@ -1162,7 +1162,7 @@
         "name": "Przenoszenie",
         "page": 153,
         "entries": [
-          "Gryzy rozprzestrzeniają się, gdy stworzenie zostaje ugryzione przez {@creature rat||Szczur}, {@creature giant rat||Olbrzymi Szczur}, {@creature swarm of rats||Rój Szczurów} lub {@creature wererat||Szczurołak}, który jest nosicielem choroby, lub poprzez fizyczny kontakt z zarażonym stworzeniem."
+          "Gryzy rozprzestrzeniają się, gdy stworzenie zostaje ugryzione przez {@creature rat||Szczura}, {@creature giant rat||Olbrzymiego Szczura}, {@creature swarm of rats||Rój Szczurów} lub {@creature wererat||Szczurołak}, który jest nosicielem choroby, lub poprzez fizyczny kontakt z zarażonym stworzeniem."
         ]
       },
       {
@@ -1187,7 +1187,7 @@
         "name": "Powrót do Zdrowia",
         "page": 154,
         "entries": [
-          "Na koniec każdego długiego odpoczynku zarażona istota musi wykonać rzut obronny na Kondycję {@dc 10}.W przypadku nieudanego rzutu obronnego stworzenie zyskuje 1 poziom {@condition exhaustion||Wyczerpania} .Po udanym rzucie obronnym poziom {@condition exhaustion||Wyczerpania} istoty zmniejsza się o 1. Jeśli udany rzut obronny obniży poziom {@condition exhaustion||Wyczerpania} zakażonej istoty poniżej 1, istota wyzdrowieje z choroby."
+          "Na koniec każdego długiego odpoczynku zarażona istota musi wykonać rzut obronny na Kondycję {@dc 10}. W przypadku nieudanego rzutu obronnego stworzenie zyskuje 1 poziom {@condition exhaustion||Wyczerpania}. Po udanym rzucie obronnym poziom {@condition exhaustion||Wyczerpania} istoty zmniejsza się o 1. Jeśli udany rzut obronny obniży poziom {@condition exhaustion||Wyczerpania} zakażonej istoty poniżej 1, istota wyzdrowieje z choroby."
         ]
       },
       {
@@ -1249,8 +1249,8 @@
       {
         "type": "list",
         "items": [
-          "Nieprzytomne stworzenie jest {@condition incapacitated||Bezradny}, nie może się poruszać ani mówić i jest nieświadome swoje otoczenia.",
-          "Stworzenie upuszcza to, co trzyma, i pada {@condition prone||Powalony}.",
+          "Nieprzytomne stworzenie jest {@condition incapacitated||Bezradne}, nie może się poruszać ani mówić i jest nieświadome swoje otoczenia.",
+          "Stworzenie upuszcza to, co trzyma, i pada {@condition prone||Powalone}.",
           "Stworzenie automatycznie nie zdaje rzutów obronnych na Siłę i Zręczności.",
           "Rzuty ataku przeciwko takiemu stworzeniu mają przewagę.",
           "Każdy atak, który trafia stworzenie, jest trafieniem krytycznym, jeśli atakujący znajduje się w promieniu 5 stóp od stworzenia."
@@ -1272,7 +1272,7 @@
   "blue-mist-fever": {
     "name": "Gorączka Błękitnej Mgły",
     "entries": [
-      "Magiczna mgła sączy się przez dżungle Chult. Kontakt z tą rzadką, błękitną, bezwonną mgłą może zarazić olbrzymy i humanoidalne istoty gorączką błękitnej mgły. Zaklęcie {@spell dispel magic||Rozproszenie Magii} niszczy mgłę na obszarze kwadratu 20 stóp, zaczynając od punktu wybranego przez rzucającego w zasięgu zaklęcia. Napotkanie tej mgły zwykle obejmuje {@dice 1d6} takich obszarów (400-2400 stóp kwadratowych).",
+      "Magiczna mgła sączy się przez dżungle Chult. Kontakt z tą rzadką, błękitną, bezwonną mgłą może zarazić olbrzymy i humanoidalne istoty gorączką błękitnej mgły. Zaklęcie {@spell dispel magic||Rozproszenie Magii} niszczy mgłę na obszarze w kształcie kwadratu o boku 20 stóp, zaczynając od punktu wybranego przez rzucającego w zasięgu zaklęcia. Napotkanie tej mgły zwykle obejmuje {@dice 1d6} takich obszarów (400-2400 stóp kwadratowych).",
       "Olbrzym lub humanoid, który zetknie się z mgłą, musi wykonać udany rzut obronny na Kondycję o {@dc 13} albo zarazi się gorączką błękitnej mgły. Zarażone stworzenie zaczyna widzieć wyraziste halucynacje błękitnych małp {@dice 1d6} godzin po niepowodzeniu rzutu, a halucynacje trwają, dopóki choroba nie ustąpi. Stworzenie może powtarzać rzut obronny co 24 godziny, kończąc efekt na sobie przy powodzeniu."
     ],
     "kind": "choroba"
@@ -1305,7 +1305,7 @@
   "redface": {
     "name": "Czerwona Twarz",
     "entries": [
-      "Skutki czerwonej twarzy są identyczne jak w przypadku {@disease sight rot||Gnicie Wzroku} (zobacz \"{@book Diseases|DMG|8|Choroby}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}), ale jest ona wywoływana przez zanieczyszczenia w powietrzu, a nie skażoną wodę pitną, co czyni ją trudną do uniknięcia."
+      "Skutki czerwonej twarzy są identyczne jak w przypadku {@disease sight rot||Gnicia Wzroku} (zobacz \"{@book Diseases|DMG|8|Choroby}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}), ale jest ona wywoływana przez zanieczyszczenia w powietrzu, a nie skażoną wodę pitną, co czyni ją trudną do uniknięcia."
     ],
     "kind": "choroba"
   },
@@ -1333,7 +1333,7 @@
   "spider-eggs": {
     "name": "Pajęcze Jaja",
     "entries": [
-      "Jeśli drużyna zostanie pokonana, ustabilizowane postacie budzą się po {@dice 1d4} godzinach, odkrywając, że są oplecione w lepkie sieci i zawieszone 10 stóp nad podłogą, z pajęczymi jajami wszczepionymi w ich ciała. Opleciona postać jest {@condition restrained||Unieruchomiony} i może użyć swojej akcji, by spróbować się uwolnić, wykonując udany test Siły o {@dc 15}.",
+      "Jeśli drużyna zostanie pokonana, ustabilizowane postacie budzą się po {@dice 1d4} godzinach, odkrywając, że są oplecione w lepkie sieci i zawieszone 10 stóp nad podłogą, z pajęczymi jajami wszczepionymi w ich ciała. Opleciona postać jest {@condition restrained||Unieruchomiona} i może użyć swojej akcji, by spróbować się uwolnić, wykonując udany test Siły o {@dc 15}.",
       "Pajęcze jaja wszczepione w żywiciela wykluwają się w ciągu {@dice 2d12} godzin, zabijając żywiciela, gdy młode pająki wygryzają sobie drogę na zewnątrz. Ta inwazja działa jak choroba. Zaklęcie {@spell lesser restoration||Mniejsze Przywrócenie} lub podobna magia rzucona na żywiciela zabija pajęcze jaja, kończąc zagrożenie."
     ],
     "kind": "choroba"

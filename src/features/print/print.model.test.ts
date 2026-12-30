@@ -15,9 +15,11 @@ import {
   cardGridCss,
   FONT_MAX,
   FONT_MIN,
+  joinTables,
   measure,
   nextParts,
   parseCardIds,
+  smallestFont,
   sortSpells,
   spellBlocks,
 } from './spellCards';
@@ -112,6 +114,64 @@ describe('spell cards model', () => {
     ]);
   });
 
+  it('splits a list or a table under a heading', () => {
+    const blocks = spellBlocks({
+      entries: [
+        {
+          type: 'entries',
+          name: 'Extra Effect',
+          entries: [
+            'Pick one:',
+            { type: 'list', items: ['Fear', 'Silence'] },
+            'Then stop.',
+          ],
+        },
+        { type: 'entries', name: 'Plain', entries: ['One.', 'Two.'] },
+        { type: 'entries', name: 'Empty' },
+      ],
+    } as unknown as SpellEntry);
+    expect(blocks.map((block) => block.entry)).toEqual([
+      { type: 'entries', name: 'Extra Effect', entries: ['Pick one:'] },
+      { type: 'list', items: ['Fear'] },
+      { type: 'list', items: ['Silence'] },
+      'Then stop.',
+      { type: 'entries', name: 'Plain', entries: ['One.', 'Two.'] },
+      { type: 'entries', name: 'Empty' },
+    ]);
+  });
+
+  it('splits a table into rows and joins the rows of one card', () => {
+    const table = {
+      type: 'table',
+      caption: 'Effects',
+      colLabels: ['d4', 'Effect'],
+      rows: [
+        ['1', 'Fire'],
+        ['2', 'Ice'],
+        ['3', 'Wind'],
+      ],
+    };
+    const second = { type: 'table', rows: [['x']] };
+    const blocks = spellBlocks({
+      entries: ['Roll.', table, second],
+    } as unknown as SpellEntry);
+    expect(blocks).toHaveLength(5);
+    expect(joinTables(blocks)).toEqual([
+      { entry: 'Roll.', higher: false },
+      { entry: table, table, higher: false },
+      { entry: second, table: second, higher: false },
+    ]);
+    const [rest] = joinTables(blocks.slice(2, 4));
+    expect(rest!.entry).toEqual({
+      type: 'table',
+      colLabels: ['d4', 'Effect'],
+      rows: [
+        ['2', 'Ice'],
+        ['3', 'Wind'],
+      ],
+    });
+  });
+
   it('shrinks, splits, and settles cards', () => {
     expect(activePart([{ from: 0, size: FONT_MAX, done: true }])).toBe(-1);
     expect(nextParts([{ from: 0, size: FONT_MAX, done: true }], true, 0, 3)).toBeNull();
@@ -142,9 +202,48 @@ describe('spell cards model', () => {
       { from: 2, to: 3, size: FONT_MAX },
       { from: 3, size: FONT_MAX },
     ]);
-    expect(nextParts([{ from: 2, size: FONT_MIN }], true, 0, 3)).toEqual([
-      { from: 2, size: FONT_MIN, done: true },
+  });
+
+  it('shrinks a lone paragraph further and leaves a full first card without text', () => {
+    const lone = { from: 2, size: FONT_MIN };
+    const smallest = smallestFont(lone, 1, 3);
+    expect(smallest).toBeLessThan(FONT_MIN);
+    expect(smallestFont({ from: 0, size: FONT_MAX }, 0, 1)).toBe(FONT_MIN);
+    expect(smallestFont({ from: 0, to: 2, size: FONT_MAX }, 1, 3)).toBe(FONT_MIN);
+    expect(nextParts([lone], true, 0, 3)).toEqual([{ from: 2, size: 1.9 }]);
+    expect(nextParts([{ from: 2, size: smallest }], true, 0, 3)).toEqual([
+      { from: 2, size: smallest, done: true },
     ]);
+    expect(nextParts([{ from: 0, size: FONT_MIN }], true, 0, 1)).toEqual([
+      { from: 0, to: 0, size: FONT_MAX },
+      { from: 0, size: FONT_MAX },
+    ]);
+  });
+
+  it('measures the rows of a table', () => {
+    const body = document.createElement('div');
+    body.innerHTML =
+      '<p></p><div data-card-table><table><tbody><tr></tr><tr></tr><tr></tr></tbody></table></div>';
+    const place = (
+      element: Element,
+      top: number,
+      height: number,
+      parent: Element | null = body,
+    ) =>
+      Object.defineProperties(element, {
+        offsetTop: { value: top },
+        offsetHeight: { value: height },
+        offsetParent: { value: parent },
+      });
+    const table = body.querySelector('table')!;
+    place(body.querySelector('p')!, 0, 20);
+    place(table, 30, 60);
+    body
+      .querySelectorAll('tr')
+      .forEach((row, index) => place(row, index * 20, 20, table));
+    Object.defineProperty(body, 'clientHeight', { value: 75 });
+    Object.defineProperty(body, 'scrollHeight', { value: 90 });
+    expect(measure(body)).toEqual({ overflow: true, fitting: 3 });
   });
 
   it('measures overflowing bodies', () => {

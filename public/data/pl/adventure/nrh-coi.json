@@ -7,7 +7,7 @@
       "entries": [
         "Witamy w Restoring Harmony, serii przygodowej Dungeons & Dragons powstałej we współpracy ze smacznym i kolorowym światem NERDS.",
         "Aby rozegrać tę przygodę, potrzebujesz piątej edycji Basic Rules for D&D, którą możesz pobrać bezpłatnie tutaj. Wszystkie potrzebne magiczne przedmioty i bloki statystyk potworów znajdują się na końcu tej przygody.",
-        "Restoring Harmony to kampania podzielona na sześć miniprzygód pierwszego poziomu dla pojedynczego gracza i jedną dłuższą przygodę dla wielu graczy. Każda mini przygoda trwa około 45 minut, a ostatnia przygoda zajmuje około 60-90 minut.",
+        "Przywracanie Harmonii to kampania złożona z sześciu miniprzygód na 1. poziom dla jednego gracza i jednej dłuższej przygody dla wielu graczy. Każda mini przygoda trwa około 45 minut, a ostatnia przygoda zajmuje około 60-90 minut.",
         "Miniprzygody można rozgrywać w dowolnej kolejności, ale ostateczną przygodę należy rozegrać jako ostatnią. Oto lista wszystkich przygód:",
         {
           "type": "list",
@@ -76,7 +76,7 @@
           "page": 3,
           "entries": [
             "Wręcz kartę postaci (patrz \"Green the Bard\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Greenem.",
-            "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+            "Wszystkie stworzenia i BN wyróżnione pogrubieniem mają bloki statystyk, które są na końcu przygody razem z magicznymi przedmiotami do zdobycia.",
             "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
           ],
           "id": "005"
@@ -132,7 +132,7 @@
                   "page": 4,
                   "entries": [
                     "Finster jest {@creature imp} {@creature Magnifico|NRH-CoI} zawarł umowę z: dwuletnią piekielną służbą za lokalizację Szmaragdowego Klejnotu. Teraz, gdy transakcja została sfinalizowana, Finster cieszy się zmianami {@creature Magnifico|NRH-CoI} aby było ich więcej, aby mogli spełnić swoje marzenie o byciu gwiazdą.",
-                    "Finster spędza większość czasu w {@creature Magnifico|NRH-CoI} namiotu w postaci szczurów, pielęgnujących wąsy i czekających na wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
+                    "Finster spędza większość czasu w postaci szczura w namiocie, w którym mieszka {@creature Magnifico|NRH-CoI|Magnifico}: stroszy wąsy i czeka na swój wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
                     "Jeśli Finster czuje, że może wykorzystać Szmaragdowy Klejnot, aby rozwinąć swoją karierę lub zawrzeć inny kontrakt, tak właśnie się dzieje. Finster nie jest lojalny {@creature Magnifico|NRH-CoI} innego niż wykorzystanie go dla własnych korzyści. Jeśli zostanie zaatakowany, Finster wrzeszczy, aby zaalarmować pobliskich klaunów i odwraca się {@condition invisible}.",
                     {
                       "type": "entries",
@@ -172,7 +172,7 @@
                   "name": "Mimy",
                   "page": 4,
                   "entries": [
-                    "Po terenach cyrkowych błąkają się mimowie ({@creature commoner||zwykli ludzie}), którzy wykonują wszelkiego rodzaju ciche występy, takie jak schodzenie po schodach, otwieranie drzwi, ciągnięcie lin i poruszanie się {@condition invisible} obiekty.",
+                    "Po terenie cyrku krążą mimowie ({@creature commoner||zwykli ludzie}), którzy dają nieme przedstawienia: schodzą po schodach, otwierają drzwi, ciągną liny i przesuwają {@condition invisible||niewidzialne} przedmioty.",
                     "W dowolnym momencie możesz poprosić Greena o podejście mima i zapanowanie nad jedną z następujących wskazówek:",
                     {
                       "type": "list",
@@ -194,7 +194,7 @@
                   "name": "Rubina, mistrzyni cyrku",
                   "page": 5,
                   "entries": [
-                    "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. Jest dobroduszną wiązką nerwowej energii, która pilnuje, aby cyrk działał bez zarzutów, organizując wszelkie rozrywki na każdy dzień.",
+                    "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. To dobroduszny kłębek nerwowej energii. Pilnuje, by cyrk działał bez zarzutu, i organizuje wszystkie atrakcje na każdy dzień.",
                     {
                       "type": "entries",
                       "name": "Co Rubina wie",
@@ -672,7 +672,7 @@
                       "entries": [
                         "Wewnątrz namiotu znajduje się mały stolik z dwoma krzesłami, otoczony narzędziami {@creature Magnifico|NRH-CoI} zawód: cylinder, jedwabne chusteczki do nosa, szafka z fałszywym tyłem, talia kart do gry, kryształowa kula, duże lustro w ozdobnej ramie i biały gołąb w klatce. Jeśli Finster żyje, oni także są w namiocie w postaci szczurów. Jeśli Greenowi udało się wkraść do środka, zaskakują Finstera, który udaje zwykłego szczura-maga, ale uważnie obserwuje, co robi Green. Możesz także pokrzyżować plany Finstera, pozwalając Greenowi zaskoczyć go, gdy jest w formie chochlika.",
                         "Jeśli Finster usłyszał nadchodzącego Greena, ukrywają się i obserwują Greena z cienia. Wykrycie Finstera, gdy jest ukryty, wymaga powodzenia w teście Mądrości ({@skill Perception}) {@dc 15}.",
-                        "Jeśli wydaje się, że Green szuka Szmaragdowego Klejnotu, Finster daje się poznać i oferuje ujawnienie jego lokalizacji - za odpowiednią opłatą (patrz \"Oszustwa\" powyżej)."
+                        "Jeśli wygląda na to, że Zielony szuka Szmaragdowego Klejnotu, Finster się ujawnia i proponuje, że za odpowiednią cenę zdradzi, gdzie on jest (zob. wyżej \"Diabelskie układy\")."
                       ],
                       "id": "019"
                     },
@@ -781,7 +781,7 @@
             {
               "type": "list",
               "items": [
-                "{@item Instrument of the Bards, Doss Lute}"
+                "{@item Instrument of the Bards, Doss Lute||Instrument Bardów, Lutnia Doss}"
               ]
             }
           ],
@@ -873,7 +873,7 @@
       "page": 3,
       "entries": [
         "Wręcz kartę postaci (patrz \"Green the Bard\" poniżej) swojemu graczowi i pozwól mu zapoznać się z Greenem.",
-        "Wszystkie stworzenia lub BN wyróżnione pogrubioną czcionką posiadają bloki statystyk, które są dołączane na koniec przygody wraz ze wszelkimi magicznymi przedmiotami, które postacie mogą zdobyć.",
+        "Wszystkie stworzenia i BN wyróżnione pogrubieniem mają bloki statystyk, które są na końcu przygody razem z magicznymi przedmiotami do zdobycia.",
         "Kiedy oboje będziecie gotowi, możecie rozpocząć sesję."
       ],
       "id": "005"
@@ -929,7 +929,7 @@
               "page": 4,
               "entries": [
                 "Finster jest {@creature imp} {@creature Magnifico|NRH-CoI} zawarł umowę z: dwuletnią piekielną służbą za lokalizację Szmaragdowego Klejnotu. Teraz, gdy transakcja została sfinalizowana, Finster cieszy się zmianami {@creature Magnifico|NRH-CoI} aby było ich więcej, aby mogli spełnić swoje marzenie o byciu gwiazdą.",
-                "Finster spędza większość czasu w {@creature Magnifico|NRH-CoI} namiotu w postaci szczurów, pielęgnujących wąsy i czekających na wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
+                "Finster spędza większość czasu w postaci szczura w namiocie, w którym mieszka {@creature Magnifico|NRH-CoI|Magnifico}: stroszy wąsy i czeka na swój wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
                 "Jeśli Finster czuje, że może wykorzystać Szmaragdowy Klejnot, aby rozwinąć swoją karierę lub zawrzeć inny kontrakt, tak właśnie się dzieje. Finster nie jest lojalny {@creature Magnifico|NRH-CoI} innego niż wykorzystanie go dla własnych korzyści. Jeśli zostanie zaatakowany, Finster wrzeszczy, aby zaalarmować pobliskich klaunów i odwraca się {@condition invisible}.",
                 {
                   "type": "entries",
@@ -969,7 +969,7 @@
               "name": "Mimy",
               "page": 4,
               "entries": [
-                "Po terenach cyrkowych błąkają się mimowie ({@creature commoner||zwykli ludzie}), którzy wykonują wszelkiego rodzaju ciche występy, takie jak schodzenie po schodach, otwieranie drzwi, ciągnięcie lin i poruszanie się {@condition invisible} obiekty.",
+                "Po terenie cyrku krążą mimowie ({@creature commoner||zwykli ludzie}), którzy dają nieme przedstawienia: schodzą po schodach, otwierają drzwi, ciągną liny i przesuwają {@condition invisible||niewidzialne} przedmioty.",
                 "W dowolnym momencie możesz poprosić Greena o podejście mima i zapanowanie nad jedną z następujących wskazówek:",
                 {
                   "type": "list",
@@ -991,7 +991,7 @@
               "name": "Rubina, mistrzyni cyrku",
               "page": 5,
               "entries": [
-                "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. Jest dobroduszną wiązką nerwowej energii, która pilnuje, aby cyrk działał bez zarzutów, organizując wszelkie rozrywki na każdy dzień.",
+                "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. To dobroduszny kłębek nerwowej energii. Pilnuje, by cyrk działał bez zarzutu, i organizuje wszystkie atrakcje na każdy dzień.",
                 {
                   "type": "entries",
                   "name": "Co Rubina wie",
@@ -1469,7 +1469,7 @@
                   "entries": [
                     "Wewnątrz namiotu znajduje się mały stolik z dwoma krzesłami, otoczony narzędziami {@creature Magnifico|NRH-CoI} zawód: cylinder, jedwabne chusteczki do nosa, szafka z fałszywym tyłem, talia kart do gry, kryształowa kula, duże lustro w ozdobnej ramie i biały gołąb w klatce. Jeśli Finster żyje, oni także są w namiocie w postaci szczurów. Jeśli Greenowi udało się wkraść do środka, zaskakują Finstera, który udaje zwykłego szczura-maga, ale uważnie obserwuje, co robi Green. Możesz także pokrzyżować plany Finstera, pozwalając Greenowi zaskoczyć go, gdy jest w formie chochlika.",
                     "Jeśli Finster usłyszał nadchodzącego Greena, ukrywają się i obserwują Greena z cienia. Wykrycie Finstera, gdy jest ukryty, wymaga powodzenia w teście Mądrości ({@skill Perception}) {@dc 15}.",
-                    "Jeśli wydaje się, że Green szuka Szmaragdowego Klejnotu, Finster daje się poznać i oferuje ujawnienie jego lokalizacji - za odpowiednią opłatą (patrz \"Oszustwa\" powyżej)."
+                    "Jeśli wygląda na to, że Zielony szuka Szmaragdowego Klejnotu, Finster się ujawnia i proponuje, że za odpowiednią cenę zdradzi, gdzie on jest (zob. wyżej \"Diabelskie układy\")."
                   ],
                   "id": "019"
                 },
@@ -1592,7 +1592,7 @@
           "page": 4,
           "entries": [
             "Finster jest {@creature imp} {@creature Magnifico|NRH-CoI} zawarł umowę z: dwuletnią piekielną służbą za lokalizację Szmaragdowego Klejnotu. Teraz, gdy transakcja została sfinalizowana, Finster cieszy się zmianami {@creature Magnifico|NRH-CoI} aby było ich więcej, aby mogli spełnić swoje marzenie o byciu gwiazdą.",
-            "Finster spędza większość czasu w {@creature Magnifico|NRH-CoI} namiotu w postaci szczurów, pielęgnujących wąsy i czekających na wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
+            "Finster spędza większość czasu w postaci szczura w namiocie, w którym mieszka {@creature Magnifico|NRH-CoI|Magnifico}: stroszy wąsy i czeka na swój wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
             "Jeśli Finster czuje, że może wykorzystać Szmaragdowy Klejnot, aby rozwinąć swoją karierę lub zawrzeć inny kontrakt, tak właśnie się dzieje. Finster nie jest lojalny {@creature Magnifico|NRH-CoI} innego niż wykorzystanie go dla własnych korzyści. Jeśli zostanie zaatakowany, Finster wrzeszczy, aby zaalarmować pobliskich klaunów i odwraca się {@condition invisible}.",
             {
               "type": "entries",
@@ -1632,7 +1632,7 @@
           "name": "Mimy",
           "page": 4,
           "entries": [
-            "Po terenach cyrkowych błąkają się mimowie ({@creature commoner||zwykli ludzie}), którzy wykonują wszelkiego rodzaju ciche występy, takie jak schodzenie po schodach, otwieranie drzwi, ciągnięcie lin i poruszanie się {@condition invisible} obiekty.",
+            "Po terenie cyrku krążą mimowie ({@creature commoner||zwykli ludzie}), którzy dają nieme przedstawienia: schodzą po schodach, otwierają drzwi, ciągną liny i przesuwają {@condition invisible||niewidzialne} przedmioty.",
             "W dowolnym momencie możesz poprosić Greena o podejście mima i zapanowanie nad jedną z następujących wskazówek:",
             {
               "type": "list",
@@ -1654,7 +1654,7 @@
           "name": "Rubina, mistrzyni cyrku",
           "page": 5,
           "entries": [
-            "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. Jest dobroduszną wiązką nerwowej energii, która pilnuje, aby cyrk działał bez zarzutów, organizując wszelkie rozrywki na każdy dzień.",
+            "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. To dobroduszny kłębek nerwowej energii. Pilnuje, by cyrk działał bez zarzutu, i organizuje wszystkie atrakcje na każdy dzień.",
             {
               "type": "entries",
               "name": "Co Rubina wie",
@@ -1729,7 +1729,7 @@
       "page": 4,
       "entries": [
         "Finster jest {@creature imp} {@creature Magnifico|NRH-CoI} zawarł umowę z: dwuletnią piekielną służbą za lokalizację Szmaragdowego Klejnotu. Teraz, gdy transakcja została sfinalizowana, Finster cieszy się zmianami {@creature Magnifico|NRH-CoI} aby było ich więcej, aby mogli spełnić swoje marzenie o byciu gwiazdą.",
-        "Finster spędza większość czasu w {@creature Magnifico|NRH-CoI} namiotu w postaci szczurów, pielęgnujących wąsy i czekających na wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
+        "Finster spędza większość czasu w postaci szczura w namiocie, w którym mieszka {@creature Magnifico|NRH-CoI|Magnifico}: stroszy wąsy i czeka na swój wieczorny występ tuż przed północą. Rzadko kiedy pokazują swoją prawdziwą formę. Finster jest totalnym narcyzem i marzy o tym, żeby kiedyś to mieć {@creature Magnifico|NRH-CoI} jako ich asystent w ich własnym magicznym przedstawieniu.",
         "Jeśli Finster czuje, że może wykorzystać Szmaragdowy Klejnot, aby rozwinąć swoją karierę lub zawrzeć inny kontrakt, tak właśnie się dzieje. Finster nie jest lojalny {@creature Magnifico|NRH-CoI} innego niż wykorzystanie go dla własnych korzyści. Jeśli zostanie zaatakowany, Finster wrzeszczy, aby zaalarmować pobliskich klaunów i odwraca się {@condition invisible}.",
         {
           "type": "entries",
@@ -1788,7 +1788,7 @@
       "name": "Mimy",
       "page": 4,
       "entries": [
-        "Po terenach cyrkowych błąkają się mimowie ({@creature commoner||zwykli ludzie}), którzy wykonują wszelkiego rodzaju ciche występy, takie jak schodzenie po schodach, otwieranie drzwi, ciągnięcie lin i poruszanie się {@condition invisible} obiekty.",
+        "Po terenie cyrku krążą mimowie ({@creature commoner||zwykli ludzie}), którzy dają nieme przedstawienia: schodzą po schodach, otwierają drzwi, ciągną liny i przesuwają {@condition invisible||niewidzialne} przedmioty.",
         "W dowolnym momencie możesz poprosić Greena o podejście mima i zapanowanie nad jedną z następujących wskazówek:",
         {
           "type": "list",
@@ -1810,7 +1810,7 @@
       "name": "Rubina, mistrzyni cyrku",
       "page": 5,
       "entries": [
-        "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. Jest dobroduszną wiązką nerwowej energii, która pilnuje, aby cyrk działał bez zarzutów, organizując wszelkie rozrywki na każdy dzień.",
+        "Rubina ({@creature noble}) jest ekscentrycznym i charyzmatycznym konferansjerem Circus of Illusions. To dobroduszny kłębek nerwowej energii. Pilnuje, by cyrk działał bez zarzutu, i organizuje wszystkie atrakcje na każdy dzień.",
         {
           "type": "entries",
           "name": "Co Rubina wie",
@@ -2347,7 +2347,7 @@
               "entries": [
                 "Wewnątrz namiotu znajduje się mały stolik z dwoma krzesłami, otoczony narzędziami {@creature Magnifico|NRH-CoI} zawód: cylinder, jedwabne chusteczki do nosa, szafka z fałszywym tyłem, talia kart do gry, kryształowa kula, duże lustro w ozdobnej ramie i biały gołąb w klatce. Jeśli Finster żyje, oni także są w namiocie w postaci szczurów. Jeśli Greenowi udało się wkraść do środka, zaskakują Finstera, który udaje zwykłego szczura-maga, ale uważnie obserwuje, co robi Green. Możesz także pokrzyżować plany Finstera, pozwalając Greenowi zaskoczyć go, gdy jest w formie chochlika.",
                 "Jeśli Finster usłyszał nadchodzącego Greena, ukrywają się i obserwują Greena z cienia. Wykrycie Finstera, gdy jest ukryty, wymaga powodzenia w teście Mądrości ({@skill Perception}) {@dc 15}.",
-                "Jeśli wydaje się, że Green szuka Szmaragdowego Klejnotu, Finster daje się poznać i oferuje ujawnienie jego lokalizacji - za odpowiednią opłatą (patrz \"Oszustwa\" powyżej)."
+                "Jeśli wygląda na to, że Zielony szuka Szmaragdowego Klejnotu, Finster się ujawnia i proponuje, że za odpowiednią cenę zdradzi, gdzie on jest (zob. wyżej \"Diabelskie układy\")."
               ],
               "id": "019"
             },
@@ -2456,7 +2456,7 @@
           "entries": [
             "Wewnątrz namiotu znajduje się mały stolik z dwoma krzesłami, otoczony narzędziami {@creature Magnifico|NRH-CoI} zawód: cylinder, jedwabne chusteczki do nosa, szafka z fałszywym tyłem, talia kart do gry, kryształowa kula, duże lustro w ozdobnej ramie i biały gołąb w klatce. Jeśli Finster żyje, oni także są w namiocie w postaci szczurów. Jeśli Greenowi udało się wkraść do środka, zaskakują Finstera, który udaje zwykłego szczura-maga, ale uważnie obserwuje, co robi Green. Możesz także pokrzyżować plany Finstera, pozwalając Greenowi zaskoczyć go, gdy jest w formie chochlika.",
             "Jeśli Finster usłyszał nadchodzącego Greena, ukrywają się i obserwują Greena z cienia. Wykrycie Finstera, gdy jest ukryty, wymaga powodzenia w teście Mądrości ({@skill Perception}) {@dc 15}.",
-            "Jeśli wydaje się, że Green szuka Szmaragdowego Klejnotu, Finster daje się poznać i oferuje ujawnienie jego lokalizacji - za odpowiednią opłatą (patrz \"Oszustwa\" powyżej)."
+            "Jeśli wygląda na to, że Zielony szuka Szmaragdowego Klejnotu, Finster się ujawnia i proponuje, że za odpowiednią cenę zdradzi, gdzie on jest (zob. wyżej \"Diabelskie układy\")."
           ],
           "id": "019"
         },
@@ -2498,7 +2498,7 @@
       "entries": [
         "Wewnątrz namiotu znajduje się mały stolik z dwoma krzesłami, otoczony narzędziami {@creature Magnifico|NRH-CoI} zawód: cylinder, jedwabne chusteczki do nosa, szafka z fałszywym tyłem, talia kart do gry, kryształowa kula, duże lustro w ozdobnej ramie i biały gołąb w klatce. Jeśli Finster żyje, oni także są w namiocie w postaci szczurów. Jeśli Greenowi udało się wkraść do środka, zaskakują Finstera, który udaje zwykłego szczura-maga, ale uważnie obserwuje, co robi Green. Możesz także pokrzyżować plany Finstera, pozwalając Greenowi zaskoczyć go, gdy jest w formie chochlika.",
         "Jeśli Finster usłyszał nadchodzącego Greena, ukrywają się i obserwują Greena z cienia. Wykrycie Finstera, gdy jest ukryty, wymaga powodzenia w teście Mądrości ({@skill Perception}) {@dc 15}.",
-        "Jeśli wydaje się, że Green szuka Szmaragdowego Klejnotu, Finster daje się poznać i oferuje ujawnienie jego lokalizacji - za odpowiednią opłatą (patrz \"Oszustwa\" powyżej)."
+        "Jeśli wygląda na to, że Zielony szuka Szmaragdowego Klejnotu, Finster się ujawnia i proponuje, że za odpowiednią cenę zdradzi, gdzie on jest (zob. wyżej \"Diabelskie układy\")."
       ],
       "id": "019"
     },
@@ -2598,7 +2598,7 @@
         {
           "type": "list",
           "items": [
-            "{@item Instrument of the Bards, Doss Lute}"
+            "{@item Instrument of the Bards, Doss Lute||Instrument Bardów, Lutnia Doss}"
           ]
         }
       ],

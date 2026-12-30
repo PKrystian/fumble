@@ -1,3 +1,5 @@
+import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
+import type { Locale } from '@/i18n/locales';
 import {
   abilityScore,
   ABILITY_KEYS,
@@ -18,12 +20,15 @@ import {
 import { crRow } from '@/features/monsters/cr';
 import {
   ABILITIES,
+  draftInitiative,
+  draftProficiency,
   hitPoints,
   signed,
   type MonsterDraft,
 } from '@/features/monsters/model';
 import { diceFormula, modifier, roll20Id } from './common';
-import type { CharacterContext } from './foundry';
+import { sheetFeatures, type CharacterContext } from './foundry';
+import { OWN_VALUES, ownSheetValues } from './ownValues';
 
 const ABILITY_NAMES: Readonly<Record<AbilityKey, string>> = {
   str: 'strength',
@@ -146,6 +151,7 @@ export function characterToRoll20(character: Character, context: CharacterContex
   attributes.set('ac', armorClass(character));
   attributes.set('hp', character.hp.current, effectiveMaxHp(character.hp));
   attributes.set('hp_temp', character.hp.temp || '');
+  attributes.set(OWN_VALUES, JSON.stringify(ownSheetValues(character)));
   attributes.set('speed', character.speed.walk);
   attributes.set('inspiration', character.inspiration ? 'on' : 0);
   attributes.set('exhaustion_level', character.exhaustion);
@@ -177,16 +183,17 @@ export function characterToRoll20(character: Character, context: CharacterContex
       name: character.weaponProficiencies,
     },
     character.armorProficiencies && { type: 'ARMOR', name: character.armorProficiencies },
+    character.toolProficiencies && { type: 'TOOL', name: character.toolProficiencies },
   ].filter((entry): entry is { type: string; name: string } => Boolean(entry));
   for (const entry of proficiencies) {
     attributes.row('proficiencies', { prof_type: entry.type, name: entry.name });
   }
-  for (const feature of [...character.features, ...character.actions]) {
+  for (const feature of sheetFeatures(character)) {
     attributes.row('traits', {
       name: feature.name,
       description: feature.notes,
       source: 'Other',
-      source_type: '',
+      source_type: feature.source,
     });
   }
   for (const spell of character.spells) {
@@ -212,20 +219,22 @@ export function characterToRoll20(character: Character, context: CharacterContex
   return wrap(name, attributes, html(character.notes));
 }
 
-function npcType(draft: MonsterDraft): string {
-  const kind = [draft.size, draft.creatureType.trim()].filter(Boolean).join(' ');
+function npcType(draft: MonsterDraft, locale: Locale): string {
+  const size = localizeCompendiumValue(draft.size, locale, 'size') ?? draft.size;
+  const kind = [size, draft.creatureType.trim()].filter(Boolean).join(' ');
   return [kind, draft.alignment.trim()].filter(Boolean).join(', ');
 }
 
-export function monsterToRoll20(draft: MonsterDraft) {
+export function monsterToRoll20(draft: MonsterDraft, locale: Locale = 'en') {
   const attributes = new Attributes();
   const name = draft.name.trim() || 'Monster';
   const hp = hitPoints(draft);
   const row = crRow(draft.cr);
+  const pb = draftProficiency(draft);
   attributes.set('npc', 1);
   attributes.set('npc_options-flag', 0);
   attributes.set('npc_name', name);
-  attributes.set('npc_type', npcType(draft));
+  attributes.set('npc_type', npcType(draft, locale));
   attributes.set('npc_ac', draft.ac);
   attributes.set('npc_actype', draft.acNote.trim());
   attributes.set('hp', hp.average, hp.average);
@@ -233,8 +242,9 @@ export function monsterToRoll20(draft: MonsterDraft) {
   attributes.set('npc_speed', draft.speed.trim());
   attributes.set('npc_challenge', draft.cr);
   attributes.set('npc_xp', row.xp);
-  attributes.set('npc_pb', row.pb);
-  attributes.set('pb', row.pb);
+  attributes.set('initiative_bonus', draftInitiative(draft));
+  attributes.set('npc_pb', pb);
+  attributes.set('pb', pb);
   attributes.set('npc_senses', draft.senses.trim());
   attributes.set('npc_languages', draft.languages.trim());
   attributes.set('npc_vulnerabilities', draft.vulnerabilities.trim());
@@ -251,7 +261,7 @@ export function monsterToRoll20(draft: MonsterDraft) {
   if (draft.saves.length > 0) {
     attributes.set('npc_saving_flag', 1);
     for (const key of draft.saves) {
-      attributes.set(`npc_${key}_save`, signed(modifier(draft.abilities[key]) + row.pb));
+      attributes.set(`npc_${key}_save`, signed(modifier(draft.abilities[key]) + pb));
     }
   }
   if (draft.skills.trim()) {
@@ -276,6 +286,13 @@ export function monsterToRoll20(draft: MonsterDraft) {
     attributes.set('npc_legendary_actions', draft.legendaryUses);
     for (const section of draft.sections.legendaryActions) {
       attributes.row('npcaction-l', { name: section.name, description: section.text });
+    }
+  }
+  const mythic = draft.sections.mythicActions ?? [];
+  if (mythic.length > 0) {
+    attributes.set('npc_mythic_actions', 1);
+    for (const section of mythic) {
+      attributes.row('npcaction-m', { name: section.name, description: section.text });
     }
   }
   return wrap(name, attributes, '');

@@ -1,4 +1,4 @@
-import { plainDice } from '@/features/dice/diceText';
+import { diceText, plainDice } from '@/features/dice/diceText';
 import {
   armorClass,
   characterModifier,
@@ -59,6 +59,7 @@ function mageArmorBonus(character: Character): number {
   const bare = armorClass({
     ...character,
     acOverride: null,
+    activeForm: null,
     effects: [],
     inventory: [],
   });
@@ -110,7 +111,7 @@ export const EFFECT_PRESETS = [
     id: 'mageArmor',
     concentration: false,
     modifiers: (character: Character) => [
-      modifier('ac', { bonus: mageArmorBonus(character) }),
+      modifier('ac', { bonus: mageArmorBonus(character), unarmored: true }),
     ],
   },
   { id: 'shield', concentration: false, modifiers: () => [modifier('ac', { bonus: 5 })] },
@@ -147,17 +148,39 @@ export const EFFECT_PRESETS = [
 
 export type EffectPresetId = (typeof EFFECT_PRESETS)[number]['id'];
 
+const PRESET_SPELLS: Partial<Record<EffectPresetId, string>> = {
+  bless: 'bless',
+  bane: 'bane',
+  guidance: 'guidance',
+  shieldOfFaith: 'shield-of-faith',
+  haste: 'haste',
+  huntersMark: 'hunter-s-mark',
+  hex: 'hex',
+};
+
+export function presetConcentrates(id: EffectPresetId): boolean {
+  return EFFECT_PRESETS.find((entry) => entry.id === id)!.concentration;
+}
+
+export function castsPreset(character: Character, id: EffectPresetId): boolean {
+  const spell = PRESET_SPELLS[id];
+  return character.spells.some(
+    ({ spellId }) => spell !== undefined && spellId?.replace(/-phb$/, '') === spell,
+  );
+}
+
 export function presetEffect(
   id: EffectPresetId,
   character: Character,
   name: string,
+  castByOther = false,
 ): ActiveEffect {
   const preset = EFFECT_PRESETS.find((entry) => entry.id === id)!;
   return {
     id: uid(),
     name,
     active: true,
-    concentration: preset.concentration,
+    concentration: preset.concentration && !castByOther,
     modifiers: [...preset.modifiers(character)],
   };
 }
@@ -220,24 +243,35 @@ export function cleanEffect(effect: ActiveEffect): ActiveEffect | null {
       bonus: entry.bonus,
       dice,
       roll: ROLL_TARGETS.includes(entry.target) ? entry.roll : 'normal',
+      ...(entry.unarmored && entry.target === 'ac' ? { unarmored: true } : {}),
     };
     if (clean.bonus || clean.dice || clean.roll !== 'normal') modifiers.push(clean);
   }
   return modifiers.length ? { ...effect, name, modifiers } : null;
 }
 
-export function describeModifier(entry: EffectModifier, t: Translate): string {
+export function describeModifier(
+  entry: EffectModifier,
+  t: Translate,
+  locale: string,
+): string {
+  const dice = diceText(entry.dice, locale);
   const target = t(`character.effects.targets.${entry.target}`);
   const scope =
     entry.scope === 'all' ? '' : ` (${t(`character.sheet.abilityAbbr.${entry.scope}`)})`;
   const parts = [
     entry.bonus ? formatModifier(entry.bonus) : '',
-    entry.dice ? (entry.dice.startsWith('-') ? entry.dice : `+${entry.dice}`) : '',
+    dice && (dice.startsWith('-') ? dice : `+${dice}`),
     entry.roll !== 'normal' ? t(`character.effects.rolls.${entry.roll}`) : '',
+    entry.unarmored ? t('character.effects.unarmored') : '',
   ].filter(Boolean);
   return `${target}${scope} ${parts.join(' ')}`;
 }
 
-export function describeEffect(effect: ActiveEffect, t: Translate): string {
-  return effect.modifiers.map((entry) => describeModifier(entry, t)).join(', ');
+export function describeEffect(
+  effect: ActiveEffect,
+  t: Translate,
+  locale: string,
+): string {
+  return effect.modifiers.map((entry) => describeModifier(entry, t, locale)).join(', ');
 }

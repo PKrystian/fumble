@@ -32,6 +32,7 @@ import {
   ToggleChip,
 } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
+import { sortedByLabel } from '@/i18n/sortedByLabel';
 import type { CreatorData } from './data';
 import {
   assign,
@@ -391,9 +392,13 @@ export function EquipmentStep({ data, draft, resolved }: StepProps) {
           legend={t('creator.equipment.classSkills', {
             name: resolved.clsPair!.local.name,
           })}
-          options={SKILLS.filter(
-            (skill) => !classSkills.from || classSkills.from.includes(skill.id),
-          ).map((skill) => ({ id: skill.id, name: skillName(skill.id) }))}
+          options={sortedByLabel(
+            SKILLS.filter(
+              (skill) => !classSkills.from || classSkills.from.includes(skill.id),
+            ).map((skill) => ({ id: skill.id, name: skillName(skill.id) })),
+            (option) => option.name,
+            locale,
+          )}
           value={draft.classSkills}
           max={classSkills.count}
           locked={[...fromBackground, ...draft.speciesSkills]}
@@ -556,7 +561,7 @@ function FeatSpells({
       ? t('creator.spells.anyList')
       : (data.classes.find((item) => englishName(item.en) === list)?.local.name ?? list);
   const options = (level: 0 | 1) =>
-    featSpellOptions(data.spells, list, level, choice.ritual)
+    featSpellOptions(data.spells, list, level, choice.ritual && level === 1)
       .filter(
         (spell) =>
           [...pick.cantrips, ...pick.spells].includes(spell.id) ||
@@ -616,6 +621,7 @@ function grantedSpellIds(resolved: Resolved): string[] {
     ...resolved.speciesSpells,
     ...resolved.classSpells,
     ...FEAT_SLOTS.flatMap((slot) => resolved.feats[slot]?.fixed ?? []),
+    ...resolved.gains.spells.map((spell) => spell.spellId!),
   ];
 }
 
@@ -647,13 +653,7 @@ function ClassSpells({ data, draft, resolved }: StepProps) {
           (draft.arcana ?? []).includes(spell.id) ||
           (visible(spell.id) && !taken.has(spell.id))) &&
         spell.level <= profile.maxSpellLevel &&
-        onSpellList(
-          spell,
-          profile.listClass,
-          englishName(cls),
-          subclass && englishName(subclass),
-          profile.spellList,
-        ),
+        onSpellList(spell, profile, englishName(cls), subclass && englishName(subclass)),
     )
     .sort((a, b) => a.level - b.level || collator.compare(a.name, b.name));
   const limit = preparedLimit(profile);

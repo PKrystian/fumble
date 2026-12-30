@@ -4,7 +4,9 @@ import type { ItemEntry } from '@/data/compendium/types';
 import { getCategory } from '@/features/compendium/categories';
 import { SUPPORTED_LOCALES, type Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
+import { useHomebrewStore } from '@/features/homebrew/store';
 import { hasForeignContent } from './relocalize';
+import { ownNamesPatch, ownValues } from './ownContent';
 import { ITEM_RULES, isProficient, refreshedItem } from './compendiumRows';
 import {
   LEGACY_SYNC,
@@ -19,6 +21,7 @@ import { FEAT_EFFECTS, PROFICIENCY_LABELS, type ProficiencyLabel } from './train
 import { classResources, keptResources, type ClassResource } from './classResources';
 import { combinedCasting, slotsFromProfile } from './levelUp';
 import { featResources, speciesResources, speciesSpellResources } from './traitResources';
+import { useSubclassKeys } from './subclassKeys';
 import { castingProfile } from '@/features/spellbook/casting';
 import { sourceEdition } from '@/data/compendium/sources';
 import { useT } from '@/i18n/useT';
@@ -119,6 +122,13 @@ function baseSignature(character: Character): string {
         ]
       : []),
   ]);
+}
+
+export function rebasedSignature(before: Character, after: Character): string {
+  const base = baseSignature(before);
+  return before.syncSignature.startsWith(base)
+    ? baseSignature(after) + before.syncSignature.slice(base.length)
+    : before.syncSignature;
 }
 
 export function buildSyncPatch(
@@ -374,6 +384,7 @@ export interface SheetSync {
   ready: boolean;
   spellIndex: SpellIndex;
   resources: readonly ClassResource[];
+  missing: readonly string[];
 }
 
 export function useSheetSync(
@@ -436,9 +447,25 @@ export function useSheetSync(
       : LEGACY_TRAITS;
   const outdated = isOutdated(storedTraits);
   const untrained = storedTraits === null;
+  const own = useHomebrewStore((state) => state.entries);
+  const found = new Set(
+    [
+      classPair.localized && character?.className,
+      subclassPair.localized && character?.subclass,
+      speciesPair.localized && character?.species,
+      backgroundPair.localized && character?.background,
+      ...extras.flatMap(({ cls, subclass }, index) => [
+        cls && multiclass?.[index]?.className,
+        subclass && multiclass?.[index]?.subclass,
+      ]),
+    ].map((value) => value?.trim()),
+  );
+  const missing =
+    character && ready ? ownValues(character).filter((value) => !found.has(value)) : [];
+  const incomplete = missing.length > 0;
   const [computed, baselines] = useMemo(() => {
     const compute = (older: boolean, species = speciesPair.localized) =>
-      character && ready
+      character && ready && !incomplete
         ? syncClassFeatures(
             character,
             classPair.localized,
@@ -474,6 +501,7 @@ export function useSheetSync(
   }, [
     character,
     ready,
+    incomplete,
     outdated,
     untrained,
     classPair.localized,
@@ -494,10 +522,15 @@ export function useSheetSync(
 
   const settled =
     character && !hasForeignContent(character, locale) ? character : undefined;
+  useSubclassKeys(settled, update, classLists);
   useEffect(() => {
     if (!settled || !computed || !settled.autoSyncFeatures) return;
     update(buildSyncPatch(settled, computed, false, baselines));
   }, [settled, computed, baselines, update]);
+  useEffect(() => {
+    const patch = character && ownNamesPatch(character, own);
+    if (patch) update(patch);
+  }, [character, own, update]);
   useWeaponTraining(settled, update);
   useItemRules(settled, update);
 
@@ -542,7 +575,7 @@ export function useSheetSync(
               [speciesPair.localized?.name, speciesPair.english?.name],
               total,
             ),
-            ...featResources(features ?? [], total),
+            ...featResources(features ?? [], total, knownSpells),
           ]
         : [],
     [
@@ -558,7 +591,7 @@ export function useSheetSync(
   );
   useClassChange(settled, update, ready, classes, resources);
 
-  return { computed, ready, spellIndex: spells.index, resources };
+  return { computed, ready, spellIndex: spells.index, resources, missing };
 }
 
 export const SheetSyncContext = createContext<Partial<Character> | null>(null);

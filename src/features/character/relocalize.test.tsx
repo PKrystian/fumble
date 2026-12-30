@@ -20,6 +20,7 @@ import {
   hasForeignContent,
   relocalizeCharacter,
   useRelocalizedContent,
+  useRelocalizedParty,
   type LocaleCatalog,
 } from './relocalize';
 
@@ -350,5 +351,151 @@ describe('content language of a character', () => {
     });
     expect(update).not.toHaveBeenCalled();
     state.fail = false;
+  });
+
+  it('translates boons, character options, and companions', async () => {
+    const wanted = ['boons', 'charoptions', 'bestiary'] as const;
+    const [from, to] = await Promise.all([
+      loadLocaleCatalog('en', wanted),
+      loadLocaleCatalog('pl', wanted),
+    ]);
+    const entry = (
+      catalog: LocaleCatalog,
+      category: (typeof wanted)[number],
+      id: string,
+    ) =>
+      catalog.entries[category].get(id) as CompendiumEntryBase & {
+        entries: FeatEntry['entries'];
+        speed: string;
+      };
+    const boon = [...from.entries.boons.keys()].find(
+      (id) => entry(from, 'boons', id).name !== entry(to, 'boons', id)?.name,
+    )!;
+    const option = [...from.entries.charoptions.keys()].find(
+      (id) => entry(from, 'charoptions', id).name !== entry(to, 'charoptions', id)?.name,
+    )!;
+    const companion = {
+      id: 'c',
+      name: entry(from, 'bestiary', 'wolf').name,
+      kind: 'companion' as const,
+      monsterId: 'wolf',
+      ac: 12,
+      hpCurrent: 11,
+      hpMax: 11,
+      speed: entry(from, 'bestiary', 'wolf').speed,
+      initiativeBonus: 2,
+      notes: '',
+    };
+    const patch = relocalizeCharacter(
+      hero({
+        features: [
+          {
+            id: 'b',
+            name: entry(from, 'boons', boon).name,
+            source: '',
+            notes: entriesToPlainText(entry(from, 'boons', boon).entries, 'en'),
+            boonId: boon,
+          },
+          {
+            id: 'o',
+            name: entry(from, 'charoptions', option).name,
+            source: '',
+            notes: '',
+            optionId: option,
+          },
+        ],
+        companions: [
+          companion,
+          { ...companion, id: 'fast', speed: '60 ft.' },
+          { ...companion, id: 'own', name: 'Grey' },
+        ],
+        concentration: 'Bless',
+      }),
+      from,
+      to,
+    );
+    expect(patch.features!.map(({ name }) => name)).toEqual([
+      entry(to, 'boons', boon).name,
+      entry(to, 'charoptions', option).name,
+    ]);
+    expect(patch.features![0]!.notes).toBe(
+      entriesToPlainText(entry(to, 'boons', boon).entries, 'pl'),
+    );
+    const wolf = entry(to, 'bestiary', 'wolf');
+    expect(patch.companions!.map(({ name, speed }) => [name, speed])).toEqual([
+      [wolf.name, wolf.speed],
+      [wolf.name, '60 ft.'],
+      ['Grey', companion.speed],
+    ]);
+  });
+
+  it('translates every sheet of the party that was saved in the other language', async () => {
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <MemoryRouter initialEntries={['/pl/dm/party']}>{children}</MemoryRouter>
+    );
+    const wolf = {
+      id: 'c',
+      name: 'Wolf',
+      kind: 'companion' as const,
+      monsterId: 'wolf',
+      ac: 12,
+      hpCurrent: 11,
+      hpMax: 11,
+      speed: '',
+      initiativeBonus: 2,
+      notes: '',
+    };
+    const party = [
+      hero({ id: 'a', companions: [wolf] }),
+      hero({ id: 'b', contentLocale: 'pl' }),
+    ];
+    const update = vi.fn();
+    renderHook(() => useRelocalizedParty(party, update), { wrapper });
+    await waitFor(() => expect(update).toHaveBeenCalledOnce());
+    expect(update).toHaveBeenCalledWith(
+      'a',
+      expect.objectContaining({ contentLocale: 'pl' }),
+    );
+
+    const quiet = vi.fn();
+    renderHook(() => useRelocalizedParty([party[1]!], quiet), { wrapper });
+    const { unmount } = renderHook(() => useRelocalizedParty(party, quiet), { wrapper });
+    unmount();
+    state.fail = true;
+    renderHook(() => useRelocalizedParty(party, quiet), { wrapper });
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    });
+    state.fail = false;
+    expect(quiet).not.toHaveBeenCalled();
+  });
+
+  it('translates notes saved with and without their tables', () => {
+    const id = 'cohort-of-chaos';
+    const feat = (catalog: LocaleCatalog) =>
+      catalog.entries.feats.get(id) as unknown as FeatEntry;
+    const old = feat(en);
+    const next = feat(pl);
+    for (const tables of [false, true]) {
+      const notes = entriesToPlainText(old.entries, 'en', tables);
+      const patch = relocalizeCharacter(
+        hero({
+          features: [
+            {
+              id: 'f',
+              name: old.name,
+              source: '',
+              notes: `${notes}\n\nMine`,
+              featId: id,
+            },
+          ],
+        }),
+        en,
+        pl,
+      );
+      expect(patch.features![0]!.notes).toBe(
+        `${entriesToPlainText(next.entries, 'pl', tables)}\n\nMine`,
+      );
+    }
   });
 });

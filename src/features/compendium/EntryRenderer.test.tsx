@@ -38,6 +38,39 @@ describe('entry renderer', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows footnotes, list names, ordered lists, and quote authors', () => {
+    const { container } = show([
+      {
+        type: 'table',
+        colLabels: ['Language'],
+        rows: [['Primordial*']],
+        footnotes: ['* Includes the {@i Aquan} dialect.'],
+      } as Entry,
+      { type: 'table', colLabels: ['A'], rows: [['1']] } as Entry,
+      { type: 'list', name: 'Part 1', style: 'list-decimal', items: ['First'] } as Entry,
+      {
+        type: 'list',
+        items: [
+          { type: 'itemSub', name: 'Running Water.', entry: 'It hurts.' },
+          { type: 'itemSpell', name: 'At will:', entry: '{@spell light}' },
+        ],
+      } as Entry,
+      { type: 'quote', entries: ['Beware.'], by: 'Elminster' } as Entry,
+      { type: 'quote', entries: ['Nobody.'] } as Entry,
+      '{@atkr m} {@hom}The dagger returns.',
+    ]);
+    const notes = container.querySelectorAll('[data-table-footnotes]');
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toHaveTextContent('* Includes the Aquan dialect.');
+    expect(screen.getByText('Part 1').nextElementSibling?.tagName).toBe('OL');
+    expect(screen.getByText('Running Water.')).toBeInTheDocument();
+    expect(screen.getByText('At will:')).toBeInTheDocument();
+    expect([...container.querySelectorAll('footer')].map((el) => el.textContent)).toEqual(
+      ['- Elminster'],
+    );
+    expect(container).toHaveTextContent('Hit or Miss: The dagger returns.');
+  });
+
   it('keeps static catalogs navigable and localized without JavaScript', () => {
     const html = renderStaticShell(
       '<h1 class="page-title">Catalog</h1><a href="/pl/compendium/spells/alarm/">Alarm</a>',
@@ -390,5 +423,82 @@ describe('entry renderer', () => {
     expect(view.container.querySelectorAll('tr.bg-arcane-700\\/30')).toHaveLength(4);
     expect(screen.getByRole('status')).toHaveTextContent('Result: 100');
     expect(view.container).toHaveTextContent('97-00');
+  });
+
+  it('shows two header rows and rolls on the lower one', () => {
+    show([
+      {
+        type: 'table',
+        colLabelRows: [
+          ['', { type: 'cellHeader', width: 2, entry: 'Distance' }],
+          ['d4', 'Minute', 3, { type: 'cellHeader' }],
+        ],
+        rows: [['1', '200 feet', '2 miles', '']],
+      } as unknown as Entry,
+    ]);
+    const wide = screen.getByRole('columnheader', { name: 'Distance' });
+    expect(wide).toHaveAttribute('colspan', '2');
+    expect(wide).toHaveAttribute('scope', 'colgroup');
+    expect(screen.getByRole('columnheader', { name: 'Minute' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'd4' })).toBeInTheDocument();
+    expect(screen.getByRole('region')).toHaveAccessibleName(/^d4, Minute, 3/);
+  });
+
+  it('shows shared spells, named variants, conditions and work titles', () => {
+    const { container } = show([
+      {
+        type: 'spellcasting',
+        name: 'Shared Spellcasting',
+        headerEntries: ['Share these:'],
+        spells: { '1': { slots: 4, spells: ['{@spell identify}'] } },
+      },
+      { type: 'spellcasting', will: ['light'] },
+      { type: 'variantSub', name: 'Gentle Lullaby', entries: ['Sleep.'] },
+      { name: 'Slam', entries: ['Hits hard.'] },
+      { type: 'special', condition: 'Until the stone stops' },
+      { type: 'special' },
+      { type: 'quote', entries: ['Beware.'], by: 'Evard', from: 'Sighs' },
+      { type: 'quote', entries: ['Amen.'], from: 'Prayer' },
+    ] as unknown as Entry[]);
+    for (const name of ['Shared Spellcasting', 'Gentle Lullaby', 'Slam'])
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument();
+    expect(container).toHaveTextContent('Level 1 (4 slots): identify');
+    expect(container).toHaveTextContent('At will: light');
+    expect(container).toHaveTextContent('Until the stone stops');
+    expect(container).toHaveTextContent('- Evard, Sighs');
+    expect(container).toHaveTextContent('- Prayer');
+  });
+
+  it('links inline references', () => {
+    show([
+      {
+        type: 'inline',
+        entries: [
+          'See the ',
+          {
+            type: 'link',
+            href: { type: 'internal', path: 'statgen.html' },
+            text: 'Calculator',
+          },
+        ],
+      },
+      { type: 'inline' },
+      {
+        type: 'link',
+        href: { type: 'external', url: 'https://example.com' },
+        text: 'Site',
+      },
+      { type: 'link', text: 'Plain' },
+      { type: 'link', href: {} },
+    ] as unknown as Entry[]);
+    expect(screen.getByRole('link', { name: 'Calculator' })).toHaveAttribute(
+      'href',
+      '/stat-generator/',
+    );
+    expect(screen.getByRole('link', { name: 'Site' })).toHaveAttribute(
+      'href',
+      'https://example.com',
+    );
+    expect(screen.queryByRole('link', { name: 'Plain' })).toBeNull();
   });
 });

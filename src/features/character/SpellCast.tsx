@@ -1,7 +1,9 @@
+import { markupToPlainText } from '@/features/compendium/plainText';
 import { ChevronDown, Undo2, WandSparkles } from 'lucide-react';
 import { useState } from 'react';
 import type { SpellEntry } from '@/data/compendium/types';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
+import { EntryLanguage, ownTextLanguage } from '@/features/compendium/entryLanguage';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { ActionMenu } from '@/features/ui/ActionMenu';
 import { Button } from '@/features/ui/primitives';
@@ -15,6 +17,8 @@ import {
   type Resource,
   type SlotPool,
 } from './model';
+import { isClassFreeCast } from './classResources';
+import { castsAtWill } from './optionGains';
 import type { SectionProps } from './sections';
 
 const FEAT_WITH_SPELLS =
@@ -23,13 +27,16 @@ const FEAT_WITH_SPELLS =
 type CastOption =
   | { id: string; kind: 'free'; resource: Resource }
   | { id: string; kind: 'slot'; pool: SlotPool }
-  | { id: string; kind: 'ritual' };
+  | { id: string; kind: 'ritual' }
+  | { id: string; kind: 'atWill' };
 
 function freeUse(character: Character, spell: KnownSpell): Resource | undefined {
   return character.resources.find(
     (resource) =>
       resource.used < resource.max &&
-      (resource.key === `species-spell-${spell.spellId}` ||
+      (isClassFreeCast(resource, spell) ||
+        resource.key === `species-spell-${spell.spellId}` ||
+        (spell.extra && resource.key === `feat-spell-${spell.spellId}`) ||
         (spell.extra &&
           resource.name === spell.source &&
           FEAT_WITH_SPELLS.test(resource.key ?? ''))),
@@ -43,6 +50,9 @@ function castOptions(
 ): CastOption[] {
   const resource = freeUse(character, spell);
   return [
+    ...(spell.extra && castsAtWill(character, spell)
+      ? [{ id: 'at-will', kind: 'atWill' as const }]
+      : []),
     ...(resource ? [{ id: 'free', kind: 'free' as const, resource }] : []),
     ...slotPools(character)
       .filter((pool) => pool.level >= spell.level && pool.used < pool.max)
@@ -57,7 +67,7 @@ function castOptions(
 }
 
 function spend(character: Character, option: CastOption): Partial<Character> {
-  if (option.kind === 'ritual') return {};
+  if (option.kind === 'ritual' || option.kind === 'atWill') return {};
   if (option.kind === 'free')
     return {
       resources: character.resources.map((resource) =>
@@ -99,6 +109,8 @@ export function CastButton({
   const doneMessage = (option: CastOption) => {
     if (option.kind === 'ritual')
       return t('character.sheet.spellsTab.castRitualDone', { name });
+    if (option.kind === 'atWill')
+      return t('character.sheet.spellsTab.castAtWillDone', { name });
     return option.kind === 'free'
       ? t('character.sheet.spellsTab.castFreeDone', { name })
       : t('character.sheet.spellsTab.castDone', { name, level: option.pool.level });
@@ -129,6 +141,7 @@ export function CastButton({
 
   const label = (option: CastOption) => {
     if (option.kind === 'ritual') return t('character.sheet.spellsTab.castRitual');
+    if (option.kind === 'atWill') return t('character.sheet.spellsTab.castAtWill');
     return option.kind === 'free'
       ? t('character.sheet.spellsTab.castFree', {
           left: option.resource.max - option.resource.used,
@@ -217,7 +230,10 @@ function SpellFacts({ spell }: { spell: SpellEntry }) {
         <div key={key} className="min-w-0">
           <dt className="field-label">{t(`compendium.detail.${key}`)}</dt>
           <dd className="text-ink-200 [overflow-wrap:anywhere]">
-            {localizeCompendiumValue(value, locale, field) ?? value}
+            {markupToPlainText(
+              localizeCompendiumValue(value, locale, field) ?? value,
+              locale,
+            )}
           </dd>
         </div>
       ))}
@@ -242,10 +258,14 @@ export function SpellDetails({ spell }: { spell: SpellEntry }) {
   return (
     <div className="flex flex-col gap-3">
       <SpellFacts spell={spell} />
-      <div className="flex flex-col gap-2 text-sm">
-        <EntryRenderer entries={spell.entries} />
-        {spell.entriesHigherLevel && <EntryRenderer entries={spell.entriesHigherLevel} />}
-      </div>
+      <EntryLanguage.Provider value={ownTextLanguage(spell)}>
+        <div className="flex flex-col gap-2 text-sm">
+          <EntryRenderer entries={spell.entries} />
+          {spell.entriesHigherLevel && (
+            <EntryRenderer entries={spell.entriesHigherLevel} />
+          )}
+        </div>
+      </EntryLanguage.Provider>
     </div>
   );
 }

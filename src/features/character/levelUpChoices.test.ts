@@ -6,6 +6,8 @@ import { generatedItems } from '@/features/spellbook/testCatalog';
 import {
   levelUpGains,
   levelUpGroups,
+  swapOptions,
+  withoutSwapped,
   type LevelUpInput,
   type LevelUpPicks,
 } from './levelUpChoices';
@@ -32,6 +34,8 @@ function input(
     joining?: boolean;
     picks?: LevelUpPicks;
     character?: Partial<Character>;
+    swaps?: LevelUpInput['swaps'];
+    gained?: string[];
   } = {},
 ): LevelUpInput {
   const entry = cls(id);
@@ -49,6 +53,8 @@ function input(
     before: profile(to - 1),
     after: profile(to),
     picks: options.picks ?? {},
+    swaps: options.swaps ?? {},
+    gained: options.gained ?? [],
     locale: 'en',
     visible: () => true,
     skillName: (skill) => skill,
@@ -290,5 +296,151 @@ describe('level up choices', () => {
     for (const name of ["Hunter's Mark", 'Bane', 'Divine Smite', 'Find Steed'])
       expect(ids).not.toContain(name);
     expect(ids).toContain('Bless');
+  });
+
+  it('offers a repeatable invocation again and numbers the next copy', () => {
+    const owned = {
+      id: 'i',
+      name: 'Agonizing Blast',
+      source: '',
+      notes: '',
+      optionalFeatureId: 'agonizing-blast',
+    };
+    const warlock = input('warlock', 5, {
+      character: { features: [owned] },
+      picks: { invocation: ['agonizing-blast#2'] },
+    });
+    const group = levelUpGroups(warlock).find((item) => item.kind === 'invocation')!;
+    const named = group.options.filter(({ id }) => id.startsWith('agonizing-blast'));
+    expect(named).toMatchObject([
+      { id: 'agonizing-blast#2', name: 'Agonizing Blast (2)' },
+      { id: 'agonizing-blast#3', name: 'Agonizing Blast (3)' },
+    ]);
+    expect(group.options.every((option) => option.entries!.length > 0)).toBe(true);
+    expect(levelUpGains(warlock, [group], 'x', labels).features).toMatchObject([
+      { name: 'Agonizing Blast', optionalFeatureId: 'agonizing-blast' },
+    ]);
+  });
+
+  it('lists only weapons in the mastery choice', () => {
+    const [mastery] = levelUpGroups(input('fighter', 1, { joining: true }));
+    const ids = mastery!.options.map((option) => option.id);
+    expect(ids).toContain('quarterstaff');
+    expect(ids).toContain('longsword');
+    for (const id of ids) expect(id).not.toMatch(/psychic|staff-|wooden|orb|wand/);
+  });
+});
+
+describe('level up replacements', () => {
+  const option = (id: string, name = id): Character['features'][number] => ({
+    id: `f-${id}`,
+    name,
+    source: '',
+    notes: '',
+    optionalFeatureId: id,
+  });
+  const spell = (
+    id: string,
+    level: number,
+    patch: Partial<Character['spells'][number]> = {},
+  ): Character['spells'][number] => ({
+    id: `s-${id}`,
+    spellId: id,
+    name: id,
+    level,
+    prepared: true,
+    ...patch,
+  });
+  const warlock = input('warlock', 6, {
+    character: {
+      features: [
+        option('pact-of-the-blade'),
+        option('thirsting-blade'),
+        option('armor-of-shadows', 'Armor of Shadows'),
+        { id: 'plain', name: 'Pact Magic', source: '', notes: '' },
+      ],
+      spells: [
+        spell('eldritch-blast', 0),
+        spell('hex', 1),
+        spell('charm-person', 1, { auto: true }),
+        spell('mage-armor', 1, { extra: true, source: 'Armor of Shadows' }),
+        spell('cure-wounds', 1),
+        { id: 'own', name: 'Own', level: 1, prepared: true },
+      ],
+    },
+  });
+  const ids = (options: ReturnType<typeof swapOptions>) =>
+    Object.fromEntries(
+      Object.entries(options).map(([kind, list]) => [kind, list.map((item) => item.id)]),
+    );
+
+  it('lists what a class can give up', () => {
+    expect(ids(swapOptions(warlock))).toEqual({
+      cantrip: ['eldritch-blast'],
+      spell: ['hex'],
+      invocation: ['armor-of-shadows', 'thirsting-blade'],
+    });
+    expect(
+      ids(
+        swapOptions({
+          ...warlock,
+          character: { ...warlock.character, spellbookId: 'book' },
+        }),
+      ),
+    ).toEqual({ invocation: ['armor-of-shadows', 'thirsting-blade'] });
+    const cleric = input('cleric', 3, {
+      character: { spells: [spell('light', 0), spell('bless', 1)] },
+    });
+    expect(ids(swapOptions(cleric))).toEqual({ cantrip: ['light'] });
+    const wizard = input('wizard', 3, { character: { spells: [spell('light', 0)] } });
+    expect(swapOptions(wizard)).toEqual({});
+    const sorcerer = input('sorcerer', 4, {
+      character: { features: [option('quickened-spell')] },
+    });
+    expect(ids(swapOptions(sorcerer))).toEqual({ metamagic: ['quickened-spell'] });
+    expect(swapOptions(input('warlock', 1))).toEqual({});
+    expect(swapOptions(input('warlock-phb', 6))).toEqual({});
+  });
+
+  it('gives one more pick for each replacement and hides the old one', () => {
+    const swaps = {
+      cantrip: 'eldritch-blast',
+      spell: 'hex',
+      invocation: 'armor-of-shadows',
+    };
+    const swapped = { ...warlock, swaps };
+    const max = (value: LevelUpInput) =>
+      new Map(levelUpGroups(value).map((g) => [g.kind, g]));
+    const before = max(warlock);
+    const after = max(swapped);
+    expect(after.get('cantrip')!.max).toBe((before.get('cantrip')?.max ?? 0) + 1);
+    expect(after.get('spell')!.max).toBe(before.get('spell')!.max + 1);
+    expect(after.get('invocation')!.max).toBe((before.get('invocation')?.max ?? 0) + 1);
+    expect(after.get('spell')!.spells!.map((item) => item.id)).not.toContain('hex');
+    expect(after.get('invocation')!.options.map((item) => item.id)).not.toContain(
+      'armor-of-shadows',
+    );
+  });
+
+  it('removes only what was replaced', () => {
+    const left = withoutSwapped(warlock.character, {
+      spell: 'hex',
+      invocation: 'armor-of-shadows',
+    });
+    expect(left.spells.map((item) => item.name)).toEqual([
+      'eldritch-blast',
+      'charm-person',
+      'cure-wounds',
+      'Own',
+    ]);
+    expect(left.features.map((item) => item.name)).toEqual([
+      'pact-of-the-blade',
+      'thirsting-blade',
+      'Pact Magic',
+    ]);
+    expect(withoutSwapped(warlock.character, {})).toBe(warlock.character);
+    expect(withoutSwapped(warlock.character, { metamagic: 'none' })).toBe(
+      warlock.character,
+    );
   });
 });

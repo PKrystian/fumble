@@ -22,7 +22,7 @@
         {
           "name": "2. krąg",
           "entries": [
-            "Wybierz maksymalnie cztery chętne stworzenia, które widzisz w zasięgu. Przez ten czas każdy cel może przetrwać bez jedzenia i wody i jest niewrażliwy na {@condition exhaustion} powodowany przez zwyczajne skutki środowiskowe lub pogodowe."
+            "Wybierz maksymalnie cztery chętne stworzenia, które widzisz w zasięgu. Przez ten czas każdy cel może przetrwać bez jedzenia i wody i jest niewrażliwy na {@condition exhaustion||Wyczerpanie} powodowane przez zwyczajne skutki środowiskowe lub pogodowe."
           ]
         },
         {
@@ -90,17 +90,17 @@
             "unit": "min"
           },
           "entries": [
-            "Do początku następnej tury celu, jego prędkość jest podwojona, ma premię +2 do KP i ma przewagę w rzutach obronnych na Zręczność. Cel zyskuje dodatkową akcję, której może użyć wyłącznie do wykonania akcji {@action Attack} (tylko jeden atak bronią), akcji {@action Cast a Spell} (tylko sztuczkę), akcji {@action Manifest a Power|TalPsi} (tylko moc 1. kręgu) lub {@action Dash}, {@action Disengage}, {@action Hide}, lub {@action Use an Object}."
+            "Do początku następnej tury celu, jego szybkość jest podwojona, ma premię +2 do KP i ma przewagę w rzutach obronnych na Zręczność. Cel zyskuje dodatkową akcję, której może użyć wyłącznie do wykonania akcji {@action Attack} (tylko jeden atak bronią), akcji {@action Cast a Spell} (tylko sztuczkę), akcji {@action Manifest a Power|TalPsi} (tylko moc 1. kręgu) lub {@action Dash}, {@action Disengage}, {@action Hide}, lub {@action Use an Object||Użycie Przedmiotu}."
           ]
         },
         {
-          "name": "Zmniejszać prędkość",
+          "name": "Spowolnienie",
           "concentration": {
             "duration": 1,
             "unit": "min"
           },
           "entries": [
-            "Cel musi zdać rzut obronny na Mądrość lub do początku swojej następnej tury doznać następujących efektów: jego prędkość zostaje zmniejszona o połowę, ma karę -2 do KP, ma utrudnienie w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
+            "Cel musi zdać rzut obronny na Mądrość lub do początku swojej następnej tury doznać następujących efektów: jego szybkość zostaje zmniejszona o połowę, ma karę -2 do KP, ma utrudnienie w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
           ]
         }
       ]
@@ -209,7 +209,7 @@
             "unit": "min"
           },
           "entries": [
-            "Cel musi zdać rzut obronny na Mądrość lub wykorzystać następną akcję do płaczu. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na ten efekt."
+            "Cel musi zdać rzut obronny na Mądrość lub wykorzystać następną akcję do płaczu. Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na ten efekt."
           ]
         },
         {
@@ -219,7 +219,7 @@
             "unit": "min"
           },
           "entries": [
-            "Cel musi zdać rzut obronny na Mądrość lub być {@condition frightened} przed tobą do początku twojej następnej tury."
+            "Cel musi zdać rzut obronny na Mądrość lub być {@condition frightened||Przestraszonym} przed tobą do początku twojej następnej tury."
           ]
         },
         {
@@ -266,7 +266,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wysyłasz energię psioniczną na jedno stworzenie, które widzisz w zasięgu. Cel widzi cię w koszmarnej formie i musi zdać rzut obronny na Mądrość, w przeciwnym razie stanie się twoim {@condition frightened} na pewien czas (końce rzutu obronnego na koniec tury). Konstrukty i Nieumarli są niewrażliwi na ten efekt."
+            "Wysyłasz energię psioniczną na jedno stworzenie, które widzisz w zasięgu. Cel widzi cię w koszmarnej formie i musi zdać rzut obronny na Mądrość, w przeciwnym razie jest {@condition frightened||Przestraszony} przez ciebie na czas trwania (udany rzut obronny na koniec tury kończy efekt). Konstrukty i Nieumarli są niewrażliwi na ten efekt."
           ]
         },
         {
@@ -301,12 +301,12 @@
         {
           "name": "3. krąg",
           "entries": [
-            "Wystrzeliwujesz obrzydliwy promień mocy w kierunku stworzenia, które widzisz w zasięgu. Cel musi wykonać rzut obronny na Kondycję, zadając obrażenia od mocy {@damage 3d10} w przypadku nieudanego rzutu lub o połowę mniej w przypadku udanego rzutu. W przypadku nieudanego rzutu obronnego, cel także doświadcza przez pewien czas jednego z poniższych efektów (obrona kończy się na końcu tury):",
+            "Wystrzeliwujesz obrzydliwy promień mocy w kierunku stworzenia, które widzisz w zasięgu. Cel musi wykonać rzut obronny na Kondycję, zadając obrażenia od mocy {@damage 3d10} w przypadku nieudanego rzutu lub o połowę mniej w przypadku udanego rzutu. W przypadku nieudanego rzutu obronnego, cel także doświadcza przez pewien czas jednego z poniższych efektów (udany rzut obronny na koniec tury kończy efekt):",
             {
               "type": "list",
               "items": [
-                "Celem jest {@condition poisoned}.",
-                "Prędkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
+                "Cel jest {@condition poisoned}.",
+                "Szybkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
                 "Rzuty ataku na cel wykonywane są z przewagą."
               ]
             }
@@ -346,7 +346,7 @@
         {
           "name": "Przepaść",
           "entries": [
-            "Cel wierzy, że pod nim otwiera się ziejąca przepaść, powodując jego upadek {@condition prone}. Podczas {@condition prone} w ten sposób cel nie może dobrowolnie wstać."
+            "Cel wierzy, że pod nim otwiera się ziejąca przepaść, i zostaje {@condition prone||Powalony}. Będąc {@condition prone||Powalonym} w ten sposób cel nie może dobrowolnie wstać."
           ]
         },
         {
@@ -364,7 +364,7 @@
         {
           "name": "Przyjaciele",
           "entries": [
-            "Cel wierzy, że wszystkie stworzenia są jego przyjaciółmi. W swojej turze są {@condition incapacitated}."
+            "Cel wierzy, że wszystkie stworzenia są jego przyjaciółmi. W swojej turze są {@condition incapacitated||Bezradni}."
           ]
         },
         {
@@ -599,7 +599,7 @@
             "unit": "min"
           },
           "entries": [
-            "Dysk o promieniu 10 stóp, wykonany z przezroczystej siły psionicznej, pojawia się pod twoimi stopami i utrzymuje się przez cały czas trwania. Dysk pozostaje wyśrodkowany pod tobą i zapewnia ci prędkość lotu 60 stóp.",
+            "Dysk o promieniu 10 stóp, wykonany z przezroczystej siły psionicznej, pojawia się pod twoimi stopami i utrzymuje się przez cały czas trwania. Dysk pozostaje wyśrodkowany pod tobą i zapewnia ci szybkość lotu 60 stóp.",
             "Kiedy manifestujesz tę moc, każde wybrane przez ciebie stworzenie i obiekt dotykający dysku może zostać przeniesione na platformę podczas jej ruchu. Dysk przechodzi nieszkodliwie przez inne stworzenia i przedmioty, dzięki czemu może przenieść te znajdujące się na nim przez tłum, wąskie przejście i tak dalej. Dysk może pomieścić do dziewięciu średnich stworzeń lub mniejszych lub większych stworzeń o tej samej wielkości.",
             "Jeśli dysk znajdzie się nad ziemią w momencie wygaśnięcia mocy, ty i wszystkie stworzenia lub obiekty na dysku zaczniecie spadać."
           ]
@@ -608,7 +608,7 @@
           "name": "Wyższy krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1, aby zwiększyć promień dysku o 5 stóp.",
-            "Dodatkowo możesz zwiększyć krąg mocy o 1, aby zwiększyć prędkość lotu o 15 stóp."
+            "Dodatkowo możesz zwiększyć krąg mocy o 1, aby zwiększyć szybkość lotu o 15 stóp."
           ]
         }
       ]
@@ -639,7 +639,7 @@
             "unit": "min"
           },
           "entries": [
-            "Próbujesz zmiażdżyć wroga w swoim telekinetycznym uścisku. Jedno wybrane przez ciebie duże lub mniejsze stworzenie, które widzisz w zasięgu, musi wykonać rzut obronny na Zręczność. W przypadku powodzenia cel otrzymuje obrażenia od mocy {@damage 1d6}. W przypadku niepowodzenia celem jest {@condition restrained} na czas trwania (obrona kończy się na końcu tury). Stworzenie {@condition restrained} w ten sposób otrzymuje obrażenia od mocy {@damage 1d6} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie pełną osłonę."
+            "Próbujesz zmiażdżyć wroga w swoim telekinetycznym uścisku. Jedno wybrane przez ciebie duże lub mniejsze stworzenie, które widzisz w zasięgu, musi wykonać rzut obronny na Zręczność. W przypadku powodzenia cel otrzymuje obrażenia od mocy {@damage 1d6}. W przypadku niepowodzenia cel jest {@condition restrained} na czas trwania (udany rzut obronny na koniec tury kończy efekt). Stworzenie {@condition restrained||Unieruchomione} w ten sposób otrzymuje obrażenia od mocy {@damage 1d6} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie pełną osłonę."
           ]
         },
         {
@@ -706,25 +706,25 @@
         {
           "name": "Poziom 1-4",
           "entries": [
-            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 1d4} obrażenia od mocy i zostaje powalony {@condition prone}."
+            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 1d4} obrażenia od mocy i zostaje {@condition prone||Powalony}."
           ]
         },
         {
           "name": "Poziom 5-10",
           "entries": [
-            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 2d4} obrażenia od mocy i zostaje powalony {@condition prone}."
+            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 2d4} obrażenia od mocy i zostaje {@condition prone||Powalony}."
           ]
         },
         {
           "name": "Poziom 11-16",
           "entries": [
-            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 3d4} obrażenia od mocy i zostaje powalony {@condition prone}."
+            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 3d4} obrażenia od mocy i zostaje {@condition prone||Powalony}."
           ]
         },
         {
           "name": "Poziom 17+",
           "entries": [
-            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 4d4} obrażenia od mocy i zostaje powalony {@condition prone}."
+            "Uderzasz polem niewidzialnej siły w istotę, którą widzisz w zasięgu, która musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 4d4} obrażenia od mocy i zostaje {@condition prone||Powalony}."
           ]
         }
       ]
@@ -753,7 +753,7 @@
         {
           "name": "6. krąg",
           "entries": [
-            "Wysyłasz rosnącą falę uderzeniową mocy telekinetycznej. Każde wybrane przez ciebie stworzenie w zasięgu musi wykonać rzut obronny na Siłę lub zostać rzucone na odległość do 90 stóp w pionie i do 30 stóp od ciebie. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 10 stóp i lądujące {@condition prone}."
+            "Wysyłasz rosnącą falę uderzeniową mocy telekinetycznej. Każde wybrane przez ciebie stworzenie w zasięgu musi wykonać rzut obronny na Siłę lub zostać rzucone na odległość do 90 stóp w pionie i do 30 stóp od ciebie. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 10 stóp i ląduje {@condition prone||Powalone}."
           ]
         }
       ]
@@ -815,7 +815,7 @@
         {
           "name": "3. krąg",
           "entries": [
-            "Dotykasz stworzenia i możesz zakończyć jedną chorobę lub jeden stan, który na nie wpływa. Warunek może mieć postać {@condition blinded}, {@condition charmed}, Dazed, {@condition deafened}, {@condition frightened} lub {@condition poisoned}."
+            "Dotykasz stworzenia i możesz zakończyć jedną chorobę lub jeden stan, który na nie wpływa. Może to być stan {@condition blinded}, {@condition charmed}, Dazed, {@condition deafened}, {@condition frightened} lub {@condition poisoned}."
           ]
         }
       ]
@@ -881,7 +881,7 @@
             "unit": "godz"
           },
           "entries": [
-            "Próbujesz umieścić iskrę o wybuchowym potencjale psionicznym w stworzeniu, które widzisz w zasięgu. Cel musi wykonać rzut obronny na Kondycję. W przypadku powodzenia możesz zadać celowi obrażenia od ognia {@damage 4d10}. W przypadku niepowodzenia cel zostaje nasycony iskrą na określony czas.",
+            "Próbujesz umieścić iskrę o wybuchowym potencjale psionicznym w stworzeniu, które widzisz w zasięgu. Cel musi wykonać rzut obronny na Kondycję. W przypadku powodzenia możesz zadać celowi obrażenia od ognia {@damage 4d10}. W przypadku niepowodzenia cel zostaje nasycony iskrą na czas trwania.",
             "Gdy iskra znajduje się wewnątrz celu, możesz użyć akcji, aby zdetonować iskrę. Cel otrzymuje {@damage 8d10} obrażenia od ognia, a każde stworzenie w promieniu 20 stóp od celu musi wykonać rzut obronny na Zręczność, który przyjmuje obrażenia od ognia {@damage 8d10} w przypadku nieudanego rzutu obronnego lub połowę mniej w przypadku udanego rzutu."
           ]
         },
@@ -919,7 +919,7 @@
             "unit": "koniec"
           },
           "entries": [
-            "Wysyłasz falę energii psionicznej przez chętne stworzenie, którego dotkniesz. Do końca twojej następnej tury celem jest {@condition invisible}, podobnie jak wszystko, co noszą lub noszą, o ile mają to na sobie."
+            "Wysyłasz falę energii psionicznej przez chętne stworzenie, którego dotkniesz. Do końca twojej następnej tury cel jest {@condition invisible}, podobnie jak wszystko, co cel nosi lub trzyma przy sobie."
           ]
         },
         {
@@ -990,7 +990,7 @@
         {
           "name": "3. krąg",
           "entries": [
-            "Wybierasz trzy stworzenia, które widzisz w zasięgu, a następnie próbujesz brutalnie je teleportować. Każde stworzenie musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które widzisz, a jego prędkość wynosi 0 aż do początku twojej następnej tury."
+            "Wybierasz trzy stworzenia, które widzisz w zasięgu, a następnie próbujesz brutalnie je teleportować. Każde stworzenie musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które widzisz, a jego szybkość wynosi 0 aż do początku twojej następnej tury."
           ]
         },
         {
@@ -1027,13 +1027,13 @@
         {
           "name": "Mistrzostwo Ziemi",
           "entries": [
-            "Cel ma prędkość kopania równą prędkości chodzenia."
+            "Cel ma szybkość kopania równą szybkości chodzenia."
           ]
         },
         {
           "name": "Mistrzostwo wody",
           "entries": [
-            "Cel ma prędkość pływania równą prędkości chodzenia."
+            "Cel ma szybkość pływania równą szybkości chodzenia."
           ]
         },
         {
@@ -1109,7 +1109,7 @@
             {
               "type": "list",
               "items": [
-                "Masz prędkość lotu 60 stóp.",
+                "Masz szybkość lotu 60 stóp.",
                 "Masz niewrażliwość na obrażenia od zimna i ognia.",
                 "Ilekroć stwór w promieniu 5 stóp od ciebie dotknie cię po raz pierwszy w turze lub uderzy cię atakiem wręcz, to stworzenie otrzymuje {@damage 1d6} obrażeń od ognia.",
                 "Twoje ataki mocy, ataki bronią i ataki bez broni zadają dodatkowe obrażenia od ognia {@damage 1d6}."
@@ -1316,7 +1316,7 @@
       "{@b Czas manifestacji:} 1 akcja",
       "{@b Zasięg:} 60 stóp",
       "{@b Czas trwania:} 1 minuta",
-      "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi zdać rzut obronny na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (końce rzutu obronnego na koniec tury):"
+      "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi zdać rzut obronny na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (udany rzut obronny na koniec tury kończy efekt):"
     ],
     "data": {
       "name": "Zapominać",
@@ -1328,7 +1328,7 @@
         "{@b Czas manifestacji:} 1 akcja",
         "{@b Zasięg:} 60 stóp",
         "{@b Czas trwania:} 1 minuta",
-        "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi zdać rzut obronny na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (końce rzutu obronnego na koniec tury):"
+        "Docierasz do umysłu istoty znajdującej się w zasięgu i sprawiasz, że zapomina ona o krytycznej wiedzy. Cel musi zdać rzut obronny na Mądrość lub cierpieć przez określony czas jeden z poniższych efektów (udany rzut obronny na koniec tury kończy efekt):"
       ],
       "modes": [
         {
@@ -1417,7 +1417,7 @@
         {
           "name": "5. krąg",
           "entries": [
-            "Uwalniasz wybuch mocy psionicznej w punkcie w zasięgu. Każde stworzenie w sferze o promieniu 20 stóp, której środkiem jest ten punkt, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d8} obrażenia psychiczne i zostaje złamana na 1 minutę (obrona kończy się na koniec tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu. Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
+            "Uwalniasz wybuch mocy psionicznej w punkcie w zasięgu. Każde stworzenie w sferze o promieniu 20 stóp, której środkiem jest ten punkt, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d8} obrażenia psychiczne i zostaje złamana na 1 minutę (udany rzut obronny na koniec tury kończy efekt). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu. Po złamaniu szybkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
           ]
         },
         {
@@ -1527,7 +1527,7 @@
             "unit": "min"
           },
           "entries": [
-            "Sprowadzasz miażdżącą siłę na stworzenie, które widzisz w zasięgu, które musi wykonać rzut obronny na Zręczność. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 10d6} obrażenia od mocy i zostaje powalony {@condition prone} na czas trwania. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie zostaje powalony {@condition prone}. Stworzenie powalone {@condition prone} tą mocą może wykonać akcję, aby wykonać test Siły ({@skill Athletics}) przeciwko ST obronności twojego talentu, kończąc wpływ mocy na nie i kończąc sukces."
+            "Sprowadzasz miażdżącą siłę na stworzenie, które widzisz w zasięgu, które musi wykonać rzut obronny na Zręczność. W przypadku nieudanego rzutu obronnego cel otrzymuje {@damage 10d6} obrażenia od mocy i zostaje {@condition prone||Powalony} na czas trwania. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie zostaje {@condition prone||Powalony}. Stworzenie {@condition prone||Powalone} tą mocą może wykonać akcję, aby wykonać test Siły ({@skill Athletics}) przeciw ST rzutu obronnego przeciw mocom twojego talentu, a sukces kończy na nim działanie mocy."
           ]
         },
         {
@@ -1609,9 +1609,9 @@
             "unit": "godz"
           },
           "entries": [
-            "Psionicznie chwytasz kontrolę nad umysłem jednej humanoidalnej istoty, którego widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nim walczycie. Po pomyślnym zapisie możesz zadać celowi obrażenia psychiczne {@damage 3d10}. W przypadku nieudanego zapisu celem jest {@condition charmed} przez ciebie na czas trwania.",
-            "Podczas gdy celem jest w ten sposób {@condition charmed}, masz z nim połączenie telepatyczne, o ile oboje jesteście na tym samym poziomie istnienia. Możesz użyć tego połączenia telepatycznego, aby wydawać celowi polecenia (nie wymaga to żadnego działania), których on stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma od ciebie dalszych wskazówek, będzie się bronił i zachowywał najlepiej, jak potrafi.",
-            "Możesz użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca twojej następnej tury cel wykonuje tylko wybrane przez ciebie akcje i nie robi nic więcej. W tym czasie możesz także sprawić, że cel użyje reakcji, ale wymaga to również użycia twojej reakcji.",
+            "Psionicznie chwytasz kontrolę nad umysłem jednej humanoidalnej istoty, którą widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nim walczycie. W przypadku sukcesu możesz zadać celowi obrażenia psychiczne {@damage 3d10}. W przypadku niepowodzenia cel jest {@condition charmed} przez ciebie na czas trwania.",
+            "Podczas gdy cel jest w ten sposób {@condition charmed}, masz z nim połączenie telepatyczne, o ile oboje jesteście na tym samym poziomie istnienia. Możesz użyć tego połączenia telepatycznego, aby wydawać celowi polecenia (nie wymaga to żadnego działania), których on stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma od ciebie dalszych wskazówek, będzie się bronił i zachowywał najlepiej, jak potrafi.",
+            "Możesz użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed||Oczarowanym}. Do końca twojej następnej tury cel wykonuje tylko wybrane przez ciebie akcje i nie robi nic więcej. W tym czasie możesz także sprawić, że cel użyje reakcji, ale wymaga to również użycia twojej reakcji.",
             "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
           ]
         },
@@ -1719,7 +1719,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wybierz jedno stworzenie, które widzisz w zasięgu. Każde wybrane przez ciebie stworzenie w promieniu 30 stóp od tego celu postrzega je jako coś, czego należy się obawiać i musi zakończyć się sukcesem w rzucie obronnym na Mądrość lub znajdować się {@condition frightened} celu na czas trwania (końce rzutu obronnego na koniec tury)."
+            "Wybierz jedno stworzenie, które widzisz w zasięgu. Każde wybrane przez ciebie stworzenie w promieniu 30 stóp od tego celu postrzega je jako coś, czego należy się obawiać i musi zakończyć się sukcesem w rzucie obronnym na Mądrość lub zostać {@condition frightened||Przestraszonym} na czas trwania (udany rzut obronny na koniec tury kończy efekt)."
           ]
         }
       ]
@@ -1901,7 +1901,7 @@
           "entries": [
             "Wybierz jedną istotę w zasięgu, a następnie wykonaj test Charyzmy, aby wpłynąć na nią lub zabawić ją, korzystając z odpowiednich umiejętności, na ile pozwala MG. Dotknięcie umysłu celu zapewnia przewagę w teście, który nie niesie ze sobą żadnej dodatkowej nadprzyrodzonej mocy.",
             "Jeśli test nie powiedzie się, stworzenie zorientuje się, że próbowałeś użyć psioniki, aby wpłynąć na jego nastrój, i stanie się wobec ciebie wrogi. Stworzenie skłonne do przemocy może cię zaatakować. Inna istota może szukać zemsty w inny sposób, według uznania MG, w zależności od charakteru twojej interakcji z nią.",
-            "Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na ten efekt."
+            "Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na ten efekt."
           ]
         }
       ]
@@ -2131,7 +2131,7 @@
         {
           "name": "2. krąg",
           "entries": [
-            "Jedno stworzenie, które widzisz w zasięgu, jest trzymane w twoim uścisku telekinetycznym i musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia od mocy {@damage 2d8}, a jego prędkość wynosi 0 aż do początku twojej następnej tury. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego prędkość nie ulega zmniejszeniu."
+            "Jedno stworzenie, które widzisz w zasięgu, jest trzymane w twoim uścisku telekinetycznym i musi wykonać rzut obronny na Siłę. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia od mocy {@damage 2d8}, a jego szybkość wynosi 0 aż do początku twojej następnej tury. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego szybkość nie ulega zmniejszeniu."
           ]
         },
         {
@@ -2167,7 +2167,7 @@
         {
           "name": "2. krąg",
           "entries": [
-            "Próbujesz psionicznie oczarować humanoidalną istotę, którą widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nim walczycie. Jeśli nie powiedzie im się rzut obronny, celem będzie dla ciebie {@condition charmed} na czas trwania lub do czasu, gdy ty lub twoi towarzysze zrobicie im coś szkodliwego. Stworzenie {@condition charmed} uważa cię za przyjaznego znajomego, ale to nie znaczy, że zrobi wszystko, o co go poprosisz. Kiedy moc się skończy, istota będzie wiedziała, że była przez ciebie {@condition charmed}."
+            "Próbujesz psionicznie oczarować humanoidalną istotę, którą widzisz w zasięgu. Cel musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nim walczycie. Jeśli nie powiedzie im się rzut obronny, cel jest przez ciebie {@condition charmed||Oczarowany} na czas trwania lub do czasu, gdy ty lub twoi towarzysze zrobicie im coś szkodliwego. Stworzenie {@condition charmed||Oczarowane} uważa cię za przyjaznego znajomego, ale to nie znaczy, że zrobi wszystko, o co go poprosisz. Kiedy moc się skończy, istota będzie wiedziała, że była przez ciebie {@condition charmed||Oczarowana}."
           ]
         },
         {
@@ -2175,7 +2175,7 @@
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1 lub więcej. Za każde zwiększenie o 1 obierasz za cel jedno dodatkowe stworzenie. Kiedy wybierasz na cel, wiele stworzeń musi znajdować się w promieniu 30 stóp od siebie.",
             "Dodatkowo możesz zwiększyć rozkaz mocy o 2 wskazane stworzenia inne niż humanoidalne istoty.",
-            "Możesz także zwiększyć krąg mocy o 1, tak aby cel {@condition charmed} o tej mocy nie wiedział, że był przez ciebie {@condition charmed}."
+            "Możesz także zwiększyć krąg mocy o 1, tak aby cel {@condition charmed||Oczarowany} tą mocą nie wiedział, że był przez ciebie {@condition charmed}."
           ]
         }
       ]
@@ -2206,7 +2206,7 @@
             "unit": "min"
           },
           "entries": [
-            "Próbujesz zamknąć swoich wrogów w swoim telekinetycznym uścisku. Każde wybrane przez ciebie stworzenie, które widzisz w zasięgu, musi zdać rzut obronny na Zręczność lub stać się {@condition restrained||unieruchomionym} na określony czas (obrona kończy się na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje obrażenia od mocy {@damage 5d8} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie pełną osłonę."
+            "Próbujesz zamknąć swoich wrogów w swoim telekinetycznym uścisku. Każde wybrane przez ciebie stworzenie, które widzisz w zasięgu, musi zdać rzut obronny na Zręczność lub stać się {@condition restrained||unieruchomionym} na czas trwania (udany rzut obronny na koniec tury kończy efekt). Stworzenie {@condition restrained||Unieruchomione} w ten sposób otrzymuje obrażenia od mocy {@damage 5d8} na początku każdej swojej tury. Moc kończy się, jeśli cel kiedykolwiek znajdzie się poza zasięgiem mocy lub jeśli będzie miał od ciebie pełną osłonę."
           ]
         }
       ]
@@ -2421,7 +2421,7 @@
         {
           "name": "1. krąg",
           "entries": [
-            "Dotykasz chętnego stworzenia, aby zwiększyć jego prędkość o 10 stóp do końca twojej następnej tury."
+            "Dotykasz chętnego stworzenia, aby zwiększyć jego szybkość o 10 stóp do końca twojej następnej tury."
           ]
         }
       ]
@@ -2450,8 +2450,8 @@
         {
           "name": "4. krąg",
           "entries": [
-            "Wybierz jedno stworzenie lub obiekt, które widzisz w zasięgu. Każde wybrane przez ciebie stworzenie w promieniu 30 stóp od celu postrzega cel jako coś, czego bardzo pragnie i musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}.",
-            "Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
+            "Wybierz jedno stworzenie lub obiekt, które widzisz w zasięgu. Każde wybrane przez ciebie stworzenie w promieniu 30 stóp od celu postrzega cel jako coś, czego bardzo pragnie i musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją szybkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestaje się poruszać i zostaje {@condition prone||Powalone}.",
+            "Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na tę moc."
           ]
         }
       ]
@@ -2480,7 +2480,7 @@
         {
           "name": "3. krąg",
           "entries": [
-            "Próbujesz podnieść temperaturę wewnętrzną istoty, którą widzisz w zasięgu, co musi wykonać rzut obronny na Kondycję. W przypadku powodzenia cel otrzymuje {@damage 2d6} obrażenia od ognia. W przypadku niepowodzenia zyskują jeden poziom {@condition exhaustion}. Stworzenia posiadające odporność lub odporność na obrażenia od ognia automatycznie wykonują rzuty obronne przeciwko tej mocy."
+            "Próbujesz podnieść temperaturę wewnętrzną istoty, którą widzisz w zasięgu, co musi wykonać rzut obronny na Kondycję. W przypadku powodzenia cel otrzymuje {@damage 2d6} obrażenia od ognia. W przypadku niepowodzenia zyskują jeden poziom {@condition exhaustion||Wyczerpania}. Stworzenia posiadające odporność lub odporność na obrażenia od ognia automatycznie wykonują rzuty obronne przeciwko tej mocy."
           ]
         },
         {
@@ -2696,7 +2696,7 @@
         {
           "name": "1. krąg",
           "entries": [
-            "Wybierz jedno stworzenie inne niż ty, które widzisz w zasięgu i nie jest to {@condition grappled} ani {@condition restrained}. Cel musi zdać rzut obronny na Siłę lub zostać przesunięty o 5 stóp w wybranym przez ciebie kierunku. Cel może zdecydować się na niepowodzenie tego rzutu obronnego."
+            "Wybierz jedno stworzenie inne niż ty, które widzisz w zasięgu i które nie jest {@condition grappled||Chwycone} ani {@condition restrained||Unieruchomione}. Cel musi zdać rzut obronny na Siłę lub zostać przesunięty o 5 stóp w wybranym przez ciebie kierunku. Cel może zdecydować się na niepowodzenie tego rzutu obronnego."
           ]
         }
       ]
@@ -2728,7 +2728,7 @@
           },
           "entries": [
             "Natychmiast przenosisz swoją świadomość do określonego miejsca, które znajduje się na tym samym planie istnienia co ty. Wybrane miejsce docelowe musi być takie, które znasz lub masz szczegółowy opis.",
-            "Materialne ciało, które pozostawiasz, to {@condition unconscious} i znajduje się w stanie zawieszonej animacji. Nie potrzebuje jedzenia ani powietrza i nie starzeje się. Twoja projekcyjna świadomość przypomina twoją śmiertelną postać, replikując statystyki gry i wyposażenie. Jednakże nie możesz fizycznie wpływać na otaczający cię świat, wchodzić w interakcję z przedmiotami ani ich trzymać, rzucać zaklęć ani manifestować mocy, a także masz niewrażliwość na wszystkie obrażenia z wyjątkiem obrażeń od mocy i psychicznych. Twoja rzutowana świadomość ma prędkość lotu równą szybkości chodzenia i może poruszać się przez inne stworzenia i obiekty tak, jakby były trudnym terenem, ale otrzymujesz obrażenia od mocy {@damage 1d10}, jeśli zakończysz swoją turę wewnątrz obiektu. Twoja świadomość jest oddzielną inkarnacją od twojego ciała. Wszelkie uszkodzenia lub inne skutki, które dotyczą twojej świadomości, nie mają wpływu na twoje ciało fizyczne ani nie utrzymują się, kiedy do niego powrócisz.",
+            "Materialne ciało, które pozostawiasz, jest {@condition unconscious||Nieprzytomne} i znajduje się w stanie zawieszonej animacji. Nie potrzebuje jedzenia ani powietrza i nie starzeje się. Twoja projekcyjna świadomość przypomina twoją śmiertelną postać, replikując statystyki gry i wyposażenie. Jednakże nie możesz fizycznie wpływać na otaczający cię świat, wchodzić w interakcję z przedmiotami ani ich trzymać, rzucać zaklęć ani manifestować mocy, a także masz niewrażliwość na wszystkie obrażenia z wyjątkiem obrażeń od mocy i psychicznych. Twoja rzutowana świadomość ma szybkość lotu równą szybkości chodzenia i może poruszać się przez inne stworzenia i obiekty tak, jakby były trudnym terenem, ale otrzymujesz obrażenia od mocy {@damage 1d10}, jeśli zakończysz swoją turę wewnątrz obiektu. Twoja świadomość jest oddzielną inkarnacją od twojego ciała. Wszelkie uszkodzenia lub inne skutki, które dotyczą twojej świadomości, nie mają wpływu na twoje ciało fizyczne ani nie utrzymują się, kiedy do niego powrócisz.",
             "Kiedy ta moc się skończy, twoja świadomość powraca do ciała. Jeśli twoje ciało zostanie zniszczone, gdy ta moc się skończy, umrzesz."
           ]
         },
@@ -2813,7 +2813,7 @@
             "unit": "min"
           },
           "entries": [
-            "Wydobywają się z ciebie fale mocy, utrudniające poruszanie się pobliskim wrogom. Każde wybrane przez ciebie stworzenie traktuje obszar w promieniu 15 stóp od ciebie jako teren trudny. Ilekroć stworzenie zakończy swoją turę w promieniu 15 stóp od ciebie, możesz spróbować przewrócić to stworzenie (nie jest wymagana żadna akcja). Cel musi zdać rzut obronny na Siłę lub upaść {@condition prone}."
+            "Wydobywają się z ciebie fale mocy, utrudniające poruszanie się pobliskim wrogom. Każde wybrane przez ciebie stworzenie traktuje obszar w promieniu 15 stóp od ciebie jako teren trudny. Ilekroć stworzenie zakończy swoją turę w promieniu 15 stóp od ciebie, możesz spróbować przewrócić to stworzenie (nie jest wymagana żadna akcja). Cel musi zdać rzut obronny na Siłę lub zostać {@condition prone||Powalonym}."
           ]
         },
         {
@@ -3042,7 +3042,7 @@
           },
           "entries": [
             "Dzięki tej mocy próbujesz manipulować istotą, wykorzystując jej wspomnienia i emocje. Jedna istota w zasięgu, którą widzisz, musi wykonać rzut obronny na Mądrość i robi to z przewagą, jeśli ty lub twoi towarzysze z nimi walczycie. W przypadku nieudanego rzutu obronnego cel wierzy, że podszedł do niego przyjaciel lub ukochana osoba i pragnie odbyć przyjemną rozmowę. Cel zatrzymuje wszystko, co robi, nie podejmując żadnych działań, podczas gdy przez pewien czas angażuje się w rozmowę z wyimaginowanym znajomym.",
-            "Cel może powtórzyć rzut obronny, jeśli otrzyma obrażenia lub jeśli inna istota wykona akcję, aby wskazać, że cel nie rozmawia z prawdziwą osobą, kończąc efekt na sobie sukcesem. Istota, która nie może być {@condition charmed}, jest niewrażliwa na tę moc."
+            "Cel może powtórzyć rzut obronny, jeśli otrzyma obrażenia lub jeśli inna istota wykona akcję, aby wskazać, że cel nie rozmawia z prawdziwą osobą, kończąc efekt na sobie sukcesem. Istota, która nie może być {@condition charmed||Oczarowanym}, jest niewrażliwa na tę moc."
           ]
         },
         {
@@ -3293,7 +3293,7 @@
             {
               "type": "list",
               "items": [
-                "Zyskujesz prędkość lotu wynoszącą 60 stóp.",
+                "Zyskujesz szybkość lotu wynoszącą 60 stóp.",
                 "Masz odporność na obrażenia obuchowe, kłute i sieczne od zwykłych ataków.",
                 "Masz przewagę w testach Zręczności ({@skill Stealth}) i możesz próbować ukryć się bez osłony.",
                 "Możesz poruszać się po przestrzeni o szerokości zaledwie 1 cala bez ściskania."
@@ -3520,7 +3520,7 @@
           },
           "entries": [
             "Próbujesz zamienić umysły dwóch stworzeń, które widzisz w zasięgu, a każde z nich musi wykonać rzut obronny na Charyzmę. Jeśli tylko jednemu stworzeniu nie uda się wykonać rzutu obronnego, otrzyma ono {@damage 6d10} obrażenia psychiczne.",
-            "Jeśli oba rzuty obronne nie powiodą się, umysły stworzeń zostają zamienione na czas trwania, tak że wspomnienia, wiedza, instynkty i poczucie siebie każdego stworzenia zostają zawarte w nowym ciele. Podczas gdy ich umysły są zamieniane, każde stworzenie korzysta z punktów Inteligencji, Mądrości i Charyzmy drugiego, co może mieć wpływ na inne statystyki, takie jak ST obronne zaklęć lub ST oszczędzania mocy. Na potrzeby nadprzyrodzonych efektów, które identyfikują, lokalizują lub nawiązują kontakt ze stworzeniem, ciało przechowujące umysł stworzenia uważane jest za to stworzenie, dopóki działa ta moc.",
+            "Jeśli oba rzuty obronne nie powiodą się, umysły stworzeń zostają zamienione na czas trwania, tak że wspomnienia, wiedza, instynkty i poczucie siebie każdego stworzenia zostają zawarte w nowym ciele. Podczas gdy ich umysły są zamieniane, każde stworzenie korzysta z punktów Inteligencji, Mądrości i Charyzmy drugiego, co może mieć wpływ na inne statystyki, takie jak ST rzutu obronnego przeciw zaklęciom lub mocom. Na potrzeby nadprzyrodzonych efektów, które identyfikują, lokalizują lub nawiązują kontakt ze stworzeniem, ciało przechowujące umysł stworzenia uważane jest za to stworzenie, dopóki działa ta moc.",
             "Jeśli jedno z dotkniętych stworzeń umrze, podczas gdy drugie nadal żyje, umierające stworzenie może dokonać wyboru, gdy jego dusza opuszcza ciało żywiciela:",
             {
               "type": "list",
@@ -3633,8 +3633,8 @@
         {
           "name": "5. krąg",
           "entries": [
-            "Wybierz jedno stworzenie w zasięgu. Każde wrogie ci stworzenie w promieniu 30 stóp od celu postrzega cel jako coś, czym gardzi i musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego, istota wykorzystuje swoją reakcję, jeśli jest dostępna, aby przesunąć swoją prędkość w stronę celu najbardziej bezpośrednią drogą. Jeśli stworzenie znajdzie się w zasięgu celu, przestaje się poruszać i wykonuje atak wręcz na cel.",
-            "Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
+            "Wybierz jedno stworzenie w zasięgu. Każde wrogie ci stworzenie w promieniu 30 stóp od celu postrzega cel jako coś, czym gardzi i musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego, istota wykorzystuje swoją reakcję, jeśli jest dostępna, aby przesunąć swoją szybkość w stronę celu najbardziej bezpośrednią drogą. Jeśli stworzenie znajdzie się w zasięgu celu, przestaje się poruszać i wykonuje atak wręcz na cel.",
+            "Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na tę moc."
           ]
         }
       ]
@@ -3798,7 +3798,7 @@
     "entries": [
       "{@b Czas manifestacji:} 1 akcja",
       "{@b Zasięg:} 30 stóp",
-      "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi zdać rzut obronny na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (obrona kończy się na końcu tury):"
+      "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi zdać rzut obronny na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (udany rzut obronny na koniec tury kończy efekt):"
     ],
     "data": {
       "name": "Waga",
@@ -3809,7 +3809,7 @@
       "entries": [
         "{@b Czas manifestacji:} 1 akcja",
         "{@b Zasięg:} 30 stóp",
-        "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi zdać rzut obronny na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (obrona kończy się na końcu tury):"
+        "Wybierasz istotę w zasięgu i próbujesz zmienić jej stosunek do grawitacji. Cel musi zdać rzut obronny na Kondycję lub cierpieć przez określony czas jeden z wybranych przez ciebie efektów (udany rzut obronny na koniec tury kończy efekt):"
       ],
       "modes": [
         {
@@ -3819,7 +3819,7 @@
             "unit": "min"
           },
           "entries": [
-            "Prędkość celu zostaje zmniejszona o 20 stóp (do minimum 0 stóp)."
+            "Szybkość celu zostaje zmniejszona o 20 stóp (do minimum 0 stóp)."
           ]
         },
         {
@@ -3829,14 +3829,14 @@
             "unit": "min"
           },
           "entries": [
-            "Na początku każdej swojej tury cel wznosi się pionowo o 5 stóp. Kiedy efekt się skończy, cel zaczyna spadać. Istota może zdecydować się na niepowodzenie rzutu obronnego przeciwko temu efektowi. Stworzenie posiadające prędkość latania automatycznie wykonuje rzut obronny, chyba że zdecyduje się na porażkę. Istota, która może dosięgnąć nieruchomego obiektu, może wykonać rzut obronny na Siłę, aby się utrzymać i uniknąć wstawania."
+            "Na początku każdej swojej tury cel wznosi się pionowo o 5 stóp. Kiedy efekt się skończy, cel zaczyna spadać. Istota może zdecydować się na niepowodzenie rzutu obronnego przeciwko temu efektowi. Stworzenie posiadające szybkość latania automatycznie wykonuje rzut obronny, chyba że zdecyduje się na porażkę. Istota, która może dosięgnąć nieruchomego obiektu, może wykonać rzut obronny na Siłę, aby się utrzymać i uniknąć wstawania."
           ]
         },
         {
           "name": "Wyższy krąg",
           "entries": [
             "Kiedy manifestujesz tę moc, możesz zwiększyć jej krąg o 1 lub więcej. Za każde zwiększenie o 1 obierasz za cel jedno dodatkowe stworzenie, przy czym wszystkie cele doświadczają tego samego efektu.",
-            "Dodatkowo możesz zwiększyć krąg mocy o 1 lub więcej, aby dostosować prędkość jej efektów. Za każdy wzrost o 1, redukcja prędkości Gravity lub prędkość pionowego wzrostu Levitas wzrasta o 5 stóp."
+            "Dodatkowo możesz zwiększyć krąg mocy o 1 lub więcej, aby dostosować szybkość jej efektów. Za każdy wzrost o 1, redukcja szybkości Gravity lub szybkość pionowego wzrostu Levitas wzrasta o 5 stóp."
           ]
         }
       ]
@@ -3867,13 +3867,13 @@
         {
           "name": "Przyszły upadek",
           "entries": [
-            "Pokazujesz każdemu celowi możliwą śmierć, której doświadczy w odległej przyszłości, pokojową lub bohaterską. Przez ten czas żaden cel nie może być {@condition frightened} i ma przewagę w rzutach obronnych."
+            "Pokazujesz każdemu celowi możliwą śmierć, której doświadczy w odległej przyszłości, pokojową lub bohaterską. Przez ten czas żaden cel nie może być {@condition frightened||Przestraszonym} i ma przewagę w rzutach obronnych."
           ]
         },
         {
           "name": "Nieuchronny upadek",
           "entries": [
-            "Pokazujesz każdemu celowi możliwą śmierć, której wkrótce doświadczy, a która będzie brutalna lub straszna. Każdy cel musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego, cel otrzymuje {@damage 8d8} obrażenia psychiczne i jest {@condition frightened} tobą na czas trwania (obrona kończy się na koniec tury). W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest to {@condition frightened}."
+            "Pokazujesz każdemu celowi możliwą śmierć, której wkrótce doświadczy, a która będzie brutalna lub straszna. Każdy cel musi wykonać rzut obronny na Mądrość. W przypadku nieudanego rzutu obronnego, cel otrzymuje {@damage 8d8} obrażenia psychiczne i jest {@condition frightened||Przestraszony} przez ciebie na czas trwania (udany rzut obronny na koniec tury kończy efekt). W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest {@condition frightened}."
           ]
         },
         {

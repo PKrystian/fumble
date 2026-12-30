@@ -5,18 +5,26 @@ import { fillCharacterSheetPdf } from './pdfExport';
 
 const setText = vi.fn();
 const check = vi.fn();
-const setFontSize = vi.fn();
+const sizes: number[] = [];
+let appearance: string | undefined = '/Helv 10 Tf 0 g';
 const texts = new Map<string, string>();
 const boxes = new Set<string>();
 let multiline = false;
+let width = 60;
+let height = 20;
 const getTextField = vi.fn((name: string) => ({
   setText: (value: string) => {
     texts.set(name, value);
     setText(value);
   },
-  setFontSize,
   isMultiline: () => multiline,
-  acroField: { getWidgets: () => [{ getRectangle: () => ({ width: 60, height: 20 }) }] },
+  acroField: {
+    getWidgets: () => [{ getRectangle: () => ({ width, height }) }],
+    getDefaultAppearance: () => appearance,
+    setDefaultAppearance: (value: string) => {
+      sizes.push(Number(/([\d.]+) Tf/.exec(value)![1]));
+    },
+  },
 }));
 const getCheckBox = vi.fn((name: string) => ({
   check: () => {
@@ -29,6 +37,7 @@ const updateFieldAppearances = vi.fn();
 const registerFontkit = vi.fn();
 const font = {
   name: 'font',
+  heightAtSize: (size: number) => size,
   widthOfTextAtSize: (text: string, size: number) => text.length * size * 0.5,
 };
 const embedFont = vi.fn(async () => font);
@@ -73,6 +82,10 @@ describe('character PDF export', () => {
     texts.clear();
     boxes.clear();
     multiline = false;
+    width = 60;
+    height = 20;
+    sizes.length = 0;
+    appearance = '/Helv 10 Tf 0 g';
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => ({
@@ -233,6 +246,7 @@ describe('character PDF export', () => {
   };
 
   it('puts every 2024 value in its own field', async () => {
+    height = 200;
     const character = caster();
     await fillCharacterSheetPdf(character, '2024', undefined, extras);
     expect(texts.get('Text13')).toBe(String(armorClass(character)));
@@ -254,7 +268,7 @@ describe('character PDF export', () => {
     );
     expect([texts.get('Text106.0'), texts.get('Text106.1')]).toEqual(['Light', 'Bless']);
     expect([texts.get('Text107.1'), texts.get('Text109.1')]).toEqual([
-      '1 action',
+      'Action',
       '30 ft.',
     ]);
     for (const box of ['Check Box252.1', 'Check Box253.1', 'Check Box254.0.1'])
@@ -344,6 +358,18 @@ describe('character PDF export', () => {
     const character = caster();
     character.name = 'A very long character name indeed';
     character.features = [
+      {
+        id: 's',
+        name: 'Magic',
+        notes: `Two Tricks\n\nYou learn. ${'z'.repeat(999)}`,
+        source: '',
+      },
+    ];
+    width = 3000;
+    await fillCharacterSheetPdf(character, '2024');
+    expect(texts.get('Text54')).toBe('Magic - Two Tricks: You learn.');
+    width = 60;
+    character.features = [
       { id: 'a', name: 'Long', notes: `First.  Second. ${'x'.repeat(1300)}`, source: '' },
       { id: 'b', name: 'Wall', notes: 'y'.repeat(1300), source: '' },
     ];
@@ -352,12 +378,21 @@ describe('character PDF export', () => {
       'Long - First.',
       'Wall - y...',
     ]);
-    expect(setFontSize).toHaveBeenCalledWith(6);
-    setFontSize.mockClear();
+    expect(texts.get('Text1')).toMatch(/^A very long.*\.\.\.$/);
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(5);
+    sizes.length = 0;
+    width = 200;
     multiline = true;
-    character.notes = 'z'.repeat(300);
+    character.notes = 'word '.repeat(60);
     await fillCharacterSheetPdf(character, '2024');
-    expect(setFontSize.mock.calls).toEqual([[0]]);
+    expect(new Set(sizes).size).toBeGreaterThan(1);
+    expect(Math.min(...sizes)).toBe(4);
+    sizes.length = 0;
+    width = 4000;
+    multiline = false;
+    appearance = undefined;
+    await fillCharacterSheetPdf(character, '2024');
+    expect(Math.max(...sizes)).toBeLessThanOrEqual(15);
   });
 
   it('skips fields absent from a template', async () => {

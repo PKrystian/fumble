@@ -6,6 +6,8 @@ import { calculateCr, CR_ROWS, CR_VALUES, type CrInput, crRow } from './cr';
 import {
   abilityMod,
   defaultDraft,
+  draftInitiative,
+  draftProficiency,
   estimateCalc,
   fromMonster,
   hitDie,
@@ -202,7 +204,10 @@ describe('monster draft model', () => {
       calc: { magicResistance: true, legendaryResistance: 3, defense: 'immune' },
     });
     expect(hitPoints(draft).average).toBe(346);
-    expect(draft.sections.traits.length).toBeGreaterThan(2);
+    expect(draft.sections.traits).toHaveLength(2);
+    expect(draft.sections.actions.map((section) => section.name)).toContain(
+      'Spellcasting',
+    );
     const polish = fromMonster(
       monster({
         size: 'Wielki',
@@ -412,5 +417,43 @@ describe('table sanity', () => {
       expect(CR_ROWS[index]!.hp[0]).toBeGreaterThan(CR_ROWS[index - 1]!.hp[1] - 1);
       expect(CR_ROWS[index]!.value).toBeGreaterThan(CR_ROWS[index - 1]!.value);
     }
+  });
+
+  it('takes initiative and proficiency from the draft or from the rules', () => {
+    const base = defaultDraft();
+    const draft = { ...base, cr: '5', abilities: { ...base.abilities, dex: 14 } };
+    expect([draftInitiative(draft), draftProficiency(draft)]).toEqual([2, 3]);
+    const own = { ...draft, initiative: 7, proficiency: 4, saves: ['dex' as const] };
+    expect([draftInitiative(own), draftProficiency(own)]).toEqual([7, 4]);
+    const entry = toMonsterEntry(own, 'm', labels);
+    expect(entry.initiative).toBe('+7 (17)');
+    expect(entry.saves).toBe('Dex +6');
+    expect(isMonsterDraft(own)).toBe(true);
+    expect(isMonsterDraft({ ...own, initiative: 'fast' })).toBe(false);
+    expect(isMonsterDraft({ ...own, proficiency: 99 })).toBe(false);
+  });
+
+  it('keeps gear, mythic actions and swarms of a loaded creature', () => {
+    const base = generatedItems('bestiary') as MonsterEntry[];
+    const find = (id: string) => base.find((entry) => entry.id === id)!;
+    const mythic = base.find(
+      (entry) => entry.mythicActions?.length && entry.mythicIntro,
+    )!;
+    const draft = fromMonster({ ...mythic, gear: 'Longsword' });
+    expect(draft.gear).toBe('Longsword');
+    expect(draft.sections.mythicActions![0]).toMatchObject({ name: '' });
+    expect(draft.sections.mythicActions).toHaveLength(mythic.mythicActions!.length + 1);
+    expect(isMonsterDraft(draft)).toBe(true);
+    const entry = toMonsterEntry(draft, 'm', labels);
+    expect(entry.gear).toBe('Longsword');
+    expect(entry.mythicActions).toHaveLength(mythic.mythicActions!.length + 1);
+    expect(
+      fromMonster({ ...mythic, mythicIntro: '' }).sections.mythicActions,
+    ).toHaveLength(mythic.mythicActions!.length);
+    expect(fromMonster(find('swarm-of-bats')).creatureType).toBe('Swarm of Tiny Beasts');
+    expect(isMonsterDraft({ ...draft, gear: 5 })).toBe(false);
+    expect(
+      isMonsterDraft({ ...draft, sections: { ...draft.sections, traits: undefined } }),
+    ).toBe(false);
   });
 });

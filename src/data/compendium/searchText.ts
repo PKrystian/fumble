@@ -65,29 +65,40 @@ function editDistance(a: string, b: string): number {
   return previous[b.length]!;
 }
 
+const allowedTypos = (part: string) => (part.length < 4 ? 0 : part.length < 7 ? 1 : 2);
+
+export function typoDistance(query: string): ((text: string) => number) | null {
+  const parts = searchWords(normalizeSearchText(query));
+  if (!parts.some((part) => part.length > 3)) return null;
+  return (text) => {
+    const words = searchWords(text);
+    let total = Math.abs(words.length - parts.length) / 10;
+    for (const part of parts) {
+      const allowed = allowedTypos(part);
+      const best = Math.min(
+        ...words.map((word) =>
+          Math.abs(word.length - part.length) > allowed
+            ? Infinity
+            : editDistance(word, part),
+        ),
+      );
+      if (best > allowed) return Infinity;
+      total += best;
+    }
+    return total;
+  };
+}
+
 export function similarNames(
   query: string,
   names: { name: string; text: string }[],
   limit = 3,
 ): string[] {
-  const parts = searchWords(normalizeSearchText(query));
-  if (!parts.some((part) => part.length > 3)) return [];
-  const allowed = (part: string) => (part.length < 4 ? 0 : part.length < 7 ? 1 : 2);
+  const distance = typoDistance(query);
+  if (!distance) return [];
   const found = names.flatMap(({ name, text }) => {
-    const words = searchWords(text);
-    let total = Math.abs(words.length - parts.length) / 10;
-    for (const part of parts) {
-      const best = Math.min(
-        ...words.map((word) =>
-          Math.abs(word.length - part.length) > allowed(part)
-            ? Infinity
-            : editDistance(word, part),
-        ),
-      );
-      if (best > allowed(part)) return [];
-      total += best;
-    }
-    return [{ name, total }];
+    const total = distance(text);
+    return total === Infinity ? [] : [{ name, total }];
   });
   found.sort((a, b) => a.total - b.total || a.name.localeCompare(b.name));
   return [...new Set(found.map(({ name }) => name))].slice(0, limit);

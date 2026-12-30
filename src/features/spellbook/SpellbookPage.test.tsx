@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -480,5 +482,28 @@ describe('spellbook page', () => {
     expect(screen.queryByRole('link', { name: 'Other' })).toBeNull();
     act(() => useCharacterStore.getState().updateCharacter(id, { name: ' ' }));
     expect(screen.getByRole('link', { name: 'Unnamed' })).toBeInTheDocument();
+  });
+
+  it('names the source of an extra spell in the language of the page', async () => {
+    vi.stubGlobal('fetch', async (url: string) => ({
+      ok: true,
+      json: async () => JSON.parse(readFileSync(join(process.cwd(), url), 'utf8')),
+    }));
+    const book = seed({}, [{ ...spell('mage-armor', 'Mage Armor', 1, true) }]);
+    act(() => {
+      useSpellbookStore.getState().addSpell(book.id, {
+        ...spell('fly', 'Fly', 3, true),
+        source: 'Adept Magii',
+      });
+      useSpellbookStore.getState().addSpell(book.id, {
+        ...spell('light', 'Light', 0, true),
+        source: 'Lucky Ring',
+      });
+    });
+    mount(book.id);
+    expect(await screen.findByText(/Magic Initiate/)).toBeInTheDocument();
+    expect(screen.queryByText(/Adept Magii/)).toBeNull();
+    expect(screen.getByText(/Lucky Ring/)).toBeInTheDocument();
+    vi.unstubAllGlobals();
   });
 });

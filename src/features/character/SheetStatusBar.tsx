@@ -7,6 +7,7 @@ import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import {
   activeEffects,
+  activeForm,
   armorClass,
   effectiveMaxHp,
   initiativeBonus,
@@ -55,9 +56,7 @@ function StatusControls({ character, update, onLevelUp }: StatusBarProps) {
 function ActiveEffects({ character, update }: SectionProps) {
   const { t } = useT();
   const { concentration, conditionIds, exhaustion } = character;
-  const form = character.companions.find(
-    (companion) => companion.id === character.activeForm && companion.kind === 'form',
-  );
+  const form = activeForm(character);
   const effects = activeEffects(character);
   if (
     !concentration &&
@@ -92,11 +91,16 @@ function ActiveEffects({ character, update }: SectionProps) {
       {form && (
         <li className="badge border-arcane-500 pr-0.5 text-arcane-200">
           <span>
-            {t('character.companions.inForm', {
-              name: form.name.trim() || t('character.unnamed'),
-              current: form.hpCurrent,
-              max: form.hpMax,
-            })}
+            {t(
+              character.edition === '2014'
+                ? 'character.companions.inForm'
+                : 'character.companions.inFormOnly',
+              {
+                name: form.name.trim() || t('character.unnamed'),
+                current: form.hpCurrent,
+                max: form.hpMax,
+              },
+            )}
           </span>
           <button
             type="button"
@@ -147,7 +151,7 @@ function TabShortcuts() {
   return (
     <nav
       aria-label={t('character.sheet.tabShortcuts')}
-      className="flex w-full flex-wrap gap-2 lg:hidden"
+      className="flex w-full flex-wrap gap-2 short:hidden lg:hidden"
     >
       {(['actions', 'spells', 'inventory'] as const).map((tab) => (
         <Button
@@ -215,7 +219,9 @@ export function SheetStatusBar({ character, update, onLevelUp }: StatusBarProps)
             </dd>
           </div>
           {!isDmCharacter(character) && (
-            <XpTracker character={character} update={update} />
+            <div className="short:hidden">
+              <XpTracker character={character} update={update} />
+            </div>
           )}
         </dl>
         <ActiveEffects character={character} update={update} />
@@ -225,6 +231,11 @@ export function SheetStatusBar({ character, update, onLevelUp }: StatusBarProps)
         <TabShortcuts />
       </section>
       <div className="mb-4 flex flex-wrap items-center gap-2 lg:hidden">
+        {!isDmCharacter(character) && (
+          <dl className="hidden w-full text-sm short:block">
+            <XpTracker character={character} update={update} />
+          </dl>
+        )}
         <StatusControls character={character} update={update} onLevelUp={onLevelUp} />
       </div>
     </>

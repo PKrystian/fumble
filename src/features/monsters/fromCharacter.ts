@@ -7,7 +7,9 @@ import {
   SKILLS,
   armorClass,
   formatModifier,
+  initiativeBonus,
   passiveScore,
+  proficiencyBonus,
   skillBonus,
   spellAttackBonus,
   spellSaveDc,
@@ -68,6 +70,36 @@ function section(name: string, text: string): SectionDraft {
     name: short(name),
     text: text.trim().slice(0, TEXT_LIMIT),
   };
+}
+
+const BUILD_CHOICE =
+  /^(?:ability score improvement|zwi\u0119kszenie warto\u015bci cech|epic boon|epicki dar)$/i;
+const NOTE_LIMIT = 400;
+
+function briefNote(notes: string): string {
+  const text = notes.trim();
+  if (text.length <= NOTE_LIMIT) return text;
+  const head = text.slice(0, NOTE_LIMIT);
+  const end = Math.max(
+    ...['. ', '.\n', '! ', '? '].map((mark) => head.lastIndexOf(mark)),
+  );
+  return end > 0 ? head.slice(0, end + 1) : `${head.slice(0, head.lastIndexOf(' '))}...`;
+}
+
+const SPELL_DAMAGE = [0, 11, 16, 27, 33, 44, 55, 60, 66, 82];
+const FIGHT_ROUNDS = 3;
+
+export function spellDamage(character: Character): number {
+  const known = character.spells.some((spell) => spell.level > 0);
+  if (!known || !character.spellcastingAbility) return 0;
+  const slots = character.spellSlots
+    .flatMap(({ level, longRestMax, shortRestMax }) =>
+      Array.from({ length: longRestMax + shortRestMax }, () => level),
+    )
+    .sort((a, b) => b - a)
+    .slice(0, FIGHT_ROUNDS);
+  const total = slots.reduce((sum, level) => sum + (SPELL_DAMAGE[level] ?? 0), 0);
+  return Math.floor(total / FIGHT_ROUNDS);
 }
 
 export interface StatblockLabels {
@@ -214,7 +246,8 @@ export function characterStatblock(
     );
   }
   for (const feature of character.features)
-    if (feature.name.trim()) traits.push(section(feature.name, feature.notes));
+    if (feature.name.trim() && feature.notes.trim() && !BUILD_CHOICE.test(feature.name))
+      traits.push(section(feature.name, briefNote(feature.notes)));
 
   const passive = passiveScore(character, 'perception');
   const skills = SKILLS.filter(
@@ -241,15 +274,19 @@ export function characterStatblock(
   const saves = character.savingThrowProficiencies.filter((key) =>
     ABILITY_KEYS.includes(key),
   );
+  const weaponDpr = best.average * count;
+  const spellDpr = dc ? spellDamage(character) : 0;
+  const bySpells = spellDpr > weaponDpr;
+  const dpr = Math.min(1000, Math.max(weaponDpr, spellDpr));
   const estimate = (expected: string) =>
     calculateCr({
       expected,
       hp: maxHp,
       ac,
-      dpr: best.average * count,
+      dpr,
       attack: best.toHit,
       saveDc: dc ?? base.calc.saveDc,
-      useSave: false,
+      useSave: bySpells,
       defense: 'none',
       flying: character.speed.fly > 0,
       saves: saves.length,
@@ -288,6 +325,8 @@ export function characterStatblock(
     abilities,
     saves: [...new Set(saves)],
     cr,
+    initiative: Math.min(60, Math.max(-20, initiativeBonus(character))),
+    proficiency: Math.min(20, Math.max(0, proficiencyBonus(character))),
     sections: {
       ...base.sections,
       traits: traits.slice(0, SECTION_LIMIT),
@@ -295,7 +334,8 @@ export function characterStatblock(
     },
     calc: {
       ...base.calc,
-      dpr: Math.min(1000, best.average * count),
+      dpr,
+      useSave: bySpells,
       attack: Math.min(30, Math.max(-5, best.toHit)),
       saveDc: Math.min(40, dc ?? base.calc.saveDc),
       flying: character.speed.fly > 0,

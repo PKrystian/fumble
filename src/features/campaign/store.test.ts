@@ -43,8 +43,9 @@ describe('campaign store', () => {
     store().remove(kept);
     expect(useContentModeStore.getState().mode).toBe('2024');
     store().activate(null);
+    expect(useContentModeStore.getState().mode).toBe('all');
     store().save(id, { ...blankProfile('Barovia'), edition: '2014' });
-    expect(useContentModeStore.getState().mode).toBe('2024');
+    expect(useContentModeStore.getState().mode).toBe('all');
     store().save('missing', blankProfile('Nope'));
     expect(store().profiles).toHaveLength(1);
 

@@ -39,7 +39,7 @@
               "name": "Podsumowanie przygody",
               "page": 2,
               "entries": [
-                "Przygoda zaczyna się od bohaterów znajdujących się w tunelu kanalizacyjnym pod ulicami, gdzie umówili się na spotkanie z Vezską, pośrednikiem w poszukiwaniach Golgari. Weszła w posiadanie A {@item vial of thought capture|AZfyT}, magiczny przedmiot, który pozwala użytkownikowi uchwycić kilka myśli i zapisać je do późniejszego dostępu. Podeszła do niej klientka i chciała kupić nie tylko fiolkę, ale konkretne myśli, które miałaby w niej umieścić. Vezska zdecydowała, że najlepiej będzie zlecić tego rodzaju prace podmiotom zewnętrznym i skontaktowała się z poszukiwaczami przygód.",
+                "Przygoda zaczyna się od bohaterów znajdujących się w tunelu kanalizacyjnym pod ulicami, gdzie umówili się na spotkanie z Vezską, pośrednikiem w poszukiwaniach Golgari. Weszła w posiadanie A {@item vial of thought capture|AZfyT}, magiczny przedmiot, który pozwala użytkownikowi uchwycić kilka myśli i zapisać je do późniejszego dostępu. Podeszła do niej klientka i chciała kupić nie tylko fiolkę, ale konkretne myśli, które miałaby w niej umieścić. Vezska uznała, że taką robotę najlepiej zlecić komuś innemu, i skontaktowała się z poszukiwaczami przygód.",
                 "Vezska przedstawia poszukiwaczom przygód listę zadań, która zawiera imiona trzech osób i konkretne myśli, które muszą przechowywać w fiolce. Gdy wszystkie trzy myśli zostaną schwytane w fiolce, poszukiwacze przygód będą mogli wrócić do Vezski, aby odebrać nagrodę. Dostarczy \"napełnioną\" fiolkę swojemu klientowi.",
                 "Poszukiwacze przygód muszą odwiedzić trzy osoby i znaleźć sposób, aby wydobyć myśli od każdej z nich. Każda osoba ma powody, aby ukrywać swoje informacje, więc strona musi znaleźć sposób na uzyskanie konkretnych myśli - poprzez oszustwo, negocjacje lub przymus. Kiedy już pomyślą o wszystkich trzech myślach, będą mogli wrócić do Vezskiej i odebrać nagrodę.",
                 "Jednak nie jest to takie proste. {@item vial of thought capture|AZfyT} jest cenionym przedmiotem w Domu Dimir, gildii handlującej wiedzą i tajemnicami. Magiczny przedmiot ma wbudowany cichy system alarmowy, który powiadamia właściciela, jeśli ktoś go użyje. Po pierwszej aktywacji, będąc w posiadaniu postaci, agent Dimira będący właścicielem przedmiotu zostaje powiadomiony o konieczności odzyskania fiolki przez specjalistów, aby ponownie odzyskali fiolkę od drużyny wszelkimi niezbędnymi środkami."
@@ -67,7 +67,7 @@
                   "rows": [
                     [
                       "1",
-                      "Azoriusz"
+                      "Azorius"
                     ],
                     [
                       "2",
@@ -215,7 +215,7 @@
                   "page": 4,
                   "entries": [
                     "Ta ciemnoniebieska fiolka pozwala odczytać powierzchowne myśli innej osoby i uchwycić je jako pasma myślowe, przechowując je w fiolce. W ramach akcji możesz aktywować fiolkę, aby obrać za cel istotę, którą widzisz w promieniu 10 stóp od ciebie, aby poznać jej powierzchniowe myśli i wyciągnąć wyuczone myśli z głowy istoty w postaci namacalnego świecącego sznura energii znanego jako nić myśli. Nici można przechowywać w fiolce do 24 godzin lub do momentu, gdy fiolka osiągnie pojemność, w którym to przypadku najstarsze pasma ulegną rozproszeniu. Istota dotknięta fiolką wie, że jej myśli są badane.",
-                    "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie przedłuża trwałości pasm powyżej 8 godzin, ale zmagazynowane pasma nie znikają po zapuszczeniu {@spell encode thoughts|GGR} ponownie podczas trwania śpiewu.",
+                    "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie wydłuża to czasu działania tych nici ponad 8 godzin, ale przechowywane nici nie znikają, jeśli podczas działania sztuczki znów rzucisz {@spell encode thoughts|GGR|zakoduj myśli}.",
                     "Fiolka ma 3 ładunki i może przechowywać do 3 nici myślowych. Odzyskuje wszystkie swoje ładunki codziennie o zmierzchu."
                   ],
                   "id": "009"
@@ -271,7 +271,7 @@
           "name": "Dojazd do pracy",
           "page": 5,
           "entries": [
-            "Gdy bohaterowie zostaną odpowiednio przeszkoleni i będą gotowi do działania, Vezska przypomina im, że mają 24 godziny na powrót z fiolką i wymaganymi pasmami myślowymi. Jeśli im się nie uda, nie dostaną wynagrodzenia. Jeśli zapytają o zatrzymanie fiolki, Vezska odpowiada, że należy do niej, a zabranie jej od pośrednika to dobry sposób, by skończyć jako nawóz.",
+            "Gdy postacie dostaną potrzebne informacje i są gotowe zacząć, Vezska przypomina, że mają 24 godziny, by wrócić z fiolką i pasmami myśli. Jeśli im się nie uda, nie dostaną wynagrodzenia. Jeśli zapytają o zatrzymanie fiolki, Vezska odpowiada, że należy do niej, a zabranie jej od pośrednika to dobry sposób, by skończyć jako nawóz.",
             {
               "type": "entries",
               "name": "Uderzanie w ulice",
@@ -295,7 +295,7 @@
                       "name": "Zbierz informacje",
                       "page": 5,
                       "entries": [
-                        "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Jeśli się powiedzie, ustalają miejsce pracy lub miejsce zamieszkania danej osoby, według własnego uznania. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
+                        "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Udany test pozwala im ustalić miejsce pracy albo miejsce zamieszkania tej osoby, zależnie od wyboru. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
                         {
                           "type": "list",
                           "items": [
@@ -381,7 +381,7 @@
               "name": "Platforma milenijna",
               "page": 7,
               "entries": [
-                "Każdy obywatel ma roczny token, który może wymienić na jeden przejazd zeppelidem na platformę, łącznie z postaciami. Publiczne transporty zeppelidami kursują tylko od świtu do zmierzchu. Jeśli zamiast tego chcą zapłacić za podróż, przejazd zeppelidem z głównego węzła przesiadkowego na stację Augustin na Platformę Millennial kosztuje 1 zino (gp).",
+                "Każdy obywatel ma roczny token, który może wymienić na jeden przejazd zeppelidem na platformę, łącznie z postaciami. Publiczne transporty zeppelidami kursują tylko od świtu do zmierzchu. Jeśli zamiast tego chcą zapłacić za podróż, przejazd zeppelidem z głównego węzła przesiadkowego na stację Augustin na Platformę Millennial kosztuje 1 zino (sz).",
                 {
                   "type": "entries",
                   "entries": [
@@ -421,7 +421,7 @@
                       "items": [
                         "Sukces w teście Inteligencji ({@skill Nature}) {@dc 15} pozwala postaci podejść do rośliny ostrożnie, wystarczająco blisko, aby wykonać niezbędną pracę.",
                         "Sukces w teście Zręczności ({@skill Sleight of Hand}) {@dc 15} pozwala postaci ukryć nożyce i potajemnie przyciąć topiary.",
-                        "Stosowanie zabezpieczeń, takich jak mocne liny lub {@spell entangle} zaklęcie. Rzuć na inicjatywę i przeprowadź ją jak walkę, przy czym topiary będzie próbowało uciec i zaatakować, jeśli postać znajdzie się w zasięgu, jeśli nie zostanie to odpowiednio wykonane. {@condition restrained}.",
+                        "Użycie czegoś, co krępuje ruchy, na przykład mocnych lin lub zaklęcia {@spell entangle||oplątanie}. Rzućcie na inicjatywę i poprowadź to jak walkę. Żywopłot próbuje uciec i atakuje, gdy postać znajdzie się w jego zasięgu, chyba że zostanie porządnie {@condition restrained||unieruchomiony}.",
                         "Wszystko inne, kreatywne, czego postać spróbuje, może być skuteczne. Ogólnie rzecz biorąc, trudność każdego sprawdzenia, aby odnieść sukces, wynosi {@dc 15}, ale możesz dać przewagę, jeśli inni pomagają."
                       ]
                     }
@@ -515,11 +515,11 @@
                   "name": "Nie fascynuj mnie",
                   "page": 9,
                   "entries": [
-                    "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. W swojej niecierpliwości podłączył urządzenie do masywnej, magicznie wzmocnionej matrycy przewodnictwa, aby zwiększyć jego moc. To był ogromny błąd.",
+                    "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. Zniecierpliwiony podłączył urządzenie do ogromnej, magicznie wzmocnionej matrycy przewodzącej, by zwiększyć jego moc. To był ogromny błąd.",
                     {
                       "type": "insetReadaloud",
                       "entries": [
-                        "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast do cewek zostaje podłączony prąd tak intensywny, że zalewa pomieszczenie niebiesko-białym światłem. Emiter przeniesienia fazowego wysyła niebieską wiązkę w stronę książki na stole, która znika."
+                        "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast zwoje przeszywa prąd tak silny, że zalewa pomieszczenie niebieskobiałym światłem. Emiter Przesunięcia Fazowego strzela niebieskim promieniem w książkę na stole, a ta znika."
                       ],
                       "id": "021"
                     },
@@ -573,7 +573,7 @@
           "name": "Jodełkowy",
           "page": 12,
           "entries": [
-            "Herringbone, elf krążący po mieście, płot i człowiek o niezwykłym stylu, pracuje w całej Dziesiątej Dzielnicy, sprzedając nielegalne towary zdobyte od swojej siatki ulicznych złodziei. Nie jest na tyle dojrzały, aby założyć gang, ale poznał wielu znajomych, którzy są dobrzy w stosowaniu przemocy wobec każdego, kto próbuje go oszukać lub oszukać w transakcji. Jedną z jego ulubionych grup zbirów do wynajęcia jest banda Gruulów zlokalizowana w pasie gruzów.",
+            "Herringbone, elf krążący po mieście, płot i człowiek o niezwykłym stylu, pracuje w całej Dziesiątej Dzielnicy, sprzedając nielegalne towary zdobyte od swojej siatki ulicznych złodziei. Nie jest na tyle ważny, by mieć gang, ale zna wielu ludzi, którzy świetnie radzą sobie z każdym, kto próbuje go oszukać lub oskubać na transakcji. Jedną z jego ulubionych grup zbirów do wynajęcia jest banda Gruulów zlokalizowana w pasie gruzów.",
             {
               "type": "entries",
               "name": "Obozowisko w Pasie Gruzów",
@@ -720,7 +720,7 @@
               "items": [
                 "Kto był klientem Vezskiej? Co zamierzają zrobić z informacjami, których szukali?",
                 "Kto jest w posiadaniu fiolki na koniec przygody?",
-                "Jaka jest tożsamość agenta Dimira, który wysłał ekipy poszukiwawcze po fiolkę?",
+                "Kim jest agent Dimir, który wysłał drużyny po fiolkę?",
                 "Czy strona zataiła jakiekolwiek dodatkowe informacje, o których się dowiedziała?",
                 "Co oznaczają ryciny na drzwiach, które odkrył Delrim?",
                 "Czy są jacyś BN, którzy mogliby stać się przyszłymi kontaktami dla jednej lub większej liczby postaci?"
@@ -765,7 +765,7 @@
           "name": "Podsumowanie przygody",
           "page": 2,
           "entries": [
-            "Przygoda zaczyna się od bohaterów znajdujących się w tunelu kanalizacyjnym pod ulicami, gdzie umówili się na spotkanie z Vezską, pośrednikiem w poszukiwaniach Golgari. Weszła w posiadanie A {@item vial of thought capture|AZfyT}, magiczny przedmiot, który pozwala użytkownikowi uchwycić kilka myśli i zapisać je do późniejszego dostępu. Podeszła do niej klientka i chciała kupić nie tylko fiolkę, ale konkretne myśli, które miałaby w niej umieścić. Vezska zdecydowała, że najlepiej będzie zlecić tego rodzaju prace podmiotom zewnętrznym i skontaktowała się z poszukiwaczami przygód.",
+            "Przygoda zaczyna się od bohaterów znajdujących się w tunelu kanalizacyjnym pod ulicami, gdzie umówili się na spotkanie z Vezską, pośrednikiem w poszukiwaniach Golgari. Weszła w posiadanie A {@item vial of thought capture|AZfyT}, magiczny przedmiot, który pozwala użytkownikowi uchwycić kilka myśli i zapisać je do późniejszego dostępu. Podeszła do niej klientka i chciała kupić nie tylko fiolkę, ale konkretne myśli, które miałaby w niej umieścić. Vezska uznała, że taką robotę najlepiej zlecić komuś innemu, i skontaktowała się z poszukiwaczami przygód.",
             "Vezska przedstawia poszukiwaczom przygód listę zadań, która zawiera imiona trzech osób i konkretne myśli, które muszą przechowywać w fiolce. Gdy wszystkie trzy myśli zostaną schwytane w fiolce, poszukiwacze przygód będą mogli wrócić do Vezski, aby odebrać nagrodę. Dostarczy \"napełnioną\" fiolkę swojemu klientowi.",
             "Poszukiwacze przygód muszą odwiedzić trzy osoby i znaleźć sposób, aby wydobyć myśli od każdej z nich. Każda osoba ma powody, aby ukrywać swoje informacje, więc strona musi znaleźć sposób na uzyskanie konkretnych myśli - poprzez oszustwo, negocjacje lub przymus. Kiedy już pomyślą o wszystkich trzech myślach, będą mogli wrócić do Vezskiej i odebrać nagrodę.",
             "Jednak nie jest to takie proste. {@item vial of thought capture|AZfyT} jest cenionym przedmiotem w Domu Dimir, gildii handlującej wiedzą i tajemnicami. Magiczny przedmiot ma wbudowany cichy system alarmowy, który powiadamia właściciela, jeśli ktoś go użyje. Po pierwszej aktywacji, będąc w posiadaniu postaci, agent Dimira będący właścicielem przedmiotu zostaje powiadomiony o konieczności odzyskania fiolki przez specjalistów, aby ponownie odzyskali fiolkę od drużyny wszelkimi niezbędnymi środkami."
@@ -793,7 +793,7 @@
               "rows": [
                 [
                   "1",
-                  "Azoriusz"
+                  "Azorius"
                 ],
                 [
                   "2",
@@ -864,7 +864,7 @@
       "name": "Podsumowanie przygody",
       "page": 2,
       "entries": [
-        "Przygoda zaczyna się od bohaterów znajdujących się w tunelu kanalizacyjnym pod ulicami, gdzie umówili się na spotkanie z Vezską, pośrednikiem w poszukiwaniach Golgari. Weszła w posiadanie A {@item vial of thought capture|AZfyT}, magiczny przedmiot, który pozwala użytkownikowi uchwycić kilka myśli i zapisać je do późniejszego dostępu. Podeszła do niej klientka i chciała kupić nie tylko fiolkę, ale konkretne myśli, które miałaby w niej umieścić. Vezska zdecydowała, że najlepiej będzie zlecić tego rodzaju prace podmiotom zewnętrznym i skontaktowała się z poszukiwaczami przygód.",
+        "Przygoda zaczyna się od bohaterów znajdujących się w tunelu kanalizacyjnym pod ulicami, gdzie umówili się na spotkanie z Vezską, pośrednikiem w poszukiwaniach Golgari. Weszła w posiadanie A {@item vial of thought capture|AZfyT}, magiczny przedmiot, który pozwala użytkownikowi uchwycić kilka myśli i zapisać je do późniejszego dostępu. Podeszła do niej klientka i chciała kupić nie tylko fiolkę, ale konkretne myśli, które miałaby w niej umieścić. Vezska uznała, że taką robotę najlepiej zlecić komuś innemu, i skontaktowała się z poszukiwaczami przygód.",
         "Vezska przedstawia poszukiwaczom przygód listę zadań, która zawiera imiona trzech osób i konkretne myśli, które muszą przechowywać w fiolce. Gdy wszystkie trzy myśli zostaną schwytane w fiolce, poszukiwacze przygód będą mogli wrócić do Vezski, aby odebrać nagrodę. Dostarczy \"napełnioną\" fiolkę swojemu klientowi.",
         "Poszukiwacze przygód muszą odwiedzić trzy osoby i znaleźć sposób, aby wydobyć myśli od każdej z nich. Każda osoba ma powody, aby ukrywać swoje informacje, więc strona musi znaleźć sposób na uzyskanie konkretnych myśli - poprzez oszustwo, negocjacje lub przymus. Kiedy już pomyślą o wszystkich trzech myślach, będą mogli wrócić do Vezskiej i odebrać nagrodę.",
         "Jednak nie jest to takie proste. {@item vial of thought capture|AZfyT} jest cenionym przedmiotem w Domu Dimir, gildii handlującej wiedzą i tajemnicami. Magiczny przedmiot ma wbudowany cichy system alarmowy, który powiadamia właściciela, jeśli ktoś go użyje. Po pierwszej aktywacji, będąc w posiadaniu postaci, agent Dimira będący właścicielem przedmiotu zostaje powiadomiony o konieczności odzyskania fiolki przez specjalistów, aby ponownie odzyskali fiolkę od drużyny wszelkimi niezbędnymi środkami."
@@ -892,7 +892,7 @@
           "rows": [
             [
               "1",
-              "Azoriusz"
+              "Azorius"
             ],
             [
               "2",
@@ -1027,7 +1027,7 @@
               "page": 4,
               "entries": [
                 "Ta ciemnoniebieska fiolka pozwala odczytać powierzchowne myśli innej osoby i uchwycić je jako pasma myślowe, przechowując je w fiolce. W ramach akcji możesz aktywować fiolkę, aby obrać za cel istotę, którą widzisz w promieniu 10 stóp od ciebie, aby poznać jej powierzchniowe myśli i wyciągnąć wyuczone myśli z głowy istoty w postaci namacalnego świecącego sznura energii znanego jako nić myśli. Nici można przechowywać w fiolce do 24 godzin lub do momentu, gdy fiolka osiągnie pojemność, w którym to przypadku najstarsze pasma ulegną rozproszeniu. Istota dotknięta fiolką wie, że jej myśli są badane.",
-                "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie przedłuża trwałości pasm powyżej 8 godzin, ale zmagazynowane pasma nie znikają po zapuszczeniu {@spell encode thoughts|GGR} ponownie podczas trwania śpiewu.",
+                "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie wydłuża to czasu działania tych nici ponad 8 godzin, ale przechowywane nici nie znikają, jeśli podczas działania sztuczki znów rzucisz {@spell encode thoughts|GGR|zakoduj myśli}.",
                 "Fiolka ma 3 ładunki i może przechowywać do 3 nici myślowych. Odzyskuje wszystkie swoje ładunki codziennie o zmierzchu."
               ],
               "id": "009"
@@ -1110,7 +1110,7 @@
           "page": 4,
           "entries": [
             "Ta ciemnoniebieska fiolka pozwala odczytać powierzchowne myśli innej osoby i uchwycić je jako pasma myślowe, przechowując je w fiolce. W ramach akcji możesz aktywować fiolkę, aby obrać za cel istotę, którą widzisz w promieniu 10 stóp od ciebie, aby poznać jej powierzchniowe myśli i wyciągnąć wyuczone myśli z głowy istoty w postaci namacalnego świecącego sznura energii znanego jako nić myśli. Nici można przechowywać w fiolce do 24 godzin lub do momentu, gdy fiolka osiągnie pojemność, w którym to przypadku najstarsze pasma ulegną rozproszeniu. Istota dotknięta fiolką wie, że jej myśli są badane.",
-            "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie przedłuża trwałości pasm powyżej 8 godzin, ale zmagazynowane pasma nie znikają po zapuszczeniu {@spell encode thoughts|GGR} ponownie podczas trwania śpiewu.",
+            "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie wydłuża to czasu działania tych nici ponad 8 godzin, ale przechowywane nici nie znikają, jeśli podczas działania sztuczki znów rzucisz {@spell encode thoughts|GGR|zakoduj myśli}.",
             "Fiolka ma 3 ładunki i może przechowywać do 3 nici myślowych. Odzyskuje wszystkie swoje ładunki codziennie o zmierzchu."
           ],
           "id": "009"
@@ -1124,7 +1124,7 @@
       "page": 4,
       "entries": [
         "Ta ciemnoniebieska fiolka pozwala odczytać powierzchowne myśli innej osoby i uchwycić je jako pasma myślowe, przechowując je w fiolce. W ramach akcji możesz aktywować fiolkę, aby obrać za cel istotę, którą widzisz w promieniu 10 stóp od ciebie, aby poznać jej powierzchniowe myśli i wyciągnąć wyuczone myśli z głowy istoty w postaci namacalnego świecącego sznura energii znanego jako nić myśli. Nici można przechowywać w fiolce do 24 godzin lub do momentu, gdy fiolka osiągnie pojemność, w którym to przypadku najstarsze pasma ulegną rozproszeniu. Istota dotknięta fiolką wie, że jej myśli są badane.",
-        "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie przedłuża trwałości pasm powyżej 8 godzin, ale zmagazynowane pasma nie znikają po zapuszczeniu {@spell encode thoughts|GGR} ponownie podczas trwania śpiewu.",
+        "Fiolka może również przechowywać nici myślowe utworzone przez {@spell encode thoughts|GGR} sztuczka. Nie wydłuża to czasu działania tych nici ponad 8 godzin, ale przechowywane nici nie znikają, jeśli podczas działania sztuczki znów rzucisz {@spell encode thoughts|GGR|zakoduj myśli}.",
         "Fiolka ma 3 ładunki i może przechowywać do 3 nici myślowych. Odzyskuje wszystkie swoje ładunki codziennie o zmierzchu."
       ],
       "id": "009"
@@ -1164,7 +1164,7 @@
       "name": "Dojazd do pracy",
       "page": 5,
       "entries": [
-        "Gdy bohaterowie zostaną odpowiednio przeszkoleni i będą gotowi do działania, Vezska przypomina im, że mają 24 godziny na powrót z fiolką i wymaganymi pasmami myślowymi. Jeśli im się nie uda, nie dostaną wynagrodzenia. Jeśli zapytają o zatrzymanie fiolki, Vezska odpowiada, że należy do niej, a zabranie jej od pośrednika to dobry sposób, by skończyć jako nawóz.",
+        "Gdy postacie dostaną potrzebne informacje i są gotowe zacząć, Vezska przypomina, że mają 24 godziny, by wrócić z fiolką i pasmami myśli. Jeśli im się nie uda, nie dostaną wynagrodzenia. Jeśli zapytają o zatrzymanie fiolki, Vezska odpowiada, że należy do niej, a zabranie jej od pośrednika to dobry sposób, by skończyć jako nawóz.",
         {
           "type": "entries",
           "name": "Uderzanie w ulice",
@@ -1188,7 +1188,7 @@
                   "name": "Zbierz informacje",
                   "page": 5,
                   "entries": [
-                    "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Jeśli się powiedzie, ustalają miejsce pracy lub miejsce zamieszkania danej osoby, według własnego uznania. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
+                    "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Udany test pozwala im ustalić miejsce pracy albo miejsce zamieszkania tej osoby, zależnie od wyboru. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
                     {
                       "type": "list",
                       "items": [
@@ -1233,7 +1233,7 @@
               "name": "Zbierz informacje",
               "page": 5,
               "entries": [
-                "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Jeśli się powiedzie, ustalają miejsce pracy lub miejsce zamieszkania danej osoby, według własnego uznania. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
+                "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Udany test pozwala im ustalić miejsce pracy albo miejsce zamieszkania tej osoby, zależnie od wyboru. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
                 {
                   "type": "list",
                   "items": [
@@ -1269,7 +1269,7 @@
           "name": "Zbierz informacje",
           "page": 5,
           "entries": [
-            "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Jeśli się powiedzie, ustalają miejsce pracy lub miejsce zamieszkania danej osoby, według własnego uznania. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
+            "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Udany test pozwala im ustalić miejsce pracy albo miejsce zamieszkania tej osoby, zależnie od wyboru. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
             {
               "type": "list",
               "items": [
@@ -1299,7 +1299,7 @@
       "name": "Zbierz informacje",
       "page": 5,
       "entries": [
-        "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Jeśli się powiedzie, ustalają miejsce pracy lub miejsce zamieszkania danej osoby, według własnego uznania. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
+        "Postacie mogą udać się do miejsc publicznych, aby spróbować dowiedzieć się, gdzie znajdują się poszczególne osoby. Po {@dice 1d4} godzin, postać przeglądająca wiele jałowych rozmów sprawia, że: test Charyzmy {@dc 10}. Udany test pozwala im ustalić miejsce pracy albo miejsce zamieszkania tej osoby, zależnie od wyboru. Postacie zyskują przewagę w tym teście, jeśli znajdują się w dzielnicy, w której mieszka ofiara.",
         {
           "type": "list",
           "items": [
@@ -1409,7 +1409,7 @@
           "name": "Platforma milenijna",
           "page": 7,
           "entries": [
-            "Każdy obywatel ma roczny token, który może wymienić na jeden przejazd zeppelidem na platformę, łącznie z postaciami. Publiczne transporty zeppelidami kursują tylko od świtu do zmierzchu. Jeśli zamiast tego chcą zapłacić za podróż, przejazd zeppelidem z głównego węzła przesiadkowego na stację Augustin na Platformę Millennial kosztuje 1 zino (gp).",
+            "Każdy obywatel ma roczny token, który może wymienić na jeden przejazd zeppelidem na platformę, łącznie z postaciami. Publiczne transporty zeppelidami kursują tylko od świtu do zmierzchu. Jeśli zamiast tego chcą zapłacić za podróż, przejazd zeppelidem z głównego węzła przesiadkowego na stację Augustin na Platformę Millennial kosztuje 1 zino (sz).",
             {
               "type": "entries",
               "entries": [
@@ -1449,7 +1449,7 @@
                   "items": [
                     "Sukces w teście Inteligencji ({@skill Nature}) {@dc 15} pozwala postaci podejść do rośliny ostrożnie, wystarczająco blisko, aby wykonać niezbędną pracę.",
                     "Sukces w teście Zręczności ({@skill Sleight of Hand}) {@dc 15} pozwala postaci ukryć nożyce i potajemnie przyciąć topiary.",
-                    "Stosowanie zabezpieczeń, takich jak mocne liny lub {@spell entangle} zaklęcie. Rzuć na inicjatywę i przeprowadź ją jak walkę, przy czym topiary będzie próbowało uciec i zaatakować, jeśli postać znajdzie się w zasięgu, jeśli nie zostanie to odpowiednio wykonane. {@condition restrained}.",
+                    "Użycie czegoś, co krępuje ruchy, na przykład mocnych lin lub zaklęcia {@spell entangle||oplątanie}. Rzućcie na inicjatywę i poprowadź to jak walkę. Żywopłot próbuje uciec i atakuje, gdy postać znajdzie się w jego zasięgu, chyba że zostanie porządnie {@condition restrained||unieruchomiony}.",
                     "Wszystko inne, kreatywne, czego postać spróbuje, może być skuteczne. Ogólnie rzecz biorąc, trudność każdego sprawdzenia, aby odnieść sukces, wynosi {@dc 15}, ale możesz dać przewagę, jeśli inni pomagają."
                   ]
                 }
@@ -1492,7 +1492,7 @@
       "name": "Platforma milenijna",
       "page": 7,
       "entries": [
-        "Każdy obywatel ma roczny token, który może wymienić na jeden przejazd zeppelidem na platformę, łącznie z postaciami. Publiczne transporty zeppelidami kursują tylko od świtu do zmierzchu. Jeśli zamiast tego chcą zapłacić za podróż, przejazd zeppelidem z głównego węzła przesiadkowego na stację Augustin na Platformę Millennial kosztuje 1 zino (gp).",
+        "Każdy obywatel ma roczny token, który może wymienić na jeden przejazd zeppelidem na platformę, łącznie z postaciami. Publiczne transporty zeppelidami kursują tylko od świtu do zmierzchu. Jeśli zamiast tego chcą zapłacić za podróż, przejazd zeppelidem z głównego węzła przesiadkowego na stację Augustin na Platformę Millennial kosztuje 1 zino (sz).",
         {
           "type": "entries",
           "entries": [
@@ -1532,7 +1532,7 @@
               "items": [
                 "Sukces w teście Inteligencji ({@skill Nature}) {@dc 15} pozwala postaci podejść do rośliny ostrożnie, wystarczająco blisko, aby wykonać niezbędną pracę.",
                 "Sukces w teście Zręczności ({@skill Sleight of Hand}) {@dc 15} pozwala postaci ukryć nożyce i potajemnie przyciąć topiary.",
-                "Stosowanie zabezpieczeń, takich jak mocne liny lub {@spell entangle} zaklęcie. Rzuć na inicjatywę i przeprowadź ją jak walkę, przy czym topiary będzie próbowało uciec i zaatakować, jeśli postać znajdzie się w zasięgu, jeśli nie zostanie to odpowiednio wykonane. {@condition restrained}.",
+                "Użycie czegoś, co krępuje ruchy, na przykład mocnych lin lub zaklęcia {@spell entangle||oplątanie}. Rzućcie na inicjatywę i poprowadź to jak walkę. Żywopłot próbuje uciec i atakuje, gdy postać znajdzie się w jego zasięgu, chyba że zostanie porządnie {@condition restrained||unieruchomiony}.",
                 "Wszystko inne, kreatywne, czego postać spróbuje, może być skuteczne. Ogólnie rzecz biorąc, trudność każdego sprawdzenia, aby odnieść sukces, wynosi {@dc 15}, ale możesz dać przewagę, jeśli inni pomagają."
               ]
             }
@@ -1626,7 +1626,7 @@
           "items": [
             "Sukces w teście Inteligencji ({@skill Nature}) {@dc 15} pozwala postaci podejść do rośliny ostrożnie, wystarczająco blisko, aby wykonać niezbędną pracę.",
             "Sukces w teście Zręczności ({@skill Sleight of Hand}) {@dc 15} pozwala postaci ukryć nożyce i potajemnie przyciąć topiary.",
-            "Stosowanie zabezpieczeń, takich jak mocne liny lub {@spell entangle} zaklęcie. Rzuć na inicjatywę i przeprowadź ją jak walkę, przy czym topiary będzie próbowało uciec i zaatakować, jeśli postać znajdzie się w zasięgu, jeśli nie zostanie to odpowiednio wykonane. {@condition restrained}.",
+            "Użycie czegoś, co krępuje ruchy, na przykład mocnych lin lub zaklęcia {@spell entangle||oplątanie}. Rzućcie na inicjatywę i poprowadź to jak walkę. Żywopłot próbuje uciec i atakuje, gdy postać znajdzie się w jego zasięgu, chyba że zostanie porządnie {@condition restrained||unieruchomiony}.",
             "Wszystko inne, kreatywne, czego postać spróbuje, może być skuteczne. Ogólnie rzecz biorąc, trudność każdego sprawdzenia, aby odnieść sukces, wynosi {@dc 15}, ale możesz dać przewagę, jeśli inni pomagają."
           ]
         }
@@ -1704,11 +1704,11 @@
               "name": "Nie fascynuj mnie",
               "page": 9,
               "entries": [
-                "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. W swojej niecierpliwości podłączył urządzenie do masywnej, magicznie wzmocnionej matrycy przewodnictwa, aby zwiększyć jego moc. To był ogromny błąd.",
+                "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. Zniecierpliwiony podłączył urządzenie do ogromnej, magicznie wzmocnionej matrycy przewodzącej, by zwiększyć jego moc. To był ogromny błąd.",
                 {
                   "type": "insetReadaloud",
                   "entries": [
-                    "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast do cewek zostaje podłączony prąd tak intensywny, że zalewa pomieszczenie niebiesko-białym światłem. Emiter przeniesienia fazowego wysyła niebieską wiązkę w stronę książki na stole, która znika."
+                    "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast zwoje przeszywa prąd tak silny, że zalewa pomieszczenie niebieskobiałym światłem. Emiter Przesunięcia Fazowego strzela niebieskim promieniem w książkę na stole, a ta znika."
                   ],
                   "id": "021"
                 },
@@ -1787,11 +1787,11 @@
           "name": "Nie fascynuj mnie",
           "page": 9,
           "entries": [
-            "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. W swojej niecierpliwości podłączył urządzenie do masywnej, magicznie wzmocnionej matrycy przewodnictwa, aby zwiększyć jego moc. To był ogromny błąd.",
+            "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. Zniecierpliwiony podłączył urządzenie do ogromnej, magicznie wzmocnionej matrycy przewodzącej, by zwiększyć jego moc. To był ogromny błąd.",
             {
               "type": "insetReadaloud",
               "entries": [
-                "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast do cewek zostaje podłączony prąd tak intensywny, że zalewa pomieszczenie niebiesko-białym światłem. Emiter przeniesienia fazowego wysyła niebieską wiązkę w stronę książki na stole, która znika."
+                "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast zwoje przeszywa prąd tak silny, że zalewa pomieszczenie niebieskobiałym światłem. Emiter Przesunięcia Fazowego strzela niebieskim promieniem w książkę na stole, a ta znika."
               ],
               "id": "021"
             },
@@ -1832,11 +1832,11 @@
       "name": "Nie fascynuj mnie",
       "page": 9,
       "entries": [
-        "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. W swojej niecierpliwości podłączył urządzenie do masywnej, magicznie wzmocnionej matrycy przewodnictwa, aby zwiększyć jego moc. To był ogromny błąd.",
+        "Urządzenie Delrima wystrzeliwuje wiązkę, która na krótki czas wycofuje obiekty z rzeczywistości, ale nie udało mu się sprawić, by działała ona spójnie. Zniecierpliwiony podłączył urządzenie do ogromnej, magicznie wzmocnionej matrycy przewodzącej, by zwiększyć jego moc. To był ogromny błąd.",
         {
           "type": "insetReadaloud",
           "entries": [
-            "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast do cewek zostaje podłączony prąd tak intensywny, że zalewa pomieszczenie niebiesko-białym światłem. Emiter przeniesienia fazowego wysyła niebieską wiązkę w stronę książki na stole, która znika."
+            "Zapach ozonu wypełnia pomieszczenie, gdy urządzenie budzi się do życia. Niemal natychmiast zwoje przeszywa prąd tak silny, że zalewa pomieszczenie niebieskobiałym światłem. Emiter Przesunięcia Fazowego strzela niebieskim promieniem w książkę na stole, a ta znika."
           ],
           "id": "021"
         },
@@ -1874,7 +1874,7 @@
       "name": "Jodełkowy",
       "page": 12,
       "entries": [
-        "Herringbone, elf krążący po mieście, płot i człowiek o niezwykłym stylu, pracuje w całej Dziesiątej Dzielnicy, sprzedając nielegalne towary zdobyte od swojej siatki ulicznych złodziei. Nie jest na tyle dojrzały, aby założyć gang, ale poznał wielu znajomych, którzy są dobrzy w stosowaniu przemocy wobec każdego, kto próbuje go oszukać lub oszukać w transakcji. Jedną z jego ulubionych grup zbirów do wynajęcia jest banda Gruulów zlokalizowana w pasie gruzów.",
+        "Herringbone, elf krążący po mieście, płot i człowiek o niezwykłym stylu, pracuje w całej Dziesiątej Dzielnicy, sprzedając nielegalne towary zdobyte od swojej siatki ulicznych złodziei. Nie jest na tyle ważny, by mieć gang, ale zna wielu ludzi, którzy świetnie radzą sobie z każdym, kto próbuje go oszukać lub oskubać na transakcji. Jedną z jego ulubionych grup zbirów do wynajęcia jest banda Gruulów zlokalizowana w pasie gruzów.",
         {
           "type": "entries",
           "name": "Obozowisko w Pasie Gruzów",
@@ -2196,7 +2196,7 @@
           "items": [
             "Kto był klientem Vezskiej? Co zamierzają zrobić z informacjami, których szukali?",
             "Kto jest w posiadaniu fiolki na koniec przygody?",
-            "Jaka jest tożsamość agenta Dimira, który wysłał ekipy poszukiwawcze po fiolkę?",
+            "Kim jest agent Dimir, który wysłał drużyny po fiolkę?",
             "Czy strona zataiła jakiekolwiek dodatkowe informacje, o których się dowiedziała?",
             "Co oznaczają ryciny na drzwiach, które odkrył Delrim?",
             "Czy są jacyś BN, którzy mogliby stać się przyszłymi kontaktami dla jednej lub większej liczby postaci?"

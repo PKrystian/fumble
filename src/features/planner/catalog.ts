@@ -66,7 +66,7 @@ export function levelFeatures(
         ]
       : [],
   );
-  const sub = findBookSubclass(english, subclass);
+  const sub = findBookSubclass(english, subclass, localized);
   const position = sub ? english.subclasses.indexOf(sub) : -1;
   const localizedSub =
     position >= 0 ? (localized.subclasses[position] ?? sub) : undefined;

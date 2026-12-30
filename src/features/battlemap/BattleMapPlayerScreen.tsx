@@ -28,7 +28,7 @@ export function BattleMapPlayerScreen() {
   return (
     <div
       ref={root}
-      className="page-shell page-shell-wide min-h-full space-y-4 overflow-y-auto bg-ink-950 fullscreen:p-4"
+      className="page-shell page-shell-wide flex h-dvh max-w-none flex-col gap-4 bg-ink-950 fullscreen:p-4"
     >
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
@@ -70,7 +70,9 @@ export function BattleMapPlayerScreen() {
             .filter(Boolean)
             .join(', ')}
       </p>
-      <MapBoard data={data} tokens={tokens} players label={t('battleMap.map')} />
+      <div className="min-h-0 flex-1">
+        <MapBoard data={data} tokens={tokens} players fit label={t('battleMap.map')} />
+      </div>
     </div>
   );
 }

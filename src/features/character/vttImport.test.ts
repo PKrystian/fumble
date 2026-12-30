@@ -11,7 +11,8 @@ import { generatedItems } from '@/features/spellbook/testCatalog';
 import { characterToFoundry, type CharacterContext } from '@/features/vtt/foundry';
 import { characterToRoll20 } from '@/features/vtt/roll20';
 import type { DdbCatalog } from './ddbImport';
-import { createCharacter, type Character } from './model';
+import { itemRow } from './compendiumRows';
+import { abilityScore, armorClass, createCharacter, type Character } from './model';
 import { fromVtt, readVttJson } from './vttImport';
 
 const catalog: DdbCatalog = {
@@ -79,7 +80,7 @@ function expectHero(character: Character, source: string) {
     subclass: 'Evoker|XPHB',
     level: 4,
     multiclass: [expect.objectContaining({ className: 'fighter', level: 1 })],
-    species: 'elf',
+    species: 'elf-xphb',
     background: 'sage',
     abilities: { str: 8, dex: 14, con: 12, int: 17, wis: 10, cha: 13 },
     savingThrowProficiencies: ['int', 'wis'],
@@ -117,6 +118,12 @@ function expectHero(character: Character, source: string) {
   ]);
 }
 
+interface Changes {
+  str: number;
+  wis: number;
+  hp: number;
+}
+
 describe('VTT character import', () => {
   it('reads Foundry VTT actors that Fumble exports', () => {
     const result = imported(JSON.stringify(characterToFoundry(hero(), context)));
@@ -138,6 +145,114 @@ describe('VTT character import', () => {
       weaponProficiencies: 'Daggers',
       armorProficiencies: 'Light armor',
     });
+  });
+
+  it.each([
+    ['Foundry VTT', characterToFoundry],
+    ['Roll20', characterToRoll20],
+  ] as const)('brings back the same numbers from %s', (_, write) => {
+    const item = (id: string) => ({
+      ...itemRow(catalog.items.find((entry) => entry.id === id)!),
+      equipped: true,
+      attuned: true,
+    });
+    const tough = catalog.feats.find((entry) => entry.id === 'tough')!;
+    const strong: Character = {
+      ...hero(),
+      features: [
+        { id: 'f', name: tough.name, notes: '', source: 'Feat', featId: 'tough' },
+      ],
+      inventory: [
+        { id: 'blank', name: ' ', notes: '', quantity: 1 },
+        item('belt-of-fire-giant-strength'),
+        item('ring-of-protection'),
+      ],
+      hp: { max: 26, maxBonus: 5, featureBonus: 8, current: 30, temp: 0 },
+    };
+    const { character } = imported(JSON.stringify(write(strong, context)));
+    expect(character.hp).toMatchObject({
+      max: 26,
+      maxBonus: 5,
+      featureBonus: 8,
+      current: 30,
+    });
+    expect(character.abilities).toEqual(strong.abilities);
+    expect(abilityScore(character, 'str')).toBe(25);
+    expect(character.inventory.map((entry) => entry.attuned)).toEqual([true, true]);
+    expect(armorClass(character)).toBe(armorClass(strong));
+  });
+
+  it.each([
+    [
+      'Foundry VTT',
+      (character: Character, changes: Changes) => {
+        const file = characterToFoundry(character, context);
+        file.system.abilities.str!.value = changes.str;
+        file.system.abilities.wis!.value = changes.wis;
+        file.system.attributes.hp.max = changes.hp;
+        return file;
+      },
+    ],
+    [
+      'Roll20',
+      (character: Character, changes: Changes) => {
+        const file = characterToRoll20(character, context);
+        const row = (name: string) =>
+          file.character.attribs.find((entry) => entry.name === name)!;
+        row('strength').current = String(changes.str);
+        row('strength_base').current = String(changes.str);
+        row('wisdom').current = String(changes.wis);
+        row('wisdom_base').current = String(changes.wis);
+        row('hp').max = String(changes.hp);
+        return file;
+      },
+    ],
+  ])('keeps what was changed in %s', (_, write) => {
+    const read = (character: Character, changes: Changes) =>
+      imported(JSON.stringify(write(character, changes))).character;
+    const start = hero();
+    const wis = start.abilities.wis;
+    const changed = read(start, { str: 18, wis: wis + 2, hp: start.hp.max + 7 });
+    expect(changed.abilities).toEqual({ ...start.abilities, str: 18, wis: wis + 2 });
+    expect(changed.hp).toMatchObject({ max: start.hp.max + 7 });
+    expect(changed.hp).not.toHaveProperty('featureBonus');
+
+    const belt = {
+      ...itemRow(
+        catalog.items.find((entry) => entry.id === 'belt-of-fire-giant-strength')!,
+      ),
+      equipped: true,
+      attuned: true,
+    };
+    const strong = { ...start, inventory: [belt] };
+    const same = read(strong, { str: 25, wis, hp: 26 });
+    expect(same.abilities).toEqual(start.abilities);
+    const weaker = read(strong, { str: 20, wis, hp: 20 });
+    expect(weaker.abilities).toEqual(start.abilities);
+    expect(weaker.hp).toMatchObject({ max: 20 });
+  });
+
+  it('counts hit points of a recognised feat once', () => {
+    const file = characterToFoundry(
+      { ...hero(), features: [{ id: 'f', name: 'Tough', notes: '', source: 'Feat' }] },
+      context,
+    );
+    file.flags.fumble.fumble_values = null as never;
+    file.system.attributes.hp.max = 34;
+    const { character } = imported(JSON.stringify(file));
+    expect(character.hp).toMatchObject({ max: 26, featureBonus: 8 });
+  });
+
+  it.each([
+    'broken',
+    '{}',
+    '{"maxHp":10,"maxHpBonus":0,"abilities":{"str":99},"attuned":[]}',
+  ])('ignores unreadable own values: %s', (values) => {
+    const file = characterToRoll20(hero(), context);
+    const own = file.character.attribs.find((entry) => entry.name === 'fumble_values')!;
+    own.current = values;
+    const { character } = imported(JSON.stringify(file));
+    expect(character.hp).toMatchObject({ max: 26, current: 20 });
   });
 
   it('reads details written by Foundry VTT itself', () => {

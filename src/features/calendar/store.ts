@@ -25,6 +25,7 @@ import {
 
 interface CalendarState extends CalendarData {
   setCalendar: (preset: Preset, custom: CustomCalendar) => void;
+  restoreCalendar: (before: CalendarData) => void;
   setMoment: (day: number, minute: number) => void;
   advance: (minutes: number) => void;
   setClimate: (climate: Climate) => void;
@@ -63,6 +64,21 @@ export const useCalendarStore = create<CalendarState>()(
                 ]),
               ).values(),
             ],
+          });
+        },
+        restoreCalendar: (before) => {
+          const changed = get();
+          const from = calendarDef(before.preset, before.custom, 'en');
+          const to = calendarDef(changed.preset, changed.custom, 'en');
+          const days = new Map(before.events.map((event) => [event.id, event.day]));
+          get().setCalendar(before.preset, before.custom);
+          set({
+            day: changed.day === remap(before.day, from, to) ? before.day : get().day,
+            events: get().events.map((event) => ({
+              ...event,
+              day: days.get(event.id) ?? event.day,
+            })),
+            weather: before.weather,
           });
         },
         setMoment: (day, minute) =>

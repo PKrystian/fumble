@@ -27,7 +27,7 @@ export function StartFromPanel({
   focusSearch?: boolean;
 }) {
   const search = useRef<HTMLInputElement>(null);
-  const { t } = useT();
+  const { t, locale } = useT();
   const [params, setParams] = useSearchParams();
   const from = params.get('from') ?? undefined;
   const [retry, setRetry] = useState(0);
@@ -51,7 +51,9 @@ export function StartFromPanel({
     )
       return;
     const own = isHomebrew(monster) && !isFumbleHomebrew(monster);
-    useMonsterBuilderStore.getState().load(fromMonster(monster, own ? monster.id : ''));
+    useMonsterBuilderStore
+      .getState()
+      .load(fromMonster(monster, own ? monster.id : '', locale));
     onLoaded(monster.name);
   };
 

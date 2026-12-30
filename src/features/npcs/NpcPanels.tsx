@@ -1,3 +1,4 @@
+import { sourceName } from '@/data/compendium/sources';
 import { Dices, Plus, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { MonsterEntry } from '@/data/compendium/types';
@@ -145,7 +146,7 @@ export function DetailsPanel({ npc }: { npc: Npc }) {
         >
           {ATTITUDES.map((attitude) => (
             <option key={attitude} value={attitude}>
-              {t(`factions.attitudes.${attitude}`)}
+              {t(`npcs.details.attitudes.${attitude}`)}
             </option>
           ))}
         </SelectField>
@@ -225,7 +226,7 @@ export function PortrayalPanel({ npc }: { npc: Npc }) {
 }
 
 function StatblockSearch({ npc, onDone }: { npc: Npc; onDone: () => void }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [retry, setRetry] = useState(0);
   const { status, items } = useCategoryItems(bestiary, true, undefined, undefined, retry);
   const [query, setQuery] = useState('');
@@ -275,14 +276,17 @@ function StatblockSearch({ npc, onDone }: { npc: Npc; onDone: () => void }) {
                 <span className="min-w-0 text-ink-100">
                   {monster.name}{' '}
                   <span className="text-xs text-ink-400">
-                    {t('npcs.statblock.meta', { cr: monster.cr, source: monster.source })}
+                    {t('npcs.statblock.meta', {
+                      cr: monster.cr,
+                      source: sourceName(monster.source, locale),
+                    })}
                   </span>
                 </span>
                 <Button
                   size="sm"
                   aria-label={t('npcs.statblock.useNamed', {
                     name: monster.name,
-                    source: monster.source,
+                    source: sourceName(monster.source, locale),
                   })}
                   onClick={() => {
                     store().update(npc.id, {

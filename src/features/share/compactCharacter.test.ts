@@ -8,6 +8,7 @@ import {
 } from '@/features/character/model';
 import type { ClassEntry } from '@/data/compendium/types';
 import { itemRow, spellRow } from '@/features/character/compendiumRows';
+import { useHomebrewStore, type HomebrewEntry } from '@/features/homebrew/store';
 import { decodeShare, encodeShare } from './codec';
 import {
   compactCharacter,
@@ -201,6 +202,20 @@ describe('compact characters', () => {
       'You know Druidic.',
     ]);
     expect(received.spells).toHaveLength(2);
+  });
+
+  it('sends features and the name of an own class', async () => {
+    const rune = druid({ className: 'hb-rune-1', ownNames: { 'hb-rune-1': 'Rune' } });
+    const opened = expandCharacter(compactCharacter(rune)) as Character;
+    expect(opened.features.map((feature) => feature.name)).toContain('Druidic');
+    useHomebrewStore.setState({
+      entries: [{ kind: 'manual', id: 'hb-rune-1', name: 'Rune Smith' } as HomebrewEntry],
+    });
+    const packedRune = (await unpackCharacter(
+      await packCharacter({ ...rune, ownNames: undefined }),
+    )) as Character;
+    expect(packedRune.ownNames).toEqual({ 'hb-rune-1': 'Rune Smith' });
+    useHomebrewStore.setState({ entries: [] });
   });
 
   it('gives rows new ids and keeps the links between them', () => {

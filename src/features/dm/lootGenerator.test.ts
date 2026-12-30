@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ItemEntry } from '@/data/compendium/types';
+import { blankProfile } from '@/features/campaign/model';
 import { createCharacter } from '@/features/character/model';
 import {
   canonicalItemField,
@@ -323,5 +324,19 @@ describe('loot generation and division', () => {
     expect(() => generateLoot([item('one')], context)).toThrow('loot-roll-failed');
     rolls.values = [null];
     expect(() => rollLootItems([item('one')], context)).toThrow('loot-roll-failed');
+  });
+
+  it('leaves out content the campaign does not allow', () => {
+    const catalog = lootCatalog([item('rope'), item('idol')]).valid;
+    const profile = {
+      ...blankProfile('Barovia'),
+      id: 'barovia',
+      updatedAt: 1,
+      blocked: [{ id: 'idol', name: 'idol', category: 'items' as const }],
+    };
+    const ids = (own: typeof profile | null) =>
+      lootCandidates(catalog, context, own).candidates.map(({ id }) => id);
+    expect(ids(null)).toEqual(['rope', 'idol']);
+    expect(ids(profile)).toEqual(['rope']);
   });
 });

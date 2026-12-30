@@ -105,7 +105,7 @@ export function DprPage() {
           <h1 className="page-title">{t('dpr.title')}</h1>
           <p className="page-description">{t('dpr.description')}</p>
         </div>
-        <Button onClick={() => void reset()}>
+        <Button className="w-full sm:w-auto" onClick={() => void reset()}>
           <RotateCcw size={16} aria-hidden="true" /> {t('dpr.reset')}
         </Button>
       </header>

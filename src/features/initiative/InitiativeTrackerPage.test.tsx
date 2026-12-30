@@ -384,3 +384,54 @@ it('adds the whole party at once and skips characters already in the fight', asy
   await user.click(button('Add from roster'));
   expect(screen.queryByRole('button', { name: /Add the whole party/ })).toBeNull();
 });
+
+it('asks before starting while someone has no initiative', async () => {
+  const row = { hpCurrent: 5, hpMax: 9, ac: 12, conditions: '', isPlayer: false };
+  useInitiativeStore.getState().addCombatants([
+    { ...row, name: 'Goblin', initiative: 12 },
+    { ...row, name: 'Ogre', initiative: null },
+  ]);
+  openPage();
+  const user = userEvent.setup();
+  await user.click(button('Start combat'));
+  const dialog = () => screen.getByRole('alertdialog');
+  expect(dialog()).toHaveTextContent('Ogre');
+  await user.click(within(dialog()).getByRole('button', { name: 'Cancel' }));
+  expect(useInitiativeStore.getState().turnId).toBeNull();
+  await user.click(button('Start combat'));
+  await user.click(within(dialog()).getByRole('button', { name: 'Start combat' }));
+  await waitFor(() => expect(useInitiativeStore.getState().turnId).not.toBeNull());
+  await user.click(button('Next turn'));
+  expect(screen.queryByRole('alertdialog')).toBeNull();
+});
+
+it('refuses current HP above the maximum and restores a cleared field', async () => {
+  useInitiativeStore.getState().addCombatant({
+    name: 'Goblin',
+    initiative: 12,
+    hpCurrent: 7,
+    hpMax: 9,
+    ac: 13,
+    conditions: '',
+    isPlayer: false,
+  });
+  openPage();
+  const user = userEvent.setup();
+  await user.click(button('Edit Goblin'));
+  const dialog = screen.getByRole('dialog', { name: 'Edit Goblin' });
+  const current = within(dialog).getByRole('textbox', { name: 'Current HP' });
+  await user.clear(current);
+  await user.type(current, '12{Enter}');
+  expect(current).toHaveFocus();
+  expect(
+    within(dialog).getByText('Current HP cannot be higher than maximum HP.'),
+  ).toBeVisible();
+  await user.keyboard('{Escape}');
+  const hp = screen.getByRole('textbox', { name: 'HP for Goblin' });
+  await user.clear(hp);
+  await user.tab();
+  expect(hp).toHaveValue('7');
+  await user.clear(hp);
+  await user.type(hp, 'abc{Enter}');
+  expect(screen.getByText(/Enter a number from 0 to 9/)).toBeVisible();
+});

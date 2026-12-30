@@ -21,6 +21,12 @@ function mount(character = hero()) {
   render(<SheetHarness initial={character} component={HitPointsPanel} />);
 }
 
+function commit(name: string, value: string) {
+  const input = screen.getByRole('textbox', { name });
+  fireEvent.change(input, { target: { value } });
+  fireEvent.blur(input);
+}
+
 async function answer(value: boolean) {
   await act(async () => useDialogStore.getState().respond(value));
 }
@@ -42,6 +48,37 @@ describe('HitPointsPanel', () => {
     );
     expect(currentCharacter().hp).toMatchObject({ current: 28, max: 28 });
     expect(screen.queryByRole('button', { name: /level 4 average/ })).toBeNull();
+  });
+
+  it('says when the form breaks and how much damage is left', () => {
+    mount(
+      hero({
+        edition: '2014',
+        activeForm: 'wolf',
+        companions: [
+          {
+            id: 'wolf',
+            name: 'Wolf',
+            kind: 'form',
+            monsterId: 'wolf',
+            ac: 12,
+            hpCurrent: 11,
+            hpMax: 11,
+            speed: '40 ft.',
+            initiativeBonus: 2,
+            notes: '',
+          },
+        ],
+      }),
+    );
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '15' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Damage' }));
+    expect(
+      screen.getByText(
+        'The form is gone and you are back in your own shape. You lose 4 of your own hit points.',
+      ),
+    ).toBeVisible();
+    expect(currentCharacter()).toMatchObject({ activeForm: null, hp: { current: 16 } });
   });
 
   it('shows and keeps hit points granted by features', () => {
@@ -69,9 +106,7 @@ describe('HitPointsPanel', () => {
       max: 28,
       featureBonus: 4,
     });
-    fireEvent.change(screen.getByRole('textbox', { name: 'Max' }), {
-      target: { value: '20' },
-    });
+    commit('Max', '20');
     expect(currentCharacter().hp).toMatchObject({ current: 24, max: 20 });
   });
 
@@ -116,9 +151,7 @@ describe('HitPointsPanel', () => {
 
   it('edits current, maximum and temporary values', () => {
     mount(hero({ deathSaves: { successes: 1, failures: 1 } }));
-    fireEvent.change(screen.getByRole('textbox', { name: 'Max' }), {
-      target: { value: '15' },
-    });
+    commit('Max', '15');
     expect(currentCharacter().hp).toMatchObject({ current: 15, max: 15 });
     fireEvent.change(screen.getByRole('textbox', { name: 'Current' }), {
       target: { value: '0' },
@@ -135,12 +168,27 @@ describe('HitPointsPanel', () => {
     expect(currentCharacter().hp.temp).toBe(4);
   });
 
+  it('waits for the whole number before changing the maximum', () => {
+    mount(hero({ hp: { current: 25, max: 30, temp: 0 } }));
+    const max = screen.getByRole('textbox', { name: 'Max' });
+    fireEvent.change(max, { target: { value: '7' } });
+    expect(currentCharacter().hp).toMatchObject({ current: 25, max: 30 });
+    fireEvent.change(max, { target: { value: '72' } });
+    fireEvent.keyDown(max, { key: 'Tab' });
+    expect(currentCharacter().hp.max).toBe(30);
+    fireEvent.keyDown(max, { key: 'Enter' });
+    expect(currentCharacter().hp).toMatchObject({ current: 25, max: 72 });
+    fireEvent.blur(max);
+    commit('Max', 'x');
+    expect(currentCharacter().hp.max).toBe(72);
+  });
+
   it('adds, uses and clears a temporary maximum hit point bonus', async () => {
     mount();
     const bonus = screen.getByRole('textbox', { name: 'Max bonus' });
     expect(bonus).toHaveValue('0');
     expect(screen.queryByRole('button', { name: 'Clear max bonus' })).toBeNull();
-    fireEvent.change(bonus, { target: { value: '10' } });
+    commit('Max bonus', '10');
     expect(currentCharacter().hp).toEqual({
       current: 30,
       max: 30,
@@ -163,13 +211,9 @@ describe('HitPointsPanel', () => {
     expect(currentCharacter().hp.current).toBe(40);
     expect(screen.getByRole('button', { name: 'Spend hit die' })).toBeDisabled();
 
-    fireEvent.change(screen.getByRole('textbox', { name: 'Max' }), {
-      target: { value: '35' },
-    });
+    commit('Max', '35');
     expect(currentCharacter().hp).toMatchObject({ current: 40, max: 35, maxBonus: 10 });
-    fireEvent.change(screen.getByRole('textbox', { name: 'Max' }), {
-      target: { value: '20' },
-    });
+    commit('Max', '20');
     expect(currentCharacter().hp).toMatchObject({ current: 30, max: 20 });
 
     fireEvent.click(screen.getByRole('button', { name: /level 4 average/ }));
@@ -281,16 +325,16 @@ describe('HitPointsPanel', () => {
     ).toBeInTheDocument();
   });
 
-  it('lists mixed hit dice and spends the largest one', () => {
+  it('lists mixed hit dice and spends the chosen one', () => {
     mount(hero({ level: 5, hitDice: '3d10 + 2d6' }));
     expect(
-      screen.getByText(
-        'Hit dice: 5 of 5 remaining (3d10 + 2d6). Spending rolls the largest die.',
-      ),
+      screen.getByText('Hit dice: 5 of 5 remaining (3d10 + 2d6).'),
     ).toBeInTheDocument();
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
-    fireEvent.click(screen.getByRole('button', { name: 'Spend hit die' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Spend d10' }));
     expect(useRollStore.getState().log[0]!.outcome.expression).toBe('1d10');
+    fireEvent.click(screen.getByRole('button', { name: 'Spend d6' }));
+    expect(useRollStore.getState().log[0]!.outcome.expression).toBe('1d6');
   });
 
   it('disables hit dice without a class, when none remain or at full health', () => {

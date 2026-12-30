@@ -215,3 +215,24 @@ describe('maps without a grid', () => {
     expect(shifted.revealed).toEqual(['0-4', '10-14', '20-24', '30-34', '40-44']);
   });
 });
+
+describe('maps with an image', () => {
+  it('fits a board without a grid to the image and leaves the grid alone', () => {
+    expect(boardSize('none', 20, 10, 1.5)).toEqual({
+      width: 15 * CELL,
+      height: 10 * CELL,
+    });
+    expect(boardSize('none', 10, 20, 2)).toEqual({ width: 10 * CELL, height: 5 * CELL });
+    expect(boardSize('none', 10, 20)).toEqual({ width: 10 * CELL, height: 20 * CELL });
+    expect(boardSize('square', 20, 10, 1.5)).toEqual({
+      width: 20 * CELL,
+      height: 10 * CELL,
+    });
+  });
+
+  it('finds room for large tokens', () => {
+    const taken = [{ x: 0, y: 0, size: 1 }];
+    expect(freeSpot(taken, 4, 4, false, 'square', 4, 2)).toEqual({ x: 0, y: 1 });
+    expect(freeSpot([], 4, 4, true, 'square', 4, 2)).toEqual({ x: 2, y: 0 });
+  });
+});

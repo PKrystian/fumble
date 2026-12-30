@@ -1,3 +1,4 @@
+import { ownShape } from '@/features/character/model';
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import type { Character } from '@/features/character/model';
@@ -111,8 +112,8 @@ export function CharacterVttDialog({
       ready={ready}
       build={(target) =>
         target === 'foundry'
-          ? characterToFoundry(character, context)
-          : characterToRoll20(character, context)
+          ? characterToFoundry(ownShape(character), context)
+          : characterToRoll20(ownShape(character), context)
       }
       onClose={onClose}
     />
@@ -133,7 +134,9 @@ export function MonsterVttDialog({
       kind="monster"
       build={(target) => {
         const plain = plainDraft(draft, locale);
-        return target === 'foundry' ? monsterToFoundry(plain) : monsterToRoll20(plain);
+        return target === 'foundry'
+          ? monsterToFoundry(plain)
+          : monsterToRoll20(plain, locale);
       }}
       onClose={onClose}
     />

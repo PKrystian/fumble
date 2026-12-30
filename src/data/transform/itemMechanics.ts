@@ -16,6 +16,9 @@ export type ItemMechanics = Pick<
   | 'charges'
   | 'container'
   | 'weightless'
+  | 'mount'
+  | 'ship'
+  | 'shots'
 >;
 
 const SITUATIONAL_AC = new Set([
@@ -171,6 +174,33 @@ function rawCharges(raw: RawValue, text: string): ItemEntry['charges'] {
   return { max, reset, ...(amount && reset !== 'none' ? { regain: amount } : {}) };
 }
 
+const SHIP_FIELDS = {
+  ac: 'vehAc',
+  hp: 'vehHp',
+  threshold: 'vehDmgThresh',
+  speed: 'vehSpeed',
+  crew: 'crew',
+  crewMax: 'crewMax',
+  passengers: 'capPassenger',
+  cargo: 'capCargo',
+} as const satisfies Record<keyof NonNullable<ItemEntry['ship']>, string>;
+
+function rawShip(raw: RawValue): ItemEntry['ship'] {
+  if (typeof raw.vehSpeed !== 'number') return undefined;
+  const values: RawValue = { ...raw, crew: raw.crew ?? raw.crewMin };
+  return Object.fromEntries(
+    Object.entries(SHIP_FIELDS).flatMap(([key, field]) =>
+      typeof values[field] === 'number' ? [[key, values[field]]] : [],
+    ),
+  );
+}
+
+function rawMount(raw: RawValue): ItemEntry['mount'] {
+  return typeof raw.speed === 'number' && typeof raw.carryingCapacity === 'number'
+    ? { speed: raw.speed, capacity: raw.carryingCapacity }
+    : undefined;
+}
+
 export function itemMechanics(raw: RawValue): ItemMechanics {
   const name = String(raw.name ?? '');
   const text = plain(raw.entries);
@@ -188,6 +218,8 @@ export function itemMechanics(raw: RawValue): ItemMechanics {
       : undefined;
   const abilityBonuses = rawAbilities(raw, name);
   const strength = signed(raw.strength);
+  const mount = rawMount(raw);
+  const ship = rawShip(raw);
   const charges = rawCharges(raw, text);
   const capacity = isRecord(raw.containerCapacity) ? raw.containerCapacity : undefined;
   const weightless =
@@ -208,6 +240,9 @@ export function itemMechanics(raw: RawValue): ItemMechanics {
     ...(charges ? { charges } : {}),
     ...(capacity || weightless || CONTAINERS.has(name) ? { container: true } : {}),
     ...(weightless ? { weightless: true } : {}),
+    ...(mount ? { mount } : {}),
+    ...(ship ? { ship } : {}),
+    ...(typeof raw.reload === 'number' ? { shots: raw.reload } : {}),
   };
 }
 

@@ -4,6 +4,7 @@ import { Panel } from '@/features/character/fields';
 import { Button, IconButton, Select } from '@/features/ui/primitives';
 import { useNpcsStore } from '@/features/npcs/store';
 import { Link } from '@/i18n/path';
+import { sortedByLabel } from '@/i18n/sortedByLabel';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import { DataStatusNotice } from './DataStatus';
@@ -20,7 +21,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 function NameGenerator({ sets }: { sets: NameSet[] }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const setId = useId();
   const tableId = useId();
   const surnameId = useId();
@@ -84,7 +85,11 @@ function NameGenerator({ sets }: { sets: NameSet[] }) {
               value={String(tableIndex)}
               onChange={(event) => setTableIndex(Number(event.target.value))}
             >
-              {set.tables.map((item, index) => (
+              {sortedByLabel(
+                set.tables.map((item, index) => ({ item, index })),
+                ({ item }) => item.option,
+                locale,
+              ).map(({ item, index }) => (
                 <option key={item.option} value={String(index)}>
                   {item.option}
                 </option>

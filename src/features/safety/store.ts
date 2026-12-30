@@ -23,7 +23,7 @@ interface SafetyState extends SafetyData {
   removeCustom: (id: string) => void;
   setExpectations: (patch: Partial<Expectations>) => void;
   toggleTool: (tool: Tool) => void;
-  addResponse: (sheet: SafetySheet) => boolean;
+  addResponse: (sheet: SafetySheet, replaces?: string) => boolean;
   removeResponse: (id: string) => void;
   reset: () => void;
 }
@@ -62,12 +62,13 @@ export const useSafetyStore = create<SafetyState>()(
             },
           });
         },
-        addResponse: (response) => {
-          if (get().responses.length >= RESPONSE_LIMIT) return false;
+        addResponse: (response, replaces) => {
+          const others = get().responses.filter((item) => item.id !== replaces);
+          if (others.length >= RESPONSE_LIMIT) return false;
           const { name, ratings, custom, notes } = response;
           set({
             responses: [
-              ...get().responses,
+              ...others,
               {
                 name,
                 ratings,

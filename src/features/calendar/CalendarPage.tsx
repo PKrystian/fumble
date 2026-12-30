@@ -1,4 +1,4 @@
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, Undo2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { Button } from '@/features/ui/primitives';
@@ -11,7 +11,11 @@ import { TravelPanel, UpcomingPanel, WeatherPanel } from './SidePanels';
 import { useCalendarStore } from './store';
 import { TodayPanel } from './TodayPanel';
 
-type Message = { text: string; tone: 'success' | 'error' };
+type Message = {
+  text: string;
+  tone: 'success' | 'error';
+  undo?: (() => void) | undefined;
+};
 
 export function CalendarPage() {
   const { t, locale } = useT();
@@ -30,7 +34,8 @@ export function CalendarPage() {
   const day = selected?.key === key ? selected.day : today;
   const date = fromAbsolute(def, day);
   const shown = view?.key === key ? view.view : { year: date.year, month: date.month };
-  const notify = (text: string, tone: Message['tone']) => setMessage({ text, tone });
+  const notify = (text: string, tone: Message['tone'], undo?: () => void) =>
+    setMessage({ text, tone, undo });
 
   const select = (absolute: number) => {
     const target = fromAbsolute(def, absolute);
@@ -60,17 +65,28 @@ export function CalendarPage() {
           <h1 className="page-title">{t('calendar.title')}</h1>
           <p className="page-description">{t('calendar.description')}</p>
         </div>
-        <Button onClick={() => void reset()}>
+        <Button className="w-full sm:w-auto" onClick={() => void reset()}>
           <RotateCcw size={16} aria-hidden="true" /> {t('calendar.reset')}
         </Button>
       </header>
       {message && (
-        <p
+        <div
           role={message.tone === 'error' ? 'alert' : 'status'}
-          className={`notice ${message.tone === 'error' ? 'notice-error' : 'notice-success'} mb-6`}
+          className={`notice ${message.tone === 'error' ? 'notice-error' : 'notice-success'} mb-6 flex flex-wrap items-center justify-between gap-3`}
         >
-          {message.text}
-        </p>
+          <span>{message.text}</span>
+          {message.undo && (
+            <Button
+              size="sm"
+              onClick={() => {
+                message.undo?.();
+                notify(t('calendar.settings.restored'), 'success');
+              }}
+            >
+              <Undo2 size={16} aria-hidden="true" /> {t('calendar.settings.undo')}
+            </Button>
+          )}
+        </div>
       )}
       <div className="grid items-start gap-6 grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <div className="flex min-w-0 flex-col gap-6">
@@ -81,6 +97,7 @@ export function CalendarPage() {
             onView={(next) => setView({ key, view: next })}
             selected={day}
             onSelect={(absolute) => setSelected({ key, day: absolute })}
+            onMove={select}
             notify={notify}
           />
         </div>

@@ -60,6 +60,28 @@ describe('compendium sorting', () => {
     );
   });
 
+  it('shows entries hidden by default when another filter is chosen', () => {
+    const kind: CategoryFilter = {
+      id: 'kind',
+      label: 'Kind',
+      valuesFor: (item) => [item.id === 'hidden' ? 'sidekick' : 'class'],
+      defaultVisible: (item) => item.id !== 'hidden',
+      shownByOtherFilters: true,
+    };
+    const source: CategoryFilter = {
+      id: 'source',
+      label: 'Source',
+      valuesFor: (item) => [item.id === 'hidden' ? 'TCE' : 'XPHB'],
+    };
+    const filters = [kind, source];
+    expect(matchesFilters(entry('Hidden'), filters, {})).toBe(false);
+    expect(matchesFilters(entry('Hidden'), filters, { source: ['TCE'] })).toBe(true);
+    expect(matchesFilters(entry('Hidden'), filters, { source: ['XPHB'] })).toBe(false);
+    expect(
+      matchesFilters(entry('Hidden'), filters, { kind: ['class'], source: ['TCE'] }),
+    ).toBe(false);
+  });
+
   it('includes Any values when the filter enables the option', () => {
     const habitatFilter: CategoryFilter = {
       id: 'habitat',

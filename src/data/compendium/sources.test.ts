@@ -3,6 +3,7 @@ import {
   isAdventureSource,
   isUaSource,
   localizedBookName,
+  sharedNames,
   sourceAbbrev,
   sourceEdition,
   sourceName,
@@ -89,5 +90,16 @@ describe('compendium sources', () => {
     vi.doUnmock('@/data/generated/books.json');
     vi.doUnmock('@/data/generated/pl/books.json');
     vi.doUnmock('@/data/generated/pl/sources.json');
+  });
+
+  it('finds names that come from more than one book', () => {
+    expect([
+      ...sharedNames([
+        { name: 'Alert', source: 'XPHB' },
+        { name: 'Alert', source: 'PHB' },
+        { name: 'Lucky', source: 'XPHB' },
+        { name: 'Lucky', source: 'XPHB' },
+      ]),
+    ]).toEqual(['Alert']);
   });
 });

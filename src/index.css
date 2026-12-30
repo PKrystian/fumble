@@ -55,6 +55,24 @@
   }
 }
 
+@custom-variant short {
+  @media (width < 64rem) and (height < 44rem) {
+    &:where(:root:not([data-size]), :root:not([data-size]) *) {
+      @slot;
+    }
+  }
+  @media (width < 80rem) and (height < 55rem) {
+    &:where([data-size='125'], [data-size='125'] *) {
+      @slot;
+    }
+  }
+  @media (width < 96rem) and (height < 66rem) {
+    &:where([data-size='150'], [data-size='150'] *) {
+      @slot;
+    }
+  }
+}
+
 @custom-variant lg {
   @media (width >= 64rem) {
     &:where(:root:not([data-size]), :root:not([data-size]) *) {
@@ -437,6 +455,7 @@
 
 @theme {
   --breakpoint-xs: 23.75rem;
+  --breakpoint-short: 64rem;
   --color-ink-950: #0a0a0a;
   --color-ink-900: #111111;
   --color-ink-800: #1a1a1a;
@@ -1026,7 +1045,7 @@ body {
   border: 1px solid var(--color-ink-700);
   margin-bottom: 0.5rem;
 }
-.wiki-infobox h3,
+.wiki-infobox h2,
 .wiki-box h3 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1051,7 +1070,7 @@ body {
   grid-column: 1;
   grid-row: 1 / span 3;
 }
-.wiki-infobox:has(> .artwork-trigger) > :is(h3, p, table) {
+.wiki-infobox:has(> .artwork-trigger) > :is(h2, p, table) {
   grid-column: 2;
 }
 .wiki-infobox table,

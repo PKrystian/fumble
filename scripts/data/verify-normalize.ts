@@ -44,7 +44,9 @@ import {
   normalizeSpell,
   normalizeVehicle,
 } from '../../src/data/transform/normalize';
+import { resolveCopies } from './copy';
 import { resolveInputDir } from './shared';
+import { plainTypography } from './stable';
 
 const IGNORED = new Set([
   'id',
@@ -64,6 +66,10 @@ function strip(obj: Record<string, unknown>): Record<string, unknown> {
   return out;
 }
 
+function comparable(item: Record<string, unknown>): string {
+  return plainTypography(JSON.stringify(strip(item))).replace(/ ?- ?/g, '-');
+}
+
 function readGenerated(category: string): Array<Record<string, unknown>> {
   const path = join('src/data/generated', `${category}.json`);
   return (JSON.parse(readFileSync(path, 'utf8')) as { items: Record<string, unknown>[] })
@@ -80,15 +86,15 @@ function verify<T extends { name: string; source: string }>(
   normalize: (raw: T) => object,
 ): void {
   const rawByKey = new Map<string, T>();
-  for (const raw of raws) rawByKey.set(`${raw.name}|${raw.source}`, raw);
+  for (const raw of resolveCopies(raws)) rawByKey.set(`${raw.name}|${raw.source}`, raw);
 
   let localFail = 0;
   for (const item of readGenerated(category)) {
     const raw = rawByKey.get(`${item.name as string}|${item.source as string}`);
     if (!raw) continue;
     checked += 1;
-    const expected = JSON.stringify(strip(item));
-    const actual = JSON.stringify(strip(normalize(raw) as Record<string, unknown>));
+    const expected = comparable(item);
+    const actual = comparable(normalize(raw) as Record<string, unknown>);
     if (expected !== actual) {
       localFail += 1;
       if (localFail <= 2) {

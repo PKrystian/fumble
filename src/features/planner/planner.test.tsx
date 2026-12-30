@@ -13,7 +13,12 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createCharacter } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
-import { setExtras } from '@/features/campaign/testCampaign';
+import { useCampaignStore } from '@/features/campaign/store';
+import {
+  setExtras,
+  TEST_PROFILE_ID,
+  testProfile,
+} from '@/features/campaign/testCampaign';
 import { clearSpellbookCatalog } from '@/features/spellbook/catalog';
 import { useSpellbookStore } from '@/features/spellbook/store';
 import { generatedItems } from '@/features/spellbook/testCatalog';
@@ -400,6 +405,25 @@ describe('plan page', () => {
     act(() => setExtras(true));
     expect(within(next).getByRole('option', { name: 'Witch' })).toBeInTheDocument();
     act(() => setExtras(false));
+  });
+
+  it('keeps one class when the campaign has no multiclassing', async () => {
+    useCampaignStore.setState({
+      profiles: [testProfile({ name: 'Strahd', multiclass: false })],
+      activeId: TEST_PROFILE_ID,
+    });
+    usePlansStore.getState().replaceData({ plans: [plan()] });
+    mount('/plans/p1');
+    const next = await screen.findByLabelText('Class for the next level');
+    expect(within(next).getAllByRole('option')).toHaveLength(1);
+    expect(within(next).getByRole('option', { name: 'Wizard' })).toBeInTheDocument();
+    expect(screen.getByText('Multiclassing is off in Strahd.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Add level 2' }));
+    expect(plans()[0]!.levels.map((level) => level.classId)).toEqual([
+      'wizard',
+      'wizard',
+    ]);
+    setExtras(false);
   });
 
   it('shows Polish class names', async () => {

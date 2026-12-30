@@ -345,7 +345,7 @@ export function LootResultPanel({
             <p className="text-xs text-ink-400">{t('dm.loot.proficiencyHelp')}</p>
             {result.context.party.some(
               (character) =>
-                !character.armorProficiencies.trim() ||
+                !character.armorProficiencies.trim() &&
                 !character.weaponProficiencies.trim(),
             ) && <p className="notice">{t('dm.loot.unknownProficiencies')}</p>}
           </>

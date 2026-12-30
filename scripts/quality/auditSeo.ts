@@ -87,7 +87,6 @@ for (const file of files) {
   const hasJsonLd = source.includes('<script type="application/ld+json"');
   const hasPrerenderedHeading =
     /<main\b[^>]*data-prerendered="true"[^>]*>[\s\S]*?<h1(?:\s|>)/.test(source);
-  const isCatalog = relativeFile.includes('/browse/');
   const selfCanonical =
     canonical ===
     `https://fumble.krystianpinczak.com/${relativeFile.replace(/index\.html$/, '')}`;
@@ -98,13 +97,7 @@ for (const file of files) {
   if (indexable && !canonical)
     addIssue(issues, 'indexable without canonical', relativeFile);
   if (!indexable && canonical) addIssue(issues, 'noindex with canonical', relativeFile);
-  if (
-    indexable &&
-    selfCanonical &&
-    !isCatalog &&
-    alternateCount !== 1 &&
-    alternateCount !== 3
-  )
+  if (indexable && selfCanonical && alternateCount !== 1 && alternateCount !== 3)
     addIssue(issues, 'wrong hreflang count', relativeFile);
   if (indexable && selfCanonical && !hasJsonLd)
     addIssue(issues, 'indexable without JSON-LD', relativeFile);

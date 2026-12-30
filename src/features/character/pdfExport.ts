@@ -75,7 +75,7 @@ const DEFAULT_LABELS: SheetLabels = {
   background: 'Background',
 };
 
-type FieldMap = Record<string, string | boolean>;
+type FieldMap = Record<string, string | boolean | string[]>;
 
 function isProficientSkill(character: Character, skillId: string): boolean {
   return (
@@ -98,12 +98,19 @@ function formatNamedList(items: Array<{ name: string; notes: string }>): string 
     .join('\n');
 }
 
-const BOX_LIMIT = 1000;
-const SMALL_BOX_LIMIT = 700;
-const SHORTEST_NOTE = 25;
+const NOTE_LENGTHS = [160, 110, 75, 50, 30];
+
+const EMPTY_INTRO =
+  /^[^.:!?]*(?:following benefits|nast\u0119puj\u0105ce korzy\u015bci)[^.:!?]*[.:]\s*/i;
+
+const SUBHEADING = /^([^\n]{0,60}[^\s.,:;!?])\n{2,}/;
 
 function firstSentence(notes: string): string {
-  const text = notes.replace(/\s+/g, ' ').trim();
+  const text = notes
+    .trim()
+    .replace(SUBHEADING, '$1: ')
+    .replace(/\s+/g, ' ')
+    .replace(EMPTY_INTRO, '');
   return /^.*?[.!?](?= |$)/.exec(text)?.[0] ?? text;
 }
 
@@ -113,28 +120,19 @@ function shorten(text: string, length: number): string {
   return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), 1)).replace(/[,;:.]+$/, '')}...`;
 }
 
-function featureText(features: readonly FeatureItem[], limit = BOX_LIMIT): string {
+function featureTexts(features: readonly FeatureItem[]): string[] {
   const named = features.filter((feature) => feature.name.trim());
-  const names = named.reduce((sum, { name }) => sum + name.length + 3, 0);
-  const room = Math.floor((limit - names) / Math.max(1, named.length));
-  const versions = [
+  const cut = (notesOf: (notes: string) => string) =>
+    formatNamedList(named.map(({ name, notes }) => ({ name, notes: notesOf(notes) })));
+  return [
     formatNamedList(named),
-    formatNamedList(
-      named.map(({ name, notes }) => ({ name, notes: firstSentence(notes) })),
+    cut(firstSentence),
+    ...NOTE_LENGTHS.map((length) =>
+      cut((notes) => shorten(firstSentence(notes), length)),
     ),
-    ...(room >= SHORTEST_NOTE
-      ? [
-          formatNamedList(
-            named.map(({ name, notes }) => ({
-              name,
-              notes: shorten(firstSentence(notes), room),
-            })),
-          ),
-        ]
-      : []),
     named.map((feature) => feature.name).join('\n'),
+    named.map((feature) => feature.name).join(', '),
   ];
-  return versions.find((text) => text.length <= limit) ?? versions.at(-1)!;
 }
 
 function featureGroups(character: Character, names: SheetNames, labels: SheetLabels) {
@@ -276,6 +274,26 @@ const CURRENCY_FIELD_2024 = {
   pp: 'Text270',
 };
 
+const TIME_LABELS: readonly [RegExp, string][] = [
+  [/bonus action/i, 'Bonus'],
+  [/akcja dodatkowa/i, 'Dodatkowa'],
+  [/reaction/i, 'Reaction'],
+  [/reakcj/i, 'Reakcja'],
+  [/^(?:1 )?action/i, 'Action'],
+  [/^(?:1 )?akcja/i, 'Akcja'],
+];
+
+function shortTime(time: string): string {
+  return TIME_LABELS.find(([pattern]) => pattern.test(time))?.[1] ?? time.split(',')[0]!;
+}
+
+function shortRange(text: string): string {
+  return text
+    .replace(/\s*\(.*$/, '')
+    .replace(/ (?:feet|foot)$/, ' ft.')
+    .replace(/ st(?:\u00f3p|opy|opa)$/, ' st.');
+}
+
 function build2024Fields(
   character: Character,
   names: SheetNames,
@@ -305,10 +323,10 @@ function build2024Fields(
     Text18: String(character.hitDiceUsed),
     Text59: character.weaponProficiencies,
     Text60: character.toolProficiencies,
-    Text54: featureText(own.slice(0, half)),
-    Text55: featureText(own.slice(half)),
-    Text57: featureText(species, SMALL_BOX_LIMIT),
-    Text58: featureText(feats, SMALL_BOX_LIMIT),
+    Text54: featureTexts(own.slice(0, half)),
+    Text55: featureTexts(own.slice(half)),
+    Text57: featureTexts(species),
+    Text58: featureTexts(feats),
     Text98: character.languages,
     Text99: inventoryText(character),
     Text97: character.notes,
@@ -362,8 +380,8 @@ function build2024Fields(
       const [concentration, ritual, material] = spellBoxes2024(row);
       fields[`Text105.${row}`] = String(spell.level);
       fields[`Text106.${row}`] = spell.name;
-      fields[`Text107.${row}`] = entry?.castingTime.split(',')[0] ?? '';
-      fields[`Text109.${row}`] = entry?.range ?? '';
+      fields[`Text107.${row}`] = shortTime(entry?.castingTime ?? '');
+      fields[`Text109.${row}`] = shortRange(entry?.range ?? '');
       fields[`Text${SPELL_NOTES_2024[row]}`] = spell.source ?? '';
       fields[concentration] = Boolean(entry?.concentration ?? spell.concentration);
       fields[ritual] = Boolean(entry?.ritual);
@@ -504,7 +522,7 @@ function build2014Fields(
       .filter(Boolean)
       .join('\n'),
     Equipment: inventoryText(character),
-    'Features and Traits': featureText(character.features, 2400),
+    'Features and Traits': featureTexts(character.features),
     Backstory: character.notes,
     AttacksSpellcasting: [
       ...attacks
@@ -583,25 +601,89 @@ function buildFields(
     : build2014Fields(character, names, extras);
 }
 
-const MIN_FONT_SIZE = 6;
-const MAX_FONT_SIZE = 14;
-const AUTO_FONT_SIZE = 0;
-const LONG_TEXT = 250;
+const MIN_FONT_SIZE = 5;
+const MAX_FONT_SIZE = 11;
+const SHORT_VALUE = 4;
+const SHORT_FONT_SIZE = 18;
+const BLOCK_FONT_SIZE = 9;
+const MIN_BLOCK_FONT_SIZE = 4;
+const READABLE_FONT_SIZE = 6;
+const LINE_SPACING = 1.2;
 const FIELD_PADDING = 4;
 
+function wrappedLines(value: string, width: number, font: PDFFont): number {
+  return value.split('\n').reduce((total, line) => {
+    let lines = 1;
+    let used = 0;
+    for (const word of line.split(' ')) {
+      const size = font.widthOfTextAtSize(`${word} `, 1);
+      if (used > 0 && used + size > width) {
+        lines += 1;
+        used = 0;
+      }
+      lines += Math.floor(size / width);
+      used += size;
+    }
+    return total + lines;
+  }, 0);
+}
+
+function blockFontSize(
+  value: string,
+  box: { width: number; height: number },
+  font: PDFFont,
+  smallest: number,
+): number | null {
+  const lineHeight = font.heightAtSize(1) * LINE_SPACING;
+  for (let size = BLOCK_FONT_SIZE; size >= smallest; size -= 0.5)
+    if (
+      wrappedLines(value, (box.width - FIELD_PADDING * 2) / size, font) *
+        size *
+        lineHeight <=
+      box.height - FIELD_PADDING
+    )
+      return size;
+  return null;
+}
+
+function fitBlock(field: PDFTextField, versions: readonly string[], font: PDFFont): void {
+  const box = field.acroField.getWidgets()[0]!.getRectangle();
+  for (const smallest of [READABLE_FONT_SIZE, MIN_BLOCK_FONT_SIZE])
+    for (const value of versions) {
+      const size = blockFontSize(value, box, font, smallest);
+      if (size === null) continue;
+      field.setText(value);
+      setFontSize(field, size);
+      return;
+    }
+  field.setText(versions.at(-1)!);
+  setFontSize(field, MIN_BLOCK_FONT_SIZE);
+}
+
+const templateFontSize = (field: PDFTextField): number =>
+  Number(/([\d.]+) Tf/.exec(field.acroField.getDefaultAppearance() ?? '')?.[1] ?? 0);
+
+function setFontSize(field: PDFTextField, size: number): void {
+  field.acroField.setDefaultAppearance(`/Helv ${size.toFixed(2)} Tf 0 g`);
+}
+
 function fitText(field: PDFTextField, value: string, font: PDFFont): void {
-  field.setText(value);
   if (field.isMultiline()) {
-    if (value.length > LONG_TEXT) field.setFontSize(AUTO_FONT_SIZE);
+    fitBlock(field, [value], font);
     return;
   }
+  field.setText(value);
   const box = field.acroField.getWidgets()[0]!.getRectangle();
   const perPoint = font.widthOfTextAtSize(value, 1);
-  const largest = Math.min(MAX_FONT_SIZE, box.height * 0.75);
+  const largest =
+    templateFontSize(field) ||
+    Math.min(
+      value.length <= SHORT_VALUE ? SHORT_FONT_SIZE : MAX_FONT_SIZE,
+      box.height * 0.75,
+    );
   const width = box.width - FIELD_PADDING;
-  if (perPoint * largest <= width) return;
-  const size = width / perPoint;
-  field.setFontSize(Math.max(MIN_FONT_SIZE, size));
+  const size = Math.min(largest, width / perPoint);
+  setFontSize(field, Math.max(MIN_FONT_SIZE, size));
   if (size >= MIN_FONT_SIZE || value.includes('\n')) return;
   let length = value.length - 1;
   while (
@@ -640,6 +722,8 @@ export async function fillCharacterSheetPdf(
       if (typeof value === 'boolean') {
         const checkbox = form.getCheckBox(name);
         if (value) checkbox.check();
+      } else if (Array.isArray(value)) {
+        if (value[0]) fitBlock(form.getTextField(name), value, font);
       } else if (value) {
         fitText(form.getTextField(name), value, font);
       }

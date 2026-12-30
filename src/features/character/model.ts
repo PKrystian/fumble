@@ -237,6 +237,7 @@ export interface EffectModifier {
   bonus: number;
   dice: string;
   roll: EffectRoll;
+  unarmored?: boolean;
 }
 
 export interface ActiveEffect {
@@ -343,6 +344,7 @@ export interface FeatureGrants {
   saveAbility?: AbilityKey;
   speed?: SpeedGrant;
   acBonus?: number;
+  saveBonus?: number;
   cantrips?: number;
   skillAbility?: SkillAbilityGrant;
   armor?: GrantArmor[];
@@ -389,6 +391,9 @@ export const COMPANION_KINDS = [
 ] as const;
 export type CompanionKind = (typeof COMPANION_KINDS)[number];
 
+export const FORM_ABILITIES = ['str', 'dex', 'con'] as const;
+export type FormAbilities = Partial<Record<(typeof FORM_ABILITIES)[number], number>>;
+
 export interface Companion {
   id: string;
   name: string;
@@ -400,6 +405,7 @@ export interface Companion {
   speed: string;
   initiativeBonus: number | null;
   notes: string;
+  abilities?: FormAbilities;
 }
 
 export interface SpellSlotLevel {
@@ -530,6 +536,8 @@ export interface Character {
   notes: string;
   contentLocale?: string;
   circleLand?: string;
+  optionalFeatures?: Record<string, boolean>;
+  ownNames?: Record<string, string> | undefined;
 
   createdAt: number;
   updatedAt: number;
@@ -744,6 +752,82 @@ export function isDmCharacter(character: Character): boolean {
 
 export const ITEM_ABILITY_MAX = 20;
 
+export function activeForm(character: Character): Companion | undefined {
+  return character.activeForm === null
+    ? undefined
+    : character.companions.find(
+        (companion) => companion.id === character.activeForm && companion.kind === 'form',
+      );
+}
+
+export function ownShape(character: Character): Character {
+  return character.activeForm === null ? character : { ...character, activeForm: null };
+}
+
+const DRUID = /^dru/i;
+const MOON = /moon|ksi\u0119\u017cyc/i;
+
+function druidLevels(character: Character): { level: number; moon: boolean } | null {
+  const druid = [
+    {
+      className: character.className,
+      subclass: character.subclass,
+      level: classLevel(character),
+    },
+    ...character.multiclass,
+  ].find((entry) => DRUID.test(entry.className));
+  return druid ? { level: druid.level, moon: MOON.test(druid.subclass) } : null;
+}
+
+function formArmorClass(character: Character, form: Companion): number | null {
+  if (form.ac === null) return null;
+  return character.edition !== '2014' && druidLevels(character)?.moon
+    ? Math.max(form.ac, 13 + characterModifier(character, 'wis'))
+    : form.ac;
+}
+
+const WILD_SHAPE = 'wild-shape';
+
+export function wildShapeUses(character: Character): Resource | undefined {
+  return druidLevels(character)
+    ? character.resources.find((resource) => resource.key === WILD_SHAPE)
+    : undefined;
+}
+
+export function takeForm(
+  character: Character,
+  form: Companion,
+  source: 'wildShape' | 'other' = 'wildShape',
+): Partial<Character> {
+  const wild = source === 'wildShape' ? wildShapeUses(character) : undefined;
+  const spent = wild
+    ? {
+        resources: character.resources.map((resource) =>
+          resource === wild
+            ? { ...resource, used: Math.min(resource.max, resource.used + 1) }
+            : resource,
+        ),
+      }
+    : {};
+  if (character.edition === '2014')
+    return {
+      activeForm: form.id,
+      companions: character.companions.map((companion) =>
+        companion.id === form.id
+          ? { ...companion, hpCurrent: companion.hpMax }
+          : companion,
+      ),
+      ...spent,
+    };
+  const druid = source === 'wildShape' ? druidLevels(character) : null;
+  const temp = druid ? druid.level * (druid.moon ? 3 : 1) : form.hpMax;
+  return {
+    activeForm: form.id,
+    hp: { ...character.hp, temp: Math.max(character.hp.temp, temp) },
+    ...spent,
+  };
+}
+
 export function abilityBonusItems(character: Character, ability: AbilityKey) {
   return character.inventory.flatMap((item) =>
     isActiveItem(item)
@@ -755,6 +839,8 @@ export function abilityBonusItems(character: Character, ability: AbilityKey) {
 }
 
 export function abilityScore(character: Character, ability: AbilityKey): number {
+  const shaped = activeForm(character)?.abilities?.[ability as keyof FormAbilities];
+  if (shaped !== undefined) return shaped;
   const base = character.abilities[ability];
   const bonuses = abilityBonusItems(character, ability);
   if (!bonuses.length) return base;
@@ -813,7 +899,15 @@ export function savingThrowBonus(character: Character, ability: AbilityKey): num
       (item) => !item.saveAbility || item.saveAbility === ability,
     ) +
     saveAuraBonus(character) +
+    featureSaveBonus(character) +
     effectBonus(character, 'save', ability)
+  );
+}
+
+function featureSaveBonus(character: Character): number {
+  return character.features.reduce(
+    (sum, feature) => sum + (feature.grants?.saveBonus ?? 0),
+    0,
   );
 }
 
@@ -896,8 +990,15 @@ export function hasMediumStealth(character: Character): boolean {
 }
 
 export function wornArmor(character: Character): InventoryItem | undefined {
-  return character.inventory.find(
-    (item) => item.equipped && item.armorType && item.armorType !== 'shield',
+  return character.inventory.reduce<InventoryItem | undefined>(
+    (best, item) =>
+      item.equipped &&
+      item.armorType &&
+      item.armorType !== 'shield' &&
+      (!best || (item.baseAc ?? 10) > (best.baseAc ?? 10))
+        ? item
+        : best,
+    undefined,
   );
 }
 
@@ -945,20 +1046,25 @@ const DEFAULT_AC_LABELS: ArmorClassLabels = {
   abilityAbbr: (key) => ABILITY_NAMES[key].slice(0, 3),
 };
 
+function bonusPart(name: string, bonus: number): string {
+  return `${name}: ${formatModifier(bonus)}`;
+}
+
 export function armorClassBreakdown(
   character: Character,
   labels: ArmorClassLabels = DEFAULT_AC_LABELS,
 ): ArmorClassBreakdown {
   const effects = activeEffects(character).flatMap((effect) => {
     const bonus = effect.modifiers
-      .filter((modifier) => modifier.target === 'ac')
+      .filter(
+        (modifier) =>
+          modifier.target === 'ac' && !(modifier.unarmored && wornArmor(character)),
+      )
       .reduce((sum, modifier) => sum + modifier.bonus, 0);
     return bonus ? [{ name: effect.name, bonus }] : [];
   });
   const effectTotal = effects.reduce((sum, effect) => sum + effect.bonus, 0);
-  const effectParts = effects.map(
-    (effect) => `${effect.name} ${formatModifier(effect.bonus)}`,
-  );
+  const effectParts = effects.map((effect) => bonusPart(effect.name, effect.bonus));
   if (character.acOverride !== null) {
     return {
       total: character.acOverride + effectTotal,
@@ -966,6 +1072,15 @@ export function armorClassBreakdown(
       manual: true,
     };
   }
+
+  const form = activeForm(character);
+  const formAc = form ? formArmorClass(character, form) : null;
+  if (form && formAc !== null)
+    return {
+      total: formAc + effectTotal,
+      parts: [`${form.name}: ${formAc}`, ...effectParts],
+      manual: false,
+    };
 
   const dex = characterModifier(character, 'dex');
   const armor = wornArmor(character);
@@ -981,55 +1096,53 @@ export function armorClassBreakdown(
     return cap === null ? dex : cap === 0 ? 0 : Math.min(dex, cap);
   };
   const wornArmorClass = () => (armor!.baseAc ?? 10) + armorDex(armor!.armorType!);
+  const ownBonus = (item: InventoryItem) =>
+    isActiveItem(item) ? (item.bonuses?.ac ?? 0) : 0;
   const wearing =
     armor && !(defense?.overArmor && defenseTotal(character, defense) > wornArmorClass())
       ? armor
       : undefined;
 
-  const ownBonus = (item: InventoryItem) =>
-    isActiveItem(item) ? (item.bonuses?.ac ?? 0) : 0;
-
   if (wearing?.armorType && wearing.armorType !== 'shield') {
     const base = (wearing.baseAc ?? 10) + ownBonus(wearing);
     const dexBonus = armorDex(wearing.armorType);
     total = base + dexBonus;
-    parts.push(`${wearing.name} ${base}`);
-    if (dexBonus !== 0)
-      parts.push(`${labels.abilityAbbr('dex')} ${formatModifier(dexBonus)}`);
+    parts.push(`${wearing.name}: ${base}`);
+    if (dexBonus !== 0) parts.push(bonusPart(labels.abilityAbbr('dex'), dexBonus));
   } else if (defense) {
     const { base, abilities } = defense;
     total = base;
-    parts.push(`${defense.source} ${base}`);
+    parts.push(`${defense.source}: ${base}`);
     for (const key of abilities) {
       const mod = characterModifier(character, key);
       total += mod;
-      parts.push(`${labels.abilityAbbr(key)} ${formatModifier(mod)}`);
+      parts.push(bonusPart(labels.abilityAbbr(key), mod));
     }
   } else {
     total = 10 + dex;
-    parts.push(`${labels.base} 10`);
-    if (dex !== 0) parts.push(`${labels.abilityAbbr('dex')} ${formatModifier(dex)}`);
+    parts.push(`${labels.base}: 10`);
+    if (dex !== 0) parts.push(bonusPart(labels.abilityAbbr('dex'), dex));
   }
 
   const shieldAllowed = wearing || !defense || defense.allowShield;
   if (shield && shieldAllowed) {
     const bonus = (shield.baseAc ?? 2) + ownBonus(shield);
     total += bonus;
-    parts.push(`${shield.name} ${formatModifier(bonus)}`);
+    parts.push(bonusPart(shield.name, bonus));
   }
 
   for (const item of character.inventory) {
-    const bonus = item.bonuses?.ac;
-    if (!bonus || !isActiveItem(item) || item.armorType) continue;
+    const bonus = ownBonus(item);
+    if (!bonus || item.armorType) continue;
     if (item.bonusWhen && (shield || (item.bonusWhen === 'unarmored' && armor))) continue;
     total += bonus;
-    parts.push(`${item.name} ${formatModifier(bonus)}`);
+    parts.push(bonusPart(item.name, bonus));
   }
   for (const feature of character.features) {
     const bonus = feature.grants?.acBonus;
     if (!bonus) continue;
     total += bonus;
-    parts.push(`${feature.name} ${formatModifier(bonus)}`);
+    parts.push(bonusPart(feature.name, bonus));
   }
   for (const feature of [
     wearing ? ownedFeature(character, 'defense') : undefined,
@@ -1037,7 +1150,7 @@ export function armorClassBreakdown(
   ]) {
     if (!feature) continue;
     total += 1;
-    parts.push(`${feature.name} +1`);
+    parts.push(bonusPart(feature.name, 1));
   }
 
   return { total: total + effectTotal, parts: [...parts, ...effectParts], manual: false };
@@ -1105,6 +1218,7 @@ export function hasMastery(character: Character, item: InventoryItem): boolean {
     character.features.some((feature) => feature.featId === 'weapon-master') ||
     [character, ...character.multiclass].some(
       ({ className }) =>
+        !className.startsWith('hb-') &&
         !CLASSES_WITHOUT_MASTERY.has(
           className
             .trim()
@@ -1326,6 +1440,24 @@ export function damageCharacter(
   character: Character,
   amount: number,
 ): Partial<Character> {
+  const form = character.edition === '2014' ? activeForm(character) : undefined;
+  if (form && form.hpCurrent > 0) {
+    const value = Math.max(0, Math.floor(amount));
+    const absorbed = applyDamage({ ...character.hp, current: form.hpCurrent }, value);
+    const left = value - (character.hp.temp - absorbed.temp) - form.hpCurrent;
+    const hurt = {
+      hp: { ...character.hp, temp: absorbed.temp },
+      companions: character.companions.map((companion) =>
+        companion.id === form.id
+          ? { ...companion, hpCurrent: absorbed.current }
+          : companion,
+      ),
+      ...(absorbed.current === 0 ? { activeForm: null } : {}),
+    };
+    return left > 0
+      ? { ...hurt, ...damageCharacter({ ...character, ...hurt }, left) }
+      : hurt;
+  }
   const before = character.hp;
   const hp = applyDamage(before, amount);
   const suffered = Math.max(0, Math.floor(amount)) - (before.temp - hp.temp);
@@ -1346,12 +1478,14 @@ export function damageCharacter(
     hp,
     ...(deathSaves ? { deathSaves } : {}),
     ...(hp.current === 0 && character.concentration ? { concentration: '' } : {}),
+    ...(hp.current === 0 && activeForm(character) ? { activeForm: null } : {}),
   };
 }
 
 export function deathSaveBonus(character: Character): number {
   return (
     itemBonus(character, 'save', (item) => !item.saveAbility) +
+    featureSaveBonus(character) +
     effectBonus(character, 'save')
   );
 }
@@ -1727,6 +1861,44 @@ export function averageHitPoints(character: Character): number | null {
       (total, die, index) => total + Math.max(1, (index === 0 ? die : die / 2 + 1) + con),
       0,
     );
+}
+
+export function classHitDice(
+  character: Pick<Character, 'className' | 'level' | 'multiclass' | 'hitDice'>,
+  dieOf: (className: string) => number,
+): string {
+  const own = dieOf(character.className) || hitDicePools(character.hitDice)[0]?.size || 0;
+  return hitDiceText(
+    [
+      { count: classLevel(character), size: own },
+      ...character.multiclass.map((entry) => ({
+        count: entry.level,
+        size: dieOf(entry.className),
+      })),
+    ].filter((pool) => pool.size > 0),
+  );
+}
+
+export function recalculatedHp(before: Character, after: Character): HitPoints {
+  const { hp } = before;
+  const target = averageHitPoints(after);
+  if (target === null) return hp;
+  const reset = hp.max === 0 || (after.level === 1 && before.level > 1);
+  const max = reset
+    ? target
+    : Math.max(1, hp.max + target - (averageHitPoints(before) ?? target));
+  const next = { ...hp, max };
+  return {
+    ...next,
+    current: Math.min(hp.current + Math.max(0, max - hp.max), effectiveMaxHp(next)),
+  };
+}
+
+export function abilitiesPatch(
+  character: Character,
+  abilities: Character['abilities'],
+): Partial<Character> {
+  return { abilities, hp: recalculatedHp(character, { ...character, abilities }) };
 }
 
 export function longRest(character: Character): Partial<Character> {

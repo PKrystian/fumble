@@ -14,6 +14,8 @@ import {
   ABILITIES,
   abilityMod,
   DEFENSES,
+  draftInitiative,
+  draftProficiency,
   hitPoints,
   type MonsterDraft,
   type SectionKind,
@@ -127,6 +129,20 @@ export function BasicsPanel({ draft }: { draft: MonsterDraft }) {
           value={localSpeed(draft.speed, t)}
           onChange={(speed) => update({ speed: speed.slice(0, 300) })}
         />
+        <NumberField
+          label={t('monsterBuilder.basics.initiative')}
+          value={draftInitiative(draft)}
+          min={-20}
+          max={60}
+          hint={t('monsterBuilder.basics.initiativeScore', {
+            score: 10 + draftInitiative(draft),
+          })}
+          onChange={(value) =>
+            update({
+              initiative: value === abilityMod(draft.abilities.dex) ? undefined : value,
+            })
+          }
+        />
         <SelectField
           label={t('monsterBuilder.basics.cr')}
           value={draft.cr}
@@ -142,6 +158,15 @@ export function BasicsPanel({ draft }: { draft: MonsterDraft }) {
             </option>
           ))}
         </SelectField>
+        <NumberField
+          label={t('monsterBuilder.basics.proficiency')}
+          value={draftProficiency(draft)}
+          min={0}
+          max={20}
+          onChange={(value) =>
+            update({ proficiency: value === crRow(draft.cr).pb ? undefined : value })
+          }
+        />
       </div>
     </Panel>
   );
@@ -201,6 +226,7 @@ const DETAIL_FIELDS = [
   'conditionImmunities',
   'senses',
   'languages',
+  'gear',
 ] as const;
 
 export function DetailsPanel({ draft }: { draft: MonsterDraft }) {
@@ -213,7 +239,7 @@ export function DetailsPanel({ draft }: { draft: MonsterDraft }) {
           <TextField
             key={field}
             label={t(`compendium.detail.${field}`)}
-            value={draft[field]}
+            value={draft[field] ?? ''}
             placeholder={t(`monsterBuilder.details.placeholders.${field}`)}
             onChange={(value) => update({ [field]: value.slice(0, 300) })}
           />
@@ -229,6 +255,7 @@ const SECTION_TITLES: Record<SectionKind, string> = {
   bonusActions: 'compendium.detail.bonusActions',
   reactions: 'compendium.detail.reactions',
   legendaryActions: 'compendium.detail.legendaryActions',
+  mythicActions: 'compendium.detail.mythicActions',
 };
 
 export function SectionsPanel({
@@ -241,7 +268,7 @@ export function SectionsPanel({
   const { t, locale } = useT();
   const store = useMonsterBuilderStore();
   const [attacking, setAttacking] = useState(false);
-  const list = draft.sections[kind];
+  const list = draft.sections[kind] ?? [];
   const label = (name: string) => name.trim() || t('monsterBuilder.sections.untitled');
   return (
     <Panel title={t(SECTION_TITLES[kind])}>

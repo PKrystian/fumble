@@ -339,7 +339,7 @@ describe('data normalizers', () => {
     ).toMatchObject({
       recipeType: 'Dessert',
       serves: '2-4 heroes',
-      diet: 'Vegetarian',
+      diet: 'Vegan',
     });
     expect(
       normalize.normalizeObject({
@@ -605,6 +605,21 @@ describe('data normalizers', () => {
                   subclassFeature: 'Sub Known|Wizard|HB|School|1',
                 },
                 { type: 'item', name: 'Leaf' },
+                {
+                  type: 'list',
+                  items: [
+                    'Plain',
+                    { type: 'item', name: 'Own', entries: ['Text'] },
+                    {
+                      type: 'refSubclassFeature',
+                      subclassFeature: 'Sub Known|Wizard|HB|School|1',
+                    },
+                    {
+                      type: 'refSubclassFeature',
+                      subclassFeature: 'Gone|Wizard|HB|School|1',
+                    },
+                  ],
+                },
               ],
             },
           ],
@@ -647,6 +662,20 @@ describe('data normalizers', () => {
     };
     const result = normalize.normalizeClasses(data as never);
     expect(result[0]?.features).toHaveLength(1);
+    expect(result[0]?.features[0]?.entries.at(-1)).toMatchObject({
+      entries: [
+        { type: 'entries', name: 'Sub Known' },
+        { type: 'item', name: 'Leaf' },
+        {
+          type: 'list',
+          items: [
+            'Plain',
+            { type: 'item', name: 'Own', entries: ['Text'] },
+            { type: 'item', name: 'Sub Known', entries: ['Found'] },
+          ],
+        },
+      ],
+    });
     expect(result[0]?.subclasses).toHaveLength(1);
     expect(result[0]?.table.rows[0]).toEqual(['1', '+2', 'Known', '-', '2', '-', '-']);
     const subclassTable = result[0]?.subclasses[0]?.table;
@@ -882,7 +911,7 @@ describe('data normalizers', () => {
     );
     expect(monster.spellcasting[0]!.name).toBe('Rzucanie zaklęć');
     expect(monster.spellcasting[0]!.entries).toEqual(
-      expect.arrayContaining(['Na żądanie: light', 'Sztuczki (na żądanie): fire bolt']),
+      expect.arrayContaining(['Do woli: light', 'Sztuczki (do woli): fire bolt']),
     );
 
     const noLairMonster = normalize.normalizeMonster(

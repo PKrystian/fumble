@@ -12,16 +12,13 @@
     "token": "objects/tokens/XDMG/Ballista.webp",
     "ac": "15",
     "hp": "50",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
-    "objectType": "Broń oblężnicza"
+    "objectType": "Broń oblężnicza",
+    "entries": [
+      "Balista to potężna kusza wystrzeliwująca ciężkie bełty. Załadowanie Balisty wymaga akcji {@action Utilize|XPHB|Wykorzystanie}, a jej wycelowanie kolejnej akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie członek załogi może wykonać akcję Bełt Balisty."
+    ]
   },
   "cannon": {
     "name": "Armata",
@@ -36,19 +33,16 @@
     "token": "objects/tokens/XDMG/Cannon.webp",
     "ac": "19",
     "hp": "75",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
-    "objectType": "Broń oblężnicza"
+    "objectType": "Broń oblężnicza",
+    "entries": [
+      "Armata wykorzystuje proch lub moc tajemną, by z niszczycielską siłą miotać ciężkie żelazne kule. Zwykle osadza się ją na drewnianej lawecie z kołami. Załadowanie Armaty wymaga akcji {@action Utilize|XPHB|Wykorzystanie}, a jej wycelowanie kolejnej akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie członek załogi może wykonać akcję Kula Armatnia."
+    ]
   },
   "eldritch-cannon": {
-    "name": "Upiorna Armata",
+    "name": "Upiorne Działo",
     "hp": "5 × poziom twojego rzemieślnika (rzucenie {@spell Mending|XPHB|Naprawa} na armatę przywraca jej {@dice 2d6} punktów wytrzymałości)",
     "actions": [
       {
@@ -71,7 +65,7 @@
                 "type": "item",
                 "name": "Balista Siłowa",
                 "entries": [
-                  "Wykonaj zasięgowy atak zaklęciem wychodzący z armaty przeciwko jednemu stworzeniu lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stworzenie, zostaje odepchnięte o maksymalnie 5 stóp od armaty."
+                  "Wykonaj dystansowy atak zaklęciem wychodzący z armaty przeciwko jednemu stworzeniu lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stworzenie, zostaje odepchnięte o maksymalnie 5 stóp od armaty."
                 ]
               },
               {
@@ -87,26 +81,23 @@
       }
     ],
     "ac": "18",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "senses": "",
     "objectType": "Obiekt",
     "immune": "trucizna, psychiczna",
     "token": "objects/tokens/EFA/Eldritch Cannon.webp",
-    "size": "Malutki lub Mały"
+    "size": "Malutki lub Mały",
+    "entries": [
+      "{@note Tworzone przez zdolność podklasy {@subclassFeature Eldritch Cannon|Artificer|EFA|Artillerist|EFA|3|Upiorne Działo}.}"
+    ]
   },
   "eldritch-cannon-flamethrower": {
-    "name": "Upiorna Armata, Miotacz Ognia",
+    "name": "Upiorne Działo, Miotacz Ognia",
     "hp": "równe pięciokrotności twojego poziomu rzemieślnika",
     "actions": [
       {
         "name": "Miotacz Ognia",
         "entries": [
-          "Armata wydycha ogień w sąsiadującym 15-stopowym stożku, który wskazujesz. Każde stworzenie w tym obszarze musi wykonać rzut obronny na Zręczność przeciwko twojej Stopniu Trudności rzutu obronnego zaklęcia, otrzymując {@damage 2d8} obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Ogień podpala wszelkie łatwopalne przedmioty w tym obszarze, które nie są noszone ani trzymane."
+          "Armata wydycha ogień w sąsiadującym 15-stopowym stożku, który wskazujesz. Każde stworzenie w tym obszarze musi wykonać rzut obronny na Zręczność przeciwko twojemu Stopniowi Trudności rzutu obronnego zaklęcia, otrzymując {@damage 2d8} obrażeń od ognia przy nieudanym rzucie lub połowę tych obrażeń przy udanym. Ogień podpala wszelkie łatwopalne przedmioty w tym obszarze, które nie są noszone ani trzymane."
         ]
       }
     ],
@@ -130,16 +121,20 @@
         "path": "objects/TCE/Eldritch Cannon 2.webp",
         "title": "Gnomia rzemieślniczka Vi i jej potworne działo z potworami walczącymi z wrogami na szczycie pociągu z piorunami"
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; chwycony; bezradny; niewidzialny; sparaliżowany; skamieniały; zatruty; powalony; unieruchomiony; oszołomiony; nieprzytomny",
+    "entries": [
+      "{@note Tworzone przez zdolność podklasy {@subclassFeature Eldritch Cannon|Artificer|TCE|Artillerist|TCE|3|Upiorne Działo}.}"
     ]
   },
   "eldritch-cannon-force-ballista": {
-    "name": "Upiorna Armata, Balista Siłowa",
+    "name": "Upiorne Działo, Balista Siłowa",
     "hp": "równe pięciokrotności twojego poziomu rzemieślnika",
     "actions": [
       {
         "name": "Balista Siłowa",
         "entries": [
-          "Wykonaj zasięgowy atak zaklęciem, wychodzący z armaty, przeciwko jednemu stworzeniu lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stworzenie, zostaje odepchnięte o maksymalnie 5 stóp od armaty."
+          "Wykonaj dystansowy atak zaklęciem, wychodzący z armaty, przeciwko jednemu stworzeniu lub przedmiotowi w promieniu 120 stóp od niej. W przypadku trafienia cel otrzymuje {@damage 2d8} obrażeń od mocy, a jeśli celem jest stworzenie, zostaje odepchnięte o maksymalnie 5 stóp od armaty."
         ]
       }
     ],
@@ -163,10 +158,14 @@
         "path": "objects/TCE/Eldritch Cannon 2.webp",
         "title": "Gnomia rzemieślniczka Vi i jej potworne działo z potworami walczącymi z wrogami na szczycie pociągu z piorunami"
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; chwycony; bezradny; niewidzialny; sparaliżowany; skamieniały; zatruty; powalony; unieruchomiony; oszołomiony; nieprzytomny",
+    "entries": [
+      "{@note Tworzone przez zdolność podklasy {@subclassFeature Eldritch Cannon|Artificer|TCE|Artillerist|TCE|3|Upiorne Działo}.}"
     ]
   },
   "eldritch-cannon-protector": {
-    "name": "Upiorna Armata, Obrońca",
+    "name": "Upiorne Działo, Obrońca",
     "hp": "równe pięciokrotności twojego poziomu rzemieślnika",
     "actions": [
       {
@@ -196,6 +195,10 @@
         "path": "objects/TCE/Eldritch Cannon 2.webp",
         "title": "Gnomia rzemieślniczka Vi i jej potworne działo z potworami walczącymi z wrogami na szczycie pociągu z piorunami"
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; chwycony; bezradny; niewidzialny; sparaliżowany; skamieniały; zatruty; powalony; unieruchomiony; oszołomiony; nieprzytomny",
+    "entries": [
+      "{@note Tworzone przez zdolność podklasy {@subclassFeature Eldritch Cannon|Artificer|TCE|Artillerist|TCE|3|Upiorne Działo}.}"
     ]
   },
   "flamethrower-coach": {
@@ -210,34 +213,150 @@
     ],
     "ac": "19",
     "hp": "100",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
     "objectType": "Broń oblężnicza",
-    "token": "objects/tokens/XDMG/Flamethrower Coach.webp"
+    "token": "objects/tokens/XDMG/Flamethrower Coach.webp",
+    "entries": [
+      "Ten napędzany magią żelazny powóz ma na dachu wieżyczkę z miotaczem ognia.",
+      "Powóz pomieści do dwóch średnich stworzeń. Do środka prowadzi żelazny właz w podwoziu. Wąskie szczeliny z przodu, po bokach i z tyłu pozwalają pasażerom widzieć, co dzieje się na zewnątrz. Stworzenie w powozie ma {@table Cover|XPHB|osłonę trzy czwarte} przeciwko atakom i innym efektom pochodzącym z zewnątrz.",
+      "Powóz przeznaczono dla dwuosobowej załogi: woźnicy i strzelca. Woźnica może wykonać akcję {@action Utilize|XPHB|Wykorzystanie}, by za pomocą dźwigni i pedałów w środku poruszyć i skręcić powóz, którego szybkość wynosi 30 stóp. Strzelec może użyć akcji Miotacz Ognia, by wycelować i wystrzelić."
+    ]
   },
   "generic-object": {
     "name": "Ogólny Obiekt",
     "hp": "Zmienne (patrz niżej)",
     "size": "Zmienny",
     "ac": "",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "actions": [],
     "token": "objects/tokens/DMG/Generic Object.webp",
-    "objectType": "Obiekt ogólny"
+    "objectType": "Obiekt ogólny",
+    "entries": [
+      "Gdy postacie muszą przepiłować liny, roztrzaskać okno lub rozbić trumnę wampira, obowiązuje tylko jedna twarda reguła: mając dość czasu i odpowiednie narzędzia, mogą zniszczyć każdy zniszczalny obiekt. Oceniając, czy postaci udało się uszkodzić obiekt, kieruj się zdrowym rozsądkiem. Czy wojownik może przeciąć mieczem kamienną ścianę? Nie, miecz prawdopodobnie złamie się prędzej niż ściana.",
+      "Na potrzeby tych zasad obiekt to pojedynczy, nieożywiony przedmiot, taki jak okno, drzwi, miecz, książka, stół, krzesło czy kamień, a nie budynek lub pojazd złożony z wielu innych obiektów.",
+      {
+        "type": "entries",
+        "name": "Statystyki Obiektów",
+        "entries": [
+          "Gdy liczy się czas, możesz przypisać zniszczalnemu obiektowi Klasę Pancerza i punkty wytrzymałości. Możesz mu też nadać niewrażliwości, odporności i podatności na określone rodzaje obrażeń.",
+          {
+            "type": "entries",
+            "name": "Klasa Pancerza",
+            "entries": [
+              "Klasa Pancerza obiektu określa, jak trudno zadać mu obrażenia ciosem (obiekt nie ma przecież szans się uchylić). Tabela Klasa Pancerza Obiektów podaje sugerowane wartości KP dla różnych materiałów.",
+              {
+                "type": "table",
+                "caption": "Klasa Pancerza Przedmiotu",
+                "colLabels": [
+                  "Materiał",
+                  "KP"
+                ],
+                "colStyles": [
+                  "col-6",
+                  "col-6"
+                ],
+                "rows": [
+                  [
+                    "Tkanina, papier, lina",
+                    "11"
+                  ],
+                  [
+                    "Kryształ, szkło, lód",
+                    "13"
+                  ],
+                  [
+                    "Drewno, kość",
+                    "15"
+                  ],
+                  [
+                    "Kamień",
+                    "17"
+                  ],
+                  [
+                    "Żelazo, stal",
+                    "19"
+                  ],
+                  [
+                    "Mithral",
+                    "21"
+                  ],
+                  [
+                    "Adamantyn",
+                    "23"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Punkty Wytrzymałości",
+            "entries": [
+              "Punkty wytrzymałości obiektu określają, ile obrażeń może on przyjąć, zanim straci spójność konstrukcji. Obiekty wytrzymałe mają ich więcej niż kruche. Duże obiekty mają też zwykle więcej punktów wytrzymałości niż małe, chyba że zniszczenie niewielkiej części jest równie skuteczne jak zniszczenie całości. Tabela Punkty Wytrzymałości Obiektów podaje sugerowane wartości dla kruchych i wytrzymałych obiektów wielkości dużej lub mniejszej.",
+              {
+                "type": "table",
+                "caption": "Punkty Wytrzymałości Przedmiotu",
+                "colLabels": [
+                  "Rozmiar",
+                  "Kruchy",
+                  "Odporny"
+                ],
+                "colStyles": [
+                  "col-6",
+                  "col-6"
+                ],
+                "rows": [
+                  [
+                    "Malutki (butelka, kłódka)",
+                    "2 (1d4)",
+                    "5 (2d4)"
+                  ],
+                  [
+                    "Mały (skrzynia, lutnia)",
+                    "3 (1d6)",
+                    "10 (3d6)"
+                  ],
+                  [
+                    "Średni (beczka, żyrandol)",
+                    "4 (1d8)",
+                    "18 (4d8)"
+                  ],
+                  [
+                    "Duży (wóz, okno 10 na 10 stóp)",
+                    "5 (1d10)",
+                    "27 (5d10)"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Obiekty Wielkie i Gigantyczne",
+            "entries": [
+              "Zwykła broń na niewiele się zda przeciwko wielu wielkim i gigantycznym obiektom, takim jak kolosalny posąg, wysoka kamienna kolumna czy ogromny głaz. Jednak jedna pochodnia może spalić wielki gobelin, a zaklęcie trzęsienie ziemi może obrócić kolosa w gruzy. Jeśli chcesz, możesz śledzić punkty wytrzymałości takiego obiektu albo po prostu zdecydować, jak długo wytrzyma on działanie danej broni lub siły. Jeśli je śledzisz, podziel obiekt na sekcje wielkości dużej lub mniejszej i licz punkty wytrzymałości każdej z nich osobno. Zniszczenie jednej sekcji może zniszczyć cały obiekt. Na przykład gigantyczny posąg człowieka może się przewrócić, gdy jedna z jego dużych nóg spadnie do 0 punktów wytrzymałości."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Obiekty a Rodzaje Obrażeń",
+            "entries": [
+              "Obiekty są niewrażliwe na obrażenia od trucizny i psychiczne. Możesz uznać, że niektóre rodzaje obrażeń działają na dany obiekt lub materiał skuteczniej niż inne. Na przykład obrażenia obuchowe dobrze nadają się do rozbijania, ale nie do przecinania liny czy skóry. Obiekty z papieru lub tkaniny mogą być podatne na obrażenia od ognia i pioruna. Kilof potrafi kruszyć kamień, ale nie nadaje się do ścinania drzew. Jak zawsze kieruj się własnym osądem."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Próg Obrażeń",
+            "entries": [
+              "Duże obiekty, takie jak mury zamku, często mają dodatkową odporność wyrażoną progiem obrażeń. Obiekt z progiem obrażeń jest niewrażliwy na wszystkie obrażenia, chyba że otrzyma z pojedynczego ataku lub efektu ilość obrażeń równą progowi lub większą; wtedy otrzymuje obrażenia normalnie. Obrażenia, które nie osiągają progu, uznaje się za powierzchowne i nie zmniejszają one punktów wytrzymałości obiektu."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "keg-launcher": {
     "name": "Wyrzutnia Beczek",
@@ -251,12 +370,6 @@
     ],
     "ac": "15",
     "hp": "30",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
@@ -267,7 +380,10 @@
         "credit": "Kent Davis"
       }
     ],
-    "token": "objects/tokens/XDMG/Keg Launcher.webp"
+    "token": "objects/tokens/XDMG/Keg Launcher.webp",
+    "entries": [
+      "Noszona na plecach drewniana katapulta miota małe beczułki z trującym gazem. Załadowanie Wyrzutni Beczek wymaga akcji {@action Utilize|XPHB|Wykorzystanie}, a jej wycelowanie kolejnej akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie członek załogi może wykonać akcję Toksyczna Beczka."
+    ]
   },
   "lightning-cannon": {
     "name": "Armata Błyskawic",
@@ -281,17 +397,14 @@
     ],
     "ac": "19",
     "hp": "30",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "objectType": "Broń oblężnicza",
     "size": "Średni",
-    "token": "objects/tokens/XDMG/Lightning Cannon.webp"
+    "token": "objects/tokens/XDMG/Lightning Cannon.webp",
+    "entries": [
+      "Armata Błyskawic to mała armata z brązu inkrustowana tajemnymi runami i osadzona na ciężkim trójnogu. Wystrzeliwuje kule trzaskającej elektryczności. Wycelowanie Armaty Błyskawic wymaga akcji {@action Utilize|XPHB|Wykorzystanie}, po czym członek załogi może wykonać akcję Kula Błyskawic."
+    ]
   },
   "mangonel": {
     "name": "Mangonel",
@@ -306,12 +419,6 @@
     "token": "objects/tokens/XDMG/Mangonel.webp",
     "ac": "15",
     "hp": "100",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
@@ -321,6 +428,9 @@
         "path": "objects/XDMG/Mangonel.webp",
         "credit": "Tom Babbey"
       }
+    ],
+    "entries": [
+      "Mangonel to katapulta miotająca ciężkie pociski wysokim łukiem, dzięki czemu może trafiać cele za murami. Załadowanie Mangonelu wymaga dwóch akcji {@action Utilize|XPHB|Wykorzystanie}, a jego wycelowanie kolejnych dwóch akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie członek załogi może wykonać akcję Kamień z Mangonelu."
     ]
   },
   "ram": {
@@ -336,33 +446,28 @@
     "token": "objects/tokens/XDMG/Ram.webp",
     "ac": "15",
     "hp": "100",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
-    "objectType": "Broń oblężnicza"
+    "objectType": "Broń oblężnicza",
+    "entries": [
+      "Taran składa się z ruchomej galerii, w której na łańcuchach przymocowanych do dwóch belek dachowych wisi ciężka kłoda. Okuta żelazem kłoda służy do wyważania drzwi i barykad. Ustawienie Tarana wymaga trzech akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie członek załogi może użyć akcji Taran.",
+      "Dach galerii daje obsłudze {@table Cover|XPHB|całkowitą osłonę} przeciwko atakom i innym efektom z góry."
+    ]
   },
   "siege-tower": {
     "name": "Wieża Oblężnicza",
     "ac": "15",
     "hp": "200",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Gigantyczny",
     "objectType": "Broń oblężnicza",
     "actions": [],
-    "token": "objects/tokens/XDMG/Siege Tower.webp"
+    "token": "objects/tokens/XDMG/Siege Tower.webp",
+    "entries": [
+      "Wieża Oblężnicza to ruchoma drewniana konstrukcja o szkielecie z belek i ścianach z listew. Duże drewniane koła lub rolki pozwalają żołnierzom albo zwierzętom pociągowym pchać ją lub ciągnąć. Stworzenia wielkości średniej lub mniejszej mogą dzięki niej dostać się na szczyt murów o wysokości do 40 stóp. Stworzenie w wieży ma {@table Cover|XPHB|całkowitą osłonę} przeciwko atakom i innym efektom pochodzącym z zewnątrz."
+    ]
   },
   "suspended-cauldron": {
     "name": "Zawieszony Kocioł",
@@ -376,17 +481,15 @@
     ],
     "ac": "19",
     "hp": "20",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
     "objectType": "Broń oblężnicza",
-    "token": "objects/tokens/XDMG/Suspended Cauldron.webp"
+    "token": "objects/tokens/XDMG/Suspended Cauldron.webp",
+    "entries": [
+      "Żelazny kocioł zawieszono tak, by łatwo było go przechylić i wylać zawartość. Po opróżnieniu trzeba go napełnić, zanim będzie można użyć go ponownie. Napełnienie kotła wymaga trzech akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie członek załogi może wykonać akcję Wylanie.",
+      "Kotły zwykle napełnia się wrzącym olejem, ale można użyć innych substancji, takich jak kwas czy {@hazard green slime|XDMG|zielony śluz} (zobacz \"{@book Zagrożenia|XDMG|2|Hazards}\"), o odmiennych efektach."
+    ]
   },
   "trebuchet": {
     "name": "Trebusz",
@@ -401,27 +504,18 @@
     "token": "objects/tokens/XDMG/Trebuchet.webp",
     "ac": "15",
     "hp": "150",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Wielki",
-    "objectType": "Broń oblężnicza"
+    "objectType": "Broń oblężnicza",
+    "entries": [
+      "Trebusz to katapulta miotająca pociski wysokim łukiem, dzięki czemu może trafiać cele za murami. Załadowanie Trebusza wymaga dwóch akcji {@action Utilize|XPHB|Wykorzystanie}, a jego wycelowanie kolejnych dwóch akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie członek załogi może wykonać akcję Kamień z Trebusza."
+    ]
   },
   "unborn-palanquin": {
     "name": "Palankin Nienarodzonego",
     "ac": "20",
     "hp": "250",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "senses": "",
     "size": "Gigantyczny",
     "objectType": "Obiekt",
@@ -433,6 +527,10 @@
         "path": "objects/BMT/Unborn Palanquin.webp",
         "credit": "Katerina Ladon"
       }
+    ],
+    "speed": "50 stóp, kopanie 30 stóp",
+    "entries": [
+      "Palankin Nienarodzonego to robakowaty lewiatan ze zgrzytliwych trybów, złożony z setek niestrudzonych {@creature mezzoloth||mezzolothów}. To jedyny w swoim rodzaju pojazd, który służy {@creature Malaxxix|BMT|Malaxxixowi} zarówno za główny środek transportu, jak i za legowisko."
     ]
   },
   "ballista-dmg": {
@@ -456,7 +554,10 @@
     ],
     "objectType": "Broń oblężnicza",
     "size": "Duży",
-    "immune": "trucizna, psychiczna"
+    "immune": "trucizna, psychiczna",
+    "entries": [
+      "Balista to potężna kusza wystrzeliwująca ciężkie bełty. Przed strzałem trzeba ją załadować i wycelować. Załadowanie broni zajmuje jedną akcję, wycelowanie jedną akcję i wystrzelenie jedną akcję."
+    ]
   },
   "cannon-dmg": {
     "name": "Armata",
@@ -479,7 +580,11 @@
     ],
     "objectType": "Broń oblężnicza",
     "size": "Duży",
-    "immune": "trucizna, psychiczna"
+    "immune": "trucizna, psychiczna",
+    "entries": [
+      "Armata wykorzystuje proch, by z niszczycielską siłą miotać ciężkie kule z lanego żelaza. W kampanii bez prochu armata może być tajemnym urządzeniem zbudowanym przez sprytnych gnomów lub czarodziejskich inżynierów.",
+      "Armata zwykle spoczywa na drewnianej lawecie z kołami. Przed strzałem trzeba ją załadować i wycelować. Załadowanie broni zajmuje jedną akcję, wycelowanie jedną akcję i wystrzelenie jedną akcję."
+    ]
   },
   "mangonel-dmg": {
     "name": "Mangonel",
@@ -502,7 +607,11 @@
     ],
     "objectType": "Broń oblężnicza",
     "size": "Duży",
-    "immune": "trucizna, psychiczna"
+    "immune": "trucizna, psychiczna",
+    "entries": [
+      "Mangonel to rodzaj katapulty miotającej ciężkie pociski wysokim łukiem. Taki pocisk może trafić cele za osłoną. Przed strzałem mangonel trzeba załadować i wycelować. Załadowanie broni zajmuje dwie akcje, wycelowanie dwie akcje i wystrzelenie jedną akcję.",
+      "Mangonel zwykle miota ciężki kamień, choć może wyrzucać inne rodzaje pocisków o odmiennych efektach."
+    ]
   },
   "ram-dmg": {
     "name": "Taran",
@@ -525,13 +634,21 @@
     ],
     "objectType": "Broń oblężnicza",
     "size": "Duży",
-    "immune": "trucizna, psychiczna"
+    "immune": "trucizna, psychiczna",
+    "entries": [
+      "Taran składa się z ruchomej galerii, w której na łańcuchach przymocowanych do dwóch belek dachowych wisi ciężka kłoda.",
+      "Okuta żelazem kłoda służy do wyważania drzwi i barykad.",
+      "Do obsługi tarana potrzeba co najmniej czterech średnich stworzeń. Dzięki dachowi galerii mają one {@quickref Cover||3||całkowitą osłonę} przeciwko atakom z góry."
+    ]
   },
   "siege-tower-dmg": {
     "name": "Wieża Oblężnicza",
     "objectType": "Broń oblężnicza",
     "size": "Gigantyczny",
-    "immune": "trucizna, psychiczna"
+    "immune": "trucizna, psychiczna",
+    "entries": [
+      "Wieża oblężnicza to ruchoma drewniana konstrukcja o szkielecie z belek i ścianach z listew. Duże drewniane koła lub rolki pozwalają żołnierzom albo zwierzętom pociągowym pchać ją lub ciągnąć. Stworzenia wielkości średniej lub mniejszej mogą dzięki niej dostać się na szczyt murów o wysokości do 40 stóp. Stworzenie w wieży ma {@quickref Cover||3||całkowitą osłonę} przeciwko atakom spoza wieży."
+    ]
   },
   "suspended-cauldron-dmg": {
     "name": "Zawieszony Kocioł",
@@ -545,7 +662,11 @@
     ],
     "objectType": "Broń oblężnicza",
     "size": "Duży",
-    "immune": "trucizna, psychiczna"
+    "immune": "trucizna, psychiczna",
+    "entries": [
+      "Kocioł to żelazny gar zawieszony tak, by łatwo było go przechylić i wylać zawartość. Po opróżnieniu trzeba go napełnić, a jego zawartość zwykle ponownie podgrzać, zanim będzie można użyć go ponownie. Napełnienie kotła zajmuje trzy akcje, a przechylenie go jedną akcję.",
+      "Kotły można napełniać innymi cieczami, takimi jak kwas czy {@hazard green slime||zielony śluz}, o odmiennych efektach."
+    ]
   },
   "trebuchet-dmg": {
     "name": "Trebusz",
@@ -568,7 +689,12 @@
     ],
     "objectType": "Broń oblężnicza",
     "size": "Wielki",
-    "immune": "trucizna, psychiczna"
+    "immune": "trucizna, psychiczna",
+    "entries": [
+      "Trebusz to potężna katapulta miotająca pociski wysokim łukiem, dzięki czemu może trafiać cele za osłoną.",
+      "Przed strzałem trebusz trzeba załadować i wycelować. Załadowanie broni zajmuje dwie akcje, wycelowanie dwie akcje i wystrzelenie jedną akcję.",
+      "Trebusz zwykle miota ciężki kamień. Może jednak wystrzeliwać inne rodzaje pocisków, takie jak beczki oleju lub ścieków, o odmiennych efektach."
+    ]
   },
   "animated-ghaunadaur-statue": {
     "name": "Ożywiony Posąg Ghaunadaura",
@@ -576,7 +702,6 @@
     "hp": "50",
     "str": 14,
     "dex": 10,
-    "con": 10,
     "int": 3,
     "wis": 3,
     "cha": 1,
@@ -593,7 +718,7 @@
             "type": "attack",
             "attackType": "MW",
             "attackEntries": [
-              "{@hit +10}, aby trafić, osiągnąć 5 stóp, jeden cel."
+              "{@hit +10}, aby trafienia, zasięg 5 stóp, jeden cel."
             ],
             "hitEntries": [
               "22 ({@damage 2d6 + 5}) obrażeń siecznych."
@@ -601,18 +726,13 @@
           }
         ]
       }
-    ]
+    ],
+    "speed": "0 stóp"
   },
   "automatic-ballista": {
     "name": "Automatyczna Balista",
     "ac": "15",
     "hp": "50",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
@@ -625,6 +745,9 @@
           "{@atkr r} {@hit 6}, zasięg 120/480 stóp. {@h}22 ({@damage 4d10}) obrażenia kłute."
         ]
       }
+    ],
+    "entries": [
+      "Wycelowanie Automatycznej Balisty wymaga akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie stworzenie może wykonać akcję Pocisk Balisty."
     ]
   },
   "boilerdrak": {
@@ -632,12 +755,6 @@
     "token": "objects/tokens/DSotDQ/Boilerdrak.webp",
     "ac": "15",
     "hp": "100",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "senses": "",
     "size": "Duży",
     "objectType": "Broń oblężnicza",
@@ -652,15 +769,18 @@
       {
         "name": "Płomienie",
         "entries": [
-          "Bojler wyrzuca płomienie w kształcie stożka o długości 60 stóp. Każda istota na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 15}, zadając 27 ({@damage 5d10}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
+          "Bojler wyrzuca płomienie w kształcie stożka o długości 60 stóp. Każda istota na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 27 ({@damage 5d10}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
       },
       {
         "name": "Eksplozja",
         "entries": [
-          "Boilerdrak eksploduje w kuli o promieniu 30 stóp i ulega zniszczeniu. Każda istota na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 15}, zadając 27 ({@damage 5d10}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
+          "Boilerdrak eksploduje w kuli o promieniu 30 stóp i ulega zniszczeniu. Każda istota na tym obszarze musi wykonać rzut obronny na Zręczność {@dc 15}, otrzymując 27 ({@damage 5d10}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
       }
+    ],
+    "entries": [
+      "To urządzenie wielkości wozu z grubsza przypomina wyglądem smoka. Przed użyciem boilerdraka trzeba go rozpalić i wycelować. Rozpalenie broni zajmuje 1 akcję, wycelowanie 1 akcję i wystrzelenie 1 akcję. Gdy używasz akcji, by z niego wystrzelić, rzuć {@dice d20}. Przy wyniku 2 lub wyższym użyj akcji Płomienie. Przy wyniku 1 użyj akcji Eksplozja."
     ]
   },
   "captain-a-hole": {
@@ -669,7 +789,6 @@
     "hp": "50",
     "str": 14,
     "dex": 10,
-    "con": 10,
     "int": 3,
     "wis": 3,
     "cha": 1,
@@ -700,18 +819,13 @@
         "path": "objects/RMBRE/Captain A-Hole.webp",
         "credit": "Troy Little"
       }
-    ]
+    ],
+    "speed": "0 stóp"
   },
   "clockwork-trebuchet": {
     "name": "Mechaniczny Trebusz",
     "ac": "15",
     "hp": "150",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "objectType": "Broń oblężnicza",
@@ -724,18 +838,15 @@
           "{@atkr r} {@hit 5}, zasięg 200/800 stóp (nie może trafiać celów w promieniu 30 stóp od siebie). Trafienie: 27 ({@damage 5d10}) Obrażenia obuchowe."
         ]
       }
+    ],
+    "entries": [
+      "Pociągnięcie dźwigni Mechanicznego Trebusza wymaga akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie stworzenie może wykonać akcję Kamień Trebusza."
     ]
   },
   "decrepit-mangonel": {
     "name": "Zniszczony Mangonel",
     "ac": "12",
     "hp": "30",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
@@ -743,47 +854,41 @@
     "token": "objects/tokens/HBTD/Decrepit Mangonel.webp",
     "actions": [
       {
-        "name": "Worek rąk (wymaga obciążenia i celowania)",
+        "name": "Worek Rąk (wymaga załadowania i wycelowania)",
         "entries": [
           "Wystrzelony worek wijących się rąk ląduje w odległości od 30 do 100 stóp od mangonelu. W miejscu wylądowania worka pojawia się {@creature Swarm of Crawling Claws|XMM|Rój Pełzających Dłoni}."
         ]
       }
+    ],
+    "entries": [
+      "Załadowanie Zniszczonego Mangonelu wymaga dwóch akcji {@action Utilize|XPHB|Wykorzystanie}, a jego wycelowanie jednej akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie stworzenie może wykonać akcję Worek Rąk."
     ]
   },
   "enchanted-ballista": {
     "name": "Zaczarowana Balista",
     "ac": "15",
     "hp": "50",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
     "objectType": "Broń oblężnicza",
     "actions": [
       {
-        "name": "Bełt Balisty (wymaga naładowania)",
+        "name": "Bełt Balisty (wymaga załadowania)",
         "entries": [
           "{@atkr r} {@hit 6}, zasięg 120/480 stóp. {@h}22 ({@damage 4d10}) obrażenia kłute."
         ]
       }
     ],
-    "token": "objects/tokens/HBTD/Enchanted Ballista.webp"
+    "token": "objects/tokens/HBTD/Enchanted Ballista.webp",
+    "entries": [
+      "Załadowanie Zaczarowanej Balisty wymaga akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie stworzenie może wykonać akcję Bełt Balisty."
+    ]
   },
   "forge-launcher": {
     "name": "Wyrzutnia Kuźni",
     "ac": "15",
     "hp": "30",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Duży",
@@ -796,6 +901,9 @@
           "{@actSave dex} {@dc 15}, każde stworzenie w promieniu 20 stóp {@variantrule Sphere [Area of Effect]|XPHB|Kula} wyśrodkowane w punkcie od 30 do 300 stóp od wyrzutni. {@actSaveFail} 14 ({@damage 4d6}) obrażeń od ognia. {@actSaveSuccess} Połowa obrażeń"
         ]
       }
+    ],
+    "entries": [
+      "Wycelowanie Wyrzutni Kuźni wymaga akcji {@action Utilize|XPHB|Wykorzystanie}. Następnie stworzenie może wykonać akcję Ognisty Kanister."
     ]
   },
   "gnomeflinger": {
@@ -803,12 +911,6 @@
     "token": "objects/tokens/DSotDQ/Gnomeflinger.webp",
     "ac": "15",
     "hp": "100",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "senses": "",
     "size": "Duży",
     "objectType": "Broń oblężnicza",
@@ -827,52 +929,90 @@
           "Stworzenie, które na tej trajektorii zderza się z innym stworzeniem lub obiektem, otrzymuje 3 ({@damage 1d6}) obrażenia obuchowe za każde 10 stóp od gnomeflingera, którym się znajduje."
         ]
       }
+    ],
+    "entries": [
+      "Gnomiomiotacz to katapulta, która zamiast pocisków wyrzuca wysokim łukiem stworzenia. Zaprojektowano go razem ze {@item narycrash|DSotDQ|spadochronem} (zobacz sekcję {@adventure \"Adventuring Gear\"|DSotDQ|8|Adventuring Gear}), by przyspieszyć transport. Urządzenie mieści jedno stworzenie wielkości średniej lub mniejszej. Przed użyciem gnomiomiotacz trzeba załadować i wycelować. Załadowanie zajmuje 1 akcję, wycelowanie 1 akcję i wystrzelenie 1 akcję.",
+      "Wykonując akcję, by wycelować gnomiomiotacz, ustalasz maksymalną odległość poziomą akcji Wystrzelenie Załoganta na 60, 150 lub 300 stóp."
     ]
   },
   "gulthias-tree": {
     "name": "Drzewo Gulthiasa",
     "ac": "10",
     "hp": "35",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "senses": "",
     "objectType": "Obiekt",
     "actions": [],
     "size": "Gigantyczny",
     "immune": "nekrotyczne, trucizna, psychiczne",
-    "token": "objects/tokens/TftYP/Gulthias Tree.webp"
+    "token": "objects/tokens/TftYP/Gulthias Tree.webp",
+    "vulnerabilities": "ogień",
+    "resistances": "kłute",
+    "entries": [
+      {
+        "type": "entries",
+        "name": "Owoce",
+        "entries": [
+          "Co roku na drzewie dojrzewają dwa magiczne owoce (szkoła wywoływania). Każdy przypomina jabłko, ale powoli wyrasta z drzewa jak torbiel.",
+          "Do tygodnia przed przesileniem letnim wyrasta rubinowoczerwony owoc. Każdy, kto nie jest konstruktem i zje co najmniej ćwierć owocu, odzyskuje 70 punktów wytrzymałości. Ponadto ustają dotykające go {@condition blinded||ślepota}, {@condition deafened||głuchota} i choroby.",
+          "Do tygodnia przed przesileniem zimowym wyrasta chorobliwie biały owoc. Każdy, kto zje co najmniej ćwierć owocu, otrzymuje 70 obrażeń nekrotycznych. Każdy owoc ma {@dice 1d4} nasion, z których po zasadzeniu wyrastają bezlistne, drzewiaste krzewy; po roku ożywają one jako gałęziowe zarazy."
+        ]
+      },
+      {
+        "type": "entries",
+        "name": "Słudzy Drzewa",
+        "entries": [
+          "Jeśli humanoida przywiąże się do pnia Drzewa Gulthiasa, w ciągu następnych 24 godzin ofiara zostaje całkowicie wessana w drzewo. Gdy to nastąpi, staje się sługą drzewa i zostaje z niego wydalona w ciągu 1 godziny. Drzewo Gulthiasa może mieć naraz tylko czterech sług. Skóra ofiary jest szorstka, szara i przypomina korę. Sługa jest całkowicie zepsuty i staje się neutralny zły. Istnieje tylko po to, by służyć Drzewu Gulthiasa i jego opiekunom (takim jak Belak). Zachowuje wszystkie dawne zdolności i zyskuje następujące cechy:",
+          {
+            "type": "entries",
+            "name": "Kora",
+            "entries": [
+              "KP sługi nie może być niższa niż 16."
+            ]
+          },
+          {
+            "type": "entries",
+            "name": "Drzewny Niewolnik",
+            "entries": [
+              "Jeśli Drzewo Gulthiasa umrze, sługa umiera 24 godziny później."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "ice-troll-heart": {
     "name": "Serce Lodowego Trolla",
     "ac": "13",
     "hp": "4",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "senses": "",
     "objectType": "Obiekt",
     "actions": [],
     "size": "Malutki",
     "immune": "kwas, obuchowe, zimno, moc, piorun, nekrotyczne, kłute, trucizna, psychiczne, promieniste, sieczne, gromu",
-    "token": "objects/tokens/IDRotF/Ice Troll Heart.webp"
+    "token": "objects/tokens/IDRotF/Ice Troll Heart.webp",
+    "entries": [
+      {
+        "type": "entries",
+        "name": "Efekty Serca",
+        "entries": [
+          "Serce lodowego trolla pozostaje zimne nawet po zniszczeniu trolla. Dopóki troll nie może się regenerować, serce można bezpiecznie wyjąć ze szczątków, przenosić i przechowywać. Wyjęte serce staje się nieszkodliwym, malutkim obiektem. Przez następne 24 godziny ma następujące magiczne właściwości:",
+          {
+            "type": "list",
+            "items": [
+              "Stworzenie, które zjada serce, zyskuje zdolność regeneracji na następne 24 godziny, odzyskując 5 punktów wytrzymałości na początku każdej swojej tury. Jeśli stworzenie otrzyma obrażenia od kwasu lub ognia, cecha ta nie działa na początku jego następnej tury. Stworzenie umiera tylko wtedy, gdy rozpoczyna swoją turę z 0 punktami wytrzymałości i nie regeneruje się.",
+              "Jeśli zostanie zakopane w ziemi pod stopą lub więcej ziemi, serce topi się i przywołuje zamieć podobną do tej wywołanej zaklęciem {@spell control weather||Kontrola Pogody}. Stopienie serca i uformowanie się zamieci zajmuje 10 minut. Zamieć trwa 8 godzin.",
+              "Wiedźma lub podobne stworzenie może wykonać rytuał, który zamienia serce w magiczny talizman, który działa jak plama brązowej pleśni (patrz \"{@hazard Brown Mold||Brązowa Pleśń}\" w {@book Przewodniku Mistrza Podziemi|DMG}). Efekt ten trwa do momentu zniszczenia serca.",
+              "Istota biegła w posługiwaniu się zapasami alchemika może wycisnąć z serca wystarczającą ilość płynu, aby zmieszać go z innymi składnikami alchemicznymi, tworząc jeden {@item Potion of Cold Resistance||mikstura odporności (zimna)}. Stworzenie tej mikstury zajmuje 1 godzinę."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "spirit-blister": {
     "name": "Duchowy Pęcherz",
     "ac": "17",
     "hp": "30",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "senses": "",
     "size": "Średni",
     "objectType": "Broń oblężnicza",
@@ -885,18 +1025,16 @@
         "title": "Duchowy Blister w Zenicie Smutku",
         "credit": "Brynn Metheney"
       }
+    ],
+    "vulnerabilities": "ogień; promieniste",
+    "entries": [
+      "Zniszczony pęcherz pęka przy wtórze odległych westchnień. Chwilę później {@adventure pojawia się widmowa postać|JttRC|10|Memory of Peace}."
     ]
   },
   "storm-cannon": {
     "name": "Działo Burzy",
     "ac": "18",
     "hp": "30",
-    "str": 10,
-    "dex": 10,
-    "con": 10,
-    "int": 10,
-    "wis": 10,
-    "cha": 10,
     "immune": "",
     "senses": "",
     "size": "Średni",
@@ -909,6 +1047,9 @@
           "{@atkr r} {@hit 6}, zasięg 600/800 stóp. {@h}22 ({@damage 4d10}) obrażenia od pioruna."
         ]
       }
+    ],
+    "entries": [
+      "Wycelowanie Działa Burzy wymaga akcji {@action Utilize|XPHB|Wykorzystanie}, po czym stworzenie może wykonać akcję Kula Błyskawicy."
     ]
   },
   "the-head": {
@@ -917,7 +1058,6 @@
     "hp": "50",
     "str": 14,
     "dex": 3,
-    "con": 10,
     "int": 3,
     "wis": 3,
     "cha": 10,
@@ -926,6 +1066,7 @@
     "objectType": "Obiekt",
     "immune": "trucizna, psychiczna",
     "actions": [],
-    "token": "objects/tokens/RMBRE/The Head.webp"
+    "token": "objects/tokens/RMBRE/The Head.webp",
+    "speed": "0 stóp"
   }
 }

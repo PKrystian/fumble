@@ -1,5 +1,6 @@
+import { sourceLabel } from '@/features/compendium/sourceLabel';
 import { Plus, Trash2, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { SpellEntry } from '@/data/compendium/types';
 import { spellSchoolLabel } from '@/features/compendium/filterValues';
@@ -16,6 +17,7 @@ import { defaultPaper, type Paper, paperStyle } from './printLayout';
 import { PrintToolbar } from './PrintToolbar';
 import { SpellCardSet } from './SpellCard';
 import { CARD_LIMIT, cardGridCss, parseCardIds, sortSpells } from './spellCards';
+import { useFontRevision } from './useFontRevision';
 
 function fold(text: string): string {
   return text.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').toLowerCase();
@@ -31,18 +33,8 @@ export function SpellCardsPage() {
   const [bookId, setBookId] = useState('');
   const [query, setQuery] = useState('');
   const [paper, setPaper] = useState<Paper>(defaultPaper(locale));
-  const [fontsReady, setFontsReady] = useState(false);
+  const fonts = useFontRevision();
   const collator = useMemo(() => new Intl.Collator(locale), [locale]);
-
-  useEffect(() => {
-    let active = true;
-    void document.fonts?.ready.then(() => {
-      if (active) setFontsReady(true);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const byId = useMemo(
     () => new Map((catalog?.spells ?? []).map((spell) => [spell.id, spell])),
@@ -67,6 +59,14 @@ export function SpellCardsPage() {
   };
 
   const needle = fold(query.trim());
+  const match = (spell: SpellEntry) => {
+    const names = [spell.name, spell.englishName ?? ''].map(fold);
+    return names.includes(needle)
+      ? 0
+      : names.some((name) => name.startsWith(needle))
+        ? 1
+        : 2;
+  };
   const results: SpellEntry[] = needle
     ? catalog!.spells
         .filter(
@@ -74,6 +74,7 @@ export function SpellCardsPage() {
             fold(spell.name).includes(needle) ||
             fold(spell.englishName ?? '').includes(needle),
         )
+        .sort((a, b) => match(a) - match(b))
         .slice(0, 12)
     : [];
 
@@ -143,7 +144,7 @@ export function SpellCardsPage() {
                     <span className="min-w-0 text-sm text-ink-200">
                       <span className="font-semibold text-ink-50">{spell.name}</span>{' '}
                       <span className="text-ink-400">
-                        {level(spell)} - {spell.source}
+                        {level(spell)} - {sourceLabel(spell.source, t)}
                       </span>
                     </span>
                     <Button
@@ -213,7 +214,7 @@ export function SpellCardsPage() {
             <StaticReading.Provider value>
               <div className="hb-card-grid" style={paperStyle(paper)}>
                 {spells.map((spell) => (
-                  <SpellCardSet key={`${spell.id}-${fontsReady}`} spell={spell} />
+                  <SpellCardSet key={`${spell.id}-${fonts}`} spell={spell} />
                 ))}
               </div>
             </StaticReading.Provider>

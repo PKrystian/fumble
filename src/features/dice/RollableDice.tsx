@@ -35,7 +35,7 @@ export function RollableDice({
       type="button"
       onClick={() => roll(expression, 'normal', label)}
       title={t('dice.rollTitle', { expression: diceText(expression, locale) })}
-      className={`inline cursor-pointer rounded align-baseline font-medium underline decoration-dotted underline-offset-2 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-arcane-500 ${color}`}
+      className={`-mx-0.5 inline cursor-pointer rounded px-0.5 py-1 align-baseline font-medium underline decoration-dotted underline-offset-2 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-arcane-500 ${color}`}
     >
       {display}
     </button>

@@ -1,10 +1,19 @@
-import type { Cell, GridKind, MapToken } from './model';
+import { imageSpan, type Cell, type GridKind, type MapToken } from './model';
 
 export const CELL = 40;
 export const HEX_RADIUS = CELL / Math.sqrt(3);
 const HEX_ROW = HEX_RADIUS * 1.5;
 
-export function boardSize(grid: GridKind, columns: number, rows: number) {
+export function boardSize(
+  grid: GridKind,
+  columns: number,
+  rows: number,
+  aspect: number | null = null,
+) {
+  if (grid === 'none' && aspect) {
+    const width = imageSpan(columns, rows, aspect);
+    return { width: width * CELL, height: (width / aspect) * CELL };
+  }
   return grid === 'hex'
     ? { width: columns * CELL + CELL / 2, height: (rows - 1) * HEX_ROW + 2 * HEX_RADIUS }
     : { width: columns * CELL, height: rows * CELL };

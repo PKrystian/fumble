@@ -78,7 +78,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Calligrapher's Supplies|XPHB|Przybory Kaligraficzne}, {@item Book|XPHB|Książka (modlitwy)}, {@item Holy Symbol|XPHB}, {@item Parchment|XPHB|Pergamin} (10 arkuszy), {@item Robe|xphb|Szata}, 8 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Calligrapher's Supplies|XPHB|Przybory Kaligraficzne}, {@item Book|XPHB|Książka (modlitwy)}, {@item Holy Symbol|XPHB|Święty Symbol}, {@item Parchment|XPHB|Pergamin} (10 arkuszy), {@item Robe|xphb|Szata}, 8 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -117,7 +117,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "{@item holy symbol|phb} (podarunek otrzymany przy wstąpieniu do kapłaństwa), {@item book|phb|Księga} modlitw lub młynek modlitewny, 5 laseczek kadzidła, szaty liturgiczne, komplet {@item common clothes|phb|Zwyczajny Strój} oraz {@item pouch|phb|Sakiewka} przy pasie zawierająca 15 sz"
+            "entry": "{@item holy symbol|phb|Święty Symbol} (podarunek otrzymany przy wstąpieniu do kapłaństwa), {@item book|phb|Księga} modlitw lub młynek modlitewny, 5 laseczek kadzidła, szaty liturgiczne, komplet {@item common clothes|phb|Zwyczajny Strój} oraz {@item pouch|phb|Sakiewka} przy pasie zawierająca 15 sz"
           }
         ]
       },
@@ -387,12 +387,12 @@
           {
             "type": "item",
             "name": "Biegłość z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB|Narzędzi Rzemieślniczych}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB} (te same, co powyżej), 2 {@item Pouch|XPHB|Woreczki}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 32 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB|Narzędzia Rzemieślnicze} (te same, co powyżej), 2 {@item Pouch|XPHB|Woreczki}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 32 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -1123,7 +1123,7 @@
           },
           {
             "type": "table",
-            "caption": "Kontakty spoza Azoriusza",
+            "caption": "Kontakty spoza Azoriusa",
             "colLabels": [
               "d10",
               "Kontakt"
@@ -1624,12 +1624,12 @@
           {
             "type": "item",
             "name": "Biegłość z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Dagger|XPHB|Sztylet}, {@item Gaming Set|XPHB} (ten sam, co powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Glass Bottle|XPHB|Szklana Butelka}, {@item Mirror|XPHB|Lustro}, {@item Perfume|XPHB|Perfumy}, {@item Pouch|XPHB|Sakiewka}, {@item Tinderbox|XPHB|Krzesiwo}, 19 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Dagger|XPHB|Sztylet}, {@item Gaming Set|XPHB|Zestaw do Gier} (ten sam, co powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Glass Bottle|XPHB|Szklana Butelka}, {@item Mirror|XPHB|Lustro}, {@item Perfume|XPHB|Perfumy}, {@item Pouch|XPHB|Sakiewka}, {@item Tinderbox|XPHB|Krzesiwo}, 19 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -1686,7 +1686,7 @@
       "{@note Zobacz sekcję o {@book Customizing a Background|PHB|4|Dostosowywanie pochodzenia} w {@book Podręczniku Gracza|PHB}, by dowiedzieć się więcej.}"
     ],
     "abilityScores": "",
-    "skills": "",
+    "skills": "wybierz dowolne 2",
     "tools": "",
     "feat": ""
   },
@@ -1874,12 +1874,12 @@
           {
             "type": "item",
             "name": "Biegłość z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Perfume|XPHB|Perfumy}, 29 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Perfume|XPHB|Perfumy}, 29 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -1934,7 +1934,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Dagger|XPHB|2 Sztylety}, {@item Thieves' Tools|XPHB|Złodziejskie Narzędzia}, {@item Gaming Set|XPHB} (dowolny), {@item Bedroll|XPHB|Śpiwór}, {@item Pouch|XPHB|2 Sakiewki}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 16 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Dagger|XPHB|2 Sztylety}, {@item Thieves' Tools|XPHB|Złodziejskie Narzędzia}, {@item Gaming Set|XPHB|Zestaw do Gier} (dowolny), {@item Bedroll|XPHB|Śpiwór}, {@item Pouch|XPHB|2 Sakiewki}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 16 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -2033,12 +2033,12 @@
           {
             "type": "item",
             "name": "Biegłość z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Light Crossbow|XPHB|Lekka Kusza}, 20 {@item Bolt|XPHB|Bełtów}, {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Hooded Lantern|XPHB|Latarnia z Kapturem}, {@item Manacles|XPHB|Kajdany}, {@item Quiver|XPHB|Kołczan}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 12 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Light Crossbow|XPHB|Lekka Kusza}, 20 {@item Bolt|XPHB|Bełtów}, {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Hooded Lantern|XPHB|Latarnia z Kapturem}, {@item Manacles|XPHB|Kajdany}, {@item Quiver|XPHB|Kołczan}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 12 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -2197,7 +2197,7 @@
       }
     ],
     "lore": [
-      "Sporą część młodości spędziłeś, podążając za wędrownymi jarmarkami i karnawałami, wykonując dorywcze prace dla muzyków i akrobatów w zamian za lekcje. Być może nauczyłeś się chodzić po linie, grać na {@item lute|XPHB|Lutnia} w charakterystycznym stylu, albo recytować poezję z nienaganną dykcją. Do dziś rozkwitasz przy oklaskach i tęsknisz za sceną."
+      "Sporą część młodości spędziłeś, podążając za wędrownymi jarmarkami i karnawałami, wykonując dorywcze prace dla muzyków i akrobatów w zamian za lekcje. Być może nauczyłeś się chodzić po linie, grać na {@item lute|XPHB|Lutni} w charakterystycznym stylu, albo recytować poezję z nienaganną dykcją. Do dziś rozkwitasz przy oklaskach i tęsknisz za sceną."
     ],
     "otherVersions": [
       {
@@ -2394,12 +2394,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Arcane Focus|XPHB} ({@item Crystal|XPHB|Kryształ} lub {@item Wand|XPHB|Różdżka}), 2 {@item Pouch|XPHB|Sakiewki}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 36 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Arcane Focus|XPHB|Ognisko Tajemne} ({@item Crystal|XPHB|Kryształ} lub {@item Wand|XPHB|Różdżka}), 2 {@item Pouch|XPHB|Sakiewki}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 36 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -2497,7 +2497,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Woodcarver's Tools|XPHB|Narzędzia Snycerza}, {@item Crowbar|XPHB|Łom}, {@item Hooded Lantern|XPHB|Latarnia z Kapturem}, {@item Holy Symbol|XPHB} ({@item reliquary|XPHB|Relikwiarz}), {@item Holy Water|XPHB|Święcona Woda}, {@item Mirror|XPHB|Lustro}, {@item Oil|XPHB|Oliwa} (3 flakony), {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, {@item Waterskin|XPHB|Bukłak}, 4 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Woodcarver's Tools|XPHB|Narzędzia Snycerza}, {@item Crowbar|XPHB|Łom}, {@item Hooded Lantern|XPHB|Latarnia z Kapturem}, {@item Holy Symbol|XPHB|Święty Symbol} ({@item reliquary|XPHB|Relikwiarz}), {@item Holy Water|XPHB|Święcona Woda}, {@item Mirror|XPHB|Lustro}, {@item Oil|XPHB|Oliwa} (3 flakony), {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, {@item Waterskin|XPHB|Bukłak}, 4 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -2786,12 +2786,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB|Narzędzi Rzemieślniczych}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB} (takie same jak powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, 20 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB|Narzędzia Rzemieślnicze} (takie same jak powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, 20 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -2841,12 +2841,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB|Narzędzi Rzemieślniczych}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB} (takie same jak powyżej), {@item Lamp|XPHB|Lampa}, {@item Oil|XPHB|Oliwa} (5 flakonów), {@item Pouch|XPHB|Sakiewka}, {@item Rope|XPHB|Lina}, {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, i 30 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB|Narzędzia Rzemieślnicze} (takie same jak powyżej), {@item Lamp|XPHB|Lampa}, {@item Oil|XPHB|Oliwa} (5 flakonów), {@item Pouch|XPHB|Sakiewka}, {@item Rope|XPHB|Lina}, {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, i 30 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -2890,12 +2890,12 @@
           {
             "type": "item",
             "name": "Biegłość z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Shortbow|XPHB|Krótki Łuk}, {@item Arrow|XPHB|20 Strzał}, {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Healer's Kit|XPHB|Zestaw Medyczny}, {@item Quiver|XPHB|Kołczan}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 14 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Shortbow|XPHB|Krótki Łuk}, {@item Arrow|XPHB|20 Strzał}, {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Healer's Kit|XPHB|Zestaw Medyczny}, {@item Quiver|XPHB|Kołczan}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 14 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -3141,12 +3141,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Climber's Kit|XPHB|Zestaw Wspinaczkowy}, {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Hunting Trap|XPHB|Pułapka Myśliwska}, {@item Manacles|XPHB|Kajdany}, 2 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Climber's Kit|XPHB|Zestaw Wspinaczkowy}, {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Hunting Trap|XPHB|Pułapka Myśliwska}, {@item Manacles|XPHB|Kajdany}, 2 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -3386,12 +3386,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Dagger|XPHB|Sztylet}, {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Basket|XPHB|Koszyk}, {@item Bell|XPHB|Dzwonek}, 8 Świec, {@item Ink|XPHB|Atrament}, {@item Ink Pen|XPHB|Pióro do Atramentu}, {@item Paper|XPHB|Papier} (5 arkuszy), {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, i 32 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Dagger|XPHB|Sztylet}, {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Basket|XPHB|Koszyk}, {@item Bell|XPHB|Dzwonek}, 8 Świec, {@item Ink|XPHB|Atrament}, {@item Ink Pen|XPHB|Pióro do Atramentu}, {@item Paper|XPHB|Papier} (5 arkuszy), {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, i 32 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -3446,7 +3446,7 @@
       }
     ],
     "lore": [
-      "Służyłeś wampirowi lub małej grupie wampirów gnieżdżących się razem. Nieumarli pili twoją krew więcej razy, niż jesteś w stanie zliczyć. Mogłeś służyć dobrowolnie, może z aspiracjami, by pewnego dnia samemu stać się wampirem. Albo mogłeś zostać magicznie oczarowany i zachować tylko kilka niewyraźnych wspomnień ze swojego czasu jako wampirzy famulus. W obu przypadkach twój czas w gnieździe wampirów dobiegł końca."
+      "Służyłeś wampirowi lub małej grupie wampirów gnieżdżących się razem. Nieumarli pili twoją krew więcej razy, niż jesteś w stanie zliczyć. Mogłeś służyć dobrowolnie, może z aspiracjami, by pewnego dnia samemu stać się wampirem. Albo mogłeś zostać magicznie oczarowanym i zachować tylko kilka niewyraźnych wspomnień ze swojego czasu jako wampirzy famulus. W obu przypadkach twój czas w gnieździe wampirów dobiegł końca."
     ],
     "abilityScores": "Siła, Kondycja, Charyzma",
     "feat": "Zabawka Wampira",
@@ -3544,7 +3544,7 @@
       }
     ],
     "lore": [
-      "Pochodzisz z dumnej linii rybaków lodowych z Dziesięciu Miast w Dolina Lodowego Wichru. Łowienie pstrągów głowaczy nie jest najbardziej chwalebnym fachem na Północy, ale to uczciwe źródło utrzymania. Wytrenowałeś swoje zmysły do wyłapywania najlżejszego szarpnięcia żyłki, wyciągałeś duże pstrągi z pokrytych lodem jezior i wypatroszyłeś wystarczająco pstrągów głowaczy, by wielokrotnie wyżywić swoją wioskę. Te doświadczenia zahartowały twoje ciało i umysł do życia pełnego przygód."
+      "Pochodzisz z dumnej linii rybaków lodowych z Dziesięciu Miast w Dolinie Lodowego Wichru. Łowienie pstrągów głowaczy nie jest najbardziej chwalebnym fachem na Północy, ale to uczciwe źródło utrzymania. Wytrenowałeś swoje zmysły do wyłapywania najlżejszego szarpnięcia żyłki, wyciągałeś duże pstrągi z pokrytych lodem jezior i wypatroszyłeś wystarczająco pstrągów głowaczy, by wielokrotnie wyżywić swoją wioskę. Te doświadczenia zahartowały twoje ciało i umysł do życia pełnego przygód."
     ],
     "abilityScores": "Siła, Zręczność, Kondycja",
     "feat": "Czujność",
@@ -3582,12 +3582,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Shortbow|XPHB|Krótki Łuk}, {@item Arrow|XPHB|20 Strzał}, {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Healer's Kit|XPHB|Zestaw Medyczny}, {@item Quiver|XPHB|Kołczan}, 1 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Shortbow|XPHB|Krótki Łuk}, {@item Arrow|XPHB|20 Strzał}, {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Fine Clothes|XPHB|Wykwintne Ubranie}, {@item Healer's Kit|XPHB|Zestaw Medyczny}, {@item Quiver|XPHB|Kołczan}, 1 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -3827,12 +3827,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Artisan's Tools|XPHB|Narzędzi Rzemieślniczych}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB} (takie same jak powyżej), {@item Crowbar|XPHB|Łom}, {@item Fine Clothes|XPHB|Wykwintne Ubranie}, 2 {@item Pouch|XPHB|Sakiewki}, 17 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Artisan's Tools|XPHB|Narzędzia Rzemieślnicze} (takie same jak powyżej), {@item Crowbar|XPHB|Łom}, {@item Fine Clothes|XPHB|Wykwintne Ubranie}, 2 {@item Pouch|XPHB|Sakiewki}, 17 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -3985,7 +3985,7 @@
       }
     ],
     "lore": [
-      "Przed Ostatnią Wojną wpływy Orien obejmowały całe Khorvaire, a jego szlaki handlowe i piorunowe koleje były krwioobiegiem tętniącego życiem królestwa. Ale wojna przecięła te arterie, pozostawiając Galifar martwy, a Dom Orien pokrwawiony. Choć kurierzy i przewoźnicy domu wciąż utrzymują przepływ towarów po obu stronach kontynentu, znalezienie sposobu na przywrócenie tras przez Mournland pozostaje najwyższym priorytetem domu. Tymczasem poszukiwacze przygód Orien mogą służyć swojemu domowi, badając zaginionych kurierów, odzyskując towary skradzione karawanom i rozwiązując zakłócenia piorunowej kolei."
+      "Przed Ostatnią Wojną wpływy Orien obejmowały całe Khorvaire, a jego szlaki handlowe i piorunowe koleje były krwioobiegiem tętniącego życiem królestwa. Ale wojna przecięła te arterie, pozostawiając Galifar martwy, a Dom Orien pokrwawiony. Choć kurierzy i przewoźnicy domu wciąż utrzymują przepływ towarów po obu stronach kontynentu, znalezienie sposobu na przywrócenie tras przez Krainę Smutku pozostaje najwyższym priorytetem domu. Tymczasem poszukiwacze przygód Orien mogą służyć swojemu domowi, badając zaginionych kurierów, odzyskując towary skradzione karawanom i rozwiązując zakłócenia piorunowej kolei."
     ],
     "abilityScores": "Zręczność, Kondycja, Inteligencja",
     "feat": "Znak Przejścia",
@@ -4023,12 +4023,12 @@
           {
             "type": "item",
             "name": "Biegłości z Narzędziami:",
-            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB}"
+            "entry": "Wybierz jeden rodzaj {@item Gaming Set|XPHB|Zestawu do Gier}"
           },
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB} (taki sam jak powyżej), {@item Crowbar|XPHB|Łom}, {@item Holy Water|XPHB|Święcona Woda} (1 {@item flask|XPHB|Flaszka}), {@item Mirror|XPHB|Lustro}, {@item Oil|XPHB|Oliwa} (2 {@item flask|XPHB|flakony}), {@item Signal Whistle|XPHB|Gwizdek Sygnałowy}, {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 5 {@item Torch|XPHB|Pochodni}, {@item Waterskin|XPHB|Bukłak}, i 14 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Gaming Set|XPHB|Zestaw do Gier} (taki sam jak powyżej), {@item Crowbar|XPHB|Łom}, {@item Holy Water|XPHB|Święcona Woda} (1 {@item flask|XPHB|Flaszka}), {@item Mirror|XPHB|Lustro}, {@item Oil|XPHB|Oliwa} (2 {@item flask|XPHB|flakony}), {@item Signal Whistle|XPHB|Gwizdek Sygnałowy}, {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 5 {@item Torch|XPHB|Pochodni}, {@item Waterskin|XPHB|Bukłak}, i 14 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -4132,7 +4132,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Smith's Tools|XPHB|Narzędzia Kowala}, {@item Bullseye Lantern|XPHB|Latarnia Ślepa}, {@item Holy Symbol|XPHB}, {@item Manacles|XPHB|Kajdany}, {@item Oil|XPHB|Oliwa} (5 flakonów), {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 9 sz; lub (B) 50 sz"
+            "entry": "Wybierz A lub B: (A) {@item Spear|XPHB|Włócznia}, {@item Smith's Tools|XPHB|Narzędzia Kowala}, {@item Bullseye Lantern|XPHB|Latarnia Ślepa}, {@item Holy Symbol|XPHB|Święty Symbol}, {@item Manacles|XPHB|Kajdany}, {@item Oil|XPHB|Oliwa} (5 flakonów), {@item Tinderbox|XPHB|Krzesiwo}, {@item Traveler's Clothes|XPHB|Strój Podróżnika}, 9 sz; lub (B) 50 sz"
           }
         ]
       }
@@ -4465,7 +4465,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "{@item holy symbol|phb}, komplet {@item traveler's clothes|phb|Strój Podróżnika} i {@item pouch|phb|Sakiewka} zawierająca 15 sz"
+            "entry": "{@item holy symbol|phb|Święty Symbol}, komplet {@item traveler's clothes|phb|Strój Podróżnika} i {@item pouch|phb|Sakiewka} zawierająca 15 sz"
           }
         ]
       },
@@ -4543,7 +4543,7 @@
         "type": "entries",
         "name": "Sugerowane Cechy Charakteru",
         "entries": [
-          "Użyj tabel dla pochodzenia {@background soldier} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako członka straży miejskiej.",
+          "Użyj tabel dla pochodzenia {@background soldier||Żołnierz} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako członka straży miejskiej.",
           "Twoja więź prawdopodobnie wiąże się z twoimi kolegami ze straży lub samą organizacją straży i niemal na pewno dotyczy twojej społeczności. Twój ideał prawdopodobnie wiąże się z krzewieniem pokoju i bezpieczeństwa. Śledczy prawdopodobnie ma ideał związany z osiąganiem sprawiedliwości poprzez skuteczne rozwiązywanie przestępstw."
         ]
       }
@@ -4555,7 +4555,7 @@
           {
             "type": "entries",
             "entries": [
-              "Rzadsi niż członkowie straży czy patrolu są śledczy społeczności, odpowiedzialni za rozwiązywanie przestępstw po fakcie. Choć takich ludzi rzadko spotyka się w obszarach wiejskich, niemal każda osada przyzwoitej wielkości ma co najmniej jednego lub dwóch członków straży posiadających umiejętności badania miejsc zbrodni i tropienia przestępców. Jeśli twoje wcześniejsze doświadczenie to śledczy, masz biegłość w {@skill Investigation} zamiast {@skill Athletics}."
+              "Rzadsi niż członkowie straży czy patrolu są śledczy społeczności, odpowiedzialni za rozwiązywanie przestępstw po fakcie. Choć takich ludzi rzadko spotyka się w obszarach wiejskich, niemal każda osada przyzwoitej wielkości ma co najmniej jednego lub dwóch członków straży posiadających umiejętności badania miejsc zbrodni i tropienia przestępców. Jeśli twoje wcześniejsze doświadczenie to śledczy, masz biegłość w {@skill Investigation||Śledztwie} zamiast {@skill Athletics||Atletyki}."
             ]
           }
         ]
@@ -4667,7 +4667,7 @@
         "type": "entries",
         "name": "Sugerowane Cechy Charakteru",
         "entries": [
-          "Użyj tabel dla pochodzenia {@background soldier} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako członka straży miejskiej.",
+          "Użyj tabel dla pochodzenia {@background soldier||Żołnierz} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako członka straży miejskiej.",
           "Twoja więź prawdopodobnie wiąże się z twoimi kolegami ze straży lub samą organizacją straży i niemal na pewno dotyczy twojej społeczności. Twój ideał prawdopodobnie wiąże się z krzewieniem pokoju i bezpieczeństwa. Śledczy prawdopodobnie ma ideał związany z osiąganiem sprawiedliwości poprzez skuteczne rozwiązywanie przestępstw."
         ]
       }
@@ -4909,7 +4909,7 @@
       }
     ],
     "lore": [
-      "Spędziłeś sporo czasu gdzieś pod wpływem intensywnych sił planarnych lub portalu do innego planu egzystencji, na przykład w jednym z miasteczek bramnych w Zewnętrzne Krainy. Jesteś przyzwyczajony do doświadczeń, które innych pozostawiłyby chwiejnych z przerażenia lub oczarowanych nieziemskim pięknem, i jesteś tak samo swobodny w kontaktach z Niebianami i Czartami, jak z kupcami w mieście (którzy mogliby być jednym i tym samym)."
+      "Spędziłeś sporo czasu gdzieś pod wpływem intensywnych sił planarnych lub portalu do innego planu egzystencji, na przykład w jednym z miasteczek bramnych w Outlands. Jesteś przyzwyczajony do doświadczeń, które innych pozostawiłyby chwiejnych z przerażenia lub oczarowanych nieziemskim pięknem, i jesteś tak samo swobodny w kontaktach z Niebianami i Czartami, jak z kupcami w mieście (którzy mogliby być jednym i tym samym)."
     ],
     "skills": "Perswazja, Sztuka przetrwania",
     "abilityScores": "",
@@ -4920,7 +4920,8 @@
         "credit": "Robson Michel"
       }
     ],
-    "feat": "Latorośl Planów Zewnętrznych"
+    "feat": "Latorośl Planów Zewnętrznych",
+    "prerequisite": "Kampania: Planescape"
   },
   "clan-crafter": {
     "name": "Rzemieślnik Klanu",
@@ -4999,7 +5000,7 @@
           {
             "type": "item",
             "name": "Biegłości w Umiejętnościach:",
-            "entry": "{@skill History}, plus jedna wedle wyboru spośród {@skill Arcana}, {@skill Nature} i {@skill Religion}"
+            "entry": "{@skill History}, plus jedna wedle wyboru spośród {@skill Arcana||Wiedzy tajemnej}, {@skill Nature||Przyrody} i {@skill Religion||Religii}"
           },
           {
             "type": "item",
@@ -5029,7 +5030,7 @@
         "type": "entries",
         "name": "Sugerowane Cechy Charakteru",
         "entries": [
-          "Użyj tabel dla pochodzenia {@background sage} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako uczonego klasztornego.",
+          "Użyj tabel dla pochodzenia {@background sage||Mędrzec} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako uczonego klasztornego.",
           "Twoja więź niemal na pewno wiąże się z miejscem, w którym dorastałeś, albo z wiedzą, którą masz nadzieję zdobyć poprzez poszukiwanie przygód. Twój ideał niewątpliwie wiąże się z tym, jak postrzegasz poszukiwanie wiedzy i prawdy - być może jako cel sam w sobie, a może jako środek do pożądanego celu."
         ]
       }
@@ -5064,7 +5065,7 @@
           {
             "type": "item",
             "name": "Biegłości w Umiejętnościach:",
-            "entry": "Wybierz dwie spośród {@skill Deception}, {@skill Insight}, {@skill Persuasion} i {@skill Stealth}"
+            "entry": "Wybierz dwie spośród {@skill Deception||Oszustwa}, {@skill Insight||Intuicji}, {@skill Persuasion||Perswazji} i {@skill Stealth||Skradania się}"
           },
           {
             "type": "item",
@@ -5502,7 +5503,7 @@
           {
             "type": "item",
             "name": "Biegłości w Umiejętnościach:",
-            "entry": "{@skill Survival}, plus jedna spośród {@skill Arcana}, {@skill History} i {@skill Religion}"
+            "entry": "{@skill Survival}, plus jedna spośród {@skill Arcana||Wiedzy tajemnej}, {@skill History||Historii} i {@skill Religion||Religii}"
           },
           {
             "type": "item",
@@ -6447,7 +6448,7 @@
         "type": "entries",
         "name": "Tworzenie Postaci Lorehold",
         "entries": [
-          "Każda klasa lub podklasa zajmująca się wiedzą o przeszłości może dobrze pasować do Lorehold. Bardowie prosperują w Lorehold, a magowie (zwłaszcza ci ze {@class Wizard|PHB|Szkoła wróżenia|Divination|PHB}) są liczni wśród jego studentów. Kapłani (często z domenami {@class Cleric|PHB|Wiedza|Knowledge|PHB} lub {@class Cleric|PHB|Światło|Light|PHB}) są także dość powszechni.",
+          "Każda klasa lub podklasa zajmująca się wiedzą o przeszłości może dobrze pasować do Lorehold. Bardowie prosperują w Lorehold, a magowie (zwłaszcza ci ze {@class Wizard|PHB|Szkoły Wróżenia|Divination|PHB}) są liczni wśród jego studentów. Kapłani (często z domenami {@class Cleric|PHB|Wiedza|Knowledge|PHB} lub {@class Cleric|PHB|Światło|Light|PHB}) są także dość powszechni.",
           "Dla bardziej nietypowego ujęcia studenta Lorehold mógłbyś rozważyć zagranie barbarzyńcy z pierwotnym połączeniem z przeszłością (być może przyjmując {@class Barbarian|PHB|Ścieżka Przodkowego Strażnika|Ancestral Guardian|XGE} z {@book Przewodnika Xanathara po Wszystkim|XGE}) lub paladyna, którego {@class Paladin|PHB|Przysięga Starożytnych|Ancients|PHB} daje konkretny związek z historią.",
           {
             "type": "entries",
@@ -7719,7 +7720,7 @@
         "type": "entries",
         "name": "Sugerowane Cechy Charakteru",
         "entries": [
-          "Użyj tabel dla pochodzenia {@background soldier} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako najemnika.",
+          "Użyj tabel dla pochodzenia {@background soldier||Żołnierz} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako najemnika.",
           "Twoja więź mogłaby wiązać się z kompanią, z którą wcześniej podróżowałeś, lub z niektórymi towarzyszami, z którymi służyłeś. Ideał, który przyjmujesz, w dużej mierze zależy od twojego światopoglądu i motywacji do walki."
         ]
       }
@@ -8072,7 +8073,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Pęknięta {@item hourglass|PHB|Klepsydra}, zardzewiałe {@item manacles|PHB|Kajdany}, na wpół pusta butelka, {@item hunting trap|PHB|Pułapka Myśliwska}, {@item gaming set|PHB} (odpowiadający wybranej biegłości), komplet {@item traveler's clothes|PHB|Strój Podróżnika} i {@item pouch|PHB|Sakiewka} zawierająca 13 sz"
+            "entry": "Pęknięta {@item hourglass|PHB|Klepsydra}, zardzewiałe {@item manacles|PHB|Kajdany}, na wpół pusta butelka, {@item hunting trap|PHB|Pułapka Myśliwska}, {@item gaming set|PHB|Zestaw do Gier} (odpowiadający wybranej biegłości), komplet {@item traveler's clothes|PHB|Strój Podróżnika} i {@item pouch|PHB|Sakiewka} zawierająca 13 sz"
           },
           {
             "type": "item",
@@ -8506,8 +8507,8 @@
         "type": "entries",
         "name": "Tworzenie Postaci Prismari",
         "entries": [
-          "Każda klasa lub podklasa władająca siłami żywiołów zimna, ognia, błyskawicy i wiatru może dobrze pasować do Prismari. Druidzi i czarodzieje są powszechni w Prismari, a magowie studiujący Szkoły {@class Wizard|PHB|Wywoływanie|Evocation|PHB} lub {@class Wizard|PHB|Przemiana|Transmutation|PHB} są także dobrze reprezentowani. Kapłani nie są zbyt powszechni w tej szkole, ale niektórzy z domeną {@class Cleric|PHB|Domena Tempest|Tempest|PHB} trafiają tutaj.",
-          "Poza szeregami tradycyjnych rzucających zaklęcia, studenci Prismari obejmują też mnichów podążających Drogą {@class Monk|PHB|Droga Czterech Żywiołów|Four Elements|PHB}. Niektórzy akrobatyczni łotrzykowie i wojownicy (w tym ci naśladujący archetyp {@class Fighter|PHB|Niesamowity Rycerz|Eldritch Knight|PHB}) także zachwycają się atletyzmem występów Prismari.",
+          "Każda klasa lub podklasa władająca siłami żywiołów zimna, ognia, błyskawicy i wiatru może dobrze pasować do Prismari. Druidzi i czarodzieje są powszechni w Prismari, a magowie studiujący Szkoły {@class Wizard|PHB|Wywoływanie|Evocation|PHB} lub {@class Wizard|PHB|Przemiana|Transmutation|PHB} są także dobrze reprezentowani. Kapłani nie są zbyt powszechni w tej szkole, ale niektórzy z domeną {@class Cleric|PHB|Domena Burzy|Tempest|PHB} trafiają tutaj.",
+          "Poza szeregami tradycyjnych rzucających zaklęcia, studenci Prismari obejmują też mnichów podążających Drogą {@class Monk|PHB|Droga Czterech Żywiołów|Four Elements|PHB}. Niektórzy akrobatyczni łotrzykowie i wojownicy (w tym ci naśladujący archetyp {@class Fighter|PHB|Mistyczny Rycerz|Eldritch Knight|PHB}) także zachwycają się atletyzmem występów Prismari.",
           {
             "type": "entries",
             "name": "Sugerowane Cechy Charakteru",
@@ -9347,7 +9348,7 @@
             "type": "entries",
             "entries": [
               "Jesteś wezyrem, sługą swojego boga. Wykonujesz zadania niezbędne dla ułatwienia podróży inicjowanych, więc bogowie nagradzają cię wstępem do zaświatów z błogosławieństwem Boga-Faraona. Masz nadzieję osiągnąć najbardziej zaszczytny status w zaświatach, będąc najlepszym możliwym sługą swojego boga.",
-              "Jako wezyr możesz mieć dowolną klasę, ale szczególnie prawdopodobne, że jesteś {@class cleric||Kapłan}, {@class druid} (zwłaszcza jeśli służysz Rhonasowi), lub {@class paladin}."
+              "Jako wezyr możesz mieć dowolną klasę, ale szczególnie prawdopodobne, że jesteś {@class cleric||Kapłan}, {@class druid||Druid} (zwłaszcza jeśli służysz Rhonasowi), lub {@class paladin||Paladyn}."
             ]
           }
         ]
@@ -9618,7 +9619,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "Butelka czarnego atramentu, {@item ink pen|PHB|Pióro do Atramentu}, pięć arkuszy papieru, {@item gaming set|PHB} (odpowiadający wybranej biegłości), {@item signet ring|PHB|Sygnet}, komplet {@item fine clothes|PHB|Wykwintne Ubranie} i {@item pouch|PHB|Sakiewka} zawierająca 18 sz"
+            "entry": "Butelka czarnego atramentu, {@item ink pen|PHB|Pióro do Atramentu}, pięć arkuszy papieru, {@item gaming set|PHB|Zestaw do Gier} (odpowiadający wybranej biegłości), {@item signet ring|PHB|Sygnet}, komplet {@item fine clothes|PHB|Wykwintne Ubranie} i {@item pouch|PHB|Sakiewka} zawierająca 18 sz"
           },
           {
             "type": "item",
@@ -9643,7 +9644,7 @@
         "type": "entries",
         "name": "Sugerowane Cechy Charakteru",
         "entries": [
-          "Perspektywa twojej postaci na życie zmieniła się dzięki jej nowemu przeznaczeniu. Tabela Cechy Osobowości Wynagrodzonego sugeruje cechy, jakie mógłbyś przyjąć dla swojej postaci, oraz karty z {@item Deck of Many Things||Talia Wielu Rzeczy}, które mogły wywołać tę cechę.",
+          "Perspektywa twojej postaci na życie zmieniła się dzięki jej nowemu przeznaczeniu. Tabela Cechy Osobowości Wynagrodzonego sugeruje cechy, jakie mógłbyś przyjąć dla swojej postaci, oraz karty z {@item Deck of Many Things||Talii Wielu Rzeczy}, które mogły wywołać tę cechę.",
           {
             "type": "table",
             "colStyles": [
@@ -10849,7 +10850,7 @@
             "{@skill Perception}"
           ],
           [
-            "Heroldowie Prochu",
+            "Heroldowie Pyłu",
             "{@skill Medicine}"
           ],
           [
@@ -10931,7 +10932,7 @@
               },
               {
                 "type": "item",
-                "name": "Heroldowie Prochu",
+                "name": "Heroldowie Pyłu",
                 "entries": [
                   "Wszyscy już są martwi; całość multiwersum to zaświaty. Nieumarłość trzyma klucz do następnego etapu istnienia."
                 ]
@@ -11049,7 +11050,8 @@
         "path": "backgrounds/SatO/Planar Philosopher.webp",
         "credit": "Robson Michel"
       }
-    ]
+    ],
+    "prerequisite": "Kampania: Planescape"
   },
   "charlatan-phb": {
     "name": "Szarlatan",
@@ -11608,35 +11610,35 @@
                     "type": "entries",
                     "name": "Harfiarze",
                     "entries": [
-                      "Założeni ponad tysiąc lat temu, rozwiązywani i reorganizowani wielokrotnie, Harfiarze pozostają potężną agencją działającą zza kulis, mającą na celu udaremnianie zła i propagowanie sprawiedliwości poprzez wiedzę, a nie brutalną siłę. Agenci Harfiarzy są często biegli w {@skill Investigation}, co pozwala im być zdolnymi do szpiegowania i węszenia. Często szukają pomocy u innych Harfiarzy, sympatyzujących bardów i karczmarzy, łowców oraz duchowieństwa bogów zgodnych z ideałami Harfiarzy."
+                      "Założeni ponad tysiąc lat temu, rozwiązywani i reorganizowani wielokrotnie, Harfiarze pozostają potężną agencją działającą zza kulis, mającą na celu udaremnianie zła i propagowanie sprawiedliwości poprzez wiedzę, a nie brutalną siłę. Agenci Harfiarzy są często biegli w {@skill Investigation||Śledztwie}, co pozwala im być zdolnymi do szpiegowania i węszenia. Często szukają pomocy u innych Harfiarzy, sympatyzujących bardów i karczmarzy, łowców oraz duchowieństwa bogów zgodnych z ideałami Harfiarzy."
                     ]
                   },
                   {
                     "type": "entries",
                     "name": "Zakon Rękawicy",
                     "entries": [
-                      "Jedna z najnowszych grup wpływowych w Faerûnie, Zakon Rękawicy ma plan podobny do Harfiarzy. Jego metody są jednak zupełnie inne: nosiciele rękawicy to święci wojownicy w słusznej misji zmiażdżenia zła i propagowania sprawiedliwości, i nigdy nie kryją się w cieniu. Agenci Zakonu są zwykle biegli w {@skill Religion} i często szukają pomocy u organów ścigania przyjaznych ideałom zakonu oraz duchowieństwa patronujących zakonowi bogów."
+                      "Jedna z najnowszych grup wpływowych w Faerûnie, Zakon Rękawicy ma plan podobny do Harfiarzy. Jego metody są jednak zupełnie inne: nosiciele rękawicy to święci wojownicy w słusznej misji zmiażdżenia zła i propagowania sprawiedliwości, i nigdy nie kryją się w cieniu. Agenci Zakonu są zwykle biegli w {@skill Religion||Religii} i często szukają pomocy u organów ścigania przyjaznych ideałom zakonu oraz duchowieństwa patronujących zakonowi bogów."
                     ]
                   },
                   {
                     "type": "entries",
                     "name": "Szmaragdowa Enklawa",
                     "entries": [
-                      "Utrzymanie równowagi w naturalnym porządku i zwalczanie sił zagrażających tej równowadze to podwójny cel Szmaragdowej Enklawy. Ci, którzy służą tej frakcji, są mistrzami przetrwania i życia z ziemi. Są często biegli w {@skill Nature} i mogą szukać pomocy u leśników, myśliwych, łowców, plemion barbarzyńców, kręgów druidów i kapłanów czczących bogów natury."
+                      "Utrzymanie równowagi w naturalnym porządku i zwalczanie sił zagrażających tej równowadze to podwójny cel Szmaragdowej Enklawy. Ci, którzy służą tej frakcji, są mistrzami przetrwania i życia z ziemi. Są często biegli w {@skill Nature||Przyrodzie} i mogą szukać pomocy u leśników, myśliwych, łowców, plemion barbarzyńców, kręgów druidów i kapłanów czczących bogów natury."
                     ]
                   },
                   {
                     "type": "entries",
                     "name": "Sojusz Panów",
                     "entries": [
-                      "Na jednym poziomie agenci Sojuszu Panów są przedstawicielami miast i innych rządów tworzących sojusz. Ale jako frakcja z interesami i troskami przekraczającymi lokalną politykę i geografię, Sojusz ma własną kadrę osób pracujących w imieniu szerszego planu organizacji. Agenci Sojuszu muszą być biegli w {@skill History} i zawsze mogą liczyć na pomoc rządów będących częścią Sojuszu, a także innych przywódców i grup podtrzymujących ideały Sojuszu."
+                      "Na jednym poziomie agenci Sojuszu Panów są przedstawicielami miast i innych rządów tworzących sojusz. Ale jako frakcja z interesami i troskami przekraczającymi lokalną politykę i geografię, Sojusz ma własną kadrę osób pracujących w imieniu szerszego planu organizacji. Agenci Sojuszu muszą być biegli w {@skill History||Historii} i zawsze mogą liczyć na pomoc rządów będących częścią Sojuszu, a także innych przywódców i grup podtrzymujących ideały Sojuszu."
                     ]
                   },
                   {
                     "type": "entries",
                     "name": "Zhentarim",
                     "entries": [
-                      "W ostatnich latach Zhentarim stali się bardziej widoczni w szerokim świecie, gdy grupa pracuje nad poprawą swojej reputacji wśród zwykłych ludzi. Frakcja czerpie pracowników i współpracowników z wielu środowisk, wyznaczając im zadania służące celom Czarnej Sieci, ale niekoniecznie przestępcze z natury. Agenci Czarnej Sieci muszą często pracować w tajemnicy i są często biegli w {@skill Deception}. Szukają pomocy u magów, najemników, kupców i duchowieństwa sprzymierzonych z Zhentarim."
+                      "W ostatnich latach Zhentarim stali się bardziej widoczni w szerokim świecie, gdy grupa pracuje nad poprawą swojej reputacji wśród zwykłych ludzi. Frakcja czerpie pracowników i współpracowników z wielu środowisk, wyznaczając im zadania służące celom Czarnej Sieci, ale niekoniecznie przestępcze z natury. Agenci Czarnej Sieci muszą często pracować w tajemnicy i są często biegli w {@skill Deception||Oszustwie}. Szukają pomocy u magów, najemników, kupców i duchowieństwa sprzymierzonych z Zhentarim."
                     ]
                   }
                 ]
@@ -11661,7 +11663,7 @@
           {
             "type": "item",
             "name": "Biegłości w Umiejętnościach:",
-            "entry": "{@skill Persuasion}, plus jedna spośród {@skill Arcana}, {@skill History}, {@skill Nature} i {@skill Religion}, odpowiednia dla twojego zakonu"
+            "entry": "{@skill Persuasion}, plus jedna spośród {@skill Arcana||Wiedzy tajemnej}, {@skill History||Historii}, {@skill Nature||Przyrody} i {@skill Religion||Religii}, odpowiednia dla twojego zakonu"
           },
           {
             "type": "item",
@@ -11695,7 +11697,7 @@
         "type": "entries",
         "name": "Sugerowane Cechy Charakteru",
         "entries": [
-          "Użyj tabel dla pochodzenia {@background soldier} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako rycerza swojego zakonu.",
+          "Użyj tabel dla pochodzenia {@background soldier||Żołnierz} w Podręczniku Gracza jako podstawy dla swoich cech i motywacji, modyfikując wpisy, gdy to stosowne, by pasowały do twojej tożsamości jako rycerza swojego zakonu.",
           "Twoja więź niemal zawsze wiąże się z zakonem, do którego należysz (lub przynajmniej z jego kluczowymi członkami), i jest wysoce nietypowe, by ideał rycerza nie odzwierciedlał planu, nastawienia lub filozofii jego zakonu."
         ]
       }
@@ -12277,7 +12279,7 @@
             "type": "entries",
             "entries": [
               "Jesteś inicjowanym, na ścieżce ukończenia prób pięciu bogów w nadziei zdobycia chwalebnej śmierci w ostatecznej Próbie Gorliwości. Jakaś kombinacja twoich naturalnych predyspozycji, potrzeb twojego rocznika i oceny twoich nauczycieli, gdy byłeś akolitą, skierowała twój trening na jeden konkretny obszar specjalizacji - walkę wręcz, walkę dystansową lub rzucanie zaklęć. Ale tylko wszechstronny inicjowany może zostać nazwany naprawdę godnym zaświatów.",
-              "Jeśli jesteś specjalistą walki wręcz, rozważ klasy {@class barbarian||Barbarzyńca}, {@class fighter||Wojownik}, {@class monk}, {@class paladin} lub {@class rogue}. Jako specjalista walki dystansowej możesz być {@class fighter||Wojownik}, {@class ranger||Łowca} lub {@class rogue}. Jeśli jesteś specjalistą rzucania zaklęć, możesz być {@class bard}, {@class sorcerer||Zaklinacz} lub {@class wizard}. A poza tym wstępnym wyborem możesz rozważyć wieloklasowość lub użycie cech, by zaokrąglić swoje umiejętności we wszystkich trzech obszarach."
+              "Jeśli jesteś specjalistą walki wręcz, rozważ klasy {@class barbarian||Barbarzyńca}, {@class fighter||Wojownik}, {@class monk||Mnich}, {@class paladin||Paladyn} lub {@class rogue||Łotrzyk}. Jako specjalista walki dystansowej możesz być {@class fighter||Wojownik}, {@class ranger||Łowca} lub {@class rogue||Łotrzyk}. Jeśli jesteś specjalistą rzucania zaklęć, możesz być {@class bard||Bard}, {@class sorcerer||Zaklinacz} lub {@class wizard||Czarodziej}. A poza tym wstępnym wyborem możesz rozważyć wieloklasowość lub użycie cech, by zaokrąglić swoje umiejętności we wszystkich trzech obszarach."
             ]
           }
         ]
@@ -14058,7 +14060,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "{@item Monster hunter's pack|VRGR|Zestaw Łowcy Potworów} (zawierający {@item chest|PHB|Skrzynia}, {@item crowbar|PHB|Łom}, {@item hammer|PHB|Młotek}, trzy drewniane kołki, {@item holy symbol|PHB}, {@item Holy Water (flask)|PHB|flakon święconej wody}, {@item Manacles|PHB|kajdany}, {@item steel mirror|PHB|Stalowe Lustro}, {@item Oil (flask)|PHB|flakon oleju}, {@item tinderbox|PHB|Krzesiwo} i 3 {@item Torch|PHB|pochodnie}), zestaw {@item common clothes|phb|Zwyczajny Strój}, jeden {@item trinket|CoS|Drobiazg} o szczególnym znaczeniu (wybierz jeden lub rzuć na tabeli {@item Horror Trinket|VRGR|Drobiazgów Grozy}) oraz 1 ss"
+            "entry": "{@item Monster hunter's pack|VRGR|Zestaw Łowcy Potworów} (zawierający {@item chest|PHB|Skrzynia}, {@item crowbar|PHB|Łom}, {@item hammer|PHB|Młotek}, trzy drewniane kołki, {@item holy symbol|PHB|Święty Symbol}, {@item Holy Water (flask)|PHB|flakon święconej wody}, {@item Manacles|PHB|kajdany}, {@item steel mirror|PHB|Stalowe Lustro}, {@item Oil (flask)|PHB|flakon oleju}, {@item tinderbox|PHB|Krzesiwo} i 3 {@item Torch|PHB|pochodnie}), zestaw {@item common clothes|phb|Zwyczajny Strój}, jeden {@item trinket|CoS|Drobiazg} o szczególnym znaczeniu (wybierz jeden lub rzuć na tabeli {@item Horror Trinket|VRGR|Drobiazgów Grozy}) oraz 1 ss"
           }
         ]
       },
@@ -14119,7 +14121,7 @@
               ],
               [
                 "8",
-                "Otworzyłeś eldrycki tom i ujrzałeś rzeczy nieodpowiednie dla zdrowego umysłu. Spaliłeś księgę, ale jej słowa i obrazy wypaliły się w twojej psychice."
+                "Otworzyłeś okultystyczny tom i ujrzałeś rzeczy nieodpowiednie dla zdrowego umysłu. Spaliłeś księgę, ale jej słowa i obrazy wypaliły się w twojej psychice."
               ],
               [
                 "9",
@@ -14500,7 +14502,7 @@
         "type": "entries",
         "name": "Cecha: Budząca Grozę Reputacja",
         "entries": [
-          "Ludzie rozpoznają w tobie członka Kultu Rakdos i uważają, by nie wywołać twojego gniewu ani drwiny. Możesz ujść na sucho z drobnymi przestępstwami, takimi jak odmowa zapłaty za jedzenie w restauracji lub wyważenie drzwi w lokalnym sklepie, jeśli żadne władze prawne nie były świadkiem przestępstwa. Większość ludzi jest zbyt onieśmielona twoją obecnością, by zgłosić twój występek Azoriuszom."
+          "Ludzie rozpoznają w tobie członka Kultu Rakdos i uważają, by nie wywołać twojego gniewu ani drwiny. Możesz ujść na sucho z drobnymi przestępstwami, takimi jak odmowa zapłaty za jedzenie w restauracji lub wyważenie drzwi w lokalnym sklepie, jeśli żadne władze prawne nie były świadkiem przestępstwa. Większość ludzi jest zbyt onieśmielona twoją obecnością, by zgłosić twój występek Azoriusom."
         ]
       },
       {
@@ -15212,7 +15214,7 @@
         "name": "Jak Się Wpisuję?",
         "entries": [
           "Jako poszukiwacz przygód Dimirów jesteś członkiem cechowej sieci szpiegów, złodziei, zabójców i magów umysłu, którzy czają się za fasadą publicznego cechu. Na powierzchni Dom Dimir sprawia wrażenie sieci kurierów, śledczych, reporterów medialnych i archiwistów, zajmujących się informacją i rozpowszechnianiem wieści. Ale ty i twoi towarzysze handlujecie sekretami. Używasz tajnych symboli, run i sygnałów, by potajemnie komunikować się z innymi agentami Dimirów, często na widoku.",
-          "Jak każdy dobry szpieg, masz wiele tożsamości: swoją prawdziwą twarz jako agenta Domu Dimir; bezcechową tożsamość; oraz rolę członka innego cechu. W obrębie tego cechu wtórnego możesz już być w trakcie misji dla Domu Dimir, przydzielony do szpiegowania cechu, zbierania informacji o osobie lub werbowania kolejnego szpiega spośród szeregów cechu. Albo ten cech może być punktem wyjścia do twojej prawdziwej misji. Być może, na przykład, otrzymałeś rozkaz infiltracji Azoriuszy w nadziei na uzyskanie dostępu do osławionego więźnia w azoriuskim więzieniu."
+          "Jak każdy dobry szpieg, masz wiele tożsamości: swoją prawdziwą twarz jako agenta Domu Dimir; bezcechową tożsamość; oraz rolę członka innego cechu. W obrębie tego cechu wtórnego możesz już być w trakcie misji dla Domu Dimir, przydzielony do szpiegowania cechu, zbierania informacji o osobie lub werbowania kolejnego szpiega spośród szeregów cechu. Albo ten cech może być punktem wyjścia do twojej prawdziwej misji. Być może, na przykład, otrzymałeś rozkaz infiltracji Azoriusów w nadziei na uzyskanie dostępu do osławionego więźnia w azoriuskim więzieniu."
         ]
       }
     ],
@@ -15555,7 +15557,7 @@
             "rows": [
               [
                 "1",
-                "Opuściłem Azoriuszy, i dawny kolega wciąż żywi do mnie za to urazę."
+                "Opuściłem Azoriusów, i dawny kolega wciąż żywi do mnie za to urazę."
               ],
               [
                 "2",
@@ -15709,7 +15711,7 @@
             ]
           },
           "Twoje zaklęcia bywają głośne, efektowne lub wybuchowe, nawet gdy efekt jest niepozorny. Na przykład, gdy otwierasz portal zaklęcia {@spell rope trick||Sztuczka z Liną}, portal może być obrysowany nieszkodliwymi, efektownymi iskrami.",
-          "Jeśli używasz komponentu arkanicznego, prawdopodobnie przybiera on postać skomplikowanego urządzenia, które może obejmować metalowe rękawice, szklane pojemniki, miedzianą rurkę i skórzane pasy przymocowujące go do twojego ciała. {@item mizzium apparatus|GGR|Aparatura z Mizzium} opisany w {@book chapter 5|GGR|4|Aparat Mizzium} to magiczna wersja tego sprzętu.",
+          "Jeśli używasz komponentu arkanicznego, prawdopodobnie przybiera on postać skomplikowanego urządzenia, które może obejmować metalowe rękawice, szklane pojemniki, miedzianą rurkę i skórzane pasy przymocowujące go do twojego ciała. {@item mizzium apparatus|GGR|Aparatura z Mizzium} opisany w {@book rozdziale 5|GGR|4|Aparat Mizzium} to magiczna wersja tego sprzętu.",
           "Zaklęcie {@spell chaos bolt|XGE|Pocisk Chaosu} to ulubiony wybór rzucających zaklęcia Izzet ze względu na swoją nieprzewidywalną naturę."
         ]
       },
@@ -16047,7 +16049,7 @@
         "type": "entries",
         "name": "Cecha: Ścieżki Podmiasta",
         "entries": [
-          "Znasz ukryte, podziemne ścieżki, których możesz użyć, by omijać tłumy, przeszkody i obserwację, przemieszczając się przez miasto. Gdy nie jesteś w walce, ty i towarzysze, którymi kierujesz, możecie podróżować między dowolnymi dwoma miejscami w mieście dwa razy szybciej, niż normalnie pozwalałaby na to twoja prędkość. Ścieżki podmiasta nawiedzane są przez niebezpieczeństwa, które rzadko odważają się na światło powierzchniowego świata, więc twoja podróż nie jest zagwarantowana jako bezpieczna."
+          "Znasz ukryte, podziemne ścieżki, których możesz użyć, by omijać tłumy, przeszkody i obserwację, przemieszczając się przez miasto. Gdy nie jesteś w walce, ty i towarzysze, którymi kierujesz, możecie podróżować między dowolnymi dwoma miejscami w mieście dwa razy szybciej, niż normalnie pozwalałaby na to twoja szybkość. Ścieżki podmiasta nawiedzane są przez niebezpieczeństwa, które rzadko odważają się na światło powierzchniowego świata, więc twoja podróż nie jest zagwarantowana jako bezpieczna."
         ],
         "data": {
           "isFeature": true
@@ -16299,7 +16301,7 @@
               ],
               [
                 "4",
-                "Miałem burzliwy romans ze spore druidem odpowiedzialnym za dużą farmę rozkładu."
+                "Miałem burzliwy romans z druidem zarodników odpowiedzialnym za dużą farmę rozkładu."
               ],
               [
                 "5",
@@ -16764,7 +16766,7 @@
             "rows": [
               [
                 "1",
-                "Moje starsze rodzeństwo jest zdenerwowane, że nie poszedłem w ich ślady do Azoriuszy."
+                "Moje starsze rodzeństwo jest zdenerwowane, że nie poszedłem w ich ślady do Azoriusów."
               ],
               [
                 "2",
@@ -16810,7 +16812,7 @@
         "type": "entries",
         "name": "Jak Się Wpisuję?",
         "entries": [
-          "Jako poszukiwacz przygód Simiców, twoja misja prawdopodobnie zgadza się z filozofią Adaptacjonizmu; niezgody i napięcia między cechami wkrótce wybuchną w otwarty konflikt, a twój cech potrzebuje twojej pomocy, by zapewnić przetrwanie Simiców. Ta pomoc może przybrać formę obrony przed najazdami Golgari na zonoty Simiców lub osłaniania badań Simiców przed ingerencją Azoriuszy. Może też obejmować bardziej subtelną, dyplomatyczną pracę mającą na celu utrzymanie równowagi między cechami, lub podstęp mający na celu podważenie próby zdobycia władzy przez inny cech.",
+          "Jako poszukiwacz przygód Simiców, twoja misja prawdopodobnie zgadza się z filozofią Adaptacjonizmu; niezgody i napięcia między cechami wkrótce wybuchną w otwarty konflikt, a twój cech potrzebuje twojej pomocy, by zapewnić przetrwanie Simiców. Ta pomoc może przybrać formę obrony przed najazdami Golgari na zonoty Simiców lub osłaniania badań Simiców przed ingerencją Azoriusów. Może też obejmować bardziej subtelną, dyplomatyczną pracę mającą na celu utrzymanie równowagi między cechami, lub podstęp mający na celu podważenie próby zdobycia władzy przez inny cech.",
           "Samodoskonalenie jest też ważną częścią twojej misji. Wszystko, co możesz zrobić, by stać się zdolniejszym - czy to nauczenie się nowego zaklęcia, czy przyjęcie nowej mutacji hybrydyzującej - daje Simicom silniejszą broń w ich arsenale. Kombinat musi się zmieniać, by przetrwać, a to oznacza, że poszczególni członkowie cechu też muszą rosnąć i się dostosowywać."
         ]
       }
@@ -18328,7 +18330,7 @@
     "skills": "Oszustwo, Sztuka przetrwania",
     "lore": [
       "Dorastałeś w Krainie Feerii po zniknięciu z domowego planu jako dziecko. Być może zostałeś porwany przez życzliwą Fej, która myślała, że jesteś przeznaczony do wielkich rzeczy. Być może podczas przechadzki po lesie o zmierzchu przypadkowo natknąłeś się na przejście dla istot magicznych. Być może zostałeś porwany przez złą Fej, ale uciekłeś z ich szponów. Niezależnie od sposobu swego zniknięcia, stopniowo ulegałeś zaklęciu Krainy Feerii i dowiedziałeś się trochę o naturze rtęciowych oszustów, którzy tam mieszkają.",
-      "Kiedy w końcu wróciłeś do swojego macierzystego planu, nie wróciłeś niezmieniony. Prześladuje cię fakt, że Kraina Feerii - lustrzany świat ukryty za zwykłymi zmianami percepcji - jest o włos od ciebie. Chociaż twoje wspomnienia o Krainie Feerii stają się słabsze z każdym dniem, twoje serce puchnie od mieszanki strachu i radości na myśl, że pewnego dnia wyruszysz z powrotem na Plan Faerie - twój dom z dala od domu."
+      "Kiedy w końcu wróciłeś do swojego macierzystego planu, nie wróciłeś niezmieniony. Prześladuje cię fakt, że Kraina Feerii - lustrzany świat ukryty za zwykłymi zmianami percepcji - jest o włos od ciebie. Chociaż twoje wspomnienia o Krainie Feerii stają się słabsze z każdym dniem, twoje serce puchnie od mieszanki strachu i radości na myśl, że pewnego dnia wyruszysz z powrotem na Plan Wróżek - twój dom z dala od domu."
     ]
   },
   "fisher": {
@@ -18704,7 +18706,8 @@
       }
     ],
     "skills": "Atletyka, Sztuka przetrwania",
-    "feat": "Giermek Solamnii"
+    "feat": "Giermek Solamnii",
+    "prerequisite": "Kampania: Dragonlance"
   },
   "mage-of-high-sorcery": {
     "name": "Mag Wysokiej Magii",
@@ -18808,7 +18811,8 @@
     "lore": [
       "Twój talent magiczny zwrócił uwagę Magów Wielkiej Magii, organizacji rzucającej zaklęcia, która bada magię i zapobiega jej niewłaściwemu użyciu. Szkoliłeś się wśród Magów, ale nie wiadomo, czy przejdziesz niebezpieczny test wymagany do zostania pełnoprawnym członkiem grupy. Twoja pasja do studiowania magii prawdopodobnie już predestynowała cię do jednego z trzech zakonów organizacji: życzliwego Zakonu Białych Szat, dążącego do równowagi Zakonu Czerwonych Szat lub bezwzględnego Zakonu Czarnych Szat.",
       "W świecie Krynn wielu nazywa Magów Wysokiej Magii Czarodziejami Wysokiej Magii. Organizacja akceptuje jednak nie tylko czarodziejów: w jej szeregach są też zaklinacze, czarownicy i inni rzucający zaklęcia."
-    ]
+    ],
+    "prerequisite": "Kampania: Dragonlance"
   },
   "marine": {
     "name": "Żołnierz Piechoty Morskiej",
@@ -19627,7 +19631,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "{@item disguise kit|PHB|Zestaw do Charakteryzacji} lub {@filter instrument muzyczny|items|source=phb|miscellaneous=mundane|type=instrument} wedle wyboru, talia kart, uniform karnawałowy lub {@item costume clothes|phb|kostium}, jedna błyskotka (ustalona rzutem na {@item Feywild Trinket|WBtW|Błyskotek z Krainy Feerii}) oraz {@item pouch|phb|Sakiewka} zawierający 8 sz"
+            "entry": "{@item disguise kit|PHB|Zestaw do Charakteryzacji} lub {@filter instrument muzyczny|items|source=phb|miscellaneous=mundane|type=instrument} wedle wyboru, talia kart, uniform karnawałowy lub {@item costume clothes|phb|kostium}, jedna błyskotka (ustalona rzutem na {@item Feywild Trinket|WBtW|tabeli Błyskotek z Krainy Feerii}) oraz {@item pouch|phb|Sakiewka} zawierający 8 sz"
           }
         ]
       },
@@ -19924,7 +19928,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "{@item holy symbol|phb} (dar dla ciebie z okazji wstąpienia do kapłaństwa), modlitewny {@item book|phb|Księga} lub koło modlitewne, 5 kadzidełek, szaty, komplet {@item common clothes|phb|Zwyczajny Strój} i pas {@item pouch|phb|Sakiewka} zawierający 15 sztuk złota"
+            "entry": "{@item holy symbol|phb|Święty Symbol} (dar dla ciebie z okazji wstąpienia do kapłaństwa), modlitewny {@item book|phb|Księga} lub koło modlitewne, 5 kadzidełek, szaty, komplet {@item common clothes|phb|Zwyczajny Strój} i pas {@item pouch|phb|Sakiewka} zawierający 15 sztuk złota"
           }
         ]
       },
@@ -21699,7 +21703,7 @@
         "type": "entries",
         "entries": [
           "{@note Efekty cechy z Wrót Baldura można wykorzystywać tylko wtedy, gdy postać znajduje się we Wrotach Baldura. Jednak według uznania Mistrza Gry mogą one mieć zastosowanie w sytuacjach podobnych do tych we Wrotach Baldura.}",
-          "Nauczyłeś się, że większość prawdziwego biznesu związanego z rozrywką (lub jakimkolwiek innym przedsięwzięciem) dzieje się za kulisami. Łatwo jest określić, jakiego rodzaju publiczność odwiedza dane miejsce - na przykład jak twardzieli gromadzą się w Blushing Mermaid lub jak zuchwali patriarze gromadzą się w Helm and Cloak. Po udanym występie możesz spotkać entuzjastycznego członka publiczności - osobę z zawodu lub klasy społecznej, która często bywa w lokalu. Osoba ta z przyjemnością z tobą porozmawia i wysłucha."
+          "Nauczyłeś się, że większość prawdziwego biznesu związanego z rozrywką (lub jakimkolwiek innym przedsięwzięciem) dzieje się za kulisami. Łatwo jest określić, jakiego rodzaju publiczność odwiedza dane miejsce - na przykład jak twardzieli gromadzą się w Blushing Mermaid lub jak zuchwali patriarze gromadzą się w karczmie Hełm i Płaszcz. Po udanym występie możesz spotkać entuzjastycznego członka publiczności - osobę z zawodu lub klasy społecznej, która często bywa w lokalu. Osoba ta z przyjemnością z tobą porozmawia i wysłucha."
         ],
         "data": {
           "isFeature": true
@@ -22930,7 +22934,7 @@
               ],
               [
                 "5",
-                "Nie lubię brudzić sobie rąk i nie dam się złapać martwego w nieodpowiednim kwaterze."
+                "Nie lubię brudzić sobie rąk i nigdy nie zamieszkam w nieodpowiedniej kwaterze."
               ],
               [
                 "6",
@@ -23915,7 +23919,7 @@
           {
             "type": "item",
             "name": "Ekwipunek:",
-            "entry": "{@item holy symbol|phb} (dar dla ciebie z okazji wstąpienia do kapłaństwa), modlitewny {@item book|phb|Księga} lub koło modlitewne, 5 kadzidełek, szaty, komplet {@item common clothes|phb|Zwyczajny Strój} i pas {@item pouch|phb|Sakiewka} zawierający 15 sztuk złota"
+            "entry": "{@item holy symbol|phb|Święty Symbol} (dar dla ciebie z okazji wstąpienia do kapłaństwa), modlitewny {@item book|phb|Księga} lub koło modlitewne, 5 kadzidełek, szaty, komplet {@item common clothes|phb|Zwyczajny Strój} i pas {@item pouch|phb|Sakiewka} zawierający 15 sztuk złota"
           }
         ]
       },
@@ -24930,7 +24934,7 @@
               ],
               [
                 "6",
-                "Ciężko trenuję, żeby móc dobrze grać pod koniec dnia. Spodziewam się, że w chwalebnym zaświatach będę grać jeszcze mocniej, ale nie spieszy mi się, żeby się tam dostać."
+                "Ciężko trenuję, żeby móc dobrze grać pod koniec dnia. Spodziewam się, że w chwalebnych zaświatach będę grać jeszcze mocniej, ale nie spieszy mi się, żeby się tam dostać."
               ],
               [
                 "7",
@@ -24955,23 +24959,23 @@
             "rows": [
               [
                 "1",
-                "{@b Solidarity.} Najważniejsze jest to, że jesteśmy dla siebie nawzajem. (Praworządny)"
+                "{@b Solidarność.} Najważniejsze jest to, że jesteśmy dla siebie nawzajem. (Praworządny)"
               ],
               [
                 "2",
-                "{@b Knowledge.} Świat jest zagadką - tajemnicą czekającą na rozwiązanie. (Neutralny)"
+                "{@b Wiedza.} Świat jest zagadką - tajemnicą czekającą na rozwiązanie. (Neutralny)"
               ],
               [
                 "3",
-                "{@b Strength.} Liczy się dla mnie tylko moja własna doskonałość. Niech każdy szuka tej doskonałości na swój własny sposób. (Każdy)"
+                "{@b Siła.} Liczy się dla mnie tylko moja własna doskonałość. Niech każdy szuka tej doskonałości na swój własny sposób. (Każdy)"
               ],
               [
                 "4",
-                "{@b Ambition.} Mam zamiar udowodnić, że zasługuję tylko na to, co najlepsze - ze wszystkiego. (Zło)"
+                "{@b Ambicja.} Mam zamiar udowodnić, że zasługuję tylko na to, co najlepsze - ze wszystkiego. (Zło)"
               ],
               [
                 "5",
-                "{@b Zeal.} We wszystko, co warte jest zrobienia, warto zaangażować się całym sobą. (Każdy)"
+                "{@b Gorliwość.} We wszystko, co warte jest zrobienia, warto zaangażować się całym sobą. (Każdy)"
               ],
               [
                 "6",
@@ -25080,7 +25084,7 @@
             "type": "entries",
             "entries": [
               "Jesteś nowicjuszem na ścieżce prowadzącej do ukończenia prób pięciu bogów w nadziei, że zasłużysz na chwalebną śmierć w ostatniej Próbie Zapału. Pewna kombinacja twoich wrodzonych zdolności, potrzeb upraw i ocen twoich nauczycieli, gdy byłeś akolitą, doprowadziła cię do skupienia treningu na jednym konkretnym obszarze specjalizacji - walce wręcz, walce na dystans lub rzucaniu zaklęć. Ale tylko wszechstronnego wtajemniczonego można nazwać naprawdę godnym życia pozagrobowego.",
-              "Jeśli jesteś specjalistą wykonującym prace ręczne, rozważ klasy {@class barbarian||Barbarzyńca}, {@class fighter||Wojownik}, {@class monk}, {@class paladin} lub {@class rogue}. Jako specjalista w walce na daleki dystans możesz być {@class fighter||Wojownik}, {@class ranger||Łowca} lub {@class rogue}. Jeśli jesteś specjalistą od rzucania zaklęć, możesz być {@class bard}, {@class sorcerer||Zaklinacz} lub {@class wizard}. Oprócz tego początkowego wyboru możesz rozważyć wieloklasowość lub wykorzystanie atutów, aby uzupełnić swoje umiejętności we wszystkich trzech obszarach."
+              "Jeśli jesteś specjalistą wykonującym prace ręczne, rozważ klasy {@class barbarian||Barbarzyńca}, {@class fighter||Wojownik}, {@class monk||Mnich}, {@class paladin||Paladyn} lub {@class rogue||Łotrzyk}. Jako specjalista w walce na daleki dystans możesz być {@class fighter||Wojownik}, {@class ranger||Łowca} lub {@class rogue||Łotrzyk}. Jeśli jesteś specjalistą od rzucania zaklęć, możesz być {@class bard||Bard}, {@class sorcerer||Zaklinacz} lub {@class wizard||Czarodziej}. Oprócz tego początkowego wyboru możesz rozważyć wieloklasowość lub wykorzystanie atutów, aby uzupełnić swoje umiejętności we wszystkich trzech obszarach."
             ]
           }
         ]
@@ -25134,7 +25138,7 @@
         "name": "Cecha: Sekrety Miasta",
         "type": "entries",
         "entries": [
-          "Znasz sekretne wzorce przepływu do miast i potrafisz znaleźć przejścia przez bezładną urbanizację, które inni przegapiliby. Kiedy nie uczestniczysz w walce, ty (i towarzysze, którym dowodzisz) możesz podróżować pomiędzy dowolnymi dwoma miejscami w mieście dwa razy szybciej, niż normalnie pozwala na to twoja prędkość."
+          "Znasz sekretne wzorce przepływu do miast i potrafisz znaleźć przejścia przez bezładną urbanizację, które inni przegapiliby. Kiedy nie uczestniczysz w walce, ty (i towarzysze, którym dowodzisz) możesz podróżować pomiędzy dowolnymi dwoma miejscami w mieście dwa razy szybciej, niż normalnie pozwala na to twoja szybkość."
         ],
         "data": {
           "isFeature": true
@@ -26696,23 +26700,23 @@
             "rows": [
               [
                 "1",
-                "{@b Solidarity.} Godny musi szanować godnego. W zaświatach wszyscy będą zjednoczeni w celu i działaniu. (Oketra)"
+                "{@b Solidarność.} Godny musi szanować godnego. W zaświatach wszyscy będą zjednoczeni w celu i działaniu. (Oketra)"
               ],
               [
                 "2",
-                "{@b Knowledge.} Godni powinni rozwijać bystry umysł, aby dostrzec cuda przekraczające wyobraźnię, które czekają w zaświatach. (Kefnet)"
+                "{@b Wiedza.} Godni powinni rozwijać bystry umysł, aby dostrzec cuda przekraczające wyobraźnię, które czekają w zaświatach. (Kefnet)"
               ],
               [
                 "3",
-                "{@b Strength.} Godni powinni udoskonalić silne ciało, które będzie w stanie wytrzymać nieograniczone energie zaświatów. (Rhonas)"
+                "{@b Siła.} Godni powinni udoskonalić silne ciało, które będzie w stanie wytrzymać nieograniczone energie zaświatów. (Rhonas)"
               ],
               [
                 "4",
-                "{@b Ambition.} Godni będą dążyć do wielkości, gdyż dominacja w życiu prowadzi do dominacji w zaświatach. (Bontu)"
+                "{@b Ambicja.} Godni będą dążyć do wielkości, gdyż dominacja w życiu prowadzi do dominacji w zaświatach. (Bontu)"
               ],
               [
                 "5",
-                "{@b Zeal.} Godni pójdą na stronę Boga-Faraona z niesłabnącą pasją, wznosząc się, aby pokonać każdą przeszkodę na swojej drodze. (Hazoret)"
+                "{@b Gorliwość.} Godni pójdą na stronę Boga-Faraona z niesłabnącą pasją, wznosząc się, aby pokonać każdą przeszkodę na swojej drodze. (Hazoret)"
               ],
               [
                 "6",
@@ -26821,7 +26825,7 @@
             "type": "entries",
             "entries": [
               "Jesteś wezyrem, sługą swego boga. Wykonujesz zadania niezbędne do ułatwienia wtajemniczonym podróży, dlatego bogowie wynagradzają cię wejściem w zaświaty błogosławieństwem Boga-Faraona. Masz nadzieję osiągnąć najbardziej zaszczytny status w zaświatach, będąc najlepszym możliwym sługą swojego boga.",
-              "Jako wezyr możesz mieć dowolną klasę, ale szczególnie prawdopodobne jest, że będziesz {@class cleric||Kapłan}, {@class druid} (szczególnie jeśli służysz Rhonasowi) lub {@class paladin}."
+              "Jako wezyr możesz mieć dowolną klasę, ale szczególnie prawdopodobne jest, że będziesz {@class cleric||Kapłan}, {@class druid||Druid} (szczególnie jeśli służysz Rhonasowi) lub {@class paladin||Paladyn}."
             ]
           }
         ]

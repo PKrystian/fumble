@@ -203,6 +203,18 @@ describe('comparison data', () => {
         { level: 3, name: 'Primal Path' },
       ],
     };
+    const swapped = {
+      ...shieldOld,
+      features: [
+        { level: 1, name: 'Weapon Mastery' },
+        { level: 1, name: 'Rage' },
+      ],
+    };
+    expect(
+      compareRows('classes', { modern, legacy: swapped }, format).find(
+        (row) => row.field === 'level-1',
+      ),
+    ).toMatchObject({ legacy: 'Weapon Mastery, Rage', changed: false });
     const rows = compareRows('classes', { modern, legacy }, format);
     expect(rows.filter((row) => row.field.startsWith('level-'))).toEqual([
       {

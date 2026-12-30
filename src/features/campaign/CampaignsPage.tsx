@@ -187,6 +187,7 @@ export function CampaignsPage() {
         </div>
         <Button
           variant="primary"
+          className="w-full sm:w-auto"
           disabled={full}
           onClick={() => startNew(blankProfile())}
         >

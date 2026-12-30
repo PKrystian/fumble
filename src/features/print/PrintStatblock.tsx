@@ -1,7 +1,12 @@
+import { placeSpellcasting } from '@/data/compendium/spellPlaces';
 import type { Entry } from '@/data/compendium/entry';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
 import type { MonsterEntry, StatBlockSection } from '@/data/compendium/types';
-import { agreeSize } from '@/features/compendium/creatureMeta';
+import {
+  initiativeText,
+  monsterAlignment,
+  monsterKind,
+} from '@/features/compendium/creatureMeta';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { localizeFormula } from '@/features/compendium/formula';
 import { parseMarkup } from '@/features/compendium/markup';
@@ -41,12 +46,21 @@ function Section({ section, locale }: { section: StatBlockSection; locale: Local
   );
 }
 
-function Group({ title, sections }: { title?: string; sections: StatBlockSection[] }) {
+function Group({
+  title,
+  intro,
+  sections,
+}: {
+  title?: string;
+  intro?: string | undefined;
+  sections: StatBlockSection[];
+}) {
   const { locale } = useT();
   if (sections.length === 0) return null;
   return (
     <>
       {title && <h3>{title}</h3>}
+      {intro && <p>{parseMarkup(intro, locale)}</p>}
       {sections.map((section, index) => (
         <Section key={`${section.name}-${index}`} section={section} locale={locale} />
       ))}
@@ -54,14 +68,14 @@ function Group({ title, sections }: { title?: string; sections: StatBlockSection
   );
 }
 
-export function PrintStatblock({ monster }: { monster: MonsterEntry }) {
+export function PrintStatblock({ monster: source }: { monster: MonsterEntry }) {
+  const monster = placeSpellcasting(source);
   const { t, locale } = useT();
   const value = (text: string, field: string) =>
     localizeCompendiumValue(text, locale, field)!;
-  const type = value(monster.creatureType, 'creatureType');
-  const size = localizeCompendiumValue(monster.size, locale, 'objectSize');
-  const kind = [size && agreeSize(size, type), type].filter(Boolean).join(' ');
-  const alignment = monster.alignment && value(monster.alignment, 'alignment');
+  const { size, type } = monsterKind(monster, locale);
+  const kind = [size, type].filter(Boolean).join(' ');
+  const alignment = monsterAlignment(monster, t, locale);
   const abilities = [
     [t('compendium.detail.abbrStr'), monster.str],
     [t('compendium.detail.abbrDex'), monster.dex],
@@ -79,7 +93,10 @@ export function PrintStatblock({ monster }: { monster: MonsterEntry }) {
       <div className="hb-rule" />
       <div className="hb-properties">
         <Property label={t('compendium.detail.ac')} value={monster.ac} />
-        <Property label={t('compendium.detail.initiative')} value={monster.initiative} />
+        <Property
+          label={t('compendium.detail.initiative')}
+          value={initiativeText(monster.initiative, locale)}
+        />
         <Property
           label={t('compendium.detail.hp')}
           value={localizeFormula(monster.hp, locale)}
@@ -143,25 +160,35 @@ export function PrintStatblock({ monster }: { monster: MonsterEntry }) {
           value={value(monster.languages, 'languages')}
         />
         <Property label={t('compendium.detail.cr')} value={cr} />
+        <Property label={t('compendium.detail.gear')} value={monster.gear ?? ''} />
       </div>
       <div className="hb-rule" />
       <Group sections={monster.traits} />
       <Group sections={monster.spellcasting} />
-      <Group title={t('compendium.detail.actions')} sections={monster.actions} />
+      <Group
+        title={t('compendium.detail.actions')}
+        intro={monster.actionIntro}
+        sections={monster.actions}
+      />
       <Group
         title={t('compendium.detail.bonusActions')}
         sections={monster.bonusActions}
       />
-      <Group title={t('compendium.detail.reactions')} sections={monster.reactions} />
-      {monster.legendaryActions.length > 0 && (
-        <>
-          <h3>{t('compendium.detail.legendaryActions')}</h3>
-          {monster.legendaryIntro && <p>{parseMarkup(monster.legendaryIntro, locale)}</p>}
-          {monster.legendaryActions.map((section, index) => (
-            <Section key={`${section.name}-${index}`} section={section} locale={locale} />
-          ))}
-        </>
-      )}
+      <Group
+        title={t('compendium.detail.reactions')}
+        intro={monster.reactionIntro}
+        sections={monster.reactions}
+      />
+      <Group
+        title={t('compendium.detail.legendaryActions')}
+        intro={monster.legendaryIntro}
+        sections={monster.legendaryActions}
+      />
+      <Group
+        title={t('compendium.detail.mythicActions')}
+        intro={monster.mythicIntro}
+        sections={monster.mythicActions ?? []}
+      />
       {monster.lairActions.length > 0 && (
         <>
           <h3>{t('compendium.detail.lairActions')}</h3>
@@ -174,6 +201,7 @@ export function PrintStatblock({ monster }: { monster: MonsterEntry }) {
           <EntryRenderer entries={monster.regionalEffects} />
         </>
       )}
+      <Group title={t('compendium.detail.variants')} sections={monster.variants ?? []} />
     </div>
   );
 }

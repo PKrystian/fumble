@@ -82,6 +82,7 @@ export interface ConditionEntry extends CompendiumEntryBase {
 
 export interface SpeciesEntry extends CompendiumEntryBase {
   size: string;
+  sizeText?: string;
   speed: string;
 
   walkSpeed: number;
@@ -133,6 +134,7 @@ export interface FeatEntry extends CompendiumEntryBase {
 }
 
 export interface BackgroundEntry extends CompendiumEntryBase {
+  prerequisite?: string;
   abilityScores: string;
   skills: string;
   tools: string;
@@ -156,6 +158,18 @@ export interface ItemEntry extends CompendiumEntryBase {
   ac: string;
   properties: string;
   range: string;
+  mount?: { speed: number; capacity: number };
+  ship?: {
+    ac?: number;
+    hp?: number;
+    threshold?: number;
+    speed?: number;
+    crew?: number;
+    crewMax?: number;
+    passengers?: number;
+    cargo?: number;
+  };
+  shots?: number;
 
   weaponCategory?: string;
   propertyRefs?: string[];
@@ -208,6 +222,8 @@ export interface ClassFeature {
   level: number;
   name: string;
   entries: Entry[];
+  optional?: boolean;
+  replaces?: string;
 }
 
 export interface ClassSubclass {
@@ -265,16 +281,24 @@ export interface DeityEntry extends CompendiumEntryBase {
   alignment: string;
   domains: string;
   symbol: string;
+  title?: string;
+  category?: string;
+  province?: string;
+  altNames?: string;
+  worshipers?: string;
+  plane?: string;
   entries: Entry[];
 }
 
 export interface HazardEntry extends CompendiumEntryBase {
   hazardType: string;
+  rating?: string;
   entries: Entry[];
 }
 
 export interface BoonEntry extends CompendiumEntryBase {
   boonType: string;
+  rarity?: string;
   entries: Entry[];
 }
 
@@ -291,6 +315,8 @@ export interface LanguageEntry extends CompendiumEntryBase {
   languageType: string;
   script: string;
   typicalSpeakers: string;
+  origin?: string;
+  dialects?: string;
   entries: Entry[];
 }
 
@@ -331,13 +357,19 @@ export interface FacilityEntry extends CompendiumEntryBase {
 export interface RecipeEntry extends CompendiumEntryBase {
   recipeType: string;
   serves: string;
+  makes?: string;
   diet: string;
+  allergens?: string;
+  dishTypes?: string;
   entries: Entry[];
 }
+
+export type SpellPlace = 'action' | 'bonus' | 'reaction' | 'legendary' | 'mythic';
 
 export interface StatBlockSection {
   name: string;
   entries: Entry[];
+  displayAs?: SpellPlace;
 }
 
 export interface ObjectEntry extends CompendiumEntryBase {
@@ -345,20 +377,34 @@ export interface ObjectEntry extends CompendiumEntryBase {
   objectType: string;
   ac: string;
   hp: string;
-  str: number;
-  dex: number;
-  con: number;
-  int: number;
-  wis: number;
-  cha: number;
+  speed?: string;
+  str?: number;
+  dex?: number;
+  con?: number;
+  int?: number;
+  wis?: number;
+  cha?: number;
+  vulnerabilities?: string;
+  resistances?: string;
   immune: string;
+  conditionImmunities?: string;
   senses: string;
+  entries?: Entry[];
   actions: StatBlockSection[];
+}
+
+export type VehicleGroupKind =
+  'traits' | 'control' | 'movement' | 'stations' | 'actions' | 'reactions';
+
+export interface VehicleGroup {
+  kind: VehicleGroupKind;
+  sections: StatBlockSection[];
 }
 
 export interface VehicleEntry extends CompendiumEntryBase {
   vehicleType: string;
   size: string;
+  weight?: string;
   dimensions: string;
   terrain: string;
   capacity: string;
@@ -367,14 +413,23 @@ export interface VehicleEntry extends CompendiumEntryBase {
   cost: string;
   ac: string;
   hp: string;
+  str?: number;
+  dex?: number;
+  con?: number;
+  int?: number;
+  wis?: number;
+  cha?: number;
   immune: string;
+  conditionImmunities?: string;
   entries: Entry[];
   weapons: StatBlockSection[];
+  groups?: VehicleGroup[];
 }
 
 export interface MonsterEntry extends CompendiumEntryBase {
   size: string;
   creatureType: string;
+  swarmSize?: string;
   alignment: string;
   ac: string;
   initiative: string;
@@ -401,14 +456,21 @@ export interface MonsterEntry extends CompendiumEntryBase {
   _englishHabitat?: string;
   _englishSaves?: string;
   treasure: string;
+  gear?: string;
+  typicalAlignment?: boolean;
   traits: StatBlockSection[];
   spellcasting: StatBlockSection[];
+  actionIntro?: string;
   actions: StatBlockSection[];
   bonusActions: StatBlockSection[];
+  reactionIntro?: string;
   reactions: StatBlockSection[];
   legendaryActions: StatBlockSection[];
 
   legendaryIntro: string;
+  mythicIntro?: string;
+  mythicActions?: StatBlockSection[];
+  variants?: StatBlockSection[];
   lairActions: Entry[];
   regionalEffects: Entry[];
 }

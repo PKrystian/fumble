@@ -1,3 +1,4 @@
+import { swarmType } from '@/features/compendium/creatureMeta';
 import { useEffect, useId, useState } from 'react';
 import { Swords, Undo2, Wand2 } from 'lucide-react';
 import type { CompendiumEntryBase, MonsterEntry } from '@/data/compendium/types';
@@ -15,6 +16,8 @@ import { NumberField, TextArea, TextField } from './fields';
 import {
   COMPANION_KINDS,
   LIMITS,
+  takeForm,
+  wildShapeUses,
   uid,
   type Character,
   type Companion,
@@ -66,6 +69,8 @@ function CompanionCard({
   const [added, setAdded] = useState(false);
   const name = companion.name.trim() || t('character.unnamed');
   const active = character.activeForm === companion.id && companion.kind === 'form';
+  const wild = wildShapeUses(character);
+  const wildLeft = wild ? Math.max(0, wild.max - wild.used) : 0;
   const patch = (changes: Partial<Companion>) =>
     update({
       companions: character.companions.map((item) =>
@@ -122,7 +127,11 @@ function CompanionCard({
       </div>
       {active && (
         <p className="text-sm font-semibold text-arcane-200">
-          {t('character.companions.activeForm')}
+          {t(
+            character.edition === '2014'
+              ? 'character.companions.activeForm2014'
+              : 'character.companions.activeForm',
+          )}
         </p>
       )}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -164,7 +173,10 @@ function CompanionCard({
           <Button
             size="sm"
             variant={active ? 'secondary' : 'primary'}
-            onClick={() => update({ activeForm: active ? null : companion.id })}
+            disabled={!active && Boolean(wild) && wildLeft === 0}
+            onClick={() =>
+              update(active ? { activeForm: null } : takeForm(character, companion))
+            }
           >
             {active ? (
               <Undo2 size={16} aria-hidden="true" />
@@ -172,6 +184,15 @@ function CompanionCard({
               <Wand2 size={16} aria-hidden="true" />
             )}
             {t(active ? 'character.companions.revert' : 'character.companions.transform')}
+          </Button>
+        )}
+        {companion.kind === 'form' && wild && !active && (
+          <Button
+            size="sm"
+            onClick={() => update(takeForm(character, companion, 'other'))}
+          >
+            <Wand2 size={16} aria-hidden="true" />
+            {t('character.companions.transformFree')}
           </Button>
         )}
         <Button size="sm" onClick={addToInitiative}>
@@ -201,6 +222,11 @@ function CompanionCard({
           </>
         )}
       </div>
+      {companion.kind === 'form' && wild && (
+        <p className="text-xs text-ink-400">
+          {t('character.companions.wildShapeLeft', { left: wildLeft, max: wild.max })}
+        </p>
+      )}
       {added && (
         <p className="text-sm text-ink-200" role="status">
           {t('character.companions.added')}{' '}
@@ -219,7 +245,7 @@ function CompanionCard({
 }
 
 export function CompanionsTab({ character, update }: SectionProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [kind, setKind] = useState<CompanionKind>('companion');
   const [removed, setRemoved] = useState<{ companion: Companion; index: number } | null>(
     null,
@@ -267,7 +293,10 @@ export function CompanionsTab({ character, update }: SectionProps) {
           onPick={(entry) => add(companionFromMonster(entry, kind))}
           describe={(entry) => {
             const monster = entry as Partial<MonsterEntry>;
-            return [monster.creatureType, monster.cr && `CR ${monster.cr}`]
+            return [
+              swarmType(monster.creatureType ?? '', monster.swarmSize, locale),
+              monster.cr && t('character.companions.challenge', { cr: monster.cr }),
+            ]
               .filter(Boolean)
               .join(', ');
           }}

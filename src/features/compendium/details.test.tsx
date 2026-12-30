@@ -58,6 +58,113 @@ describe('compendium detail renderers', () => {
     useHomebrewStore.setState({ entries: [] });
   });
 
+  it('names feats by category and lists every base item once', () => {
+    const feat = (category: string) =>
+      show(
+        <FeatDetail feat={{ ...normalize.normalizeFeat(base), category } as never} />,
+      ).container.querySelector('article')!;
+    expect(feat('Feat')).toHaveTextContent(/Feat/);
+    expect(feat('Feat')).not.toHaveTextContent('Feat feat');
+    expect(feat('Origin')).toHaveTextContent('Origin feat');
+    cleanup();
+    const baseItems = [
+      { name: 'Dagger', source: 'PHB' },
+      { name: 'Dagger', source: 'XPHB' },
+      { name: 'Dagger', source: 'PHB' },
+      { name: 'Yklwa', source: 'ToA' },
+    ];
+    show(
+      <ItemDetail
+        item={normalize.normalizeItem({
+          ...base,
+          variant: { inherits: { namePrefix: '+3 ' }, baseItems },
+        })}
+      />,
+    );
+    const list = screen
+      .getByRole('heading', { name: 'Base items' })
+      .parentElement!.querySelectorAll('li');
+    expect([...list].map((item) => item.textContent)).toEqual(['Dagger', 'Yklwa']);
+  });
+
+  it('shows how mounts, ships, and firearms work', () => {
+    const item = (extra: object) =>
+      show(<ItemDetail item={{ ...normalize.normalizeItem(base), ...extra } as never} />)
+        .container;
+    const camel = item({ mount: { speed: 50, capacity: 450 }, shots: 6 });
+    expect(camel).toHaveTextContent('50 ft.');
+    expect(camel).toHaveTextContent('450 lb');
+    const rows = (ship: object) => {
+      cleanup();
+      return item({ ship }).textContent;
+    };
+    const airship = rows({
+      ac: 13,
+      hp: 300,
+      threshold: 10,
+      speed: 8,
+      crew: 10,
+      crewMax: 15,
+      passengers: 20,
+      cargo: 1,
+    });
+    for (const text of ['8 mph', '10 to 15', '300', '20'])
+      expect(airship).toContain(text);
+    expect(rows({ crew: 3 })).toContain('3');
+    expect(rows({ speed: 2 })).toContain('2 mph');
+  });
+
+  it('shows heights, typical alignments, weights, and rarities', () => {
+    const { container } = show(
+      <>
+        <SpeciesDetail
+          species={{ ...normalize.normalizeSpecies(base), sizeText: 'Medium (5-7 feet)' }}
+        />
+        <MonsterDetail
+          monster={normalize.normalizeMonster({
+            ...base,
+            alignment: ['N', 'E'],
+            alignmentPrefix: 'typically ',
+          } as never)}
+        />
+        <VehicleDetail
+          vehicle={normalize.normalizeVehicle({ ...base, weight: 500 } as never)}
+        />
+        <BoonDetail boon={normalize.normalizeBoon({ ...base, rarity: 'rare' })} />
+      </>,
+    );
+    for (const text of ['Medium (5-7 feet)', 'typically Neutral Evil', '500 lb.', 'Rare'])
+      expect(container).toHaveTextContent(text);
+  });
+
+  it('shows the other new fields of the source', () => {
+    const { container } = show(
+      <>
+        <BackgroundDetail
+          background={normalize.normalizeBackground({
+            ...base,
+            prerequisite: [{ campaign: ['Eberron'] }],
+          } as never)}
+        />
+        <HazardDetail
+          hazard={normalize.normalizeHazard(
+            { ...base, rating: [{ tier: 1, threat: 'deadly' }] },
+            'Trap',
+          )}
+        />
+        <VehicleDetail
+          vehicle={normalize.normalizeVehicle({
+            ...base,
+            trait: [{ name: 'Billowing Smoke', entries: ['Text'] }],
+          } as never)}
+        />
+      </>,
+    );
+    expect(container).toHaveTextContent('Eberron campaign');
+    expect(container).toHaveTextContent('Deadly (levels 1-4)');
+    expect(container).toHaveTextContent('Billowing Smoke');
+  });
+
   it('renders every standard normalized entry type', () => {
     const nodes = [
       <SpellDetail

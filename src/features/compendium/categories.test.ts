@@ -9,6 +9,16 @@ describe('compendium categories', () => {
     expect(getCategory(undefined)).toBeUndefined();
   });
 
+  it('keeps filter names apart from the other URL parameters', () => {
+    const reserved = ['q', 'sort', 'order', 'includeAny', 'view', 'page', 'searchIn'];
+    for (const category of categories)
+      for (const filter of category.filters ?? [])
+        expect(reserved, `${category.id} filter`).not.toContain(filter.id);
+    expect(getCategory('psionics')!.filters!.map((filter) => filter.id)).toContain(
+      'psionicOrder',
+    );
+  });
+
   it('formats monsters without size metadata', () => {
     const category = getCategory('bestiary')!;
     const monster = {

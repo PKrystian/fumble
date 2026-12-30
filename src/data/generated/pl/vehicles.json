@@ -23,7 +23,7 @@
           [
             "1",
             "Nogi wysuwają się, umożliwiając aparatowi chodzenie i pływanie.",
-            "Nogi chowają się, redukując {@variantrule Speed|XPHB|szybkość} i {@variantrule Swim Speed|XPHB|Szybkość Pływania} aparatu do 0 i uniemożliwiając korzystanie z premii do prędkości."
+            "Nogi chowają się, redukując {@variantrule Speed|XPHB|szybkość} i {@variantrule Swim Speed|XPHB|Szybkość Pływania} aparatu do 0 i uniemożliwiając korzystanie z premii do szybkości."
           ],
           [
             "2",
@@ -117,7 +117,7 @@
           [
             "1",
             "Nogi wysuwają się, umożliwiając aparatowi chodzenie i pływanie.",
-            "Nogi chowają się, redukując {@variantrule Speed|XPHB|szybkość} i {@variantrule Swim Speed|XPHB|Szybkość Pływania} aparatu do 0 i uniemożliwiając korzystanie z premii do prędkości."
+            "Nogi chowają się, redukując {@variantrule Speed|XPHB|szybkość} i {@variantrule Swim Speed|XPHB|Szybkość Pływania} aparatu do 0 i uniemożliwiając korzystanie z premii do szybkości."
           ],
           [
             "2",
@@ -204,7 +204,7 @@
     "terrain": "Powietrze",
     "token": "vehicles/tokens/MTF/Astral Brig.webp",
     "lore": [
-      "Bryg astralny jest standardowym statkiem wojskowym githyanki. Wymaga pięcioosobowej załogi i może przewieźć do sześćdziesięciu pasażerów. Bryg ma 90 stóp długości i 30 stóp szerokości oraz dwa poziomy pod pokładem na kwatery i miejsce do przechowywania. Jest wyposażony w dwie balisty, z których każda jest obsługiwana przez parę członków załogi, i rozwija prędkość maksymalną 12 mil na godzinę."
+      "Bryg astralny jest standardowym statkiem wojskowym githyanki. Wymaga pięcioosobowej załogi i może przewieźć do sześćdziesięciu pasażerów. Bryg ma 90 stóp długości i 30 stóp szerokości oraz dwa poziomy pod pokładem na kwatery i miejsce do przechowywania. Jest wyposażony w dwie balisty, z których każda jest obsługiwana przez parę członków załogi, i rozwija szybkość maksymalną 12 mil na godzinę."
     ],
     "capacity": "Załoga 5, pasażerowie 60",
     "pace": "12 mil na godzinę"
@@ -226,7 +226,7 @@
     "capacity": "Załoga 3, pasażerowie 12",
     "token": "vehicles/tokens/MTF/Astral Skiff.webp",
     "lore": [
-      "Łódź astralna obsługiwana jest przez trzyosobową załogę i przewozi do kilkunastu pasażerów. Githyanki używają tego małego statku o długości 30 stóp i szerokości 10 stóp do patroli na Planie Astralnym i do szybkich wypraw w pogoni za określonymi obiektami na Planie Materialnym. Maksymalna prędkość łodzi wynosi 15 mil na godzinę. Brakuje mu broni poza tą przewożoną przez pasażerów i ma ograniczoną ilość miejsca do przechowywania."
+      "Łódź astralna obsługiwana jest przez trzyosobową załogę i przewozi do kilkunastu pasażerów. Githyanki używają tego małego statku o długości 30 stóp i szerokości 10 stóp do patroli na Planie Astralnym i do szybkich wypraw w pogoni za określonymi obiektami na Planie Materialnym. Maksymalna szybkość łodzi wynosi 15 mil na godzinę. Brakuje mu broni poza tą przewożoną przez pasażerów i ma ograniczoną ilość miejsca do przechowywania."
     ]
   },
   "battle-balloon": {
@@ -243,7 +243,7 @@
         "name": "Wyrzutnia Harpunów (×3)",
         "entries": [
           "KP 15, PW 50",
-          "{@atk rw} {@hit 8} do trafienia, zasięg 120/480 stóp, jeden cel. {@h} 11 ({@damage 2d10}) obrażenia kłute, a celem jest {@condition grappled||Chwycony} (ucieczka {@dc 16}).Dopóki chwytanie się nie zakończy, prędkość celu zmniejsza się o połowę i nie może on oddalić się od balonu bojowego. Każdy z dział harpunowych balonu bojowego może chwycić jeden cel. Chociaż ma jeden lub więcej celów {@condition grappled||Chwycony} za pomocą ataku harpunowego, prędkość balonu bojowego nie zmniejsza się o połowę."
+          "{@atk rw} {@hit 8} do trafienia, zasięg 120/480 stóp, jeden cel. {@h} 11 ({@damage 2d10}) obrażenia kłute, a cel jest {@condition grappled||Chwycony} (ucieczka {@dc 16}). Dopóki chwytanie się nie zakończy, szybkość celu zmniejsza się o połowę i nie może on oddalić się od balonu bojowego. Każdy z dział harpunowych balonu bojowego może chwycić jeden cel. Chociaż ma jeden lub więcej celów {@condition grappled||Chwyconych} za pomocą ataku harpunowego, szybkość balonu bojowego nie zmniejsza się o połowę."
         ]
       }
     ],
@@ -251,14 +251,14 @@
     "speed": "-",
     "cost": "",
     "ac": "15",
-    "hp": "500",
+    "hp": "500 (próg obrażeń 15)",
     "vehicleType": "Statek",
     "size": "Gigantyczny",
     "terrain": "Powietrze",
     "immune": "trucizna, psychiczna",
     "entries": [],
     "token": "vehicles/tokens/AI/Battle Balloon.webp",
-    "capacity": "Załoga 20, pasażerowie 10, ładunek 1 tona",
+    "capacity": "Załoga 20, Pasażerowie 10, Ładunek 1 tona",
     "pace": "9 mil na godzinę",
     "lore": [
       {
@@ -267,7 +267,7 @@
           {
             "type": "entries",
             "entries": [
-              "{@i przez zimowe chmury otaczające zamek na tym opuszczonym wzgórzu dostrzegasz wyłaniający się kształt. Coś tak gigantycznego, że nie można uwierzyć, że faktycznie potrafi latać.}",
+              "{@i Przez zimowe chmury otaczające zamek na tym opuszczonym wzgórzu dostrzegasz wyłaniający się kształt. Coś tak gigantycznego, że nie można uwierzyć, że faktycznie potrafi latać.}",
               "Sterowce są stosunkowo rzadkie w Acquisitions Incorporated, która, jak się uważa, posiada we flocie nie więcej niż pięć statków. Jednak niezrównana użyteczność tych statków w handlu i w walce sprawia, że standardowy balon bojowy firmy jest bardzo pożądanym ulepszeniem dla każdej franczyzy.",
               {
                 "type": "entries",
@@ -302,7 +302,7 @@
                 "type": "inset",
                 "name": "Zasady dotyczące pojazdów",
                 "entries": [
-                  "Balony bojowe i mechaniczne beholdery to pojazdy i jako takie wiążą się z nimi specjalne zasady. Mówiąc najprościej, pojazd ma sześć wskaźników zdolności (Siła, Zręczność, Kondycja, Inteligencja, Mądrość i Charyzma) oraz odpowiadające im modyfikatory. Wytrzymałość pojazdu wyraża jego rozmiar i wagę. Zręczność oznacza łatwość obsługi. Budowa pojazdu obejmuje jego trwałość i jakość jego konstrukcji. Pojazdy mają zazwyczaj wynik 0 w zakresie inteligencji, mądrości i charyzmy. Jeśli pojazd ma wynik 0, automatycznie nie przechodzi żadnego testu cechy ani rzutu obronnego wykorzystującego ten wynik. To, w jaki sposób pojazd jest obsadzony załogą i jakie działania może podjąć w swojej turze, opisano w bloku statystyk pojazdu."
+                  "Balony bojowe i mechaniczne obserwatory to pojazdy i jako takie wiążą się z nimi specjalne zasady. Mówiąc najprościej, pojazd ma sześć wskaźników zdolności (Siła, Zręczność, Kondycja, Inteligencja, Mądrość i Charyzma) oraz odpowiadające im modyfikatory. Wytrzymałość pojazdu wyraża jego rozmiar i wagę. Zręczność oznacza łatwość obsługi. Budowa pojazdu obejmuje jego trwałość i jakość jego konstrukcji. Pojazdy mają zazwyczaj wynik 0 w zakresie inteligencji, mądrości i charyzmy. Jeśli pojazd ma wynik 0, automatycznie nie przechodzi żadnego testu cechy ani rzutu obronnego wykorzystującego ten wynik. To, w jaki sposób pojazd jest obsadzony załogą i jakie działania może podjąć w swojej turze, opisano w bloku statystyk pojazdu."
                 ]
               },
               {
@@ -321,6 +321,83 @@
       {
         "path": "vehicles/AI/battle-balloon.webp",
         "credit": "Kim Van Deun"
+      }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze balon bojowy może wykonać 3 akcje, jeśli ma co najmniej dwudziestu członków załogi, 2 akcje, jeśli ma ich co najmniej dziesięciu, lub 1 akcję, jeśli ma ich mniej niż dziesięciu, wybierając z poniższych opcji. Nie może wykonywać akcji, jeśli nie ma już załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Balisty",
+                    "entry": "Balon bojowy może wystrzelić ze swoich dział harpunowych."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Arbalety Zielonego Ognia",
+                    "entry": "Balon bojowy może wystrzelić ze swojej arbalety zielonego ognia."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Balon bojowy może użyć steru, by poruszyć się za pomocą śmigła. Jeśli wleci w przestrzeń stworzenia wielkości dużej lub mniejszej, zostaje ono automatycznie zepchnięte na skraj przestrzeni balonu. Musi też powieść się w rzucie obronnym na Zręczność o {@dc 15} albo otrzymuje 5 ({@damage 1d10}) obrażeń obuchowych."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Holowanie Harpunem",
+                    "entry": "Balon bojowy może przyciągnąć ku sobie każdy {@condition grappled||chwycony} przez siebie cel o maksymalnie 30 stóp."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "control",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 18, PW 50",
+              "Przemieszcza statek o odległość do szybkości śmigła, z jednym skrętem o 90 stopni. Jeśli ster zostanie zniszczony, statek nie może skręcać."
+            ]
+          },
+          {
+            "name": "Balon",
+            "entries": [
+              "KP 12, PW 75",
+              "Jeśli balon zostanie zniszczony, balon bojowy nie może utrzymać wysokości."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Śmigło",
+            "entries": [
+              "KP 12, PW 100 (-5 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (powietrze)",
+                "entries": [
+                  "80 stóp; 50 stóp przy locie pod wiatr; 100 stóp przy locie z wiatrem"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -361,7 +438,7 @@
     "dimensions": "140 stóp × 30 stóp",
     "cost": "5 000 000 sz",
     "ac": "15",
-    "hp": "300",
+    "hp": "300 (próg obrażeń 20)",
     "immune": "",
     "entries": [],
     "vehicleType": "Spelljammer",
@@ -426,7 +503,7 @@
     "dimensions": "100 stóp × 20 stóp",
     "cost": "2 000 000 sz",
     "ac": "19",
-    "hp": "200",
+    "hp": "200 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "entries": [],
@@ -493,7 +570,7 @@
     "dimensions": "120 stóp × 30 stóp",
     "cost": "2 000 000 sz",
     "ac": "15",
-    "hp": "250",
+    "hp": "250 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -503,7 +580,7 @@
     "speed": "latać 40 stóp.",
     "capacity": "Załoga 10, ładunek 13 ton",
     "lore": [
-      "Oprócz {@book space galleons|AAG|2|Kosmiczny galeon}, latające statki rybne to najpopularniejsze statki w Dzikiej Przestrzeni, ulubione zarówno wśród kupców, jak i poszukiwaczy przygód.",
+      "Oprócz {@book kosmicznych galeonów|AAG|2|Kosmiczny galeon}, latające statki rybne to najpopularniejsze statki w Dzikiej Przestrzeni, ulubione zarówno wśród kupców, jak i poszukiwaczy przygód.",
       "Latający statek rybacki może unosić się na wodzie i żeglować po wodzie, ale nie jest zbudowany do lądowania na ziemi (płetwy brzuszne pękłyby pod ciężarem statku podczas lądowania, a kil spowodowałby przechylenie statku na bok).",
       "Typowa broń na latającym statku rybnym to mangonel zamontowany z przodu i balista zamontowany na rufie."
     ],
@@ -573,7 +650,7 @@
     "dimensions": "250 stóp × 25 stóp",
     "cost": "4 000 000 sz",
     "ac": "15",
-    "hp": "400",
+    "hp": "400 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -628,7 +705,7 @@
             "type": "entries",
             "name": "Szczęki Chwytające",
             "entries": [
-              "{@atk mw} {@hit 6} do trafienia, zasięg 10 stóp, jeden statek lub Gigantyczne stworzenie. {@h}22 ({@damage 4d10}) obrażenia kłute, a prędkość statku minoga i celu staje się 0, dopóki chwyt nie ustanie. Jako akcję, stworzenie może użyć sterowania szczękami chwytającymi, by uwolnić cel. W przeciwnym razie efekt kończy się, gdy cel lub statek minoga spadnie do 0 punktów wytrzymałości."
+              "{@atk mw} {@hit 6} do trafienia, zasięg 10 stóp, jeden statek lub Gigantyczne stworzenie. {@h}22 ({@damage 4d10}) obrażenia kłute, a szybkość statku minoga i celu staje się 0, dopóki chwyt nie ustanie. Jako akcję, stworzenie może użyć sterowania szczękami chwytającymi, by uwolnić cel. W przeciwnym razie efekt kończy się, gdy cel lub statek minoga spadnie do 0 punktów wytrzymałości."
             ]
           }
         ]
@@ -638,7 +715,7 @@
     "dimensions": "115 stóp × 25 stóp",
     "cost": "2 000 000 sz",
     "ac": "15",
-    "hp": "250",
+    "hp": "250 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -691,17 +768,17 @@
     "dimensions": "80 stóp × 20 stóp",
     "cost": "2 500 000 sz",
     "ac": "15",
-    "hp": "250",
+    "hp": "250 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
     "pace": "latać z prędkością 4½ mil na godzinę",
     "speed": "latać 40 stóp.",
     "entries": [],
-    "capacity": "Załoga 5, ładunek 10 ton",
+    "capacity": "Załoga 5 (oraz drzewiec), Ładunek 10 ton",
     "lore": [
       "Na pokładach żywych statków często można znaleźć druidów, łowców i kapłanów oddanych bogom natury, podobnie jak badaczy dzikiej przestrzeni, którzy nie chcą się martwić, że powłoka powietrzna ich statku ulegnie zanieczyszczeniu podczas długiej podróży.",
-      "Główną cechą wyróżniającą ten statek jest w pełni rozwinięty {@creature treant||Drzewiec} na pokładzie rufowym. Drzewiec ma prędkość 0, ponieważ jego korzenie są wplecione w pokład; drzewiec i statek są nierozłączne. Jeśli wytrzymałość statku spadnie do 0, drzewiec umiera z powodu szoku. Statek może działać, jeśli drzewiec umrze, ale nie można go zastąpić innym.",
+      "Główną cechą wyróżniającą ten statek jest w pełni rozwinięty {@creature treant||Drzewiec} na pokładzie rufowym. Drzewiec ma szybkość 0, ponieważ jego korzenie są wplecione w pokład; drzewiec i statek są nierozłączne. Jeśli wytrzymałość statku spadnie do 0, drzewiec umiera z powodu szoku. Statek może działać, jeśli drzewiec umrze, ale nie można go zastąpić innym.",
       "Kiedy drzewiec zakończy długi odpoczynek, naprawia kadłub statku, umożliwiając statkowi odzyskanie punktów wytrzymałości {@dice 4d12} i odświeża powłokę powietrzną statku (zamieniając śmiercionośne powietrze w cuchnące powietrze lub cuchnące powietrze w świeże powietrze).",
       "Żywy statek może unosić się na wodzie i przepłynąć po niej, ale nie może bezpiecznie wylądować na ziemi (kil spowodowałby, że przewróciłby się na bok). Jego standardową bronią jest balista montowana na rufie."
     ],
@@ -731,7 +808,7 @@
         "entries": [
           "KP 17, PW 50, Załoga 1",
           "Ta wieżyczka obraca się, by strzelać wyładowaniami piorunowymi, i może pomieścić do jednego Średniego stworzenia.",
-          "Stworzenie wewnątrz wieżyczki ma {@table Cover|XPHB|Trzy Czwarte Osłony} przed atakami i innymi efektami pochodzącymi spoza niej. Będąc wewnątrz, stworzenie może wykonać akcję Wystrzał Piorunowy, by wycelować i wystrzelić z wieżyczki.",
+          "Stworzenie wewnątrz wieżyczki ma {@table Cover|XPHB|Osłonę Trzy Czwarte} przed atakami i innymi efektami pochodzącymi spoza niej. Będąc wewnątrz, stworzenie może wykonać akcję Wystrzał Piorunowy, by wycelować i wystrzelić z wieżyczki.",
           {
             "type": "entries",
             "name": "Wystrzał Piorunowy (Wymaga Rdzenia Żywiołaka)",
@@ -747,7 +824,7 @@
     "speed": "lot 100 stóp [zawis]",
     "cost": "5 000 000 sz",
     "ac": "16",
-    "hp": "600",
+    "hp": "600 (próg obrażeń 20)",
     "immune": "",
     "terrain": "Powietrze",
     "entries": [],
@@ -763,6 +840,81 @@
     "pace": "lecieć 10 mil na godzinę",
     "lore": [
       "Otoczone aureolą ogromnych pierścieni energii żywiołów, krążowniki powietrzne Lyrandar rzucają imponujące cienie, gdy płyną po niebie. Te sterowce to największy i najbardziej kultowy środek transportu powietrznego w {@book Khorvaire|ERLW|5|Narody Khorvaire}, przewożący bogatych i elitę po {@book Five Nations|ERLW|0|Pięć Narodów} i poza nią. Chociaż sterowce stały się nieznacznie bardziej powszechne od czasu ich wprowadzenia kilka lat temu, w pełni sprawny krążownik powietrzny nadal robi wrażenie."
+    ],
+    "groups": [
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 15, PW 20, Załoga 1",
+              "Ster sterowca składa się ze specjalnego koła, dźwigni i innych przyrządów. Stanowisko może naraz obsługiwać jedno stworzenie.",
+              "Pilot (członek załogi obsługujący Ster sterowca) musi mieć atut {@feat Mark of Storm|EFA|Znak Burzy}, by współdziałać z przyrządami. Obsługując Ster, członek załogi może wykonywać akcje tego stanowiska: Lot oraz Przełączenie Silnika.",
+              {
+                "type": "entries",
+                "entries": [
+                  {
+                    "type": "entries",
+                    "name": "Przechył i Obrót",
+                    "entries": [
+                      "Wykonując akcję Lot przy Sterze, członek załogi może wydać ruch równy połowie szybkości latania statku, by obrócić go wokół osi: do góry dnem albo z powrotem. Gdy statek porusza się w ten sposób, spadają z niego wszystkie niezabezpieczone stworzenia i obiekty. Stworzenie, któremu powiedzie się rzut obronny na Zręczność o {@dc 15}, może chwycić się nieruchomego obiektu w zasięgu, by uniknąć upadku."
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Lot (Wymaga Znaku Burzy)",
+                "entries": [
+                  "Statek przemieszcza się w dowolnym kierunku o odległość do swojej szybkości latania."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Przełączenie Silnika (Wymaga Znaku Burzy)",
+                "entries": [
+                  "Rdzeń żywiołów statku zostaje stłumiony lub ponownie uruchomiony."
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Stanowisko Tarcz",
+            "entries": [
+              "KP 15, PW 25, Załoga 2",
+              "To stanowisko na rufie sterowca wzmacnia osłony wiatrowe statku. Mieści do dwóch średnich stworzeń.",
+              "Członek załogi obsługujący to stanowisko może wykonać akcję Kalibracja, a następnie akcję Aktywacja Tarcz. Statek może naraz korzystać tylko z jednej premii do KP ze Stanowiska Tarcz.",
+              {
+                "type": "entries",
+                "entries": [
+                  {
+                    "type": "entries",
+                    "name": "Znak Osłony",
+                    "entries": [
+                      "Jeśli stanowisko zajmuje stworzenie z atutem {@feat Mark of Warding|EFA|Znak Osłony}, może ono wykonać akcję Aktywacja Tarcz jako {@variantrule Bonus Action|XPHB|akcję dodatkową}."
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Kalibracja (Wymaga Rdzenia Żywiołów)",
+                "entries": [
+                  "Ta akcja przygotowuje osłony wiatrowe statku do przekształcenia w tarcze i umożliwia akcję Aktywacja Tarcz."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Aktywacja Tarcz (Wymaga Rdzenia Żywiołów i Kalibracji)",
+                "entries": [
+                  "Statek i jego stanowiska zyskują premię +5 do KP, a wszystkie stworzenia na pokładzie mają {@table Cover|XPHB|połowiczną osłonę}. Efekty trwają 1 minutę, do zniszczenia tego stanowiska albo do chwili, gdy członek załogi, który wykonał tę akcję, straci koncentrację lub opuści stanowisko."
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "lyrandar-skyskiff": {
@@ -795,7 +947,7 @@
     "speed": "lot 70 stóp [zawis]",
     "cost": "2 000 000 sz",
     "ac": "18",
-    "hp": "150",
+    "hp": "150 (próg obrażeń 5)",
     "immune": "",
     "vehicleType": "Sterowiec żywiołów",
     "terrain": "Powietrze",
@@ -805,6 +957,47 @@
     "token": "vehicles/tokens/EFA/Lyrandar Skyskiff.webp",
     "lore": [
       "Najnowsza innowacja, Lyrandar Skyskiff to zwinny i kompaktowy sterowiec używany do podróży i misji ratowniczych na krótkim dystansie. Kiedy większe sterowce utknęły na niebie z powodu elementarnych awarii silników lub innych usterek, załogi często werbują flotę skyskiffów do holowania unieruchomionych statków do wieży dokującej w celu konserwacji."
+    ],
+    "groups": [
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 15, PW 20, Załoga 1",
+              "Ster sterowca składa się ze specjalnego koła, dźwigni i innych przyrządów. Stanowisko może naraz obsługiwać jedno stworzenie.",
+              "Pilot (członek załogi obsługujący Ster sterowca) musi mieć atut {@feat Mark of Storm|EFA|Znak Burzy}, by współdziałać z przyrządami. Obsługując Ster, członek załogi może wykonywać akcje tego stanowiska: Lot oraz Przełączenie Silnika.",
+              {
+                "type": "entries",
+                "entries": [
+                  {
+                    "type": "entries",
+                    "name": "Przechył i Obrót",
+                    "entries": [
+                      "Wykonując akcję Lot przy Sterze, członek załogi może wydać ruch równy połowie szybkości latania statku, by obrócić go wokół osi: do góry dnem albo z powrotem. Gdy statek porusza się w ten sposób, spadają z niego wszystkie niezabezpieczone stworzenia i obiekty. Stworzenie, któremu powiedzie się rzut obronny na Zręczność o {@dc 15}, może chwycić się nieruchomego obiektu w zasięgu, by uniknąć upadku."
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Lot (Wymaga Znaku Burzy)",
+                "entries": [
+                  "Statek przemieszcza się w dowolnym kierunku o odległość do swojej szybkości latania."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Przełączenie Silnika (Wymaga Znaku Burzy)",
+                "entries": [
+                  "Rdzeń żywiołów statku zostaje stłumiony lub ponownie uruchomiony."
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "mechanical-beholder": {
@@ -843,7 +1036,7 @@
     "speed": "-",
     "cost": "",
     "ac": "18",
-    "hp": "200",
+    "hp": "200 (próg obrażeń 10)",
     "vehicleType": "Statek",
     "size": "Wielki",
     "pace": "3 mile na godzinę",
@@ -866,12 +1059,72 @@
             "type": "entries",
             "entries": [
               "{@i Kiedy słyszysz, jak mechaniczny obserwator ożywa, brzmi to tak, jakby sama śmierć pstrykała palcami.}",
-              "Mechaniczny obserwator przybiera postać ogromnego tyrana oka, którego centralnym okiem jest okno widokowe. Częściowo środek transportu, częściowo laboratorium, a częściowo machinę oblężniczą. Pojazd może transportować do sześciu humanoidalnych istot w dowolnym terenie i na dowolnym nośniku, w tym pod wodą i przez lity kamień. Pierwotne mechaniczne beholdery sterowały skomplikowanymi i często niebezpiecznymi manipulacjami przekładniami, dźwigniami i przyciskami, ale nowsze modele wyposażone są w magiczne elementy sterujące, które reagują na polecenia głosowe - choć nie zawsze dokładnie.",
+              "Mechaniczny obserwator przybiera postać ogromnego tyrana oka, którego centralnym okiem jest okno widokowe. Częściowo środek transportu, częściowo laboratorium, a częściowo machinę oblężniczą. Pojazd może transportować do sześciu humanoidalnych istot w dowolnym terenie i na dowolnym nośniku, w tym pod wodą i przez lity kamień. Pierwotne mechaniczne obserwatory sterowały skomplikowanymi i często niebezpiecznymi manipulacjami przekładniami, dźwigniami i przyciskami, ale nowsze modele wyposażone są w magiczne elementy sterujące, które reagują na polecenia głosowe - choć nie zawsze dokładnie.",
               {
                 "type": "entries",
                 "name": "Sprzęt i opcje",
                 "entries": [
                   "Mechaniczny obserwator można wyposażyć w różnorodne czujniki, sondy i mierniki, umożliwiające wykonywanie tak różnorodnych funkcji, jak określanie składu alchemicznego, wykrywanie magicznych aur lub mistrzowskie przygotowywanie wytrawnego martini. Jego asortyment uzbrojenia obejmuje promień dezintegracji wzorowany na promieniu jego potwornego imiennika (który ze względu na odpowiedzialność reklamowany jest jako przeznaczony wyłącznie do usuwania odpadów). Iluminatory i włazy pozwalają postaciom znajdującym się wewnątrz obserwatora na wykonywanie z jego wnętrza ataków dystansowych i magicznych."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze mechaniczny obserwator może wykonać 1 akcję. Nie może wykonywać akcji, jeśli nie ma załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Promienie Oczu",
+                    "entry": "Mechaniczny obserwator może użyć macek z promieniami ocznymi."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Mechaniczny obserwator może użyć steru, by poruszyć się za pomocą magicznego napędu."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "control",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 16, PW 25",
+              "Przemieszcza statek o odległość do szybkości jego magicznego napędu, z jednym skrętem o 90 stopni. Ster można zaatakować tylko wtedy, gdy kadłub otrzymał co najmniej 100 obrażeń. Jeśli ster zostanie zniszczony, mechaniczny obserwator nie może się poruszać."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Magiczny Napęd",
+            "entries": [
+              "KP 16, PW 100 (-5 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (magiczna)",
+                "entries": [
+                  "kopanie 30 stóp, latanie 30 stóp (zawis), pływanie 30 stóp"
                 ]
               }
             ]
@@ -919,7 +1172,7 @@
             "type": "entries",
             "name": "Macki Chwytające",
             "entries": [
-              "{@atk mw} {@hit 8} do trafienia, zasięg 30 stóp, jeden Wielki lub Gigantyczny cel. {@h}22 ({@damage 4d10}) obrażenia obuchowe, a prędkość nautiloida staje się 0, dopóki jego spelljammer nie użyje akcji, by uwolnić cel. Jeśli cel jest stworzeniem, otrzymuje stan {@condition grappled||Chwycony} (ucieczka {@dc 16}). Jeśli cel jest innym statkiem, jego prędkość staje się 0, dopóki nautiloid go nie uwolni lub dopóki cel lub nautiloid nie spadną do 0 punktów wytrzymałości."
+              "{@atk mw} {@hit 8} do trafienia, zasięg 30 stóp, jeden Wielki lub Gigantyczny cel. {@h}22 ({@damage 4d10}) obrażenia obuchowe, a szybkość nautiloida staje się 0, dopóki jego spelljammer nie użyje akcji, by uwolnić cel. Jeśli cel jest stworzeniem, otrzymuje stan {@condition grappled||Chwycony} (ucieczka {@dc 16}). Jeśli cel jest innym statkiem, jego szybkość staje się 0, dopóki nautiloid go nie uwolni lub dopóki cel lub nautiloid nie spadną do 0 punktów wytrzymałości."
             ]
           },
           {
@@ -937,7 +1190,7 @@
     "dimensions": "180 stóp × 30 stóp",
     "cost": "5 000 000 sz",
     "ac": "15",
-    "hp": "400",
+    "hp": "400 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń",
@@ -963,7 +1216,7 @@
     ],
     "lore": [
       "Zbudowane i używane przez {@creature Mind Flayer||pożeracze umysłów}, nautiloidy są przeznaczone wyłącznie do podróży kosmicznych. Nie potrafią unosić się na wodzie ani bezpiecznie lądować na ziemi.",
-      "W ramach akcji istota dostrojona do {@item spelljamming helm|AAG|Ster Żeglugi Astralnej} nautiloidu i będąca w fizycznym kontakcie ze statkiem, może przetransportować nautiloid wraz ze wszystkimi stworzeniami i obiektami na jego pokładzie na inny plan istnienia, do miejsca docelowego określonego przez zakłócacz zaklęć lub w jego pobliżu (lub do losowego miejsca w planie, jeśli nie przewidziano żadnego celu). Ta właściwość jest cechą statku, a nie {@item spelljamming helm|AAG|Ster Żeglugi Astralnej}. Za każdym razem, gdy używana jest ta właściwość, rzuć {@dice d6}. W przypadku 5 - 6 obiekt ładuje się po 1 minucie; w przeciwnym razie nie będzie można go ponownie użyć przez 24 godziny."
+      "W ramach akcji istota dostrojona do {@item spelljamming helm|AAG|Steru Żeglugi Astralnej} nautiloidu i będąca w fizycznym kontakcie ze statkiem, może przetransportować nautiloid wraz ze wszystkimi stworzeniami i obiektami na jego pokładzie na inny plan istnienia, do miejsca docelowego określonego przez zakłócacz zaklęć lub w jego pobliżu (lub do losowego miejsca w planie, jeśli nie przewidziano żadnego celu). Ta właściwość jest cechą statku, a nie {@item spelljamming helm|AAG|Ster Żeglugi Astralnej}. Za każdym razem, gdy używana jest ta właściwość, rzuć {@dice d6}. W przypadku 5 - 6 obiekt ładuje się po 1 minucie; w przeciwnym razie nie będzie można go ponownie użyć przez 24 godziny."
     ]
   },
   "nightspider": {
@@ -1003,7 +1256,7 @@
     "dimensions": "175 stóp × 50 stóp",
     "cost": "5 000 000 sz",
     "ac": "19",
-    "hp": "300",
+    "hp": "300 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń",
@@ -1029,7 +1282,7 @@
     ],
     "lore": [
       "Neogi terroryzują Dziką Przestrzeń na statkach własnej konstrukcji, które inni nazywają nocnymi pająkami. Statki te często czekają w zasadzce na inne statki. Po zidentyfikowaniu docelowego statku neogi próbują ukraść jego {@item spelljamming helm|AAG|Ster Żeglugi Astralnej} i schwytać jego załogę.",
-      "Załoga nocnego pająka składa się zwykle z dziewiętnastu neogi i do pół tuzina {@creature Umber Hulk||umbrowe kadłuby}, których neogi używają jako oddziałów szturmowych.",
+      "Załoga nocnego pająka składa się zwykle z dziewiętnastu neogi i do pół tuzina {@creature Umber Hulk||umbrowe kolosy}, których neogi używają jako oddziałów szturmowych.",
       "Nocne pająki są przeznaczone do samodzielnych podróży kosmicznych i nie mogą unosić się na wodzie ani bezpiecznie lądować na ziemi (ciężar statku złamałby jego wrzecionowate nogi, niszcząc przy tym jego pajęczynowe osprzęt). Standardowe uzbrojenie nocnego pająka obejmuje cztery balisty (dwie skierowane do przodu i dwie skierowane do tyłu) oraz skierowany do przodu mangonel."
     ]
   },
@@ -1116,7 +1369,7 @@
     "dimensions": "75 stóp × 25 stóp",
     "cost": "2 500 000 sz",
     "ac": "19",
-    "hp": "250",
+    "hp": "250 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "entries": [],
@@ -1126,7 +1379,7 @@
     "terrain": "Przestrzeń, ziemia",
     "token": "vehicles/tokens/AAG/Scorpion Ship.webp",
     "lore": [
-      "Statki Scorpion to archaiczne metalowe okręty wojenne, które nigdy nie straciły na popularności, głównie ze względu na swoją wszechstronność. Przegubowe nogi umożliwiają statkowi skorpionowi bezpieczne lądowanie na ziemi i poruszanie się po twardej powierzchni z prędkością 30 stóp. Statek nie może jednak unosić się na wodzie. Na górnym pokładzie zamontowana jest balista, a na końcu ogona umieszczony jest mangonel. Dwa pazury statku są stosunkowo nieskuteczne w walce, ale pazur, który chwyta stworzenie, może szybko wyłączyć go z akcji."
+      "Statki Scorpion to archaiczne metalowe okręty wojenne, które nigdy nie straciły na popularności, głównie ze względu na swoją wszechstronność. Przegubowe nogi umożliwiają statkowi skorpionowi bezpieczne lądowanie na ziemi i poruszanie się po twardej powierzchni z szybkością 30 stóp. Statek nie może jednak unosić się na wodzie. Na górnym pokładzie zamontowana jest balista, a na końcu ogona umieszczony jest mangonel. Dwa pazury statku są stosunkowo nieskuteczne w walce, ale pazur, który chwyta stworzenie, może szybko wyłączyć go z akcji."
     ],
     "gallery": [
       {
@@ -1180,7 +1433,7 @@
     "dimensions": "100 stóp × 20 stóp",
     "cost": "2 000 000 sz",
     "ac": "15",
-    "hp": "250",
+    "hp": "250 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -1246,7 +1499,7 @@
     "dimensions": "130 stóp × 30 stóp",
     "cost": "3 000 000 sz",
     "ac": "15",
-    "hp": "400",
+    "hp": "400 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -1324,7 +1577,7 @@
     "dimensions": "250 stóp × 25 stóp",
     "cost": "2 500 000 sz",
     "ac": "15",
-    "hp": "300",
+    "hp": "300 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -1390,7 +1643,7 @@
     "dimensions": "200 stóp × 20 stóp",
     "cost": "4 000 000 sz",
     "ac": "13",
-    "hp": "400",
+    "hp": "400 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -1443,13 +1696,13 @@
     "speed": "lot 80 stóp [zawis]",
     "cost": "4 000 000 sz",
     "ac": "16",
-    "hp": "350",
+    "hp": "350 (próg obrażeń 10)",
     "immune": "",
     "vehicleType": "Sterowiec żywiołów",
     "terrain": "Powietrze",
     "pace": "lecieć 8 mil na godzinę",
     "entries": [],
-    "capacity": "Załoga 6, pasażerowie 20, ładunek 1 tona",
+    "capacity": "Załoga 6, Pasażerowie 20, Ładunek 1 tona",
     "token": "vehicles/tokens/EFA/Strider Airship.webp",
     "gallery": [
       {
@@ -1463,8 +1716,49 @@
       }
     ],
     "lore": [
-      "Sterowiec Strider jest preferowany przez niezależnych kupców, odkrywców i korsarzy. Większe niż skyskiff, ale mniejsze niż krążownik powietrzny, te niezawodne statki zapewniają wystarczającą prędkość i ochronę podczas przewożenia ładunków po niebie.",
+      "Sterowiec Strider jest preferowany przez niezależnych kupców, odkrywców i korsarzy. Większe niż skyskiff, ale mniejsze niż krążownik powietrzny, te niezawodne statki zapewniają wystarczającą szybkość i ochronę podczas przewożenia ładunków po niebie.",
       "Wiele załóg striderów nadaje swoim statkom osobisty wygląd, modyfikując stacje i dodając unikalne elementy dekoracyjne, aby odzwierciedlić skład załogi. Jeden statek może mieć złote filigranowe i mechaniczne skrzydła po obu stronach kadłuba, podczas gdy inny może mieć płonącą balistę dumnie zamontowaną na dziobie."
+    ],
+    "groups": [
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 15, PW 20, Załoga 1",
+              "Ster sterowca składa się ze specjalnego koła, dźwigni i innych przyrządów. Stanowisko może naraz obsługiwać jedno stworzenie.",
+              "Pilot (członek załogi obsługujący Ster sterowca) musi mieć atut {@feat Mark of Storm|EFA|Znak Burzy}, by współdziałać z przyrządami. Obsługując Ster, członek załogi może wykonywać akcje tego stanowiska: Lot oraz Przełączenie Silnika.",
+              {
+                "type": "entries",
+                "entries": [
+                  {
+                    "type": "entries",
+                    "name": "Przechył i Obrót",
+                    "entries": [
+                      "Wykonując akcję Lot przy Sterze, członek załogi może wydać ruch równy połowie szybkości latania statku, by obrócić go wokół osi: do góry dnem albo z powrotem. Gdy statek porusza się w ten sposób, spadają z niego wszystkie niezabezpieczone stworzenia i obiekty. Stworzenie, któremu powiedzie się rzut obronny na Zręczność o {@dc 15}, może chwycić się nieruchomego obiektu w zasięgu, by uniknąć upadku."
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Lot (Wymaga Znaku Burzy)",
+                "entries": [
+                  "Statek przemieszcza się w dowolnym kierunku o odległość do swojej szybkości latania."
+                ]
+              },
+              {
+                "type": "entries",
+                "name": "Przełączenie Silnika (Wymaga Znaku Burzy)",
+                "entries": [
+                  "Rdzeń żywiołów statku zostaje stłumiony lub ponownie uruchomiony."
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "turtle-ship": {
@@ -1503,7 +1797,7 @@
     "dimensions": "95 stóp × 70 stóp",
     "cost": "4 000 000 sz",
     "ac": "19",
-    "hp": "300",
+    "hp": "300 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń, morze",
@@ -1555,7 +1849,7 @@
     "dimensions": "100 stóp × 100 stóp",
     "cost": "",
     "ac": "17",
-    "hp": "300",
+    "hp": "300 (próg obrażeń 20)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń",
@@ -1563,7 +1857,7 @@
     "speed": "latać 40 stóp.",
     "entries": [],
     "token": "vehicles/tokens/AAG/Tyrant Ship.webp",
-    "capacity": "Załoga 10, ładunek 20 ton",
+    "capacity": "Załoga 10 (obserwatorzy), Ładunek 20 ton",
     "lore": [
       "{@creature Beholder||Obserwatorzy} rzeźbi statki tyranów w kamieniu, używając ich promieni dezintegracji i używa tych statków do wędrówek po Planie Astralnym w poszukiwaniu światów do podbicia i rywalizujących ze sobą obserwatorów do zniszczenia. Nie ma dwóch identycznych statków tyranów, ale wszystkie mają jedną lub więcej cech przypominających ich twórców, takich jak bulwiasty kształt i łodygi oczu",
       "Kulista komora na pokładzie dowodzenia statku działa jak {@item spelljamming helm|AAG|Ster Żeglugi Astralnej}, do którego mogą się dostroić tylko obserwatorzy. Każdy obserwator przebywający w tej komnacie może się do niej dostroić. Zmniejszenie statku tyrana do 0 punktów wytrzymałości nie tylko go niszczy, ale także niszczy {@item spelljamming helm|AAG|Ster Żeglugi Astralnej} statku i działa gałki ocznej.",
@@ -1608,7 +1902,7 @@
     "dimensions": "80 stóp × 20 stóp",
     "cost": "2 000 000 sz",
     "ac": "15",
-    "hp": "250",
+    "hp": "250 (próg obrażeń 15)",
     "immune": "",
     "vehicleType": "Spelljammer",
     "terrain": "Przestrzeń",
@@ -1644,8 +1938,8 @@
     "pace": "",
     "speed": "100 stóp",
     "cost": "",
-    "ac": "",
-    "hp": "200",
+    "ac": "19",
+    "hp": "200 (próg obrażeń 10, próg awarii 20)",
     "size": "Gigantyczny",
     "entries": [],
     "weapons": [],
@@ -1671,7 +1965,63 @@
         ]
       }
     ],
-    "capacity": "Ładunek 2000 ton"
+    "capacity": "8 średnich stworzeń, Ładunek 2000 funtów",
+    "weight": "12 000 funtów",
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; przestraszony; sparaliżowany; skamieniały; zatruty; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "traits",
+        "sections": [
+          {
+            "name": "Miażdżące Koła",
+            "entries": [
+              "Demoniczna Miażdżarka może przejeżdżać przez przestrzeń każdego stworzenia wielkości dużej lub mniejszej. Stworzenie to musi wtedy powieść się w rzucie obronnym na Zręczność o {@dc 11} albo otrzymuje 22 ({@damage 4d10}) obrażeń obuchowych i zostaje {@condition prone||powalone}. Jeśli było już {@condition prone||powalone}, otrzymuje dodatkowe 22 ({@damage 4d10}) obrażeń obuchowych. Tej cechy nie można użyć przeciwko danemu stworzeniu więcej niż raz na turę."
+            ]
+          },
+          {
+            "name": "Magiczna Broń",
+            "entries": [
+              "Ataki bronią Demonicznej Miażdżarki są magiczne."
+            ]
+          },
+          {
+            "name": "Ułomność przy Leżeniu",
+            "entries": [
+              "Jeśli Demoniczna Miażdżarka przewróci się i zostanie {@condition prone||powalona}, nie może się sama podnieść i jest {@condition incapacitated||bezradna}, dopóki ktoś jej nie postawi."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster (Wymaga 1 Członka Załogi i Daje Osłonę Trzy Czwarte)",
+            "entries": [
+              "Prowadzenie i sterowanie Demoniczną Miażdżarką."
+            ]
+          },
+          {
+            "name": "Szczęki (Wymagają 1 Członka Załogi i Dają Połowiczną Osłonę)",
+            "entries": [
+              "{@atk mw} {@hit 9} do trafienia, zasięg 5 stóp, jeden cel. {@h}25 ({@damage 6d6 + 4}) obrażeń kłutych. Cel zredukowany tymi obrażeniami do 0 punktów wytrzymałości zostaje zmielony na strzępy i wypluty przez rury po obu stronach Demonicznej Miażdżarki. Zniszczeniu ulegają też wszystkie niemagiczne przedmioty, które cel trzymał lub nosił."
+            ]
+          },
+          {
+            "name": "Kula Wyburzeniowa (Wymaga 1 Członka Załogi i Daje Połowiczną Osłonę)",
+            "entries": [
+              "{@atk mw} {@hit 9} do trafienia, zasięg 15 stóp, jeden cel. {@h}40 ({@damage 8d8 + 4}) obrażeń obuchowych. Podwój obrażenia, jeśli celem jest obiekt lub budowla."
+            ]
+          },
+          {
+            "name": "2 Miotacze Harpunów (Każde Stanowisko Wymaga 1 Członka Załogi i Daje Połowiczną Osłonę)",
+            "entries": [
+              "{@atk rw} {@hit 5} do trafienia, zasięg 120 stóp, jeden cel. {@h}9 ({@damage 2d8}) obrażeń kłutych."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "devil-s-ride": {
     "name": "Diabelski Ścigacz",
@@ -1679,8 +2029,8 @@
     "pace": "",
     "speed": "120 stóp",
     "cost": "",
-    "ac": "",
-    "hp": "30",
+    "ac": "23 (19 w bezruchu)",
+    "hp": "30 (próg obrażeń 5, próg awarii 10)",
     "vehicleType": "Piekielna machina wojenna",
     "size": "Duży",
     "terrain": "Grunt",
@@ -1706,7 +2056,56 @@
       }
     ],
     "token": "vehicles/tokens/BGDIA/Devil's Ride.webp",
-    "capacity": "Ładunek 100 ton"
+    "capacity": "1 średnie stworzenie, Ładunek 100 funtów",
+    "weight": "500 funtów",
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; przestraszony; sparaliżowany; skamieniały; zatruty; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "traits",
+        "sections": [
+          {
+            "name": "Skok",
+            "entries": [
+              "Jeśli Diabelski Ścigacz przejedzie co najmniej 30 stóp w linii prostej, może przeskoczyć na odległość do 60 stóp nad rozpadliną, wąwozem lub inną przerwą. Każda pokonana skokiem stopa kosztuje stopę ruchu."
+            ]
+          },
+          {
+            "name": "Ułomność przy Leżeniu",
+            "entries": [
+              "Jeśli Diabelski Ścigacz zostanie {@condition prone||powalony}, nie może się sam podnieść i jest {@condition incapacitated||bezradny}, dopóki ktoś go nie postawi."
+            ]
+          },
+          {
+            "name": "Popis",
+            "entries": [
+              "W swojej turze kierowca Diabelskiego Ścigacza może wydać 10 stóp ruchu, by wykonać jeden darmowy popis, na przykład jazdę na jednym kole lub palenie gumy. Wcześniej Diabelski Ścigacz musi przejechać co najmniej 10 stóp w linii prostej. Jeśli kierowcy powiedzie się test Zręczności o {@dc 10} z użyciem Zręczności motocykla, popis się udaje. W przeciwnym razie kierowca nie wykonuje popisu i nie może próbować kolejnego do początku swojej następnej tury. Jeśli test nie powiedzie się o 5 lub więcej, Diabelski Ścigacz i wszystkie jadące na nim stworzenia zostają natychmiast {@condition prone||powalone}, gdy motocykl wywraca się i gwałtownie zatrzymuje."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster (Wymaga 1 Członka Załogi i Daje Połowiczną Osłonę)",
+            "entries": [
+              "Prowadzenie i sterowanie Diabelskim Ścigaczem."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "reactions",
+        "sections": [
+          {
+            "name": "Unik",
+            "entries": [
+              "Jeśli Diabelski Ścigacz może się poruszać, kierowca może użyć reakcji, by dać mu przewagę w rzucie obronnym na Zręczność."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "galley": {
     "name": "Galera",
@@ -1715,7 +2114,7 @@
     "speed": "-",
     "cost": "",
     "ac": "15",
-    "hp": "500",
+    "hp": "500 (próg obrażeń 20)",
     "vehicleType": "Statek",
     "size": "Gigantyczny",
     "terrain": "Morze",
@@ -1880,6 +2279,84 @@
           }
         ]
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze galera może wykonać 3 akcje, wybierając z poniższych opcji. Może wykonać tylko 2 akcje, jeśli ma mniej niż czterdziestu członków załogi, i tylko 1 akcję, jeśli ma ich mniej niż dwudziestu. Nie może wykonywać tych akcji, jeśli ma mniej niż trzech członków załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Balist",
+                    "entry": "Galera może wystrzelić ze swoich {@object ballista||balist} (DMG, rozdz. 8)."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Mangoneli",
+                    "entry": "Galera może wystrzelić ze swoich {@object mangonel||mangoneli} (DMG, rozdz. 8)."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Galera może użyć steru, by poruszyć się za pomocą wioseł lub żagli. W ramach tego ruchu może użyć tarana morskiego."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "control",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 16, PW 50",
+              "Przemieszcza galerę o odległość do szybkości jednego z jej elementów napędowych, z jednym skrętem o 90 stopni. Jeśli ster zostanie zniszczony, galera nie może skręcać."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Wiosła",
+            "entries": [
+              "KP 12, PW 100 (-5 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "30 stóp (wymaga co najmniej 40 członków załogi)"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Żagle",
+            "entries": [
+              "KP 12, PW 100 (-10 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "35 stóp; 15 stóp przy żegludze pod wiatr; 50 stóp przy żegludze z wiatrem"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "keelboat": {
@@ -1889,7 +2366,7 @@
     "speed": "-",
     "cost": "",
     "ac": "15",
-    "hp": "100",
+    "hp": "100 (próg obrażeń 10)",
     "vehicleType": "Statek",
     "size": "Gigantyczny",
     "terrain": "Morze",
@@ -2001,6 +2478,79 @@
           }
         ]
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze łódź kilowa może wykonać 2 akcje, wybierając z poniższych opcji. Może wykonać tylko 1 akcję, jeśli ma tylko jednego członka załogi. Nie może wykonywać tych akcji, jeśli nie ma załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Balisty",
+                    "entry": "Łódź kilowa może wystrzelić ze swojej {@object ballista||balisty} (DMG, rozdz. 8)."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Łódź kilowa może użyć steru, by poruszyć się za pomocą wioseł lub żagli."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "control",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 12, PW 50",
+              "Przemieszcza łódź o odległość do szybkości jednego z jej elementów napędowych, z jednym skrętem o 90 stopni. Jeśli ster zostanie zniszczony, łódź kilowa nie może skręcać."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Wiosła",
+            "entries": [
+              "KP 12, PW 100 (-5 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "20 stóp"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Żagle",
+            "entries": [
+              "KP 12, PW 100 (-5 stóp szybkości za każde 20 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "25 stóp; 15 stóp przy żegludze pod wiatr; 35 stóp przy żegludze z wiatrem."
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "longship": {
@@ -2010,7 +2560,7 @@
     "speed": "-",
     "cost": "",
     "ac": "15",
-    "hp": "300",
+    "hp": "300 (próg obrażeń 15)",
     "vehicleType": "Statek",
     "size": "Gigantyczny",
     "terrain": "Morze",
@@ -2098,6 +2648,74 @@
           }
         ]
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze drakkar może wykonać poniższą akcję ruchu. Nie może jej wykonać, jeśli nie ma załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Drakkar może użyć steru, by poruszyć się za pomocą wioseł lub żagli."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "control",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 16, PW 50",
+              "Przemieszcza drakkar o odległość do szybkości jednego z jego elementów napędowych, z jednym skrętem o 90 stopni. Jeśli ster zostanie zniszczony, drakkar nie może skręcać."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Wiosła",
+            "entries": [
+              "KP 12, PW 100 (-5 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "20 stóp (wymaga co najmniej 20 członków załogi)"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Żagle",
+            "entries": [
+              "KP 12, PW 100 (-10 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "45 stóp; 15 stóp przy żegludze pod wiatr; 60 stóp przy żegludze z wiatrem."
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "rowboat": {
@@ -2128,6 +2746,50 @@
           }
         ]
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze łódź wiosłowa może wykonać poniższą akcję ruchu. Nie może jej wykonać, jeśli nie ma załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Łódź wiosłowa może się poruszyć za pomocą wioseł."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Wiosła",
+            "entries": [
+              "KP 12, PW 25",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "15 stóp",
+                  "Przemieszcza łódź o odległość do jej szybkości, z jednym skrętem o 90 stopni. Bez wioseł szybkość łodzi wynosi 0."
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "sailing-ship": {
@@ -2136,7 +2798,7 @@
     "speed": "-",
     "cost": "",
     "ac": "15",
-    "hp": "300",
+    "hp": "300 (próg obrażeń 15)",
     "vehicleType": "Statek",
     "size": "Gigantyczny",
     "terrain": "Morze",
@@ -2242,7 +2904,7 @@
                   {
                     "type": "item",
                     "name": "Właz",
-                    "entry": "Zadaszony otwór o powierzchni 10 stóp kwadratowych prowadzi na dolny pokład (obszar W8)."
+                    "entry": "Zadaszony otwór w kształcie kwadratu o boku 10 stóp prowadzi na dolny pokład (obszar W8)."
                   },
                   {
                     "type": "item",
@@ -2376,6 +3038,71 @@
           }
         ]
       }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze statek może wykonać 3 akcje, wybierając z poniższych opcji. Może wykonać tylko 2 akcje, jeśli ma mniej niż dwudziestu członków załogi, i tylko 1 akcję, jeśli ma ich mniej niż dziesięciu. Nie może wykonywać tych akcji, jeśli ma mniej niż trzech członków załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Balisty",
+                    "entry": "Statek może wystrzelić ze swojej {@object ballista||balisty} (DMG, rozdz. 8)."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Mangonelu",
+                    "entry": "Statek może wystrzelić ze swojego {@object mangonel||mangonelu} (DMG, rozdz. 8)."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Statek może użyć steru, by poruszyć się za pomocą żagli."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "control",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 18, PW 50",
+              "Przemieszcza statek o odległość do szybkości jego żagli, z jednym skrętem o 90 stopni. Jeśli ster zostanie zniszczony, statek nie może skręcać."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Żagle",
+            "entries": [
+              "KP 12, PW 100 (-5 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "45 stóp; 15 stóp przy żegludze pod wiatr; 60 stóp przy żegludze z wiatrem."
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "scavenger": {
@@ -2385,8 +3112,8 @@
     "pace": "",
     "speed": "100 stóp",
     "cost": "",
-    "ac": "",
-    "hp": "150",
+    "ac": "20 (19 w bezruchu)",
+    "hp": "150 (próg obrażeń 10, próg awarii 20)",
     "vehicleType": "Piekielna machina wojenna",
     "size": "Wielki",
     "terrain": "Grunt",
@@ -2398,7 +3125,7 @@
         "path": "vehicles/BGDIA/Scavenger.webp"
       }
     ],
-    "capacity": "Ładunek 4000 ton",
+    "capacity": "8 średnich stworzeń, Ładunek 4000 funtów",
     "lore": [
       {
         "type": "entries",
@@ -2407,6 +3134,56 @@
             "type": "entries",
             "entries": [
               "Zbieracz prowadzi się jak mały autobus i służy do przesiewania gruzu z pola bitwy w poszukiwaniu złomu i innych materiałów wartych uratowania. Z tyłu pojazdu przymocowany jest dźwig wahadłowy z żelaznym chwytakiem przymocowanym do końca wciągarki i łańcuchem o długości 50 stóp."
+            ]
+          }
+        ]
+      }
+    ],
+    "weight": "9000 funtów",
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; przestraszony; sparaliżowany; skamieniały; zatruty; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "traits",
+        "sections": [
+          {
+            "name": "Miażdżące Koła",
+            "entries": [
+              "Padlinożerca może przejeżdżać przez przestrzeń każdego stworzenia wielkości dużej lub mniejszej. Stworzenie to musi wtedy powieść się w rzucie obronnym na Zręczność o {@dc 12} albo otrzymuje 16 ({@damage 3d10}) obrażeń obuchowych i zostaje {@condition prone||powalone}. Jeśli było już {@condition prone||powalone}, otrzymuje dodatkowe 16 ({@damage 3d10}) obrażeń obuchowych. Tej cechy nie można użyć przeciwko danemu stworzeniu więcej niż raz na turę."
+            ]
+          },
+          {
+            "name": "Magiczna Broń",
+            "entries": [
+              "Ataki bronią Padlinożercy są magiczne."
+            ]
+          },
+          {
+            "name": "Ułomność przy Leżeniu",
+            "entries": [
+              "Jeśli Padlinożerca przewróci się i zostanie {@condition prone||powalony}, nie może się sam podnieść i jest {@condition incapacitated||bezradny}, dopóki ktoś go nie postawi."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster (Wymaga 1 Członka Załogi i Daje Osłonę Trzy Czwarte)",
+            "entries": [
+              "Prowadzenie i sterowanie Padlinożercą."
+            ]
+          },
+          {
+            "name": "Chwytak (Wymaga 1 Członka Załogi i Daje Połowiczną Osłonę)",
+            "entries": [
+              "{@atk mw} {@hit 10} do trafienia, zasięg 15 stóp, jeden cel. {@h}Cel jest {@condition grappled||chwycony} (ucieczka {@dc 12}). Jeśli cel jest stworzeniem, jest {@condition restrained||unieruchomiony} do końca chwytu. Chwytak może trzymać naraz tylko jeden cel, a jego operator może w ramach akcji dodatkowej sprawić, że chwytak wypuści to, co trzyma."
+            ]
+          },
+          {
+            "name": "2 Miotacze Harpunów (Każde Stanowisko Wymaga 1 Członka Załogi i Daje Połowiczną Osłonę)",
+            "entries": [
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 2d8 + 1}) obrażeń kłutych."
             ]
           }
         ]
@@ -2428,7 +3205,49 @@
     "immune": "trucizna, psychiczna",
     "entries": [],
     "weapons": [],
-    "vehicleType": "Pojazd-stworzenie"
+    "vehicleType": "Pojazd-stworzenie",
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; sparaliżowany; skamieniały; zatruty; nieprzytomny",
+    "groups": [
+      {
+        "kind": "traits",
+        "sections": [
+          {
+            "name": "Pilot",
+            "entries": [
+              "Stahlmaster wymaga średniego humanoida jako pilota. Będąc w środku, pilot używa szybkości i akcji pojazdu, nie może wykonywać reakcji ani akcji dodatkowych i ma {@quickref Cover||3||całkowitą osłonę}. Jeśli Stahlmaster spadnie do 0 punktów wytrzymałości, pilot zostaje z niego katapultowany i ląduje {@condition prone||powalony} w wolnej przestrzeni w promieniu 5 stóp od pojazdu."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              {
+                "name": "Wieloatak",
+                "entries": [
+                  "Stahlmaster wykonuje dwa ataki wręcz albo jeden atak wręcz i jeden dystansowy."
+                ]
+              },
+              {
+                "name": "Uderzenie",
+                "entries": [
+                  "{@atk mw} {@hit 6} do trafienia, zasięg 5 stóp, jeden cel. {@h}9 ({@damage 1d10 + 4}) obrażeń obuchowych."
+                ]
+              },
+              {
+                "name": "Kusza Naramienna",
+                "entries": [
+                  "{@atk rw} {@hit 2} do trafienia, zasięg 30/120 stóp, jeden cel. {@h}6 ({@damage 1d12}) obrażeń kłutych."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   "tasha-s-creeping-keelboat": {
     "name": "Pełzająca Łódź Kilowa Tashy",
@@ -2438,7 +3257,7 @@
     ],
     "dimensions": "30 stóp × 10 stóp",
     "pace": "",
-    "speed": "20 stóp, pływanie 20 stóp (can't travel underwater)",
+    "speed": "20 stóp, pływanie 20 stóp (nie pływa pod wodą)",
     "cost": "",
     "ac": "",
     "hp": "",
@@ -2457,8 +3276,8 @@
     "pace": "",
     "speed": "100 stóp",
     "cost": "",
-    "ac": "",
-    "hp": "60",
+    "ac": "21 (19 w bezruchu)",
+    "hp": "60 (próg obrażeń 10, próg awarii 20)",
     "vehicleType": "Piekielna machina wojenna",
     "size": "Wielki",
     "terrain": "Grunt",
@@ -2470,7 +3289,7 @@
         "path": "vehicles/BGDIA/Tormentor.webp"
       }
     ],
-    "capacity": "Ładunek 500 ton",
+    "capacity": "4 średnie stworzenia, Ładunek 500 funtów",
     "lore": [
       {
         "type": "entries",
@@ -2479,6 +3298,67 @@
             "type": "entries",
             "entries": [
               "Tormentor prowadzi się jak buggy na wydmach i jest przeznaczony do najazdów i zwiadu. Ostrze żelazne koła napędzają pojazd do przodu."
+            ]
+          }
+        ]
+      }
+    ],
+    "weight": "3000 funtów",
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; przestraszony; sparaliżowany; skamieniały; zatruty; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "traits",
+        "sections": [
+          {
+            "name": "Miażdżące Koła",
+            "entries": [
+              "Dręczyciel może przejeżdżać przez przestrzeń każdego stworzenia wielkości średniej lub mniejszej. Stworzenie to musi wtedy powieść się w rzucie obronnym na Zręczność o {@dc 13} albo otrzymuje 11 ({@damage 2d10}) obrażeń obuchowych i zostaje {@condition prone||powalone}. Jeśli było już {@condition prone||powalone}, otrzymuje dodatkowe 11 ({@damage 2d10}) obrażeń obuchowych. Tej cechy nie można użyć przeciwko danemu stworzeniu więcej niż raz na turę."
+            ]
+          },
+          {
+            "name": "Ułomność przy Leżeniu",
+            "entries": [
+              "Jeśli Dręczyciel przewróci się i zostanie {@condition prone||powalony}, nie może się sam podnieść i jest {@condition incapacitated||bezradny}, dopóki ktoś go nie postawi."
+            ]
+          },
+          {
+            "name": "Magiczna Broń",
+            "entries": [
+              "Ataki bronią Dręczyciela są magiczne."
+            ]
+          },
+          {
+            "name": "Tnące Kosy",
+            "entries": [
+              "Gdy Dręczyciel po raz pierwszy w turze zbliży się na 5 stóp do stworzenia, które nie jest {@condition prone||powalone}, lub do innego pojazdu, może zahaczyć je wystającymi ostrzami, zadając 13 ({@damage 2d10 + 2}) obrażeń siecznych. Stworzenie uskakuje i nie otrzymuje obrażeń, jeśli powiedzie mu się rzut obronny na Zręczność o {@dc 13}. Pojazd usuwa się z drogi i nie otrzymuje obrażeń, jeśli rzut obronny powiedzie się jego kierowcy."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster (Wymaga 1 Członka Załogi i Daje Osłonę Trzy Czwarte)",
+            "entries": [
+              "Prowadzenie i sterowanie Dręczycielem"
+            ]
+          },
+          {
+            "name": "Miotacz Harpunów (Wymaga 1 Członka Załogi i Daje Połowiczną Osłonę)",
+            "entries": [
+              "{@atk rw} {@hit 7} do trafienia, zasięg 120 stóp, jeden cel. {@h}11 ({@damage 2d8 + 2}) obrażeń kłutych."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "reactions",
+        "sections": [
+          {
+            "name": "Unik",
+            "entries": [
+              "Jeśli Dręczyciel może się poruszać, kierowca może użyć reakcji, by dać mu przewagę w rzucie obronnym na Zręczność."
             ]
           }
         ]
@@ -2493,14 +3373,41 @@
     "speed": "100 stóp",
     "cost": "",
     "ac": "19",
-    "hp": "200",
+    "hp": "200 (próg obrażeń 10)",
     "vehicleType": "Piekielna machina wojenna",
     "size": "Gigantyczny",
     "terrain": "Grunt",
-    "capacity": "Ładunek 2000 ton",
+    "capacity": "8 średnich stworzeń, Ładunek 2000 funtów",
     "immune": "ogień, trucizna, psychiczne",
     "entries": [],
-    "weapons": []
+    "weapons": [],
+    "weight": "12 000 funtów",
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; przestraszony; sparaliżowany; skamieniały; zatruty; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "stations",
+        "sections": [
+          {
+            "name": "Ster (Wymaga 1 Członka Załogi)",
+            "entries": [
+              "Prowadzenie i sterowanie Wenatrix."
+            ]
+          },
+          {
+            "name": "2 Działa Harpunowe (Każde Stanowisko Wymaga 1 Członka Załogi)",
+            "entries": [
+              "{@atk rw} {@hit 6} do trafienia, zasięg 120 stóp, jeden cel. {@h}10 ({@damage 2d8 + 1}) obrażeń kłutych."
+            ]
+          },
+          {
+            "name": "Piekielny Wyjec (Wymaga 1 Członka Załogi)",
+            "entries": [
+              "Jeden cel, który operator widzi w promieniu 120 stóp od siebie, musi wykonać rzut obronny na Mądrość o {@dc 15}, otrzymując 26 ({@damage 4d12}) obrażeń psychicznych przy nieudanym rzucie lub połowę tych obrażeń przy udanym."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "warship": {
     "name": "Okręt Wojenny",
@@ -2509,7 +3416,7 @@
     "speed": "-",
     "cost": "",
     "ac": "15",
-    "hp": "500",
+    "hp": "500 (próg obrażeń 20)",
     "vehicleType": "Statek",
     "size": "Gigantyczny",
     "terrain": "Morze",
@@ -2630,7 +3537,7 @@
                   {
                     "type": "item",
                     "name": "Właz",
-                    "entry": "Zadaszony otwór o powierzchni 10 stóp kwadratowych prowadzi na dolny pokład (obszar W8)."
+                    "entry": "Zadaszony otwór w kształcie kwadratu o boku 10 stóp prowadzi na dolny pokład (obszar W8)."
                   },
                   {
                     "type": "item",
@@ -2770,6 +3677,84 @@
             "name": "13. Zbrojownia",
             "entries": [
               "W tej kabinie przechowywane są zapasy broni i opancerzenia statku. Jego ściany są wyposażone w wbudowane stojaki na broń i zbroję. Drzwi do tej kabiny są zwykle zamknięte, a klucz trzyma jeden z oficerów statku."
+            ]
+          }
+        ]
+      }
+    ],
+    "conditionImmunities": "oślepiony; oczarowany; ogłuchły; wyczerpanie; przestraszony; bezradny; sparaliżowany; skamieniały; zatruty; powalony; oszołomiony; nieprzytomny",
+    "groups": [
+      {
+        "kind": "actions",
+        "sections": [
+          {
+            "name": "",
+            "entries": [
+              "W swojej turze okręt wojenny może wykonać 3 akcje, wybierając z poniższych opcji. Może wykonać tylko 2 akcje, jeśli ma mniej niż dwudziestu członków załogi, i tylko 1 akcję, jeśli ma ich mniej niż dziesięciu. Nie może wykonywać tych akcji, jeśli ma mniej niż trzech członków załogi.",
+              {
+                "type": "list",
+                "style": "list-hang-notitle",
+                "items": [
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Balist",
+                    "entry": "Okręt wojenny może wystrzelić ze swoich {@object ballista||balist} (DMG, rozdz. 8)."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ostrzał z Mangoneli",
+                    "entry": "Okręt wojenny może wystrzelić ze swoich {@object mangonel||mangoneli} (DMG, rozdz. 8)."
+                  },
+                  {
+                    "type": "item",
+                    "name": "Ruch",
+                    "entry": "Okręt wojenny może użyć steru, by poruszyć się za pomocą wioseł lub żagli. W ramach tego ruchu może użyć tarana morskiego."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "control",
+        "sections": [
+          {
+            "name": "Ster",
+            "entries": [
+              "KP 18, PW 50",
+              "Przemieszcza okręt o odległość do szybkości jednego z jego elementów napędowych, z jednym skrętem o 90 stopni. Jeśli ster zostanie zniszczony, okręt wojenny nie może skręcać."
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "movement",
+        "sections": [
+          {
+            "name": "Wiosła",
+            "entries": [
+              "KP 12, PW 100 (-5 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "20 stóp (wymaga co najmniej 20 członków załogi)"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Żagle",
+            "entries": [
+              "KP 12, PW 100 (-10 stóp szybkości za każde 25 otrzymanych obrażeń)",
+              {
+                "type": "entries",
+                "name": "Szybkość (woda)",
+                "entries": [
+                  "35 stóp; 15 stóp przy żegludze pod wiatr; 50 stóp przy żegludze z wiatrem."
+                ]
+              }
             ]
           }
         ]

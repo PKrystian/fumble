@@ -131,7 +131,13 @@ function Comparison({ category, id }: { category: CompareCategory; id: string })
         <h2 id="compare-table" className="section-title text-ink-100">
           {t('compare.details')}
         </h2>
-        <FitTable className="rounded-xl border border-ink-700" labelledBy="compare-table">
+        <FitTable
+          tabIndex={0}
+          role="region"
+          aria-label={`${t('compare.details')}. ${t('common.tableScroll')}`}
+          className="rounded-xl border border-ink-700"
+          labelledBy="compare-table"
+        >
           <thead>
             <tr>
               <th scope="col">{t('compare.field')}</th>

@@ -22,7 +22,7 @@
             },
             "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci blok statystyk, w ten sposób mówiąc: \"Hej, MG, lepiej przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Zwykle blok statystyk można znaleźć w {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC}; jeśli blok statystyk znajduje się w {@book Podręczniku Potworów|MM}, tekst przygody o tym informuje.",
             "Możesz ułatwić lub utrudnić przygodę, dostosować ją do mniejszych lub większych grup postaci gracza, dostosowując liczbę potworów lub dodając lub usuwając spotkania.",
-            "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. W tej przygodzie bohaterowie nie spotykają smoka; ma to być nadchodzące zagrożenie, które może ujawnić się w dalszej części kampanii.",
+            "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. Postacie nie spotykają w tej przygodzie smoka: ma on być groźbą wiszącą w powietrzu, która może ujawnić się później w kampanii.",
             {
               "type": "table",
               "caption": "Sugestie smoka",
@@ -1152,7 +1152,7 @@
                         "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
                       ]
                     },
-                    "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+                    "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi we wspólnym:",
                     {
                       "type": "insetReadaloud",
                       "id": "02c",
@@ -1306,13 +1306,13 @@
           "name": "Zakończenie przygody",
           "id": "03e",
           "entries": [
-            "Gdy bohaterowie odnajdą sześć piorunochronów i uwolnią twierdzę od niebezpiecznych potworów, będą mogli schować pręty w bezpiecznym miejscu i powiadomić uchodźców, że można bezpiecznie zająć twierdzę, przekazując instrukcje, jak używać tarczy odgromowej. Niebieskie jadeitowe pierścienie znalezione w obszarze K20 pozwalają nowym obrońcom twierdzy patrolować zewnętrzny mur i dziedziniec bez ryzyka trafienia przez tarczę piorunów.",
+            "Gdy bohaterowie odnajdą sześć piorunochronów i uwolnią twierdzę od niebezpiecznych potworów, będą mogli schować pręty w bezpiecznym miejscu i powiadomić uchodźców, że można bezpiecznie zająć twierdzę, przekazując instrukcje, jak używać tarczy odgromowej. Dzięki pierścieniom z niebieskiego jadeitu z obszaru K20 nowi obrońcy twierdzy mogą patrolować mur zewnętrzny i dziedziniec, a tarcza błyskawic ich nie razi.",
             {
               "type": "entries",
               "name": "Kontynuacja kampanii",
               "id": "03f",
               "entries": [
-                "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
+                "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book legowiska smoka|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
               ]
             }
           ]
@@ -1334,7 +1334,7 @@
         },
         "Kiedy nazwa stworzenia pojawia się w typie {@b pogrubiony}, jest to wizualna wskazówka wskazująca ci blok statystyk, w ten sposób mówiąc: \"Hej, MG, lepiej przygotuj blok statystyk tego stworzenia. Będziesz go potrzebować\". Zwykle blok statystyk można znaleźć w {@filter Kompendium potworów, tom 3: Stworzenia z Minecrafta|bestiary|source=MCV3MC}; jeśli blok statystyk znajduje się w {@book Podręczniku Potworów|MM}, tekst przygody o tym informuje.",
         "Możesz ułatwić lub utrudnić przygodę, dostosować ją do mniejszych lub większych grup postaci gracza, dostosowując liczbę potworów lub dodając lub usuwając spotkania.",
-        "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. W tej przygodzie bohaterowie nie spotykają smoka; ma to być nadchodzące zagrożenie, które może ujawnić się w dalszej części kampanii.",
+        "Przygoda z łatwością wpasowuje się w każdą kampanię. Wszystko czego potrzebujesz to grasujący smok i odległa lokalizacja dla Twierdzy Błyskawic. Jeśli potrzebujesz pomocy w wyborze smoka, rzuć {@dice d6} i zapoznaj się z tabelą Sugestii Smoka. Postacie nie spotykają w tej przygodzie smoka: ma on być groźbą wiszącą w powietrzu, która może ujawnić się później w kampanii.",
         {
           "type": "table",
           "caption": "Sugestie smoka",
@@ -2504,7 +2504,7 @@
                     "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
                   ]
                 },
-                "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+                "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi we wspólnym:",
                 {
                   "type": "insetReadaloud",
                   "id": "02c",
@@ -2978,7 +2978,7 @@
                 "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
               ]
             },
-            "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+            "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi we wspólnym:",
             {
               "type": "insetReadaloud",
               "id": "02c",
@@ -3445,7 +3445,7 @@
             "W odległym kącie tego skromnie umeblowanego pokoju stoi wąskie łóżko. Na podłodze w nogach łóżka stoi pusta, przewrócona skrzynia i drewniany wieszak na ubrania."
           ]
         },
-        "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi w Common:",
+        "Z sypialni tej korzystał kapitan dowodzący strażą zamkową. Skrzynia została w większości opróżniona przed opuszczeniem twierdzy. Każda postać, która zbada skrzynię, znajdzie w jej pokrywie tajny schowek. W tej komorze znajduje się drewniana rurka na zwoje, wewnątrz której znajduje się skrawek papieru z następującymi słowami zapisanymi we wspólnym:",
         {
           "type": "insetReadaloud",
           "id": "02c",
@@ -3639,13 +3639,13 @@
       "name": "Zakończenie przygody",
       "id": "03e",
       "entries": [
-        "Gdy bohaterowie odnajdą sześć piorunochronów i uwolnią twierdzę od niebezpiecznych potworów, będą mogli schować pręty w bezpiecznym miejscu i powiadomić uchodźców, że można bezpiecznie zająć twierdzę, przekazując instrukcje, jak używać tarczy odgromowej. Niebieskie jadeitowe pierścienie znalezione w obszarze K20 pozwalają nowym obrońcom twierdzy patrolować zewnętrzny mur i dziedziniec bez ryzyka trafienia przez tarczę piorunów.",
+        "Gdy bohaterowie odnajdą sześć piorunochronów i uwolnią twierdzę od niebezpiecznych potworów, będą mogli schować pręty w bezpiecznym miejscu i powiadomić uchodźców, że można bezpiecznie zająć twierdzę, przekazując instrukcje, jak używać tarczy odgromowej. Dzięki pierścieniom z niebieskiego jadeitu z obszaru K20 nowi obrońcy twierdzy mogą patrolować mur zewnętrzny i dziedziniec, a tarcza błyskawic ich nie razi.",
         {
           "type": "entries",
           "name": "Kontynuacja kampanii",
           "id": "03f",
           "entries": [
-            "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
+            "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book legowiska smoka|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
           ]
         }
       ]
@@ -3655,7 +3655,7 @@
       "name": "Kontynuacja kampanii",
       "id": "03f",
       "entries": [
-        "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book dragon's lair|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
+        "Kiedy uchodźcy gromadzą się w twierdzy, grasujący smok może to zauważyć i dokładniej zbadać twierdzę. Tarcza błyskawic trzyma smoka na dystans - przynajmniej na jakiś czas. Bohaterowie mogą zostać poproszeni o konfrontację ze smokiem w późniejszym terminie, a może nawet wyśledzenie go do jego legowiska. Ostateczne starcie ze smokiem może być sednem późniejszej przygody w twojej kampanii. Jeśli potrzebujesz pomocy w opracowaniu {@book legowiska smoka|FTD|4}, pomysły znajdziesz w {@book Skarbiec Smoków Fizbana|FTD}."
       ]
     },
     "1:041": {

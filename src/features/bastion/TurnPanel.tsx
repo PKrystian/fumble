@@ -1,10 +1,16 @@
 import { useId } from 'react';
 import { Hourglass, Undo2 } from 'lucide-react';
-import { Panel } from '@/features/character/fields';
+import { NumberField, Panel } from '@/features/character/fields';
 import { Button, Select } from '@/features/ui/primitives';
 import { useT } from '@/i18n/useT';
 import { orderOptions, type BastionCatalog, type OrderOption } from './data';
-import { currentTurn, isClosed, type Bastion, type BastionFacility } from './model';
+import {
+  currentTurn,
+  isClosed,
+  recruitLimit,
+  type Bastion,
+  type BastionFacility,
+} from './model';
 import { useBastionStore } from './store';
 
 function optionValue(option: Pick<OrderOption, 'order' | 'option'>): string {
@@ -33,10 +39,12 @@ function FacilityOrderRow({
       ? orderOptions(entry, english, (order) => t(`bastion.orders.${order}`))
       : [];
   const current = bastion.draft.orders.find((order) => order.facility === facility.id);
+  const limit = current ? recruitLimit(facility.facilityId, current.order) : 0;
 
   const choose = (value: string) => {
     const others = bastion.draft.orders.filter((order) => order.facility !== facility.id);
     const option = options.find((item) => optionValue(item) === value);
+    const recruits = option ? recruitLimit(facility.facilityId, option.order) : 0;
     useBastionStore.getState().setDraft(bastion.id, {
       ...bastion.draft,
       orders: option
@@ -46,6 +54,7 @@ function FacilityOrderRow({
               facility: facility.id,
               order: option.order,
               ...(option.option === undefined ? {} : { option: option.option }),
+              ...(recruits ? { defenders: recruits } : {}),
             },
           ]
         : others,
@@ -78,6 +87,23 @@ function FacilityOrderRow({
           </option>
         ))}
       </Select>
+      {current && limit > 0 && (
+        <NumberField
+          label={t('bastion.turn.recruits', { name })}
+          value={current.defenders ?? 0}
+          min={0}
+          max={limit}
+          className="sm:col-start-2"
+          onChange={(defenders) =>
+            useBastionStore.getState().setDraft(bastion.id, {
+              ...bastion.draft,
+              orders: bastion.draft.orders.map((order) =>
+                order === current ? { ...order, defenders } : order,
+              ),
+            })
+          }
+        />
+      )}
     </li>
   );
 }

@@ -231,7 +231,12 @@ function History({ bastion, catalog }: { bastion: Bastion; catalog: BastionCatal
               ) : (
                 <ul className="flex flex-col gap-1 text-sm text-ink-200">
                   {turn.orders.map((order) => (
-                    <li key={order.facility}>{orderLabel(catalog, bastion, order, t)}</li>
+                    <li key={order.facility}>
+                      {orderLabel(catalog, bastion, order, t)}
+                      {order.defenders
+                        ? `, ${t('bastion.history.recruited', { count: order.defenders })}`
+                        : ''}
+                    </li>
                   ))}
                 </ul>
               )}

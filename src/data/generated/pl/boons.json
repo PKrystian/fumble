@@ -38,7 +38,7 @@
   "arcane-study-charm": {
     "name": "Talizman Studiów Tajemnych",
     "entries": [
-      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala rzucić {@spell Identify|XPHB|Identyfikacja} bez wydawania miejsca zaklęć lub używania komponentów materialnych. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
+      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala rzucić {@spell Identify|XPHB|Identyfikację} bez wydawania miejsca zaklęć lub używania komponentów materialnych. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
     ],
     "boonType": "Urok"
   },
@@ -62,7 +62,7 @@
     "name": "Czciciel Athreosa",
     "entries": [
       "{@i Pobożność 10+ cecha Athreosa}",
-      "Możesz rzucić {@spell speak with dead||Rozmowa ze Zmarłymi} dzięki tej cesze, nie wymagając składników materialnych. Gdy raz rzucisz to zaklęcie w ten sposób, nie możesz zrobić tego ponownie, dopóki nie ukończysz długiego odpoczynku. Mądrość jest twoją cechą rzucania zaklęć dla tego zaklęcia."
+      "Możesz rzucić {@spell speak with dead||Rozmowę ze Zmarłymi} dzięki tej cesze, nie wymagając składników materialnych. Gdy raz rzucisz to zaklęcie w ten sposób, nie możesz zrobić tego ponownie, dopóki nie ukończysz długiego odpoczynku. Mądrość jest twoją cechą rzucania zaklęć dla tego zaklęcia."
     ],
     "boonType": "Cecha pobożności"
   },
@@ -427,9 +427,9 @@
     "boonType": "Dar"
   },
   "boon-of-speed": {
-    "name": "Dar Prędkości",
+    "name": "Dar Szybkości",
     "entries": [
-      "Twoja prędkość marszowa zwiększa się o 30 stóp. Dodatkowo, możesz wykorzystać akcję dodatkową, by wykonać akcję {@action Dash} lub {@action Disengage}. Gdy raz to zrobisz, nie możesz zrobić tego ponownie, dopóki nie ukończysz krótkiego odpoczynku."
+      "Twoja szybkość marszowa zwiększa się o 30 stóp. Dodatkowo, możesz wykorzystać akcję dodatkową, by wykonać akcję {@action Dash} lub {@action Disengage}. Gdy raz to zrobisz, nie możesz zrobić tego ponownie, dopóki nie ukończysz krótkiego odpoczynku."
     ],
     "boonType": "Dar"
   },
@@ -471,7 +471,7 @@
   "boon-of-the-unfettered": {
     "name": "Dar Niepohamowanego",
     "entries": [
-      "Masz przewagę w testach cech, które mają na celu przeciwstawienie się stanowi {@condition grappled||Chwycony}.Ponadto możesz użyć akcji, aby automatycznie uciec z uścisku lub uwolnić się z jakichkolwiek ograniczeń."
+      "Masz przewagę w testach cech, które mają na celu przeciwstawienie się stanowi {@condition grappled||Chwycony}. Ponadto możesz użyć akcji, aby automatycznie uciec z uścisku lub uwolnić się z jakichkolwiek ograniczeń."
     ],
     "boonType": "Dar"
   },
@@ -485,7 +485,7 @@
   "boon-of-undetectability": {
     "name": "Dar Niewykrywalności",
     "entries": [
-      "Zyskujesz premię +10 do testów Zręczności ({@skill Stealth}) i nie możesz zostać wykryty ani obrany za cel magią {@filter wróżebną|spells|school=D}, w tym sensorami wieszczenia."
+      "Zyskujesz premię +10 do testów Zręczności ({@skill Stealth}) i nie możesz zostać wykryty ani obrany za cel magią {@filter wróżebną|spells|school=D}, w tym magicznymi czujnikami."
     ],
     "boonType": "Dar"
   },
@@ -655,7 +655,7 @@
   "charm-of-air-bubbles": {
     "name": "Talizman Bąbli Powietrza",
     "entries": [
-      "{@note Ten talizman może zostać nadany przez {@creature chwinga astronaut|BAM} za pomocą jego akcji Magiczny Dar.}",
+      "{@note Ten talizman może zostać nadany przez {@creature chwinga astronaut|BAM|chwingę astronautę} za pomocą jego akcji Magiczny Dar.}",
       "Ten talizman pozwala rzucić zaklęcie {@spell Air Bubble|AAG|Bańka Powietrza} (zob. Przewodnik Astralnego Poszukiwacza Przygód) jako akcję. Po trzykrotnym użyciu ten talizman znika."
     ],
     "boonType": "Urok"
@@ -791,7 +791,7 @@
   "charm-of-heroism": {
     "name": "Talizman Heroizmu",
     "entries": [
-      "Ten Urok pozwala ci zyskać korzyść z {@item Potion of Heroism|XDMG|Mikstura Heroizmu} jako akcję {@action Magic|XPHB}.Gdy to zrobisz, Urok zniknie z ciebie."
+      "Ten Urok pozwala ci zyskać korzyść z {@item Potion of Heroism|XDMG|Mikstury Heroizmu} jako akcję {@action Magic|XPHB}. Gdy to zrobisz, Urok zniknie z ciebie."
     ],
     "otherVersions": [
       {
@@ -804,7 +804,7 @@
   "charm-of-heroism-dmg": {
     "name": "Talizman Heroizmu",
     "entries": [
-      "Ten amulet pozwala na skorzystanie z {@item potion of heroism||Mikstura Heroizmu} w ramach akcji. Gdy to zrobisz, urok zniknie z ciebie."
+      "Ten amulet pozwala na skorzystanie z {@item potion of heroism||Mikstury Heroizmu} w ramach akcji. Gdy to zrobisz, urok zniknie z ciebie."
     ],
     "otherVersions": [
       {
@@ -817,7 +817,7 @@
   "charm-of-instant-tools": {
     "name": "Talizman Natychmiastowych Narzędzi",
     "entries": [
-      "{@note Ten talizman może zostać nadany przez {@creature chwinga astronaut|BAM} za pomocą jego akcji Magiczny Dar.}",
+      "{@note Ten talizman może zostać nadany przez {@creature chwinga astronaut|BAM|chwingę astronautę} za pomocą jego akcji Magiczny Dar.}",
       "Ten talizman pozwala magicznie przywołać zestaw narzędzi rzemieślniczych, narzędzi nawigatora lub złodziejskich wytrychów. Przywołane narzędzia pojawiają się albo w twojej dłoni, albo gdzie indziej w twojej przestrzeni (wedle wyboru). Gdy raz go użyjesz, ten talizman znika, ale narzędzia pozostają."
     ],
     "boonType": "Urok"
@@ -839,7 +839,7 @@
   "charm-of-many-things": {
     "name": "Talizman Wielu Rzeczy",
     "entries": [
-      "Zostajesz przepełniony wybuchem magii z {@item Deck of Many Things||Talia Wielu Rzeczy}. Jako akcję, możesz dotknąć chętnego stworzenia innego niż ty i udzielić celowi efektu jednej losowo wybranej karty z talii. Gdy raz użyjesz tego talizmanu, znika on."
+      "Zostajesz przepełniony wybuchem magii z {@item Deck of Many Things||Talią Wielu Rzeczy}. Jako akcję, możesz dotknąć chętnego stworzenia innego niż ty i udzielić celowi efektu jednej losowo wybranej karty z talii. Gdy raz użyjesz tego talizmanu, znika on."
     ],
     "boonType": "Urok"
   },
@@ -894,14 +894,14 @@
   "charm-of-the-comet": {
     "name": "Talizman Komety",
     "entries": [
-      "Jako akcję, możesz zmusić widoczne przez ciebie w promieniu 60 stóp stworzenie, by skupiło się na tobie. Przez 1 minutę stworzenia inne niż ty i cel są {@condition invisible||Niewidzialny} dla celu. Efekt kończy się, jeśli jakikolwiek stworzenie inne niż ty zada celowi obrażenia lub zmusi cel do wykonania rzutu obronnego. Po trzykrotnym użyciu talizman znika."
+      "Jako akcję, możesz zmusić widoczne przez ciebie w promieniu 60 stóp stworzenie, by skupiło się na tobie. Przez 1 minutę stworzenia inne niż ty i cel są {@condition invisible||Niewidzialne} dla celu. Efekt kończy się, jeśli jakikolwiek stworzenie inne niż ty zada celowi obrażenia lub zmusi cel do wykonania rzutu obronnego. Po trzykrotnym użyciu talizman znika."
     ],
     "boonType": "Urok"
   },
   "charm-of-the-donjon": {
     "name": "Talizman Lochu",
     "entries": [
-      "Możesz rzucić {@spell Otiluke's Resilient Sphere||Odporna Kula Otiluke'a}, nie wymagając składników zaklęcia i wykorzystując swoją Inteligencję, Mądrość lub Charyzmę jako cechę rzucania zaklęć (wedle wyboru). Po trzykrotnym użyciu talizman znika."
+      "Możesz rzucić {@spell Otiluke's Resilient Sphere||Odporną Kulę Otiluke'a}, nie wymagając składników zaklęcia i wykorzystując swoją Inteligencję, Mądrość lub Charyzmę jako cechę rzucania zaklęć (wedle wyboru). Po trzykrotnym użyciu talizman znika."
     ],
     "boonType": "Urok"
   },
@@ -922,7 +922,7 @@
   "charm-of-the-fool": {
     "name": "Talizman Głupca",
     "entries": [
-      "Możesz rzucić {@spell Major Image||Wielka Iluzja}, nie wymagając składników zaklęcia i wykorzystując swoją Inteligencję, Mądrość lub Charyzmę jako cechę rzucania zaklęć (wedle wyboru). Gdy rzucasz zaklęcie w ten sposób, trwa ono przez pełny czas trwania, nie wymagając koncentracji. Po trzykrotnym użyciu talizman znika."
+      "Możesz rzucić {@spell Major Image||Wielką Iluzję}, nie wymagając składników zaklęcia i wykorzystując swoją Inteligencję, Mądrość lub Charyzmę jako cechę rzucania zaklęć (wedle wyboru). Gdy rzucasz zaklęcie w ten sposób, trwa ono przez pełny czas trwania, nie wymagając koncentracji. Po trzykrotnym użyciu talizman znika."
     ],
     "boonType": "Urok"
   },
@@ -992,7 +992,7 @@
   "charm-of-the-slayer": {
     "name": "Talizman Pogromcy",
     "entries": [
-      "Jedna posiadana przez ciebie broń staje się {@item Dragon Slayer|XDMG|Zabójca Smoków} lub {@item Giant Slayer|XDMG|Pogromca Olbrzymów} (wedle wyboru MG) na następne 9 dni. Talizman następnie znika, a broń wraca do normalnego stanu."
+      "Jedna posiadana przez ciebie broń staje się {@item Dragon Slayer|XDMG|Zabójcą Smoków} lub {@item Giant Slayer|XDMG|Pogromcą Olbrzymów} (wedle wyboru MG) na następne 9 dni. Talizman następnie znika, a broń wraca do normalnego stanu."
     ],
     "otherVersions": [
       {
@@ -1005,7 +1005,7 @@
   "charm-of-the-slayer-dmg": {
     "name": "Talizman Pogromcy",
     "entries": [
-      "Jeden miecz, który posiadasz, staje się {@item dragon slayer||Zabójca Smoków} lub {@item giant slayer||Pogromca Olbrzymów} (wybór MG) na następne 9 dni. Następnie urok zniknie z ciebie, a broń wróci do normalnego stanu."
+      "Jeden miecz, który posiadasz, staje się {@item dragon slayer||Zabójcą Smoków} lub {@item giant slayer||Pogromcą Olbrzymów} (wybór MG) na następne 9 dni. Następnie urok zniknie z ciebie, a broń wróci do normalnego stanu."
     ],
     "otherVersions": [
       {
@@ -1025,21 +1025,21 @@
   "charm-of-the-sun": {
     "name": "Talizman Słońca",
     "entries": [
-      "Nauczysz się sztuczki {@spell Light||Światło}, jeśli jeszcze jej nie znasz. Możesz rzucić {@spell Sunburst||Wybuch Słońca}, nie wymagając żadnych komponentów zaklęć i używając swojej Inteligencji, Mądrości lub Charyzmy jako cechy rzucania zaklęć (twój wybór).Po użyciu urok znika z ciebie, a ty oduczasz sztuczki {@spell Light||Światło} zdobytej dzięki temu urokowi."
+      "Nauczysz się sztuczki {@spell Light||Światło}, jeśli jeszcze jej nie znasz. Możesz rzucić {@spell Sunburst||Wybuch Słońca}, nie wymagając żadnych komponentów zaklęć i używając swojej Inteligencji, Mądrości lub Charyzmy jako cechy rzucania zaklęć (twój wybór). Po użyciu urok znika z ciebie, a ty oduczasz sztuczki {@spell Light||Światło} zdobytej dzięki temu urokowi."
     ],
     "boonType": "Urok"
   },
   "charm-of-the-talons": {
     "name": "Talizman Szponów",
     "entries": [
-      "Jako akcję możesz rzucić {@spell Dispel Magic||Rozproszenie Magii}, nie wymagając żadnych komponentów zaklęć i używając swojej Inteligencji, Mądrości lub Charyzmy jako cechy rzucania zaklęć (twój wybór).Jeśli pomyślnie zakończysz nim jakiekolwiek zaklęcia, otrzymasz {@dice 1d6} {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} za każdy zakończony poziom zaklęcia najwyższego poziomu. Po trzykrotnym użyciu urok zniknie z ciebie."
+      "Jako akcję możesz rzucić {@spell Dispel Magic||Rozproszenie Magii}, nie wymagając żadnych komponentów zaklęć i używając swojej Inteligencji, Mądrości lub Charyzmy jako cechy rzucania zaklęć (twój wybór). Jeśli pomyślnie zakończysz nim jakiekolwiek zaklęcia, otrzymasz {@dice 1d6} {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} za każdy zakończony poziom zaklęcia najwyższego poziomu. Po trzykrotnym użyciu urok zniknie z ciebie."
     ],
     "boonType": "Urok"
   },
   "charm-of-the-throne": {
     "name": "Talizman Tronu",
     "entries": [
-      "Możesz rzucić {@spell Mordenkainen's Magnificent Mansion||Wspaniała Rezydencja Mordenkainena}, nie wymagając składników zaklęcia i wykorzystując swoją Inteligencję, Mądrość lub Charyzmę jako cechę rzucania zaklęć (wedle wyboru). Po trzykrotnym użyciu talizman znika."
+      "Możesz rzucić {@spell Mordenkainen's Magnificent Mansion||Wspaniałą Rezydencję Mordenkainena}, nie wymagając składników zaklęcia i wykorzystując swoją Inteligencję, Mądrość lub Charyzmę jako cechę rzucania zaklęć (wedle wyboru). Po trzykrotnym użyciu talizman znika."
     ],
     "boonType": "Urok"
   },
@@ -1053,7 +1053,7 @@
   "charm-of-vitality": {
     "name": "Talizman Witalności",
     "entries": [
-      "Ten Urok pozwala ci zyskać korzyść z {@item Potion of Vitality|XDMG|Mikstura Witalności} jako akcję {@action Magic|XPHB}.Gdy to zrobisz, Urok zniknie z ciebie."
+      "Ten Urok pozwala ci zyskać korzyść z {@item Potion of Vitality|XDMG|Mikstury Witalności} jako akcję {@action Magic|XPHB}. Gdy to zrobisz, Urok zniknie z ciebie."
     ],
     "otherVersions": [
       {
@@ -1066,7 +1066,7 @@
   "charm-of-vitality-dmg": {
     "name": "Talizman Witalności",
     "entries": [
-      "Ten amulet pozwala na skorzystanie z {@item potion of vitality||Mikstura Witalności} w ramach akcji. Gdy to zrobisz, urok zniknie z ciebie."
+      "Ten amulet pozwala na skorzystanie z {@item potion of vitality||Mikstury Witalności} w ramach akcji. Gdy to zrobisz, urok zniknie z ciebie."
     ],
     "otherVersions": [
       {
@@ -1097,14 +1097,16 @@
       "Możesz rzucić zaklęcie {@spell find familiar||Znajdź Chowańca} jako rytuał, bez wykorzystania żadnych składników materialnych. Gdy rzucasz zaklęcie w ten sposób, twój znajomek zawsze przybiera postać {@creature pseudodragon||Pseudosmok}.",
       "Dodatkowo, gdy wykonujesz akcję {@action Attack} w swojej turze, możesz zrezygnować z jednego ze swoich własnych ataków, by pozwolić twojemu pseudosmoczemu znajomkowi wykonać jeden własny atak jako reakcję."
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Niepospolita"
   },
   "draconic-rebirth": {
     "name": "Smocze Odrodzenie",
     "entries": [
-      "Stajesz się smokorodzonym. Zastępujesz cechy rasowe swojej pierwotnej rasy cechami chromatycznego, klejnotowego lub metalicznego smokorodzonego (szczegóły w tym {@book book|FTD|1|Smocze rasy}).Rodzaj smokorodzonego, którym się stajesz, odpowiada rodzinie smoka, która jest źródłem tego daru. Możesz zachować biegłość w umiejętnościach zdobytą w poprzedniej rasie lub zyskać biegłość w dwóch wybranych umiejętnościach."
+      "Stajesz się smokorodzonym. Zastępujesz cechy rasowe swojej pierwotnej rasy cechami chromatycznego, klejnotowego lub metalicznego smokorodzonego (szczegóły w tym {@book tej książce|FTD|1|Smocze rasy}). Rodzaj smokorodzonego, którym się stajesz, odpowiada rodzinie smoka, która jest źródłem tego daru. Możesz zachować biegłość w umiejętnościach zdobytą w poprzedniej rasie lub zyskać biegłość w dwóch wybranych umiejętnościach."
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Niepospolita"
   },
   "draconic-senses": {
     "name": "Smocze Zmysły",
@@ -1114,7 +1116,7 @@
         "type": "entries",
         "name": "Ślepowidzenie",
         "entries": [
-          "Masz {@sense blindsight||ślepowidzenie} o zasięgu 10 stóp. W tym zasięgu potrafisz skutecznie widzieć wszystko, co nie znajduje się za {@quickref cover||3||pełna osłona}, nawet jeśli masz stan {@condition blinded||Oślepiony} lub jesteś w ciemności. Ponadto widzisz {@condition invisible||Niewidzialny} stworzenia w tym zasięgu, chyba że skutecznie się przed tobą ukryją."
+          "Masz {@sense blindsight||ślepowidzenie} o zasięgu 10 stóp. W tym zasięgu potrafisz skutecznie widzieć wszystko, co nie znajduje się za {@quickref cover||3||pełna osłona}, nawet jeśli masz stan {@condition blinded||Oślepiony} lub jesteś w ciemności. Ponadto widzisz {@condition invisible||Niewidzialnego} stworzenia w tym zasięgu, chyba że skutecznie się przed tobą ukryją."
         ]
       },
       {
@@ -1125,7 +1127,8 @@
         ]
       }
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Rzadka"
   },
   "echo-of-dragonsight": {
     "name": "Echo Smoczego Wzroku",
@@ -1133,7 +1136,8 @@
       "Zacząłeś rozszerzać swoją świadomość poza pojedynczy świat Planu Materialnego, który jest twoim domem.",
       "Możesz rzucić {@spell contact other plane||Kontakt z Innym Planem} jako rytuał. Istota, z którą się kontaktujesz, to smok na innym świecie w Planie Materialnym, więc jego wiedza o twoim świecie może być ograniczona. Ponadto ten smok jest echem smoka będącego źródłem daru, co może wpływać na jego nastawienie i zachowanie wobec ciebie."
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Bardzo rzadka"
   },
   "ephara-s-devotee": {
     "name": "Wyznawca Ephary",
@@ -1164,7 +1168,7 @@
     "name": "Wyznawca Erebosa",
     "entries": [
       "{@i Pobożność 3+ cecha Erebosa}",
-      "Jako wyznawca Erebosa udowodniłeś, że jesteś wykonawcą surowych praw Podziemia. Możesz wezwać łaskę Erebosa, by rzucić {@spell bane||Zmora} dzięki tej cesze, nie wymagając składników materialnych, liczbę razy równą twojemu modyfikatorowi Mądrości (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek. Mądrość jest twoją cechą rzucania zaklęć dla tego zaklęcia."
+      "Jako wyznawca Erebosa udowodniłeś, że jesteś wykonawcą surowych praw Podziemia. Możesz wezwać łaskę Erebosa, by rzucić {@spell bane||Zmorę} dzięki tej cesze, nie wymagając składników materialnych, liczbę razy równą twojemu modyfikatorowi Mądrości (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek. Mądrość jest twoją cechą rzucania zaklęć dla tego zaklęcia."
     ],
     "boonType": "Cecha pobożności"
   },
@@ -1227,7 +1231,8 @@
       "Jako akcję dodatkową, możesz zamanifestować swoją przerażającą obecność. Każde wybrane przez ciebie stworzenie w promieniu 120 stóp od ciebie, świadome twojej obecności, musi wykonać rzut obronny na Mądrość przeciwko ST równej 8 + twoja premia biegłości + twój modyfikator Charyzmy. Stworzenie, które nie zda rzutu, otrzymuje od ciebie stan {@condition frightened||Przestraszony} na 1 minutę. Stworzenie może powtórzyć rzut obronny na koniec każdej swojej tury, kończąc ten efekt na sobie przy sukcesie.",
       "Gdy użyjesz tej zdolności liczbę razy równą twojej premii biegłości, nie możesz użyć jej ponownie, dopóki nie ukończysz długiego odpoczynku."
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Bardzo rzadka"
   },
   "golgari-charm": {
     "name": "Talizman Golgari",
@@ -1295,7 +1300,7 @@
             "name": "Rozwiązanie",
             "page": 194,
             "entries": [
-              "Klątwy tej nie można złamać, dopóki postać nie spadnie do 0 punktów wytrzymałości za pomocą posrebrzanej broni. Jeśli postać przeżyje, klątwa może zostać złamana, jak opisano w sekcji \"{@book Loup Garou Lycanthropy|VRGR|5|Loup Garou Likantropia}\" w {@book rozdziale 5|VRGR|5}.Traktuj postać jak {@creature werewolf||Wilkołak}, którego przodek loup garou został zabity."
+              "Klątwy tej nie można złamać, dopóki postać nie spadnie do 0 punktów wytrzymałości za pomocą posrebrzanej broni. Jeśli postać przeżyje, klątwa może zostać złamana, jak opisano w sekcji \"{@book Loup Garou Lycanthropy|VRGR|5|Loup Garou Likantropia}\" w {@book rozdziale 5|VRGR|5}. Traktuj postać jak {@creature werewolf||Wilkołak}, którego przodek loup garou został zabity."
             ]
           }
         ]
@@ -1466,7 +1471,7 @@
   "manifest-charm-of-lamannia-the-twilight-forest": {
     "name": "Manifestacyjny Talizman Lamannii, Zmierzchowego Lasu",
     "entries": [
-      "Gdy wykorzystujesz miejsce zaklęcia, by rzucić zaklęcie przywołujące Bestię, Żywiołaka lub Feja (w tym {@spell Conjure Animals|XPHB|Przywołaj Zwierzęta}, {@spell Conjure Elemental|XPHB|Przywołaj Żywiołaka}, {@spell Conjure Fey|XPHB|Przywołaj Wróżkę}, {@spell Conjure Minor Elementals|XPHB|Przywołaj Mniejsze Żywiołaki}, {@spell Conjure Woodland Beings|XPHB|Przywołaj Leśne Istoty}, {@spell Find Steed|XPHB|Znajdź Wierzchowca}, {@spell Summon Beast|XPHB|Przyzwij Bestię}, {@spell Summon Elemental|XPHB|Przyzwij Żywiołaka} lub {@spell Summon Fey|XPHB|Przyzwij Wróżkę}), możesz zużyć Talizman (bez wymogu akcji), by potraktować zaklęcie tak, jakby zostało rzucone przy użyciu miejsca zaklęcia o 1 poziom wyższego niż zużyte miejsce."
+      "Gdy wykorzystujesz miejsce zaklęcia, by rzucić zaklęcie przywołujące Bestię, Żywiołaka lub Feja (w tym {@spell Conjure Animals|XPHB|Przywołaj Zwierzęta}, {@spell Conjure Elemental|XPHB|Przywołaj Żywiołaka}, {@spell Conjure Fey|XPHB|Przywołaj Feja}, {@spell Conjure Minor Elementals|XPHB|Przywołaj Mniejsze Żywiołaki}, {@spell Conjure Woodland Beings|XPHB|Przywołaj Leśne Istoty}, {@spell Find Steed|XPHB|Znajdź Wierzchowca}, {@spell Summon Beast|XPHB|Przyzwij Bestię}, {@spell Summon Elemental|XPHB|Przyzwij Żywiołaka} lub {@spell Summon Fey|XPHB|Przyzwij Feja}), możesz zużyć Talizman (bez wymogu akcji), by potraktować zaklęcie tak, jakby zostało rzucone przy użyciu miejsca zaklęcia o 1 poziom wyższego niż zużyte miejsce."
     ],
     "boonType": "Urok"
   },
@@ -1494,7 +1499,7 @@
   "manifest-charm-of-syrania-the-azure-sky": {
     "name": "Manifestacyjny Talizman Syranii, Lazurowego Nieba",
     "entries": [
-      "Możesz zużyć Talizman jako akcję dodatkową, by zyskać Prędkość Lotu równą swojej Prędkości na 1 minutę."
+      "Możesz zużyć Talizman jako akcję dodatkową, by zyskać Szybkość Lotu równą swojej Szybkości na 1 minutę."
     ],
     "boonType": "Urok"
   },
@@ -1508,7 +1513,7 @@
   "manifest-charm-of-xoriat-the-realm-of-delirium": {
     "name": "Manifestacyjny Talizman Xoriat, Krainy Delirium",
     "entries": [
-      "Kiedy używasz miejsca zaklęć do rzucenia zaklęcia, możesz wydać Urok (nie jest wymagana żadna akcja), aby rzucić na {@table Wild Magic Surge|XPHB|Tabela Wild Magic Surge} w {@book Podręczniku Gracza|XPHB}."
+      "Kiedy używasz miejsca zaklęć do rzucenia zaklęcia, możesz wydać Urok (nie jest wymagana żadna akcja), aby rzucić na {@table Wild Magic Surge|XPHB|tabelę Przypływu Dzikiej Magii} w {@book Podręczniku Gracza|XPHB}."
     ],
     "boonType": "Urok"
   },
@@ -1556,7 +1561,7 @@
     "name": "Czcicielka Nylei",
     "entries": [
       "{@i Pobożność 10+ cecha Nylei}",
-      "Możesz rzucić {@spell speak with animals||Rozmowa ze Zwierzętami} dzięki tej cesze liczbę razy równą twojemu modyfikatorowi Mądrości (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek. Mądrość jest twoją cechą rzucania zaklęć dla tego zaklęcia.",
+      "Możesz rzucić {@spell speak with animals||Rozmowę ze Zwierzętami} dzięki tej cesze liczbę razy równą twojemu modyfikatorowi Mądrości (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek. Mądrość jest twoją cechą rzucania zaklęć dla tego zaklęcia.",
       "Dodatkowo masz przewagę na rzutach obronnych przed otrzymaniem stanu {@condition poisoned||Zatruty}."
     ],
     "boonType": "Cecha pobożności"
@@ -1564,7 +1569,7 @@
   "observatory-charm": {
     "name": "Talizman Obserwatorium",
     "entries": [
-      "Możesz użyć swojego Obserwatorium, aby zajrzeć do odległych zakątków {@book Wildspace|XDMG|5|Dzika przestrzeń} i {@book Astral Plane|XDMG|5|Plan Astralny}.Po spędzeniu długiego odpoczynku w swoim Obserwatorium zyskujesz magiczny Urok (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który działa przez 7 dni lub do momentu jego użycia. Urok pozwala rzucić {@spell Contact Other Plane|XPHB|Kontakt z Innym Planem} bez wydawania miejsca zaklęć. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
+      "Możesz użyć swojego Obserwatorium, aby zajrzeć do odległych zakątków {@book Wildspace|XDMG|5|Dzika przestrzeń} i {@book Astral Plane|XDMG|5|Plan Astralny}. Po spędzeniu długiego odpoczynku w swoim Obserwatorium zyskujesz magiczny Urok (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który działa przez 7 dni lub do momentu jego użycia. Urok pozwala rzucić {@spell Contact Other Plane|XPHB|Kontakt z Innym Planem} bez wydawania miejsca zaklęć. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
     ],
     "boonType": "Urok"
   },
@@ -1637,13 +1642,14 @@
       "Psioniczna energia klejnotowego smoka wzmacnia twój umysł. Zyskujesz odporność na obrażenia psychiczne.",
       "Dodatkowo uczysz się zaklęcia {@spell telekinesis||Telekineza}. Możesz rzucić to zaklęcie bez zużywania miejsca zaklęcia. Gdy raz rzucisz to zaklęcie w ten sposób, nie możesz zrobić tego ponownie, dopóki nie ukończysz długiego odpoczynku. Możesz też rzucić to zaklęcie, wykorzystując posiadane miejsca zaklęć odpowiedniego poziomu. Cechą rzucania zaklęć jest Inteligencja, Mądrość lub Charyzma, gdy rzucasz to zaklęcie dzięki temu darowi (wybierz, gdy zyskujesz dar)."
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Bardzo rzadka"
   },
   "purphoros-s-devotee": {
     "name": "Wyznawca Purphorosa",
     "entries": [
       "{@i Pobożność 3+ cecha Purphorosa}",
-      "Jako wyznawca Purphorosa zwróciłeś uwagę boga kuźni swoją biegłością. Możesz rzucić {@spell shield of faith||Tarcza Wiary} dzięki tej cesze, nie wymagając składników materialnych, liczbę razy równą twojemu modyfikatorowi Inteligencji (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek.",
+      "Jako wyznawca Purphorosa zwróciłeś uwagę boga kuźni swoją biegłością. Możesz rzucić {@spell shield of faith||Tarczę Wiary} dzięki tej cesze, nie wymagając składników materialnych, liczbę razy równą twojemu modyfikatorowi Inteligencji (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek.",
       "Dodatkowo znasz sztuczkę {@spell mending||Naprawa}. Inteligencja jest twoją cechą rzucania zaklęć dla tych zaklęć."
     ],
     "boonType": "Cecha pobożności"
@@ -1675,21 +1681,21 @@
   "reliquary-charm": {
     "name": "Talizman Relikwiarza",
     "entries": [
-      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala na jednokrotne rzucenie {@spell Greater Restoration|XPHB|Większe Przywrócenie} bez wydawania miejsca zaklęć lub używania komponentów materiałowych. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
+      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala na jednokrotne rzucenie {@spell Greater Restoration|XPHB|Większe Przywrócenie} bez wydawania miejsca zaklęć lub używania komponentów materiałowych. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
     ],
     "boonType": "Urok"
   },
   "sanctuary-charm": {
     "name": "Talizman Sanktuarium",
     "entries": [
-      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala raz rzucić {@spell Healing Word|XPHB|Słowo Leczenia} bez wydawania miejsca zaklęć. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
+      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala raz rzucić {@spell Healing Word|XPHB|Słowo Leczenia} bez wydawania miejsca zaklęć. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
     ],
     "boonType": "Urok"
   },
   "sanctum-charm": {
     "name": "Talizman Sanktum",
     "entries": [
-      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala raz rzucić {@spell Heal|XPHB|Uzdrowienie} bez wydawania miejsca zaklęć. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
+      "Po wydaniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim {@book Bastion|XDMG|7}, zyskujesz magiczny Urok (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa przez 7 dni lub do momentu jego użycia. Urok pozwala raz rzucić {@spell Heal|XPHB|Uzdrowienie} bez wydawania miejsca zaklęć. Nie możesz zdobyć tego Uroku ponownie, dopóki go posiadasz."
     ],
     "boonType": "Urok"
   },
@@ -1698,7 +1704,8 @@
     "entries": [
       "Twoja skóra twardnieje, czyniąc cię odpornym na pewne rodzaje fizycznych obrażeń. Zyskujesz odporność na obrażenia kłute i sieczne."
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Legendarna"
   },
   "selesnya-charm": {
     "name": "Talizman Selesnyi",
@@ -1718,7 +1725,7 @@
     "name": "Wyznawca Thassy",
     "entries": [
       "{@i Pobożność 3+ cecha Thassy}",
-      "Jako wyznawca Thassy udowodniłeś, że jesteś godnym przedstawicielem boga morza. Możesz rzucić {@spell fog cloud||Chmura Mgły} dzięki tej cesze. Mgła stworzona w ten sposób silnie pachnie morzem. Możesz rzucić zaklęcie w ten sposób liczbę razy równą twojemu modyfikatorowi Inteligencji (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek. Inteligencja jest twoją cechą rzucania zaklęć dla tego zaklęcia."
+      "Jako wyznawca Thassy udowodniłeś, że jesteś godnym przedstawicielem boga morza. Możesz rzucić {@spell fog cloud||Chmurę Mgły} dzięki tej cesze. Mgła stworzona w ten sposób silnie pachnie morzem. Możesz rzucić zaklęcie w ten sposób liczbę razy równą twojemu modyfikatorowi Inteligencji (minimum raz). Odzyskujesz wszystkie zużyte użycia, gdy kończysz długi odpoczynek. Inteligencja jest twoją cechą rzucania zaklęć dla tego zaklęcia."
     ],
     "boonType": "Cecha pobożności"
   },
@@ -1772,7 +1779,8 @@
         ]
       }
     ],
-    "boonType": "Smoczy dar"
+    "boonType": "Smoczy dar",
+    "rarity": "Niepospolita"
   },
   "blessing-of-dumathoin": {
     "name": "Błogosławieństwo Dumathoina",
@@ -1980,14 +1988,14 @@
   "charm-of-the-adamant": {
     "name": "Urok Nieugiętości",
     "entries": [
-      "Ten urok ma 9 ładunków. Możesz użyć akcji, by wydać 1 ładunek uroku i zyskać 30 tymczasowych punktów wytrzymałości. Przez następną godzinę twoje oczy stają się otchłaniami absolutnej ciemności i nie możesz zostać {@condition charmed||Oczarowany} ani {@condition frightened||Przestraszony}. Gdy wszystkie ładunki zostaną wydane, urok znika z ciebie."
+      "Ten urok ma 9 ładunków. Możesz użyć akcji, by wydać 1 ładunek uroku i zyskać 30 tymczasowych punktów wytrzymałości. Przez następną godzinę twoje oczy stają się otchłaniami absolutnej ciemności i nie możesz zostać {@condition charmed||Oczarowanym} ani {@condition frightened||Przestraszonym}. Gdy wszystkie ładunki zostaną wydane, urok znika z ciebie."
     ],
     "boonType": "Urok"
   },
   "charm-of-the-creeping-hand": {
     "name": "Urok Pełzającej Dłoni",
     "entries": [
-      "Raz na turę, gdy trafisz stworzenie rzutem ataku z użyciem broni lub ciosu bez broni, możesz przepełnić swoje uderzenie energią wysysającą życie. Twój atak zadaje wówczas dodatkowe {@damage 1d10} obrażeń nekrotycznych, a ty zyskujesz 5 {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości}. Gdy użyjesz go pięć razy, urok znika."
+      "Raz na turę, gdy trafisz stworzenie rzutem ataku z użyciem broni lub ciosu bez broni, możesz przepełnić swoje uderzenie energią wysysającą życie. Twój atak zadaje wówczas dodatkowe {@damage 1d10} obrażeń nekrotycznych, a ty zyskujesz 5 {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości}. Gdy użyjesz go pięć razy, urok znika."
     ],
     "boonType": "Urok"
   },
@@ -2008,7 +2016,7 @@
   "charm-of-the-ghoul": {
     "name": "Urok Ghula",
     "entries": [
-      "Ten urok pozwala ci użyć akcji, by zjeść kęs ciała z humanoidalną istotę, która nie żyje nie dłużej niż 1 dzień. Gdy to zrobisz, odzyskujesz {@dice 3d8 + 3} punktów wytrzymałości. Gdy użyjesz go trzy razy, urok znika."
+      "Ten urok pozwala ci użyć akcji, by zjeść kęs ciała z humanoidalnej istoty, która nie żyje nie dłużej niż 1 dzień. Gdy to zrobisz, odzyskujesz {@dice 3d8 + 3} punktów wytrzymałości. Gdy użyjesz go trzy razy, urok znika."
     ],
     "boonType": "Urok"
   },
@@ -2051,7 +2059,7 @@
         "type": "list",
         "items": [
           "Ty i twoi sojusznicy w promieniu 15 stóp od ciebie ignorujecie {@quickref difficult terrain||3} spowodowany śniegiem lub lodem.",
-          "Widzisz przez obszary mocno przesłonięte śniegiem na odległość 60 stóp.",
+          "Widzisz przez obszary Silnie Zasłonięte śniegiem na odległość 60 stóp.",
           "Jesteś niewrażliwy na skutki ekstremalnego zimna, jak opisano w {@book Przewodniku Mistrza Podziemi|DMG} (choć nie zyskujesz ochrony przed obrażeniami od zimna)."
         ]
       },
@@ -2121,31 +2129,43 @@
     "name": "Urok Glinianej Bez-Twarzy",
     "entries": [
       "Dopóki masz Glinianą Bez-Twarz w swoim posiadaniu, nie musisz jeść, pić ani oddychać. Te korzyści trwają 30 dni, dopóki lalka jest w twoim posiadaniu, po czym urok znika z ciebie.",
-      "Lalka to Malutki konstrukt. Zniszczenie lalki sprawia, że dusza dziecka w niej zawarta zostaje uwięziona w {@adventure the Soulmonger|ToA|5|Sprzedawczyni Dusz}.",
+      "Lalka to Malutki konstrukt. Zniszczenie lalki sprawia, że dusza dziecka w niej zawarta zostaje uwięziona w {@adventure Pożeraczu Dusz|ToA|5|The Soulmonger}.",
       {
-        "type": "statblockInline",
-        "dataType": "obiekt",
-        "data": {
-          "name": "Glina bez twarzy",
-          "isNpc": true,
-          "source": "ToA",
-          "page": 179,
-          "size": [
-            "T"
-          ],
-          "objectType": "U",
-          "creatureType": "skonstruować",
-          "hp": 1,
-          "speed": {
-            "walk": 10
-          },
-          "immune": [
-            "trucizna"
-          ],
-          "conditionImmune": [
-            "zatruty"
-          ]
-        }
+        "type": "inset",
+        "name": "Gliniana Bez-Twarz",
+        "entries": [
+          {
+            "type": "list",
+            "style": "list-hang-notitle",
+            "items": [
+              {
+                "type": "item",
+                "name": "Rozmiar:",
+                "entry": "Malutki"
+              },
+              {
+                "type": "item",
+                "name": "PW:",
+                "entry": "1"
+              },
+              {
+                "type": "item",
+                "name": "Szybkość:",
+                "entry": "10 stóp"
+              },
+              {
+                "type": "item",
+                "name": "Niewrażliwości:",
+                "entry": "trucizna"
+              },
+              {
+                "type": "item",
+                "name": "Niewrażliwości na stany:",
+                "entry": "zatruty"
+              }
+            ]
+          }
+        ]
       }
     ],
     "boonType": "Urok"
@@ -2314,7 +2334,7 @@
         "type": "entries",
         "name": "Korzyść",
         "entries": [
-          "Raz w każdej ze swoich tur, gdy trafisz stworzenie rzutem ataku bronią, możesz zmusić cel do przemieszczenia się do 10 stóp od ciebie w wybranym przez siebie kierunku. Stworzenie, które nie może zostać {@condition frightened||Przestraszony}, jest niewrażliwe na ten efekt."
+          "Raz w każdej ze swoich tur, gdy trafisz stworzenie rzutem ataku bronią, możesz zmusić cel do przemieszczenia się do 10 stóp od ciebie w wybranym przez siebie kierunku. Stworzenie, które nie może zostać {@condition frightened||Przestraszonym}, jest niewrażliwe na ten efekt."
         ]
       },
       {
@@ -2334,7 +2354,7 @@
         "type": "entries",
         "name": "Korzyść",
         "entries": [
-          "Nie możesz zostać {@condition frightened||Przestraszony}, dopóki znajdujesz się w promieniu 10 stóp od sojusznika. Jeśli już jesteś {@condition frightened||Przestraszony} i przemieścisz się w promień 10 stóp od sojusznika, stan {@condition frightened||Przestraszony} kończy się na tobie."
+          "Nie możesz zostać {@condition frightened||Przestraszonym}, dopóki znajdujesz się w promieniu 10 stóp od sojusznika. Jeśli już jesteś {@condition frightened||Przestraszony} i przemieścisz się w promień 10 stóp od sojusznika, stan {@condition frightened||Przestraszony} kończy się na tobie."
         ]
       },
       {
@@ -2491,7 +2511,7 @@
     "name": "Błogosławieństwo Habbakuka",
     "entries": [
       "Habbakuk błogosławi twoje podróże przez Północne Pustkowia. Ten urok daje ci korzyść na testy Mądrości ({@skill Survival}) wykonywane, by dostrzec wody Washa wypełniające rozpadliny.",
-      "Dodatkowo, podczas podróży ty i do 5 innych stworzeń z tobą ignorujecie {@book difficult terrain|PHB|8|Trudny teren} na otwartej przestrzeni Północnych Pustkowi, co pozwala ci poruszać się w dwukrotnym tempie podanym w tabeli Podróży Lądowej po Północnych Pustkowiach (zobacz sekcję \"{@adventure Into the Wastes|DSotDQ|5|Na pustkowia}\" wcześniej w tym rozdziale).",
+      "Dodatkowo, podczas podróży ty i do 5 innych stworzeń z tobą ignorujecie {@book trudny teren|PHB|8|Trudny teren} na otwartej przestrzeni Północnych Pustkowi, co pozwala ci poruszać się w dwukrotnym tempie podanym w tabeli Podróży Lądowej po Północnych Pustkowiach (zobacz sekcję \"{@adventure Na pustkowia|DSotDQ|5|Na pustkowia}\" wcześniej w tym rozdziale).",
       "Ten urok znika 24 godziny po tym, jak opuścisz Północne Pustkowia."
     ],
     "boonType": "Urok"
@@ -2542,31 +2562,43 @@
     "name": "Urok Joho",
     "entries": [
       "Dopóki masz Joho w swoim posiadaniu, daje ci ono korzyść {@item helm of comprehending languages||Hełm Rozumienia Języków}. Ta korzyść trwa 7 dni, dopóki lalka jest w twoim posiadaniu, po czym urok znika z ciebie.",
-      "Lalka to Malutki konstrukt. Zniszczenie lalki sprawia, że dusza dziecka w niej zawarta zostaje uwięziona w {@adventure the Soulmonger|ToA|5|Sprzedawczyni Dusz}.",
+      "Lalka to Malutki konstrukt. Zniszczenie lalki sprawia, że dusza dziecka w niej zawarta zostaje uwięziona w {@adventure Pożeraczu Dusz|ToA|5|The Soulmonger}.",
       {
-        "type": "statblockInline",
-        "dataType": "obiekt",
-        "data": {
-          "name": "Joho",
-          "isNpc": true,
-          "source": "ToA",
-          "page": 179,
-          "size": [
-            "T"
-          ],
-          "objectType": "U",
-          "creatureType": "skonstruować",
-          "hp": 1,
-          "speed": {
-            "walk": 10
-          },
-          "immune": [
-            "trucizna"
-          ],
-          "conditionImmune": [
-            "zatruty"
-          ]
-        }
+        "type": "inset",
+        "name": "Joho",
+        "entries": [
+          {
+            "type": "list",
+            "style": "list-hang-notitle",
+            "items": [
+              {
+                "type": "item",
+                "name": "Rozmiar:",
+                "entry": "Malutki"
+              },
+              {
+                "type": "item",
+                "name": "PW:",
+                "entry": "1"
+              },
+              {
+                "type": "item",
+                "name": "Szybkość:",
+                "entry": "10 stóp"
+              },
+              {
+                "type": "item",
+                "name": "Niewrażliwości:",
+                "entry": "trucizna"
+              },
+              {
+                "type": "item",
+                "name": "Niewrażliwości na stany:",
+                "entry": "zatruty"
+              }
+            ]
+          }
+        ]
       }
     ],
     "boonType": "Urok"
@@ -2827,31 +2859,43 @@
     "name": "Urok Słomianego Snopka",
     "entries": [
       "Dopóki masz Słomiany Snopek w swoim posiadaniu, urok ten pozwala ci rzucić zaklęcie {@spell etherealness||Eteryczność} w ramach akcji, bez potrzeby komponentów. Po trzykrotnym użyciu urok znika.",
-      "Lalka to Malutki konstrukt. Zniszczenie lalki sprawia, że dusza dziecka w niej zawarta zostaje uwięziona w {@adventure the Soulmonger|ToA|5|Sprzedawczyni Dusz}.",
+      "Lalka to Malutki konstrukt. Zniszczenie lalki sprawia, że dusza dziecka w niej zawarta zostaje uwięziona w {@adventure Pożeraczu Dusz|ToA|5|The Soulmonger}.",
       {
-        "type": "statblockInline",
-        "dataType": "obiekt",
-        "data": {
-          "name": "Pakiet słomy",
-          "isNpc": true,
-          "source": "ToA",
-          "page": 179,
-          "size": [
-            "T"
-          ],
-          "objectType": "U",
-          "creatureType": "skonstruować",
-          "hp": 1,
-          "speed": {
-            "walk": 10
-          },
-          "immune": [
-            "trucizna"
-          ],
-          "conditionImmune": [
-            "zatruty"
-          ]
-        }
+        "type": "inset",
+        "name": "Słomiany Snopek",
+        "entries": [
+          {
+            "type": "list",
+            "style": "list-hang-notitle",
+            "items": [
+              {
+                "type": "item",
+                "name": "Rozmiar:",
+                "entry": "Malutki"
+              },
+              {
+                "type": "item",
+                "name": "PW:",
+                "entry": "1"
+              },
+              {
+                "type": "item",
+                "name": "Szybkość:",
+                "entry": "10 stóp"
+              },
+              {
+                "type": "item",
+                "name": "Niewrażliwości:",
+                "entry": "trucizna"
+              },
+              {
+                "type": "item",
+                "name": "Niewrażliwości na stany:",
+                "entry": "zatruty"
+              }
+            ]
+          }
+        ]
       }
     ],
     "boonType": "Urok"
@@ -2957,7 +3001,7 @@
   "yuan-ti-pureblood-transformation": {
     "name": "Przemiana w Czystokrwistego Yuan-ti",
     "entries": [
-      "Człowiek może zostać przemieniony w czystokrwistego yuan-ti. Przemianę można cofnąć jedynie zaklęciem {@spell wish||Życzenie} lub boską interwencją. Postać, która ją przeżyje, zyskuje losową formę {@table indefinite madness} (zobacz \"{@book Madness|DMG|8|Szaleństwo}\" w rozdziale 8 {@i Przewodnika Mistrza Podziemi}). Człowiek, który przechodzi i przeżywa ten rytuał, zachowuje swoje cechy i zyskuje następujące cechy rasowe yuan-ti.",
+      "Człowiek może zostać przemieniony w czystokrwistego yuan-ti. Przemianę można cofnąć jedynie zaklęciem {@spell wish||Życzenie} lub boską interwencją. Postać, która ją przeżyje, zyskuje losową formę {@table indefinite madness||Nieokreślonego Szaleństwa} (zobacz \"{@book Madness|DMG|8|Szaleństwo}\" w rozdziale 8 {@i Przewodnika Mistrza Podziemi}). Człowiek, który przechodzi i przeżywa ten rytuał, zachowuje swoje cechy i zyskuje następujące cechy rasowe yuan-ti.",
       {
         "type": "entries",
         "name": "Widzenie w Ciemności",

@@ -152,12 +152,12 @@ describe('armour class', () => {
     });
     expect(armorClassBreakdown(character)).toMatchObject({
       total: 21,
-      parts: ['Plate 18', 'Shield +1 +3'],
+      parts: ['Plate: 18', 'Shield +1: +3'],
     });
     character.inventory = [character.inventory[2]!, character.inventory[1]!];
     expect(armorClassBreakdown(character)).toMatchObject({
       total: 21,
-      parts: ['Cursed Plate 18', 'Shield +1 +3'],
+      parts: ['Cursed Plate: 18', 'Shield +1: +3'],
     });
   });
 

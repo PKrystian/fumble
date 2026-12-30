@@ -1,6 +1,12 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useCampaignStore } from '@/features/campaign/store';
+import {
+  setExtras,
+  TEST_PROFILE_ID,
+  testProfile,
+} from '@/features/campaign/testCampaign';
 import { useRollStore } from '@/features/dice/rollStore';
 import { useSessionStore } from '@/features/session-log/store';
 import { defaultStatgen } from '@/features/statgen/model';
@@ -58,8 +64,14 @@ vi.mock('./compendiumSync', async (importOriginal) => {
     wizard: { name: 'Wizard', primaryAbility: 'Intelligence' },
     barbarian: { name: 'Barbarian', primaryAbility: 'Strength or Constitution' },
   };
+  const entries = [
+    { ...cls, hitDie: 'd6' },
+    { id: 'barbarian', name: 'Barbarian', hitDie: 'd12' },
+  ];
+  const classLists = { localized: entries, english: entries, ready: true };
   return {
     ...actual,
+    useClassLists: () => classLists,
     useClassEntry: (id: string) => (id === 'wizard' ? cls : undefined),
     useClassEntryPair: (id: string) => ({
       localized: id === 'wizard' ? { ...cls, ...english[id] } : english[id],
@@ -121,6 +133,12 @@ function mount(
   );
 }
 
+function commit(name: string, value: string) {
+  const input = screen.getByRole('textbox', { name });
+  fireEvent.change(input, { target: { value } });
+  fireEvent.blur(input);
+}
+
 function setWide(wide: boolean) {
   vi.stubGlobal(
     'matchMedia',
@@ -168,9 +186,7 @@ describe('character sheet sections', () => {
     expect(within(subclass).getAllByRole('option')).toHaveLength(3);
     expect(within(subclass).queryByText('Serpent')).toBeNull();
     fireEvent.change(subclass, { target: { value: 'Evoker|XPHB' } });
-    fireEvent.change(screen.getByRole('textbox', { name: 'Level' }), {
-      target: { value: '5' },
-    });
+    commit('Level', '5');
     fireEvent.click(screen.getByRole('button', { name: 'Species' }));
     fireEvent.click(screen.getByRole('button', { name: 'Background' }));
     expect(currentCharacter()).toMatchObject({
@@ -223,6 +239,18 @@ describe('character sheet sections', () => {
     );
   });
 
+  it('names an own class and subclass that are not on this device', () => {
+    mount(Identity, {
+      ...createCharacter('Hero'),
+      className: 'hb-rune-singer',
+      subclass: 'hb-choir',
+      ownNames: { 'hb-choir': 'The Choir' },
+    });
+    expect(screen.getByLabelText('Class')).toHaveDisplayValue('Rune singer');
+    expect(screen.getByLabelText('Subclass')).toHaveDisplayValue('The Choir');
+    expect(screen.getByLabelText('Subclass')).toBeEnabled();
+  });
+
   it('adds, edits and removes extra classes for multiclassing', () => {
     const hero: Character = {
       ...createCharacter('Hero'),
@@ -265,17 +293,58 @@ describe('character sheet sections', () => {
         'Wizard needs Intelligence of 13 or higher for multiclassing. Barbarian needs Strength or Constitution of 13 or higher for multiclassing.',
       ),
     ).toBeVisible();
-    fireEvent.change(screen.getByRole('textbox', { name: 'Level' }), {
-      target: { value: '3' },
-    });
+    commit('Level', '3');
     expect(currentCharacter().level).toBe(6);
-    fireEvent.change(screen.getByRole('textbox', { name: 'Class level' }), {
-      target: { value: '5' },
-    });
+    commit('Class level', '5');
     expect(currentCharacter()).toMatchObject({ level: 8, multiclass: [{ level: 3 }] });
     fireEvent.click(screen.getByRole('button', { name: 'Remove class 2' }));
     expect(currentCharacter()).toMatchObject({ level: 5, multiclass: [] });
     expect(screen.getByRole('textbox', { name: 'Level' })).toHaveValue('5');
+  });
+
+  it('does not add a class when the campaign has no multiclassing', () => {
+    useCampaignStore.setState({
+      profiles: [testProfile({ name: 'Strahd', multiclass: false })],
+      activeId: TEST_PROFILE_ID,
+    });
+    mount(Identity, { ...createCharacter('Hero'), className: 'wizard', level: 3 });
+    expect(screen.getByRole('button', { name: 'Add a class' })).toBeDisabled();
+    expect(screen.getByText('Multiclassing is off in Strahd.')).toBeVisible();
+    setExtras(false);
+  });
+
+  it('recalculates hit points after class and level changes', () => {
+    const hero = createCharacter('Hero');
+    hero.abilities.con = 14;
+    mount(Identity, hero);
+    const pick = (value: string) =>
+      fireEvent.change(screen.getByRole('combobox', { name: 'Class' }), {
+        target: { value },
+      });
+    pick('barbarian');
+    expect(currentCharacter().hp).toEqual({ current: 14, max: 14, temp: 0 });
+    commit('Level', '12');
+    expect(currentCharacter().hp).toEqual({ current: 113, max: 113, temp: 0 });
+    pick('wizard');
+    expect(currentCharacter().hp).toEqual({ current: 74, max: 74, temp: 0 });
+    commit('Level', '1');
+    expect(currentCharacter().hp).toEqual({ current: 8, max: 8, temp: 0 });
+  });
+
+  it('uses the hit die of each class for multiclass hit points', () => {
+    mount(Identity, {
+      ...createCharacter('Hero'),
+      className: 'barbarian',
+      level: 3,
+      multiclass: [{ id: 'second', className: 'wizard', subclass: '', level: 1 }],
+      hp: { current: 20, max: 25, temp: 0 },
+    });
+    commit('Level', '3');
+    expect(currentCharacter().hp).toMatchObject({ current: 28, max: 33 });
+    commit('Class level', '3');
+    expect(currentCharacter().hp).toMatchObject({ current: 35, max: 40 });
+    fireEvent.click(screen.getByRole('button', { name: 'Remove class 2' }));
+    expect(currentCharacter().hp).toMatchObject({ current: 28, max: 28 });
   });
 
   it('keeps multiclassing closed without a class or at level 20', () => {
@@ -337,6 +406,22 @@ describe('character sheet sections', () => {
       cha: 8,
     });
     useStatgenStore.setState(defaultStatgen());
+  });
+
+  it('changes hit points with the Constitution score', () => {
+    mount(AbilityScoresPanel, {
+      ...createCharacter('Hero'),
+      level: 7,
+      hitDice: '7d10',
+      hp: { current: 30, max: 50, temp: 0 },
+    });
+    commit('Constitution score', '14');
+    expect(currentCharacter()).toMatchObject({
+      abilities: { con: 14 },
+      hp: { current: 44, max: 64 },
+    });
+    commit('Strength score', '18');
+    expect(currentCharacter().hp).toMatchObject({ current: 44, max: 64 });
   });
 
   it('edits ability scores and rolls checks and saves through the shared dock', () => {
@@ -441,7 +526,7 @@ describe('character sheet sections', () => {
     expect(currentCharacter().speed.swim).toBe(10);
 
     const ac = screen.getByRole('textbox', { name: 'Armor Class' });
-    expect(ac).toHaveAccessibleDescription('Base 10 + DEX +2');
+    expect(ac).toHaveAccessibleDescription('Base: 10, DEX: +2');
     fireEvent.change(ac, { target: { value: '17' } });
     expect(currentCharacter().acOverride).toBe(17);
     expect(ac).toHaveAccessibleDescription('Set manually');

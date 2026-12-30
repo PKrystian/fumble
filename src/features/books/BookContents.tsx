@@ -9,8 +9,6 @@ import { IconButton } from '@/features/ui/primitives';
 import { buildOutline, readBookChapter, type BookData, type OutlineNode } from './data';
 import { bookAnchorHash } from './readerAnchor';
 
-const NAMED_PART = /^(chapter|appendix|part|rozdział|dodatek|część)\b/i;
-
 function outlineEntry(entry: Entry | undefined) {
   return buildOutline(typeof entry === 'object' ? entry.entries : undefined);
 }
@@ -132,7 +130,7 @@ function ChapterRow({
               : 'border-transparent hover:bg-ink-800'
           }`}
         >
-          {/\d/.test(title) || NAMED_PART.test(title) ? title : `${index + 1}. ${title}`}
+          {title}
         </Link>
       </div>
       {expanded && (

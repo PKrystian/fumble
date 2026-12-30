@@ -1,5 +1,6 @@
 import type { CompendiumEntryBase, ItemEntry } from '@/data/compendium/types';
 import { variantBaseItems } from '@/data/compendium/itemVariants';
+import type { CampaignProfile } from '@/features/campaign/model';
 import { applyContentMode } from '@/features/compendium/contentFilter';
 import { canonicalItemType } from '@/features/compendium/filterValues';
 import { rollExpression } from '@/features/dice/engine';
@@ -100,8 +101,9 @@ export function variantBases(
 export function lootCandidates(
   catalog: ItemEntry[],
   context: LootContext,
+  profile: CampaignProfile | null = null,
 ): { candidates: ItemEntry[]; visible: ItemEntry[] } {
-  const visible = applyContentMode(catalog, context.edition);
+  const visible = applyContentMode(catalog, { mode: context.edition, profile });
   const tier = TIERS.find((tier) => tier.id === context.tierId)!;
   const candidates = visible.filter((item) => {
     if (isExcludedItemType(item.type)) return false;
@@ -151,8 +153,9 @@ function pickRandom<T>(pool: T[], count: number): T[] {
 export function rollLootItems(
   catalog: ItemEntry[],
   context: LootContext,
+  profile: CampaignProfile | null = null,
 ): LootResultItem[] {
-  const { candidates, visible } = lootCandidates(catalog, context);
+  const { candidates, visible } = lootCandidates(catalog, context, profile);
   if (candidates.length === 0) throw new Error('loot-empty-pool');
   const tier = TIERS.find((tier) => tier.id === context.tierId)!;
   const count =
@@ -166,7 +169,11 @@ export function rollLootItems(
   }));
 }
 
-export function generateLoot(catalog: ItemEntry[], context: LootContext): LootResult {
+export function generateLoot(
+  catalog: ItemEntry[],
+  context: LootContext,
+  profile: CampaignProfile | null = null,
+): LootResult {
   const tier = TIERS.find((tier) => tier.id === context.tierId)!;
   const gold =
     context.reward === 'minor'
@@ -184,7 +191,7 @@ export function generateLoot(catalog: ItemEntry[], context: LootContext): LootRe
     gold,
     gemCount,
     gemValue: gemCount ? tier.gemValue : 0,
-    items: rollLootItems(catalog, context),
+    items: rollLootItems(catalog, context, profile),
     splitEnabled: false,
     splitCount: String(Math.max(1, context.partySize)),
   };

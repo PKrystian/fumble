@@ -62,6 +62,20 @@ export interface BastionOrder {
   facility: string;
   order: FacilityOrder;
   option?: number;
+  defenders?: number;
+}
+
+export const RECRUIT_LIMITS: Readonly<Record<string, number>> = {
+  barrack: 4,
+  'red-wizard-necropolis': 4,
+  'construct-forge': 1,
+  'emerald-enclave-grove': 1,
+  'liminal-space': 1,
+  menagerie: 1,
+};
+
+export function recruitLimit(facilityId: string, order: FacilityOrder): number {
+  return order === 'recruit' ? (RECRUIT_LIMITS[facilityId] ?? 0) : 0;
 }
 
 export interface BastionDraft {
@@ -177,7 +191,8 @@ function isOrder(value: unknown): value is BastionOrder {
     record(value) &&
     text(value.facility, 100) &&
     ORDERS.includes(value.order as FacilityOrder) &&
-    optional(value.option, (item) => integer(item, 0, 99))
+    optional(value.option, (item) => integer(item, 0, 99)) &&
+    optional(value.defenders, (item) => integer(item, 0, DEFENDER_LIMIT))
   );
 }
 

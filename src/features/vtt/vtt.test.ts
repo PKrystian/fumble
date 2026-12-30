@@ -14,6 +14,7 @@ import {
   roll20Id,
   schoolKey,
   skillIds,
+  plainDraft,
 } from './common';
 import {
   characterToFoundry,
@@ -174,13 +175,30 @@ describe('vtt helpers', () => {
       value: 'dragon',
       subtype: 'chromatic',
       custom: '',
+      swarm: '',
     });
     expect(creatureType('Bog spirit')).toEqual({
       value: 'custom',
       subtype: '',
       custom: 'Bog spirit',
+      swarm: '',
     });
-    expect(creatureType('')).toEqual({ value: '', subtype: '', custom: '' });
+    expect(creatureType('')).toEqual({
+      value: '',
+      subtype: '',
+      custom: '',
+      swarm: '',
+    });
+    expect(creatureType('Swarm of Tiny Fiends (Devil)')).toEqual({
+      value: 'fiend',
+      subtype: 'Devil',
+      custom: '',
+      swarm: 'tiny',
+    });
+    expect(creatureType('Rój Małych Bestii')).toMatchObject({
+      value: 'beast',
+      swarm: 'sm',
+    });
     expect(monsterSkills('Stealth +6, Percepcja + 3', skillIds())).toEqual([
       { id: 'stealth', bonus: 6 },
       { id: 'perception', bonus: 3 },
@@ -315,10 +333,10 @@ describe('Foundry VTT export', () => {
     expect(actor.system.details.biography.value).toBe('<p>natural armor</p>');
     expect(actor.system.traits).toMatchObject({
       size: 'lg',
-      dr: { custom: 'fire' },
-      di: { custom: 'poison' },
-      dv: { custom: 'cold' },
-      ci: { custom: 'frightened' },
+      dr: { value: ['fire'], custom: '' },
+      di: { value: ['poison'], custom: '' },
+      dv: { value: ['cold'], custom: '' },
+      ci: { value: ['frightened'], custom: '' },
     });
     expect(Object.keys(actor.system.skills).sort()).toEqual(['prc', 'ste']);
     expect(actor.system.resources.legact.max).toBe(2);
@@ -330,6 +348,44 @@ describe('Foundry VTT export', () => {
       'Tail',
       'Wing',
     ]);
+  });
+
+  it('writes known names as Foundry keys in both languages', () => {
+    const traits = (patch: Partial<MonsterDraft>) =>
+      monsterToFoundry(monster(patch)).system.traits;
+    expect(
+      traits({
+        languages: 'Common, Deep Speech, telepathy 60 ft.',
+        resistances: 'cold; fire, nonmagical attacks',
+      }),
+    ).toMatchObject({
+      languages: { value: ['common', 'deep'], custom: 'telepathy 60 ft.' },
+      dr: { value: ['cold', 'fire'], custom: 'nonmagical attacks' },
+    });
+    expect(
+      traits({
+        languages: 'Wspólny, Smoczy',
+        immunities: 'trucizna, ogień',
+        conditionImmunities: 'Przestraszony',
+      }),
+    ).toMatchObject({
+      languages: { value: ['common', 'draconic'], custom: '' },
+      di: { value: ['poison', 'fire'], custom: '' },
+      ci: { value: ['frightened'], custom: '' },
+    });
+  });
+
+  it('keeps expertise and odd skill bonuses of a monster', () => {
+    const base = monster();
+    const dex = Math.floor((base.abilities.dex - 10) / 2);
+    const wis = Math.floor((base.abilities.wis - 10) / 2);
+    const { skills } = monsterToFoundry({
+      ...base,
+      skills: `Stealth +${dex + 4}, Perception +${wis + 3}`,
+    }).system;
+    expect(skills.ste).toMatchObject({ value: 2 });
+    expect(skills.ste).not.toHaveProperty('bonuses');
+    expect(skills.prc).toMatchObject({ value: 1, bonuses: { check: '+1' } });
   });
 
   it('falls back for an empty monster', () => {
@@ -347,6 +403,13 @@ describe('Foundry VTT export', () => {
 });
 
 describe('Roll20 export', () => {
+  it('names the size of a monster in the language of the page', () => {
+    const type = (locale?: 'pl') =>
+      attr(monsterToRoll20(monster(), locale).character.attribs, 'npc_type')?.current;
+    expect(type()).toMatch(/^Large Dragon/);
+    expect(type('pl')).toMatch(/^Duży Dragon/);
+  });
+
   it('builds a character for the D&D 5E by Roll20 sheet', () => {
     const file = characterToRoll20(
       hero({
@@ -449,5 +512,21 @@ describe('Roll20 export', () => {
     expect(attr(list, 'npc_skills_flag')).toBeUndefined();
     expect(attr(list, 'npcreactionsflag')).toBeUndefined();
     expect(attr(list, 'npc_legendary_actions')).toBeUndefined();
+  });
+
+  it('exports mythic actions', () => {
+    const base = defaultDraft();
+    const draft = {
+      ...base,
+      sections: {
+        ...base.sections,
+        mythicActions: [{ id: 'm', name: 'Chaotic Rift', text: 'Boom.' }],
+      },
+    };
+    const list = monsterToRoll20(draft).character.attribs;
+    expect(attr(list, 'npc_mythic_actions')?.current).toBe('1');
+    expect(rowValues(list, 'npcaction-m', 'name')).toEqual(['Chaotic Rift']);
+    expect(plainDraft(draft, 'en').sections.mythicActions).toHaveLength(1);
+    expect(JSON.stringify(monsterToFoundry(draft))).toContain('Chaotic Rift');
   });
 });

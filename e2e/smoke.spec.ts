@@ -649,6 +649,7 @@ test('dice roller builds and rolls a pool in different modes', async ({ page }) 
 test('initiative tracker adds a combatant and advances the round', async ({ page }) => {
   await page.goto('/dm/initiative');
   await page.getByPlaceholder('Goblin, Aragorn...').fill('Goblin');
+  await page.getByRole('textbox', { name: 'Initiative', exact: true }).fill('12');
   await page.getByRole('button', { name: 'Add', exact: true }).click();
   await expect(page.getByText('Goblin')).toBeVisible();
   await page.getByRole('button', { name: 'Start combat' }).click();
@@ -677,6 +678,7 @@ test('copies a creature from the bestiary into initiative', async ({ page }) => 
 test('initiative tracker edits, navigates and removes combatants', async ({ page }) => {
   await page.goto('/dm/initiative');
   await page.getByPlaceholder(/^Goblin, Aragorn/).fill('Orc');
+  await page.getByRole('textbox', { name: 'Initiative', exact: true }).fill('12');
   await page.getByLabel('Current HP').fill('15');
   await page.getByLabel('AC', { exact: true }).fill('13');
   await page.getByRole('combobox', { name: 'Role', exact: true }).selectOption('party');

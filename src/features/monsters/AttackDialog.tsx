@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import { sortedDamageTypes } from '@/features/dice/damageOrder';
 import { NumberField } from '@/features/character/fields';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
@@ -165,7 +166,11 @@ export function AttackDialog({
               value={input.type}
               onChange={(event) => set({ type: event.target.value as DamageType })}
             >
-              {DAMAGE_TYPES.map((type) => (
+              {sortedDamageTypes(
+                DAMAGE_TYPES,
+                (type) => t(`dice.damageTypes.${type}`),
+                locale,
+              ).map((type) => (
                 <option key={type} value={type}>
                   {t(`dice.damageTypes.${type}`)}
                 </option>

@@ -242,6 +242,26 @@ describe('InventoryTab equipment', () => {
     ).toBe('0rem');
   });
 
+  it('keeps items short on phones until they are opened', () => {
+    mount(
+      hero({ inventory: [item('Ring', { attuned: true, itemId: 'ring' }), item('')] }),
+    );
+    const row = document.querySelector<HTMLElement>('[data-row="Ring"]')!;
+    const remove = within(row).getByRole('button', { name: 'Remove Ring' });
+    const nameField = within(row).getByRole('textbox', { name: 'Item name' });
+    expect(remove.parentElement).toHaveClass('max-sm:hidden');
+    expect(nameField.closest('.max-sm\\:hidden')).not.toBeNull();
+    expect(within(row).getByText('Ring', { selector: 'p' })).toHaveTextContent(
+      'RingAttuned',
+    );
+    fireEvent.click(details('Ring').querySelector('summary')!);
+    fireEvent(details('Ring'), new Event('toggle'));
+    expect(remove.parentElement).not.toHaveClass('max-sm:hidden');
+    const blank = document.querySelector<HTMLElement>('[data-row=""]')!;
+    const blankName = within(blank).getByRole('textbox', { name: 'Item name' });
+    expect(blankName.closest('.max-sm\\:hidden')).toBeNull();
+  });
+
   it('uses up one consumable item at a time', () => {
     mount(
       hero({

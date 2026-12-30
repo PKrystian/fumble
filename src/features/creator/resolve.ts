@@ -6,18 +6,21 @@ import type {
 } from '@/data/compendium/types';
 import type { CastingProfile } from '@/features/spellbook/casting';
 import { classSpellSlugs, subclassKey } from '@/features/character/compendiumSync';
+import { isRepeatable } from '@/features/character/compendiumRows';
 import type { AbilityKey } from '@/features/character/model';
 import {
   featSource,
+  optionSource,
   resolveGains,
   type GainContext,
   type GainResult,
   type GainSource,
 } from '@/features/character/gains';
+import { TOME } from '@/features/character/optionGains';
 import { subclassGains } from '@/features/character/trainingRules';
 import type { CreatorData, Pair } from './data';
 import { FEAT_SLOTS, fixedFeatSpellSlugs, type FeatSlot } from './grants';
-import { ASI_FEAT, grantSpells, speciesGrant } from './choices';
+import { ASI_FEAT, grantSpells, optionId, speciesGrant } from './choices';
 import {
   abilitiesIn,
   CUSTOM_BACKGROUND,
@@ -55,10 +58,8 @@ export interface Resolved extends CreatorEntries {
   warnings: Warning[];
 }
 
-const REPEATABLE = /\brepeatable\b|\bpowtarzaln/i;
-
 export function repeatableFeat(pair: Pair<FeatEntry> | undefined): boolean {
-  return Boolean(pair && REPEATABLE.test(JSON.stringify(pair.en.entries ?? [])));
+  return Boolean(pair && isRepeatable(pair.en));
 }
 
 export type GainNames = Pick<
@@ -117,6 +118,12 @@ function draftGains(
       );
     }),
   ];
+  for (const pick of draft.invocations ?? []) {
+    const id = optionId(pick);
+    const name = data.options.find((pair) => pair.id === id)?.local.name;
+    if (name && id !== TOME)
+      sources.push(...optionSource({ id, name }, `option-${pick}`, draft.level));
+  }
   const itemName = (id: string) => data.items.get(id)?.name ?? '';
   return resolveGains(sources, draft.gainPicks ?? {}, {
     ...names,
@@ -139,7 +146,7 @@ function draftGains(
           '',
       )
       .join(', '),
-    options: [...(draft.invocations ?? []), ...(draft.metamagic ?? [])],
+    options: [...(draft.invocations ?? []).map(optionId), ...(draft.metamagic ?? [])],
     feats: [
       ...Object.values(featIds(draft, entries)),
       ...improvements.map((item) => item.feat),

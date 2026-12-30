@@ -8,6 +8,7 @@ import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { findSubclass } from './compendiumSync';
 import { classLevel, type Character } from './model';
+import { ownNameFor } from './ownContent';
 
 function findEntry(
   items: CompendiumEntryBase[],
@@ -25,10 +26,20 @@ function findEntry(
   );
 }
 
-function resolveName(items: CompendiumEntryBase[], value: string): string {
+interface LabelSource {
+  items: CompendiumEntryBase[];
+  status: string;
+}
+
+function resolveName(
+  { items, status }: LabelSource,
+  value: string,
+  names: Character['ownNames'],
+): string {
   const name = value.trim();
-  if (!items.length && /^[a-z0-9-]+$/.test(name)) return '';
-  return findEntry(items, value)?.name ?? name;
+  const known = findEntry(items, value)?.name ?? ownNameFor(name, names);
+  if (known) return known;
+  return status === 'loading' && /^[a-z0-9-]+$/.test(name) ? '' : name;
 }
 
 export interface CharacterLabels {
@@ -42,15 +53,29 @@ export interface CharacterLabels {
 }
 
 export function useCharacterLabels() {
-  const classes = useCategoryItems(getCategory('classes'), true).items;
-  const species = useCategoryItems(getCategory('species'), true).items;
-  const backgrounds = useCategoryItems(getCategory('backgrounds'), true).items;
+  const { items: classes, status: classStatus } = useCategoryItems(
+    getCategory('classes'),
+    true,
+  );
+  const { items: species, status: speciesStatus } = useCategoryItems(
+    getCategory('species'),
+    true,
+  );
+  const { items: backgrounds, status: backgroundStatus } = useCategoryItems(
+    getCategory('backgrounds'),
+    true,
+  );
 
   return useCallback(
     (character: Character): CharacterLabels => {
       const englishOf = (items: CompendiumEntryBase[], value: string) => {
         const match = items.find((item) => item.id === value.trim());
-        return match?.englishName ?? match?.name ?? value;
+        return (
+          match?.englishName ??
+          match?.name ??
+          ownNameFor(value.trim(), character.ownNames) ??
+          value
+        );
       };
       const classLabel = (resolve: (value: string) => string) =>
         character.multiclass.length
@@ -61,11 +86,15 @@ export function useCharacterLabels() {
               ),
             ]
               .filter(([value]) => value.trim())
-              .map(([value, level]) => `${resolve(value)} ${level}`)
+              .map(([value, level]) => [resolve(value), level] as const)
+              .filter(([name]) => name)
+              .map(([name, level]) => `${name} ${level}`)
               .join(' / ')
           : resolve(character.className);
       return {
-        className: classLabel((value) => resolveName(classes, value)),
+        className: classLabel((value) =>
+          resolveName({ items: classes, status: classStatus }, value, character.ownNames),
+        ),
         subclass: [
           { className: character.className, subclass: character.subclass },
           ...character.multiclass,
@@ -74,18 +103,29 @@ export function useCharacterLabels() {
             const found = findEntry(classes, className);
             const entry =
               found && 'subclasses' in found ? (found as ClassEntry) : undefined;
-            return findSubclass(entry, subclass)?.name ?? subclass.replace(/\|.*$/, '');
+            const known = findSubclass(entry, subclass)?.name;
+            return (
+              known ?? (classStatus === 'loading' ? '' : subclass.replace(/\|.*$/, ''))
+            );
           })
           .filter(Boolean)
           .join(' / '),
         size:
           (findEntry(species, character.species) as SpeciesEntry | undefined)?.size ?? '',
-        species: resolveName(species, character.species),
-        background: resolveName(backgrounds, character.background),
+        species: resolveName(
+          { items: species, status: speciesStatus },
+          character.species,
+          character.ownNames,
+        ),
+        background: resolveName(
+          { items: backgrounds, status: backgroundStatus },
+          character.background,
+          character.ownNames,
+        ),
         englishClass: classLabel((value) => englishOf(classes, value)),
         englishSpecies: englishOf(species, character.species),
       };
     },
-    [classes, species, backgrounds],
+    [classes, classStatus, species, speciesStatus, backgrounds, backgroundStatus],
   );
 }

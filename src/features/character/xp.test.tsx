@@ -15,6 +15,8 @@ import { currentCharacter } from './sheetTestState';
 import { SheetStatusBar } from './SheetStatusBar';
 import { LevelUpReady } from './XpTracker';
 
+const bar = () => within(screen.getByRole('region'));
+
 function mount(changes: Partial<Character> = {}) {
   render(
     <SheetHarness
@@ -50,10 +52,10 @@ describe('experience points', () => {
   it('adds, subtracts, and sets experience from the status bar', () => {
     mount({ level: 2, xp: 300 });
     expect(
-      screen.getByRole('progressbar', { name: 'Progress to level 3' }),
+      bar().getByRole('progressbar', { name: 'Progress to level 3' }),
     ).toHaveAttribute('value', '0');
     fireEvent.click(
-      screen.getByRole('button', { name: 'Experience points: 300 / 900. Change' }),
+      bar().getByRole('button', { name: 'Experience points: 300 / 900. Change' }),
     );
     const dialog = screen.getByRole('dialog', { name: 'Experience points' });
     expect(within(dialog).getByRole('status')).toHaveTextContent(
@@ -80,7 +82,7 @@ describe('experience points', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Set as total' }));
     expect(currentCharacter().xp).toBe(120);
     expect(
-      screen.getByRole('progressbar', { name: 'Progress to level 3' }),
+      bar().getByRole('progressbar', { name: 'Progress to level 3' }),
     ).toHaveAttribute('value', '0');
     fireEvent.click(within(dialog).getAllByRole('button', { name: 'Close' }).at(-1)!);
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -90,7 +92,7 @@ describe('experience points', () => {
     mount({ level: 20, xp: 400000 });
     expect(screen.queryByRole('progressbar')).toBeNull();
     fireEvent.click(
-      screen.getByRole('button', { name: 'Experience points: 400,000. Change' }),
+      bar().getByRole('button', { name: 'Experience points: 400,000. Change' }),
     );
     expect(screen.getByRole('dialog')).toHaveTextContent(
       '400,000 XP. Highest level reached.',

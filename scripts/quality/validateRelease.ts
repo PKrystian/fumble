@@ -261,9 +261,12 @@ for (const url of urls) {
       html.includes('<meta name="robots" content="index, follow" />'),
     `Sitemap URL must be indexable and self-canonical: ${url}`,
   );
-  if (/\/compendium\/[^/]+\/browse\/\d+\/$/.test(url)) {
-    for (const [, href] of html.matchAll(/<a href="([^"]+)"/g)) catalogLinks.add(href!);
-  }
+  const catalog = /\/compendium\/[^/]+\/$/.test(url)
+    ? readFileSync(routeFile(`${url}browse/1/`), 'utf8')
+    : /\/compendium\/[^/]+\/browse\/\d+\/$/.test(url)
+      ? html
+      : '';
+  for (const [, href] of catalog.matchAll(/<a href="([^"]+)"/g)) catalogLinks.add(href!);
 }
 for (const url of urls.filter((value) => /\/compendium\/[^/]+\/[^/]+\/$/.test(value))) {
   requireValue(catalogLinks.has(url), `Missing static catalog link to ${url}`);

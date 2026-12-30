@@ -108,19 +108,16 @@
           "Kanalizacja lub wysypisko śmieci"
         ],
         [
-          "Wśród ludzi innej rasy"
+          "Wśród osób innego gatunku"
         ],
         [
-          "Wśród przedstawicieli innego gatunku"
+          "Na pokładzie łodzi lub statku"
         ],
         [
           "W więzieniu lub w siedzibie tajnej organizacji"
         ],
         [
           "W laboratorium mędrca"
-        ],
-        [
-          "w Feeryku"
         ],
         [
           "W Feeryku"
@@ -133,6 +130,9 @@
         ],
         [
           "Na wybranym przez ciebie Planie Wewnętrznym"
+        ],
+        [
+          "Na wybranym przez ciebie Planie Zewnętrznym"
         ]
       ]
     },
@@ -160,13 +160,13 @@
       "caption": "Kolejność urodzenia",
       "rows": [
         [
-          "Bliźnię, trojaczek lub czworaczek"
+          "Bliźnięta, trojaczki lub czworaczki"
         ],
         [
-          "Starsze"
+          "Przed tobą"
         ],
         [
-          "Młodsze"
+          "Po tobie"
         ]
       ]
     },
@@ -177,10 +177,10 @@
           "Brak"
         ],
         [
-          "Instytucja taka jak azyl"
+          "Instytucja, na przykład przytułek"
         ],
         [
-          "Instytucja, np. przytułek"
+          "Świątynia"
         ],
         [
           "Sierociniec"
@@ -1192,7 +1192,7 @@
           "Z powodu, którego nigdy ci nie zdradzono, wygnano cię z twojej społeczności. Przez jakiś czas błąkałeś się po dziczy albo szybko znalazłeś nowe miejsce do życia."
         ],
         [
-          "Skończył się twój związek. Rzuć {@dice d6}. Wynik nieparzysty oznacza, że rozstaliście się w złości, a parzysty, że w zgodzie."
+          "Skończył się twój związek. Rzuć {@dice d6}. Wynik nieparzysty oznacza, że rozstaliście się w złości, a parzysty, że rozstaliście się w zgodzie."
         ],
         [
           "Zmarł twój obecny lub przyszły partner. Rzuć na dodatkową tabelę Przyczyna śmierci, aby ustalić, jak to się stało. Jeśli wypadnie morderstwo, rzuć {@dice d12}. Przy wyniku 1 to ty ponosisz winę, bezpośrednio lub pośrednio."
@@ -1296,13 +1296,13 @@
       "caption": "Przyczyna śmierci",
       "rows": [
         [
-          "Nieznany"
+          "Nieznana"
         ],
         [
-          "Zamordowany"
+          "Morderstwo"
         ],
         [
-          "Zabity w bitwie"
+          "Śmierć w bitwie"
         ],
         [
           "Wypadek związany z klasą lub zawodem"
@@ -1314,19 +1314,19 @@
           "Przyczyny naturalne, takie jak choroba lub starość"
         ],
         [
-          "Pozorne samobójstwo"
+          "Prawdopodobnie samobójstwo"
         ],
         [
-          "Rozerwany przez zwierzę lub klęskę żywiołową"
+          "Rozszarpanie przez zwierzę albo klęska żywiołowa"
         ],
         [
-          "Pochłonięty przez potwora"
+          "Pożarcie przez potwora"
         ],
         [
-          "Wykonywany za przestępstwo lub torturowany na śmierć"
+          "Egzekucja za przestępstwo lub śmierć na torturach"
         ],
         [
-          "Stracony za przestępstwo lub zamęczony na śmierć"
+          "Niezwykłe zdarzenie, na przykład uderzenie meteorytu, gniew boga albo wyklucie się jaja slaada"
         ]
       ]
     },
@@ -1460,16 +1460,16 @@
       ]
     },
     "relationship": {
-      "caption": "Stosunek",
+      "caption": "Nastawienie",
       "rows": [
         [
-          "Wrogi"
+          "Wrogie"
         ],
         [
-          "Przyjazny"
+          "Przyjazne"
         ],
         [
-          "Obojętny"
+          "Obojętne"
         ]
       ]
     },
@@ -1477,10 +1477,10 @@
       "caption": "Status",
       "rows": [
         [
-          "Martwy (rzuć na tabelę Przyczyna śmierci)"
+          "Nie żyje (rzuć na tabelę Przyczyna śmierci)"
         ],
         [
-          "Brak lub nieznany"
+          "Los nieznany"
         ],
         [
           "Żyje, ale ma się źle z powodu ran, kłopotów finansowych lub problemów w związku"

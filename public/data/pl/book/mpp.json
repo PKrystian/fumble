@@ -33,22 +33,22 @@
           "height": 1136
         },
         "{@creature Morte|ToFW} jednak nie jest {@item mimir|SatO}.",
-        "Morte, pływająca czaszka, posiadająca cechy swoich myśli i zdobywania wiedzy specjalistycznej, jest jednym z wielu wyjątkowych mieszkańców Sigil i wyspecjalizowanym odkrywcą odrębnym. Za odpowiednią sumę lub przyszłą przysługę Morte chętnie dzieli się radami, spostrzeżeniami i uwagami o licznych mieszkańcach planów. Ta książka zawiera dane zaczerpnięte z opowieści i wędrówek Morte'a. Mimo że są one znalezione, a to, co Morte uznane za prawdę, może nie pasować do wszystkich okoliczności. Czytelniku, strzeż się.",
+        "Morte, unosząca się czaszka, która lubi mówić, co myśli, i uważa się za eksperta, to jeden z wielu wyjątkowych mieszkańców Sigil i znakomity odkrywca planów. Za odpowiednią sumę lub przyszłą przysługę Morte chętnie dzieli się radami, spostrzeżeniami i uwagami o licznych mieszkańcach planów. Ta książka zawiera dane zaczerpnięte z opowieści i wędrówek Morte'a. Mimo że są one znalezione, a to, co Morte uznane za prawdę, może nie pasować do wszystkich okoliczności. Czytelniku, strzeż się.",
         {
           "type": "section",
           "name": "Korzystanie z bloku statystyk",
           "page": 4,
           "id": "001",
           "entries": [
-            "Ta książka jest uzupełnieniem {@book Podręcznik Potworów|MM} i wykorzystuje podobną prezentację. Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przed kontynuowaniem przeczytaj {@book introduction|MM|0} w {@book Podręczniku Potworów|MM}. Ta książka wyjaśnia terminologię związaną z blokami statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
-            "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyk według oceny wyzwania} sortuje stworzenia w tej książce według oceny wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
+            "Ta książka jest uzupełnieniem {@book Podręcznik Potworów|MM} i wykorzystuje podobną prezentację. Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przed kontynuowaniem przeczytaj {@book wprowadzenie|MM|0} w {@book Podręczniku Potworów|MM}. Ta książka wyjaśnia terminologię związaną z blokami statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
+            "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyk według oceny wyzwania} sortuje stworzenia w tej książce według skali wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
             {
               "type": "entries",
               "name": "Niezwykłe ataki i magia",
               "page": 4,
               "id": "002",
               "entries": [
-                "Stanowiące zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek to szczególna cecha bloku statystyk i pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na działanie broni ani zaklęcia u innych stworzeń."
+                "Niektóre stworzenia mają broń, która zadaje nietypowe obrażenia, i rzucają zaklęcia w nietypowy sposób. Taki wyjątek to szczególna cecha bloku statystyk, która pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na to, jak ta broń lub zaklęcie działa u innych stworzeń."
               ]
             },
             {
@@ -57,7 +57,7 @@
               "page": 4,
               "id": "003",
               "entries": [
-                "Jeśli blok statystyk zawiera nazwę klasy w nawiasie pod nazwą stworzenia, stworzenie to jest uważane za członka tej klasy w celu spełnienia wymagań wstępnych dla magicznych przedmiotów.",
+                "Jeśli pod nazwą stworzenia w bloku statystyk podano w nawiasie nazwę klasy, przy sprawdzaniu wymagań magicznych przedmiotów stworzenie uznaje się za członka tej klasy.",
                 {
                   "type": "image",
                   "href": {
@@ -71,7 +71,7 @@
                 },
                 {
                   "type": "table",
-                  "caption": "Bloki statystyk według oceny wyzwania",
+                  "caption": "Bloki statystyk według skali wyzwania",
                   "colLabels": [
                     "SW",
                     "Blok statystyk",
@@ -350,7 +350,7 @@
                     ]
                   ],
                   "footnotes": [
-                    "*Występuje w \"{@book Faction Agents|MPP|1|Agenci frakcji}\"sekcja"
+                    "*Występuje w sekcji \"{@book Agenci frakcji|MPP|1|Agenci frakcji}\""
                   ]
                 }
               ]
@@ -363,8 +363,8 @@
           "page": 4,
           "id": "004",
           "entries": [
-            "Składający petycję do śmiertelnicy. Żyli, przestali żyć i teraz, na Planach Zewnętrznych. występowanie występujące na zewnątrz, które ma ten sam charakter lub królestwo bóstwa, które czczą. Różne jednak gubią się i wędrują na planach lub dla siebie nowych domy, gdzie indziej na Wielkim Kole.",
-            "Możesz mieć istotne znaczenie, które nie jest niebiańskim ani Czartem, petentem, uwzględniające jej cechy:",
+            "Petenci to dawni śmiertelnicy. Żyli, umarli, a teraz istnieją na Planach Zewnętrznych. Zwykle mieszkają na planie zgodnym z ich charakterem albo w krainie bóstwa, które czczą. Niektórzy jednak gubią się i wędrują po planach albo znajdują nowy dom gdzie indziej na Wielkim Kole.",
+            "Każde stworzenie, które nie jest niebianinem ani czartem, możesz zmienić w petenta, dając mu poniższe cechy:",
             {
               "type": "inset",
               "id": "005",
@@ -375,7 +375,7 @@
                   "page": 4,
                   "id": "006",
                   "entries": [
-                    "Typ tworzenia zmienia się na Niebianin lub Czart (wybór MG), a stworzenie nie może zostać odrzucone Planów Zewnętrznych. Portale i magia zagrożenia transportu poza Planami Zewnętrznymi, które nie są dostępne do stworzenia."
+                    "Typ tworzenia zmienia się na Niebianin lub Czart (wybór MG), a stworzenie nie może zostać odrzucone Planów Zewnętrznych. Na to stworzenie nie działają portale ani magia, które pozwalają przenieść się poza Plany Zewnętrzne."
                   ]
                 },
                 {
@@ -384,7 +384,7 @@
                   "page": 4,
                   "id": "007",
                   "entries": [
-                    "Śmierć petenta można zastosować do życia innego poprzez: {@spell true resurrection} zaklęcie lub {@spell wish} zaklęcie. Pod wpływem tych zaklęć tworzących petycję, czy też tworzących w swojej formie tworzą, czy jako tworzące petycję."
+                    "Zmarłego petenta może przywrócić do życia tylko zaklęcie {@spell true resurrection||prawdziwe wskrzeszenie} lub zaklęcie {@spell wish||życzenie}. Pod wpływem tych zaklęć tworzących petycję, czy też tworzących w swojej formie tworzą, czy jako tworzące petycję."
                   ]
                 }
               ]
@@ -395,7 +395,7 @@
               "page": 4,
               "id": "008",
               "entries": [
-                "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowej formy."
+                "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Stworzenie, które wiele razy odradza się na planach, coraz mniej przypomina swoją pierwotną śmiertelną postać."
               ]
             }
           ]
@@ -407,11 +407,11 @@
           "id": "009",
           "entries": [
             "Plany Zewnętrzne są domem dla posiadanych sił, dobra i zła, chaosu i porządku. Z biegiem czasu, który może być wybudowany na nieistotności. Ze względu na bliskość Planów Zewnętrznych, mieszkańcy miast-bram Rubieży i pobliskich regionów często decydują o cechach określonych z określonymi Planami Zewnętrznymi. Istoty mogą obejmować takie cechy, jeśli występują inne krainy przesiąknięte energii Planu Zewnętrznego - od tego, czy takie miejsce znajduje się na Rubieżach, Planie Materialnym, czy gdziekolwiek indziej.",
-            "Ta jednostka zapewnia dostęp do zasobów wystawionych na działanie energii Planów Zewnętrznych przez miesiące lub lata. Stworzenia będące pod wpływem płaskiej nazwy mogą być własnością tych cech.",
+            "Ta sekcja zawiera opcje dostosowania stworzeń, które przez miesiące lub lata były wystawione na energie Planów Zewnętrznych. Stworzenia pod wpływem planu mogą mieć tyle tych cech, ile zechcesz.",
             {
               "type": "quote",
               "entries": [
-                "\"Wszystko, co myślisz, że wiesz o tworzeniu z Planu Materialnego, nie ma zastosowania na Rubieżach, Szefie. Twoje psy w domu w niczym nie przypomina psa z Dziewięciu Piekieł czy Góry Celestia. Jedyne, co łączy te planarne istoty, to, że niepowiązany z nich nie chce zostać uwolniony o tym, że jesteś \"całkowicie psem\"."
+                "\"Wszystko, co myślisz, że wiesz o tworzeniu z Planu Materialnego, nie ma zastosowania na Rubieżach, Szefie. Twoje psy w domu w niczym nie przypomina psa z Dziewięciu Piekieł czy Góry Celestia. Te planarne typy łączy tylko jedno: nikt z nich nie chce słuchać, jaki z ciebie \"prawdziwy psiarz\"\"."
               ],
               "by": "Morte"
             },
@@ -421,7 +421,7 @@
               "page": 6,
               "id": "00a",
               "entries": [
-                "Oprócz cech charakterystycznych dla płaskich, które mogą powodować zagrożenie stworzeniem, wpływ planu zmieniającego charakter tworzenia, dopasowujący się do postaci płaskiej, jak dostępny w tabeli Charakterystyki Planu Zewnętrznego. Jeżeli plan, na który wpływa istota, ma więcej niż jeden charakter, wybierasz charakter występujący spośród innych opcji.",
+                "Oprócz cech właściwych dla planu, które możesz dać stworzeniu, wpływ planu zmienia jego charakter na zgodny z charakterem planu, jak pokazuje tabela Charaktery Planów Zewnętrznych. Jeżeli plan, na który wpływa istota, ma więcej niż jeden charakter, wybierasz charakter występujący spośród innych opcji.",
                 {
                   "type": "table",
                   "caption": "Charakter plany zewnętrznej",
@@ -528,7 +528,7 @@
                       "page": 6,
                       "id": "00e",
                       "entries": [
-                        "Stworzenie rozszerzenia w rzutach obronnych, które umożliwia wyłączenie lub rozszerzenie ataku {@condition poisoned} warunek sam w sobie."
+                        "Stworzenie ma przewagę w rzutach obronnych, które wykonuje, by uniknąć stanu {@condition poisoned||zatruty} lub go zakończyć."
                       ]
                     },
                     {
@@ -561,7 +561,7 @@
                       "page": 6,
                       "id": "012",
                       "entries": [
-                        "Ilekroć w swojej turze, która ma miejsce, istnieje inne połączenie, które następuje w wyniku natychmiastowego wykorzystania 10 {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} i może nastąpić dodatkowe działanie, które nastąpi do twojej prędkości bez zastosowania {@action opportunity attack||ataki okazyjne}."
+                        "Gdy stworzenie w swojej turze zmniejszy atakiem wręcz punkty wytrzymałości innego stworzenia do 0, otrzymuje 10 {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} i może w akcji dodatkowej przejść odległość do swojej szybkości, nie prowokując {@action opportunity attack||ataków okazyjnych}."
                       ]
                     },
                     {
@@ -579,7 +579,7 @@
                       "page": 6,
                       "id": "014",
                       "entries": [
-                        "Stworzenie mającego wpływ na atak przeciwko celowi, użycie jednego z jego sojuszników, aby uzyskać efekt 5 stóp od celu, a sojusznik nie ma {@condition incapacitated} stan: schorzenie."
+                        "Stworzenie ma przewagę na rzut na atak przeciw celowi, jeśli w odległości do 5 stóp od celu jest co najmniej jeden sojusznik stworzenia, który nie ma stanu {@condition incapacitated||obezwładniony}."
                       ]
                     }
                   ]
@@ -590,7 +590,7 @@
                     "type": "internal",
                     "path": "book/MPP/002-00-003.picnic.webp"
                   },
-                  "title": "Odkrywca inspirowany Krainami Bestii organizuje pikniki ze swoimi naturalnymi zwierzętami na idyllicznej polanie",
+                  "title": "Odkrywczyni pod wpływem Beastlands urządza piknik ze zwierzęcymi przyjaciółmi na sielskiej polanie",
                   "credit": "Jessica Fong",
                   "width": 1700,
                   "height": 1136
@@ -614,7 +614,7 @@
                       "page": 6,
                       "id": "017",
                       "entries": [
-                        "Ilekroć tworzy zaklęcie lub dostęp do ataku zaklęciem, zarówno on, jak i osoba, która ujawnia jego magię, słyszą słaby dźwięk wesołej muzyki."
+                        "Gdy stworzenie rzuca zaklęcie lub wykonuje atak zaklęciem, ono i ci, na których działa jego magia, słyszą cichą, wesołą muzykę."
                       ]
                     },
                     {
@@ -623,7 +623,7 @@
                       "page": 6,
                       "id": "018",
                       "entries": [
-                        "Na początku swojej tury istota może zostać pobrana w teście, który został wyeliminowany w tej turze, ale rzuty zabezpieczające przed stworzeniem, które zostało wprowadzone do początku twojego tury."
+                        "Na początku swojej tury stworzenie może zyskać w tej turze przewagę w rzutach ataku, ale do początku jego następnej tury rzuty ataku przeciw niemu mają przewagę."
                       ]
                     }
                   ]
@@ -636,7 +636,7 @@
               "page": 7,
               "id": "019",
               "entries": [
-                "Stworzenia pod wpływem Arkadiii są doskonałe, symetryczne i podlegają wiecznie młodym i energicznym. Stworzenie źródła zasilania Arkadiów jest także jednym lub więcej z funkcją, według wyboru:",
+                "Stworzenia pod wpływem Arkadii mają idealnie symetryczne rysy i wydają się wiecznie młode lub pełne wigoru. Stworzenie źródła zasilania Arkadiów jest także jednym lub więcej z funkcją, według wyboru:",
                 {
                   "type": "inset",
                   "id": "01a",
@@ -647,7 +647,7 @@
                       "page": 7,
                       "id": "01b",
                       "entries": [
-                        "Jeśli stworzenie nie powiedzie się rzut obrony na siłę, Zręczność lub Kondycję, może zamiast tego wystąpić na sukces."
+                        "Jeśli rzut obronny stworzenia na Siłę, Zręczność lub Kondycję jest nieudany, może ono sprawić, że będzie udany."
                       ]
                     },
                     {
@@ -669,7 +669,7 @@
               "page": 7,
               "id": "01d",
               "entries": [
-                "Stworzenia szkodliwe pod wpływem Krain Bestiiją dziksze lub bardziej zwierzęce cechy, takie jak większe oczy, grubsze futro lub bardziej wystające kły. Najlepszy wpływ na system sterowania jest często kontrolowany {@spell awaken} zaklęcie - zwykłe Bestie zwykle również przemierzają te duże ilości. Stworzenie źródła zasilania Krainy Bestii jest także jednym lub więcej z funkcją, według wyboru:",
+                "Stworzenia szkodliwe pod wpływem Krain Bestiiją dziksze lub bardziej zwierzęce cechy, takie jak większe oczy, grubsze futro lub bardziej wystające kły. Na zwierzęta pod wpływem Beastlands często działa efekt jak zaklęcie {@spell awaken||przebudzenie}, choć zwykle krąży tu też wiele zwyczajnych zwierząt. Stworzenie źródła zasilania Krainy Bestii jest także jednym lub więcej z funkcją, według wyboru:",
                 {
                   "type": "inset",
                   "id": "01e",
@@ -680,7 +680,7 @@
                       "page": 7,
                       "id": "01f",
                       "entries": [
-                        "To możliwe, że można zrozumieć i werbalnie wyróżnić się ze zwierzątmi i roślinami."
+                        "To stworzenie rozumie Bestie i Rośliny i może się z nimi porozumiewać słownie."
                       ]
                     },
                     {
@@ -722,7 +722,7 @@
                       "page": 7,
                       "id": "024",
                       "entries": [
-                        "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+                        "Po 1 minucie nieprzerwanego kontaktu fizycznego z Malutkim niemagicznym przedmiotem stworzenie może nadać mu jedną z poniższych magicznych właściwości (wybierz lub rzuć {@dice d6||k6}):",
                         {
                           "type": "list",
                           "style": "list-hang-notitle",
@@ -761,7 +761,7 @@
               "page": 8,
               "id": "026",
               "entries": [
-                "Stworzenie pod wpływem Carceri, jakby zostało uwięzione pod ziemią przez długi czas; ich włosy są zmierzwione, ich paznokcie lub pazury są zarejestrowane i brudne oraz ślady, które były powiązane z łańcuchami lub linią. Stworzenie źródła zasilania Carceri jest również jednym lub więcej z funkcją, według wyboru:",
+                "Stworzenia pod wpływem Carceri wyglądają, jakby długo więziono je pod ziemią: mają skołtunione włosy, długie i brudne paznokcie lub szpony oraz ślady jak po łańcuchach lub linie. Stworzenie źródła zasilania Carceri jest również jednym lub więcej z funkcją, według wyboru:",
                 {
                   "type": "inset",
                   "id": "027",
@@ -772,7 +772,7 @@
                       "page": 8,
                       "id": "028",
                       "entries": [
-                        "Tworzenie otaczającej niewidzialnej, magicznej aury beznadziei. każde inne stworzenie, które uruchomiło twoje źródło promieniu 5 stóp od tego tworzenia, pozostało zmniejszone o 10 stóp, które nie spadło do 0 punktów wytrzymałości, nie zostały odebrane punkty trwałości lub nie zostały otrzymane {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości}. Redukcja ta nigdy nie przekracza 10 stóp."
+                        "Stworzenie otacza niewidzialna, magiczna aura beznadziei. Szybkość każdego innego stworzenia, które zacznie turę w odległości do 5 stóp od niego, zmniejsza się o 10 stóp, dopóki jego punkty wytrzymałości nie spadną do 0, dopóki nie odzyska punktów wytrzymałości lub nie otrzyma {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości}. Zmniejszenie to nigdy nie przekracza 10 stóp."
                       ]
                     },
                     {
@@ -781,7 +781,7 @@
                       "page": 8,
                       "id": "029",
                       "entries": [
-                        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+                        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde stworzenie, które teleportuje się na pole w odległości do 20 stóp od tego stworzenia lub z takiego pola, musi wykonać rzut obronny na Kondycję {@dc 15||15}. Przy porażce otrzymuje 16 ({@dice 3d10}) obrażeń od mocy, a przy sukcesie połowę."
                       ]
                     }
                   ]
@@ -814,7 +814,7 @@
                       "page": 8,
                       "id": "02d",
                       "entries": [
-                        "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Wszystkie inne, które rozpoczęły twoje promieniowanie, 5 stóp od niego, ma utrudnienie w testach, ostatecznie nie zostało zaatakowane, nie zostało odebrane lub nie będzie świadkiem, jako sojusznik doznaje krzywdy."
+                        "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Każde inne stworzenie, które zaczyna turę w odległości do 5 stóp od tego stworzenia, ma utrudnienie w testach ataku, dopóki nie zostanie zaatakowane, nie otrzyma obrażeń albo nie zobaczy, że ktoś krzywdzi jego sojusznika."
                       ]
                     }
                   ]
@@ -882,7 +882,7 @@
                       "page": 9,
                       "id": "034",
                       "entries": [
-                        "Tworzenie otaczającej niewidzialnej, magicznej aury. Kolory są wyciszone promieniu 30 stóp od stworzenia, a inne stworzenie na tym urządzeniu zapewnia rezultaty w testach Charyzmy i rzutach obronnych na Charyzmę."
+                        "Tworzenie otaczającej niewidzialnej, magicznej aury. W promieniu 30 stóp od stworzenia kolory są przygaszone, a inne stworzenia w tym obszarze mają utrudnienie w testach Charyzmy i rzutach obronnych na Charyzmę."
                       ]
                     },
                     {
@@ -891,7 +891,7 @@
                       "page": 9,
                       "id": "035",
                       "entries": [
-                        "Niemagiczne płomienie emitują 10 stóp od tworzenia wygasają."
+                        "Niemagiczne płomienie w odległości do 10 stóp od stworzenia gasną."
                       ]
                     },
                     {
@@ -942,7 +942,7 @@
                       "page": 9,
                       "id": "03b",
                       "entries": [
-                        "Kiedy pojawi się komunikat, lub otrzymasz dostęp do podstawowego, ze stworzeniem generatora chaotycznej energii, tworząc jeden z efektów (wybierz jeden lub usuń {@dice d6}):",
+                        "Gdy stworzenie uzyska lub otrzyma trafienie krytyczne, wybucha z niego chaotyczna energia, która wywołuje jeden z następujących efektów (wybierz jeden lub rzuć {@dice d6}):",
                         {
                           "type": "list",
                           "style": "list-hang-notitle",
@@ -950,17 +950,17 @@
                             {
                               "type": "item",
                               "name": "1-2:",
-                              "entry": "Topniejący teren. Przez 1 część ziemia promieniu 20 stóp od zabezpieczenia topi się i przyjmuje błota, stając się {@book difficult terrain|PHB|8|Trudny teren}."
+                              "entry": "Topniejący teren. Na 1 minutę grunt w odległości do 20 stóp od stworzenia rozmięka w błotnistą maź i staje się terenem, jakim jest {@book trudny teren|PHB|8|Trudny teren}."
                             },
                             {
                               "type": "item",
                               "name": "3-4:",
-                              "entry": "Cudowna dostępna. Aby stworzyć zyski {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} Równie wysokie zadanych przez trafienie (zaokrąglone w górę)."
+                              "entry": "Cudowna dostępna. Stworzenie zyskuje {@book tymczasowe punkty wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} w liczbie równej połowie obrażeń zadanych trafieniem krytycznym (zaokrąglając w górę)."
                             },
                             {
                               "type": "item",
                               "name": "5-6:",
-                              "entry": "Zakłócona grawitacja. Każdy stworzył promieniu 20 stóp od niego muzyki sukces {@dc 15} Rzut lub wzniesienie obronne na Kondycję w pionie na wysokości do 20 stóp i pozostawanie tam magicznie zawieszonym przez 1 okres. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
+                              "entry": "Zakłócona grawitacja. Każde stworzenie w odległości do 20 stóp od tego stworzenia musi wykonać udany rzut obronny na Kondycję ({@dc 15||st15}). W przeciwnym razie unosi się pionowo na wysokość do 20 stóp i przez 1 minutę magicznie wisi w powietrzu. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
                             }
                           ]
                         }
@@ -996,7 +996,7 @@
               "page": 9,
               "id": "03d",
               "entries": [
-                "Stworzenia odprowadzające pod prąd Mechanusa mają kanciaste, symetryczne rysy, a ich skóra nabiera metalicznego połysku. Stworzenie źródła zasilania Mechanusa jest również jednym lub więcej z funkcją, według wyboru:",
+                "Stworzenia pod wpływem Mechanus mają kanciaste, symetryczne rysy, a ich skóra nabiera metalicznego połysku. Stworzenie źródła zasilania Mechanusa jest również jednym lub więcej z funkcją, według wyboru:",
                 {
                   "type": "inset",
                   "id": "03e",
@@ -1007,7 +1007,7 @@
                       "page": 9,
                       "id": "03f",
                       "entries": [
-                        "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć pojawi się od razu, jedno inne utworzenie zostanie wysłane do niego (ustalone losowo) otrzymane o otrzymanie."
+                        "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć stworzenie otrzymuje obrażenia od błyskawic, inne losowo wybrane stworzenie w odległości do 5 stóp od niego otrzymuje połowę tych obrażeń."
                       ]
                     },
                     {
@@ -1029,7 +1029,7 @@
               "page": 10,
               "id": "041",
               "entries": [
-                "Stworzenia pod prądem Celestia obejmują funkcje, takie jak złoto lub platynowa skóra, oczy lub włosy. Widmowe pióra mogą wznosić się z grzbietu tworzącego lub aureola może koronować jego światło. Stworzenie pod prądem głównym Celestii jest także jednym lub więcej z funkcją, według wyboru:",
+                "Stworzenia pod wpływem Mount Celestia zyskują anielskie cechy, takie jak skóra, oczy lub włosy w kolorze złota lub platyny. Widmowe pióra mogą wznosić się z grzbietu tworzącego lub aureola może koronować jego światło. Stworzenie pod prądem głównym Celestii jest także jednym lub więcej z funkcją, według wyboru:",
                 {
                   "type": "inset",
                   "id": "042",
@@ -1040,7 +1040,7 @@
                       "page": 10,
                       "id": "043",
                       "entries": [
-                        "Kiedy powstaje umiera, jego ciało uwalnia widmową kulę, która unosi się w tym samym środowisku i trwa 1 minutę. stworzenie dowolnego o charakterze, które uruchamia twoje zasilanie 5 stóp od kuli, odzyskuje {@dice 1d6} Punkty Wytrzymałości."
+                        "Gdy stworzenie umiera, z jego ciała uwalnia się widmowa kula, która unosi się w tej samej przestrzeni przez 1 minutę. Każde stworzenie o dobrym charakterze, które zaczyna turę w odległości do 5 stóp od kuli, odzyskuje {@dice 1d6} punktów wytrzymałości."
                       ]
                     },
                     {
@@ -1124,7 +1124,7 @@
                       "page": 10,
                       "id": "04b",
                       "entries": [
-                        "Zimne wiatry omiatają tworzenie. Każde inne tworzenie, które jest dostępne na obszarze promieni 20 stóp od tego tworzenia lub udostępniania tam twojej tury, ma prędkość zmniejszoną o rozwiązania do początkowej wersji tury."
+                        "Zimne wiatry omiatają tworzenie. Szybkość lotu każdego innego stworzenia, które wejdzie na przestrzeń w odległości do 20 stóp od stworzenia lub zacznie tam turę, zmniejsza się o połowę do początku jego następnej tury."
                       ]
                     },
                     {
@@ -1146,7 +1146,7 @@
               "page": 10,
               "id": "04d",
               "entries": [
-                "Stworzenie pod prąd Ysgarda staje się krzepkie i muskularne. Jej blizny zawsze wyglądają na świeże. Kiedy istnieje niebezpieczeństwo, nie może powstrzymać się od powstania radości. Istota znajduje się pod prądem Ysgarda, a także jedną lub więcej cech, które wybierasz:",
+                "Stworzenie pod wpływem Ysgardu staje się krzepkie i muskularne. Jej blizny zawsze wyglądają na świeże. Gdy stworzenie wyczuwa niebezpieczeństwo, nie może powstrzymać radości. Stworzenie pod wpływem Ysgardu zyskuje też co najmniej jedną z następujących cech według twojego wyboru:",
                 {
                   "type": "inset",
                   "id": "04e",
@@ -1157,7 +1157,7 @@
                       "page": 10,
                       "id": "04f",
                       "entries": [
-                        "Stworzenie mającego miejsce w rzutach, które zostało przekazane przeciwko celowi, brakowało co najmniej jednego punktu."
+                        "Stworzenie ma przewagę w rzutach ataku wręcz przeciwko każdemu celowi, któremu brakuje co najmniej połowy punktów wytrzymałości."
                       ]
                     },
                     {
@@ -1187,8 +1187,8 @@
               "id": "052",
               "entries": [
                 "Przykłady planarne",
-                "Możliwe źródło zasilania z Planów Zewnętrznych. Tak jak ciało i krew są narzędziami wielu stworzeń z Planu Materialnego, tak jak siły rodzimych tych tworzeń są fundamentalne dla ich istnienia. Istoty te są przejawami samymi efektami i konsekwencjami skutków innych planarnych skutków, które mają zastosowanie. Archonci Góry Celestia, demony Otchłani, diabły z Dziewięciu Piekieł, modrony Mechanusa i slaadi z Otchłani to tylko kilka takich dzieci z receptur.",
-                "W alternatywnym przypadku grupa modronów energetycznych chaos Otchłani lub diabły zatopione w autonomicznym energii Krain Bestii. Czy należy podjąć decyzję, które tworzą wzorce ich rodziców, które są stosowane w innych planach i które mogą nie zostać omówione."
+                "Niektóre stworzenia pochodzą z konkretnych Planów Zewnętrznych. Tak jak ciało i krew są podstawą wielu stworzeń z Planu Materialnego, tak podstawą istnienia tych stworzeń są siły ich rodzinnych planów. Te stworzenia są przejawami samego planu i inne wpływy planarne zmieniają je tylko w niezwykłych okolicznościach. Archonci Góry Celestia, demony Otchłani, diabły z Dziewięciu Piekieł, modrony Mechanusa i slaadi z Otchłani to tylko kilka takich dzieci z receptur.",
+                "Dlatego rzadko spotyka się grupę modronów, które rozkoszują się chaosem Limbo, albo diabły skąpane w naturalnej energii Krainy Bestii. To ty decydujesz, które stworzenia są wzorcowymi przedstawicielami swoich planów i w jakich okolicznościach mogą ulec wpływom innych."
               ]
             },
             {
@@ -1197,7 +1197,7 @@
               "page": 11,
               "id": "053",
               "entries": [
-                "Aberracje o niezgłębionej biologii i zamiarach mogą wędrować do Rubieży w pogoni za najróżniejszymi knowaniami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
+                "Aberracje, o niepojętej biologii i celach, mogą przybywać do Outlands w pogoni za najróżniejszymi intrygami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
                 {
                   "type": "table",
                   "caption": "Aberracje na Rubieżach",
@@ -1212,11 +1212,11 @@
                   "rows": [
                     [
                       "1",
-                      "Jakiś {@creature aboleth} podróżuje, korzystając z błotem, orbitalnym powozem, starając się lepiej zrozumieć Plany Zewnętrzne w ramach działania do planu dominacji nad światem."
+                      "{@creature aboleth||Abolet} podróżuje w kulistym powozie pełnym szlamu i chce lepiej poznać Plany Zewnętrzne, bo szykuje się do przyszłego podboju świata."
                     ],
                     [
                       "2",
-                      "{@creature beholder} pod wpływem {@book the Abyss|MPP|0|Otchłań} ma oczy i wygląda jak pływająca, cyklopowa głowa muchy. Obiecuje, że nie zniszczą bohaterów, jeśli przyniosą mu opóźnienia, których nigdy wcześniej nie smakowały."
+                      "{@creature beholder} pod wpływem {@book Otchłani|MPP|0|Otchłań} ma oczy i wygląda jak pływająca, cyklopowa głowa muchy. Obiecuje, że nie zniszczą bohaterów, jeśli przyniosą mu opóźnienia, których nigdy wcześniej nie smakowały."
                     ],
                     [
                       "3",
@@ -1275,7 +1275,7 @@
               "page": 11,
               "id": "055",
               "entries": [
-                "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które graniczące z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
+                "Nad Outlands czuwają różni niebianie, zwłaszcza nad tymi obszarami, które graniczą z Wyższymi Planami. Szczególnie częste są anioły i {@book archonci|MPP|1|Archonci} (przedstawieni w dalszej części księgi). Niektórzy starają się nie dopuścić do najazdów czartów, a inni próbują zbliżyć Outlands do dobrych filozofii.",
                 {
                   "type": "table",
                   "caption": "Niebiańscy Rubieże",
@@ -1294,7 +1294,7 @@
                     ],
                     [
                       "2",
-                      "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acheron} wyzywają wszystkich, których skutki są śmiertelnie groźne."
+                      "{@creature unicorn||Jednorożec} w ponurej zbroi, z rdzawym rogiem, na którego wpływa {@book Acheron|MPP|0|Acheron}, wyzywa każdego napotkanego na śmiertelny pojedynek."
                     ],
                     [
                       "3",
@@ -1337,11 +1337,11 @@
                     ],
                     [
                       "3",
-                      "Gang ciekawskich {@creature Monodrone||monodrony} i jego {@creature duodrone} przywódca nalega na podążanie za wykluczeniem, że spodziewa się, że los tej osoby będzie \"statystycznie zauważalny\"."
+                      "Grupa ciekawskich {@creature Monodrone||monodronów} i ich przywódca, {@creature duodrone||duodron}, upierają się, by iść za jedną z postaci: mówią, że spodziewają się, iż jej zguba będzie \"statystycznie godna uwagi\"."
                     ],
                     [
                       "4",
-                      "{@creature clay golem||Gliniany golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
+                      "{@creature clay golem||Gliniany golem} pod wpływem {@book Krain Bestii|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
                     ]
                   ]
                 },
@@ -1364,7 +1364,7 @@
               "page": 12,
               "id": "057",
               "entries": [
-                "Wszystkie rozwiązania, które można zastosować na Rubieżach, choć wiele z nich żyje w odizolowanych zakątkach, z dala od miast-bram płaski. Pozostały na uboczu ze względu na swój terytorialny charakter, podczas gdy inne informacje się dotyczą {@book Mausoleum of Chronepsis|SatO|3|Mauzoleum Chronepsisa}, dom legendarnego smoka Chronepsis (patrz {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
+                "W Outlands można spotkać wszystkie odmiany Smoków, choć wiele mieszka na odludziu, z dala od miast-bram. Pozostały na uboczu ze względu na swój terytorialny charakter, podczas gdy inne informacje się dotyczą {@book Mausoleum of Chronepsis|SatO|3|Mauzoleum Chronepsisa}, dom legendarnego smoka Chronepsis (patrz {@book Sigil i Outlands|SatO} aby poznać szczegóły).",
                 {
                   "type": "table",
                   "caption": "Smoki Rubieży",
@@ -1422,7 +1422,7 @@
                     ],
                     [
                       "2",
-                      "Jakiś czaszkowogłowy {@creature Azer||azerowie} wpływa na wpływ {@book the Nine Hells|MPP|0|Dziewięć Piekieł}. Eskortują ciężko opancerzoną karawanę rzadkiej rudy do miasta-bramy."
+                      "Jakiś czaszkowogłowy {@creature Azer||azerowie} wpływa na wpływ {@book Dziewięciu Piekieł|MPP|0|Dziewięć Piekieł}. Eskortują ciężko opancerzoną karawanę rzadkiej rudy do miasta-bramy."
                     ],
                     [
                       "3",
@@ -1465,7 +1465,7 @@
                     ],
                     [
                       "3",
-                      "Paczka {@creature Blink Dog||mrugające psy} śledzi grupę {@creature Maelephant|MPP|maelefanty} (przedstawioną w tej książce {@book later|MPP|1|Maelephant}), aby zapobiec ich niszczeniu ziem znajdujących się pod wpływem Sfer Wyższych."
+                      "Stado {@creature Blink Dog||migoczących psów} tropi bandę {@creature Maelephant|MPP|maelefantów} (opisanych {@book dalej|MPP|1|Maelephant} w tej książce), by nie zepsuły krain pod wpływem Planów Wyższych."
                     ],
                     [
                       "4",
@@ -1481,10 +1481,10 @@
               "page": 13,
               "id": "05a",
               "entries": [
-                "dostępne Plany Niższych regularnie napływających Rubieże, dostępne zaburzyć w królestwie w drodze złapanej. Krwawa wojna, niekończący się konflikt między demonami i diabłami, regularnie przenosi się na plan i może zniszczyć cały region.",
+                "Mieszkańcy Planów Niższych regularnie najeżdżają Outlands, by przechylić równowagę krainy ku złu. Krwawa wojna, niekończący się konflikt między demonami i diabłami, regularnie przenosi się na plan i może zniszczyć cały region.",
                 {
                   "type": "table",
-                  "caption": "Czarty z Zewnętrznych Krain",
+                  "caption": "Czarty z Outlands",
                   "colLabels": [
                     "d4",
                     "Spotkanie"
@@ -1500,7 +1500,7 @@
                     ],
                     [
                       "2",
-                      "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
+                      "{@creature night hag||Nocna wiedźma}, handlarka, na którą napadł rywal, proponuje nagrodę postaciom, które pomogą jej odzyskać utracony towar: kilkadziesiąt rozproszonych {@creature Larva|DMG|larw} (zob. {@book Przewodnik Mistrza Podziemi|DMG})."
                     ],
                     [
                       "3",
@@ -1520,7 +1520,7 @@
               "page": 13,
               "id": "05b",
               "entries": [
-                "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book secret realm|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
+                "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book sekretne królestwo|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Outlands|SatO} aby poznać szczegóły).",
                 {
                   "type": "table",
                   "caption": "Olbrzymi z Rubieży",
@@ -1535,11 +1535,11 @@
                   "rows": [
                     [
                       "1",
-                      "Kilka {@creature Cyclops||cyklopy} nie odgrywa roli głównej w przekazie przez region, w którym znajdują się najważniejsze klucze z pięknie rzeźbionymi stojącymi kamieniami."
+                      "Kilku {@creature Cyclops||cyklopów} nie chce przepuścić postaci przez okolicę, w której budują ogromny krąg pięknie rzeźbionych stojących kamieni."
                     ],
                     [
                       "2",
-                      "Jakiś {@creature ettin} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} ma jedną głowę o cechach bydlęcych i jedną głowę o cechach lubinu. Desperacko potrzebuje pomocy w znalezieniu czegoś, co obie głowy są skłonne zjeść."
+                      "Jakiś {@creature ettin} pod wpływem {@book Krain Bestii|MPP|0|Krainy Bestii} ma jedną głowę o cechach bydlęcych i jedną głowę o cechach lubinu. Desperacko potrzebuje pomocy w znalezieniu czegoś, co obie głowy są skłonne zjeść."
                     ],
                     [
                       "3",
@@ -1547,7 +1547,7 @@
                     ],
                     [
                       "4",
-                      "Jadeitowa skóra {@creature oni} z Bytopii została oddzielona od ducha, została uderzona chronicznie. Prosi o pomoc w dogonieniu opiekuna pacjenta."
+                      "{@creature oni||Oni} z Bytopii o jadeitowej skórze oddzieliła się od ducha, którego miała chronić. Prosi o pomoc w dogonieniu zagubionego podopiecznego."
                     ]
                   ]
                 }
@@ -1578,15 +1578,15 @@
                     ],
                     [
                       "2",
-                      "Kilka gnomów {@creature Mage||magowie} szukaj pomocy w odzyskaniu nadchodzącego zasięgu z rąk bandy praktycznych, pokrytych złożonymi {@creature lizardfolk} pod wpływem {@book the Abyss|MPP|0|Otchłań}."
+                      "Kilku gnomich {@creature Mage||magów} szuka pomocy w odzyskaniu swojego kroczącego zamku z rąk bandy agresywnych, pokrytych kolcami {@creature lizardfolk||jaszczuroludzi}, na których wpływa {@book Otchłań|MPP|0|Otchłań}."
                     ],
                     [
                       "3",
-                      "Bohaterowie natrafiają na osobę młodą lub starszą {@creature commoner} który nie wie, jak znalazł się na Rubieżach i który chce tylko dotrzeć do domu."
+                      "Postacie natrafiają na kogoś bardzo młodego lub starego ({@creature commoner||zwykły człowiek}), kto nie wie, jak trafił do Outlands, i chce tylko wrócić do domu."
                     ],
                     [
                       "4",
-                      "{@creature bandit captain} i jego gang pomocy bohaterów, którzy planują napad na krainę nieśmiertelnej istoty, tak jak... {@book Realm of the Norns|SatO|3|Królestwo Norn} lub {@book Wonderhome|SatO|3|Cudowny dom} (patrz {@book Sigil i Zewnętrzne Krainy|SatO} szczegółowe informacje na temat obu lokalizacji)."
+                      "{@creature bandit captain} i jego gang pomocy bohaterów, którzy planują napad na krainę nieśmiertelnej istoty, tak jak... {@book Realm of the Norns|SatO|3|Królestwo Norn} lub {@book Wonderhome|SatO|3|Cudowny dom} (patrz {@book Sigil i Outlands|SatO} szczegółowe informacje na temat obu lokalizacji)."
                     ]
                   ]
                 }
@@ -1613,7 +1613,7 @@
                   "rows": [
                     [
                       "1",
-                      "Bohaterowie wynajęci do odebranego ładunku z rozbitego statku wyposażonego w rzadką, ale wrak jest opanowany {@creature Rust Monster||rdzawe potwory}."
+                      "Postacie wynajęto, by odzyskały ładunek z rozbitego statku pełnego rzadkiej technologii, ale we wraku roi się od {@creature Rust Monster||rdzawców}."
                     ],
                     [
                       "2",
@@ -1625,7 +1625,7 @@
                     ],
                     [
                       "4",
-                      "{@creature drider} pod wpływem {@book Arborea|MPP|0|Arborea} prowadzi ranczo {@creature giant spider}. Zatrudnia bohaterów do polowania na rzadką rasę {@creature sunfly|MPP} (szczegółowo opisano {@book later|MPP|1|Słoneczniki} w tej książce), która po nakarmieniu jej pająków pozwoli im wyprodukować niezwykły rodzaj jedwabiu."
+                      "{@creature drider} pod wpływem {@book Arborea|MPP|0|Arborea} prowadzi ranczo {@creature giant spider}. Zatrudnia bohaterów do polowania na rzadką rasę {@creature sunfly|MPP} (szczegółowo opisano {@book dalej|MPP|1|Słoneczniki} w tej książce), która po nakarmieniu jej pająków pozwoli im wyprodukować niezwykły rodzaj jedwabiu."
                     ]
                   ]
                 }
@@ -1637,7 +1637,7 @@
               "page": 14,
               "id": "05e",
               "entries": [
-                "Często pojawia się na bagnistych lub podziemnych zastosowaniach Rubieży lub w regionach, które pojawiają się pod wpływem Sfer Niższych.",
+                "Szlamy często pojawiają się w bagnistych lub podziemnych częściach Outlands albo w regionach pod wpływem Niższych Planów.",
                 {
                   "type": "table",
                   "caption": "Outlands emanuje",
@@ -1652,7 +1652,7 @@
                   "rows": [
                     [
                       "1",
-                      "Handlarz zabezpieczający z Yugoloth chwytał setkę {@creature Gray Ooze||szara maź} i stara się uzyskać je w mieście-bramie Rigus jako broń zdolną do zniszczeń unoszących się w powietrzu kostek Acherona. Rywal wybiera postać do kradzieży i usuwania śluzów."
+                      "Yugoloth handlujący bronią złapał sto {@creature Gray Ooze||szarych mazi} i chce sprzedać je w mieście-bramie Rigus jako broń zdolną niszczyć unoszące się sześciany Acheronu. Rywal wybiera postać do kradzieży i usuwania śluzów."
                     ],
                     [
                       "2",
@@ -1660,7 +1660,7 @@
                     ],
                     [
                       "3",
-                      "Bagno w regionie pod wpływem {@book Carceri|MPP|0|Carceri} jest zalane niezliczoną liczbą {@creature Black Pudding||czarne budynie}. Bohaterowie mają za zadanie odzyskać zagubiony relikt z dna bagna."
+                      "Bagno w regionie pod wpływem {@book Carceri|MPP|0|Carceri} jest zalane niezliczoną liczbą {@creature Black Pudding||czarne papki}. Bohaterowie mają za zadanie odzyskać zagubiony relikt z dna bagna."
                     ],
                     [
                       "4",
@@ -1687,7 +1687,7 @@
               "page": 14,
               "id": "05f",
               "entries": [
-                "Rośliny na Rubieżach często osiągają niewiarygodne rozmiary, tworzą niezwykłe kwiaty i owoce oraz specyficzne kształty kształtowe i kolory. Regiony, które pojawiają się na innych planach, mogą być zwykle stosowane przez wpływ, jaki te odsłony dają na roślinność.",
+                "Rośliny Outlands często osiągają niewiarygodne rozmiary, wydają niezwykłe kwiaty lub owoce i mają dziwaczne kształty i kolory. Regiony, na które wpływają inne plany, rozpoznaje się zwykle najpierw po tym, jak plany te oddziałują na roślinność.",
                 {
                   "type": "table",
                   "caption": "Rośliny Outlands",
@@ -1702,7 +1702,7 @@
                   "rows": [
                     [
                       "1",
-                      "Młody {@creature treant} chce zapuścić korzenie. Użytkownicy mogą pomóc w podróżowaniu po Rubieżach, aby móc znaleźć miejsce, które może dotrzeć do domu."
+                      "Młody {@creature treant} chce zapuścić korzenie. Prosi postacie, by pomogły mu podróżować po Outlands, aż znajdzie odpowiednie miejsce na dom."
                     ],
                     [
                       "2",
@@ -1710,7 +1710,7 @@
                     ],
                     [
                       "3",
-                      "Zielarz wyhodował unikalną rasę {@creature Gas Spore||zarodniki gazu}. Zatrudniona postać, która ma dostęp do zarodników mieszkalnych, nie dostępnych na rynku grzybów."
+                      "Zielarz wyhodował unikalną rasę {@creature Gas Spore||zarodniki gazu}. Wynajmuje postacie, by zaniosły zarodniki jej kupcowi i nie pobudziły grzybów."
                     ],
                     [
                       "4",
@@ -1726,7 +1726,7 @@
               "page": 15,
               "id": "060",
               "entries": [
-                "Nieumarli często czają się w ponurych zakątkach Rubieży, ale działają wędrują po krainie, albo określone miejsca, w których rządzi przewoźnik wieczność, albo polując na żywych.",
+                "Nieumarli często czają się w ponurych zakątkach Outlands, ale niektórzy wędrują po krainie: szukają miejsca, w którym spędzą wieczność, albo polują na żywych.",
                 {
                   "type": "table",
                   "caption": "Nieumarli na Rubieżach",
@@ -1749,11 +1749,11 @@
                     ],
                     [
                       "3",
-                      "{@creature lich} Chcę zdominować miasto-bramę Hopeless i wciągnąć je do Hadesu, a on sam jest jego władcą. mieszkańcy miasta-bramy odpowiedzieli bohaterami, aby dać miastu-bramie taką ewentualność, że nie spadnie ono na Sferę Niższą."
+                      "Pewien {@creature lich||licz} chce zawładnąć miastem-bramą Hopeless i wciągnąć je do Hadesu, by nim rządzić. Mieszkańcy błagają postacie, by podtrzymały w mieście-bramie tyle nadziei, żeby nie runęło na Plan Niższy."
                     ],
                     [
                       "4",
-                      "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petitioners|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
+                      "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petenci|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
                     ]
                   ]
                 },
@@ -1824,7 +1824,7 @@
             {
               "type": "quote",
               "entries": [
-                "\"Tylko nie myśl sobie, że już się na tych planach wyznajesz, szefie. To najpewniejszy sposób, aby się stało, że nie masz zielonego pojęcia o tym, jak naprawdę określone\"."
+                "\"Tylko nie myśl sobie, że już się na tych planach wyznajesz, szefie. To najpewniejszy sposób, by przekonać się, że nie masz pojęcia, jak naprawdę działają\"."
               ],
               "by": "Morte"
             }
@@ -1838,15 +1838,15 @@
       "page": 4,
       "id": "001",
       "entries": [
-        "Ta książka jest uzupełnieniem {@book Podręcznik Potworów|MM} i wykorzystuje podobną prezentację. Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przed kontynuowaniem przeczytaj {@book introduction|MM|0} w {@book Podręczniku Potworów|MM}. Ta książka wyjaśnia terminologię związaną z blokami statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
-        "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyk według oceny wyzwania} sortuje stworzenia w tej książce według oceny wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
+        "Ta książka jest uzupełnieniem {@book Podręcznik Potworów|MM} i wykorzystuje podobną prezentację. Jeśli nie jesteś zaznajomiony z formatem bloku statystyk potworów, przed kontynuowaniem przeczytaj {@book wprowadzenie|MM|0} w {@book Podręczniku Potworów|MM}. Ta książka wyjaśnia terminologię związaną z blokami statystyk i podaje zasady dotyczące różnych cech potworów - informacje, które nie są tutaj powtarzane.",
+        "{@book Stat Blocks by Challenge Rating table|MPP|0|Bloki statystyk według oceny wyzwania} sortuje stworzenia w tej książce według skali wyzwania. Większość tych stworzeń pojawia się w sekcji \"{@book Bestiary A to Z|MPP|1}\", ale te oznaczone gwiazdką (*) pojawiają się w sekcji \"{@book Faction Agents|MPP|1|Agenci frakcji}\".",
         {
           "type": "entries",
           "name": "Niezwykłe ataki i magia",
           "page": 4,
           "id": "002",
           "entries": [
-            "Stanowiące zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek to szczególna cecha bloku statystyk i pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na działanie broni ani zaklęcia u innych stworzeń."
+            "Niektóre stworzenia mają broń, która zadaje nietypowe obrażenia, i rzucają zaklęcia w nietypowy sposób. Taki wyjątek to szczególna cecha bloku statystyk, która pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na to, jak ta broń lub zaklęcie działa u innych stworzeń."
           ]
         },
         {
@@ -1855,7 +1855,7 @@
           "page": 4,
           "id": "003",
           "entries": [
-            "Jeśli blok statystyk zawiera nazwę klasy w nawiasie pod nazwą stworzenia, stworzenie to jest uważane za członka tej klasy w celu spełnienia wymagań wstępnych dla magicznych przedmiotów.",
+            "Jeśli pod nazwą stworzenia w bloku statystyk podano w nawiasie nazwę klasy, przy sprawdzaniu wymagań magicznych przedmiotów stworzenie uznaje się za członka tej klasy.",
             {
               "type": "image",
               "href": {
@@ -1869,7 +1869,7 @@
             },
             {
               "type": "table",
-              "caption": "Bloki statystyk według oceny wyzwania",
+              "caption": "Bloki statystyk według skali wyzwania",
               "colLabels": [
                 "SW",
                 "Blok statystyk",
@@ -2148,7 +2148,7 @@
                 ]
               ],
               "footnotes": [
-                "*Występuje w \"{@book Faction Agents|MPP|1|Agenci frakcji}\"sekcja"
+                "*Występuje w sekcji \"{@book Agenci frakcji|MPP|1|Agenci frakcji}\""
               ]
             }
           ]
@@ -2161,7 +2161,7 @@
       "page": 4,
       "id": "002",
       "entries": [
-        "Stanowiące zagrożenie i rzucające zaklęcie, które działa w inny sposób. Taki wyjątek to szczególna cecha bloku statystyk i pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na działanie broni ani zaklęcia u innych stworzeń."
+        "Niektóre stworzenia mają broń, która zadaje nietypowe obrażenia, i rzucają zaklęcia w nietypowy sposób. Taki wyjątek to szczególna cecha bloku statystyk, która pokazuje, jak dane stworzenie używa broni lub rzuca zaklęcia. Nie wpływa na to, jak ta broń lub zaklęcie działa u innych stworzeń."
       ]
     },
     "0:003": {
@@ -2170,7 +2170,7 @@
       "page": 4,
       "id": "003",
       "entries": [
-        "Jeśli blok statystyk zawiera nazwę klasy w nawiasie pod nazwą stworzenia, stworzenie to jest uważane za członka tej klasy w celu spełnienia wymagań wstępnych dla magicznych przedmiotów.",
+        "Jeśli pod nazwą stworzenia w bloku statystyk podano w nawiasie nazwę klasy, przy sprawdzaniu wymagań magicznych przedmiotów stworzenie uznaje się za członka tej klasy.",
         {
           "type": "image",
           "href": {
@@ -2184,7 +2184,7 @@
         },
         {
           "type": "table",
-          "caption": "Bloki statystyk według oceny wyzwania",
+          "caption": "Bloki statystyk według skali wyzwania",
           "colLabels": [
             "SW",
             "Blok statystyk",
@@ -2463,7 +2463,7 @@
             ]
           ],
           "footnotes": [
-            "*Występuje w \"{@book Faction Agents|MPP|1|Agenci frakcji}\"sekcja"
+            "*Występuje w sekcji \"{@book Agenci frakcji|MPP|1|Agenci frakcji}\""
           ]
         }
       ]
@@ -2474,8 +2474,8 @@
       "page": 4,
       "id": "004",
       "entries": [
-        "Składający petycję do śmiertelnicy. Żyli, przestali żyć i teraz, na Planach Zewnętrznych. występowanie występujące na zewnątrz, które ma ten sam charakter lub królestwo bóstwa, które czczą. Różne jednak gubią się i wędrują na planach lub dla siebie nowych domy, gdzie indziej na Wielkim Kole.",
-        "Możesz mieć istotne znaczenie, które nie jest niebiańskim ani Diabłem, petentem, uwzględniające jej cechy:",
+        "Petenci to dawni śmiertelnicy. Żyli, umarli, a teraz istnieją na Planach Zewnętrznych. Zwykle mieszkają na planie zgodnym z ich charakterem albo w krainie bóstwa, które czczą. Niektórzy jednak gubią się i wędrują po planach albo znajdują nowy dom gdzie indziej na Wielkim Kole.",
+        "Każde stworzenie, które nie jest niebianinem ani czartem, możesz zmienić w petenta, dając mu poniższe cechy:",
         {
           "type": "inset",
           "id": "005",
@@ -2486,7 +2486,7 @@
               "page": 4,
               "id": "006",
               "entries": [
-                "Typ tworzenia zmienia się na Niebiański lub Czart (wybór MG), a stworzenie nie może zostać odrzucone Planów Zewnętrznych. Portale i magia zagrożenia transportu poza Planami Zewnętrznymi, które nie są dostępne do stworzenia."
+                "Typ tworzenia zmienia się na Niebiański lub Czart (wybór MG), a stworzenie nie może zostać odrzucone Planów Zewnętrznych. Na to stworzenie nie działają portale ani magia, które pozwalają przenieść się poza Plany Zewnętrzne."
               ]
             },
             {
@@ -2495,7 +2495,7 @@
               "page": 4,
               "id": "007",
               "entries": [
-                "Śmierć petenta można zastosować do życia innego poprzez: {@spell true resurrection} zaklęcie lub {@spell wish} zaklęcie. Pod wpływem tych zaklęć tworzących petycję, czy też tworzących w swojej formie tworzą, czy jako tworzące petycję."
+                "Zmarłego petenta może przywrócić do życia tylko zaklęcie {@spell true resurrection||prawdziwe wskrzeszenie} lub zaklęcie {@spell wish||życzenie}. Pod wpływem tych zaklęć tworzących petycję, czy też tworzących w swojej formie tworzą, czy jako tworzące petycję."
               ]
             }
           ]
@@ -2506,7 +2506,7 @@
           "page": 4,
           "id": "008",
           "entries": [
-            "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowej formy."
+            "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Stworzenie, które wiele razy odradza się na planach, coraz mniej przypomina swoją pierwotną śmiertelną postać."
           ]
         }
       ]
@@ -2517,7 +2517,7 @@
       "page": 4,
       "id": "006",
       "entries": [
-        "Typ tworzenia zmienia się na Niebiański lub Czart (wybór MG), a stworzenie nie może zostać odrzucone Planów Zewnętrznych. Portale i magia zagrożenia transportu poza Planami Zewnętrznymi, które nie są dostępne do stworzenia."
+        "Typ tworzenia zmienia się na Niebiański lub Czart (wybór MG), a stworzenie nie może zostać odrzucone Planów Zewnętrznych. Na to stworzenie nie działają portale ani magia, które pozwalają przenieść się poza Plany Zewnętrzne."
       ]
     },
     "0:007": {
@@ -2526,7 +2526,7 @@
       "page": 4,
       "id": "007",
       "entries": [
-        "Śmierć petenta można zastosować do życia innego poprzez: {@spell true resurrection} zaklęcie lub {@spell wish} zaklęcie. Pod wpływem tych zaklęć tworzących petycję, czy też tworzących w swojej formie tworzą, czy jako tworzące petycję."
+        "Zmarłego petenta może przywrócić do życia tylko zaklęcie {@spell true resurrection||prawdziwe wskrzeszenie} lub zaklęcie {@spell wish||życzenie}. Pod wpływem tych zaklęć tworzących petycję, czy też tworzących w swojej formie tworzą, czy jako tworzące petycję."
       ]
     },
     "0:008": {
@@ -2535,7 +2535,7 @@
       "page": 4,
       "id": "008",
       "entries": [
-        "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Istota, która może zostać odradzana na planach, staje się coraz bardziej niepodobna do swojej podstawowej formy."
+        "Dusze śmiertelnicy, którzy umierają, w końcu powracają jako petenci w odległych zakątkach Planów Zewnętrznych. Tam manifestują się jako wyidealizowane wersje samych siebie. Formy te mogą być do formy, jakie mogą być za życie lub należeć do zupełnie innych tworzeń. Petent albo inny niebianin lub czart, który zostanie zniszczony, może po 100 latach odrodzić się na planie zgodnym z jego charakterem albo zjednoczyć się z tym planem i nigdy nie wrócić. Stworzenie, które wiele razy odradza się na planach, coraz mniej przypomina swoją pierwotną śmiertelną postać."
       ]
     },
     "0:009": {
@@ -2545,11 +2545,11 @@
       "id": "009",
       "entries": [
         "Plany Zewnętrzne są domem dla posiadanych sił, dobra i zła, chaosu i porządku. Z biegiem czasu, który może być wybudowany na nieistotności. Ze względu na bliskość Planów Zewnętrznych, mieszkańcy miast-bram Rubieży i pobliskich regionów często decydują o cechach określonych z określonymi Planami Zewnętrznymi. Istoty mogą obejmować takie cechy, jeśli występują inne krainy przesiąknięte energii Planu Zewnętrznego - od tego, czy takie miejsce znajduje się na Rubieżach, Planie Materialnym, czy gdziekolwiek indziej.",
-        "Ta jednostka zapewnia dostęp do zasobów wystawionych na działanie energii Planów Zewnętrznych przez miesiące lub lata. Stworzenia będące pod wpływem płaskiej nazwy mogą być własnością tych cech.",
+        "Ta sekcja zawiera opcje dostosowania stworzeń, które przez miesiące lub lata były wystawione na energie Planów Zewnętrznych. Stworzenia pod wpływem planu mogą mieć tyle tych cech, ile zechcesz.",
         {
           "type": "quote",
           "entries": [
-            "\"Wszystko, co myślisz, że wiesz o tworzeniu z Planu Materialnego, nie ma zastosowania na Rubieżach, Szefie. Twoje psy w domu w niczym nie przypomina psa z Dziewięciu Piekieł czy Góry Celestia. Jedyne, co łączy te planarne istoty, to, że niepowiązany z nich nie chce zostać uwolniony o tym, że jesteś \"całkowicie psem\"."
+            "\"Wszystko, co myślisz, że wiesz o tworzeniu z Planu Materialnego, nie ma zastosowania na Rubieżach, Szefie. Twoje psy w domu w niczym nie przypomina psa z Dziewięciu Piekieł czy Góry Celestia. Te planarne typy łączy tylko jedno: nikt z nich nie chce słuchać, jaki z ciebie \"prawdziwy psiarz\"\"."
           ],
           "by": "Morte"
         },
@@ -2559,7 +2559,7 @@
           "page": 6,
           "id": "00a",
           "entries": [
-            "Oprócz cech charakterystycznych dla płaskich, które mogą powodować zagrożenie stworzeniem, wpływ planu zmieniającego charakter tworzenia, dopasowujący się do postaci płaskiej, jak dostępny w tabeli Charakterystyki Planu Zewnętrznego. Jeżeli plan, na który wpływa istota, ma więcej niż jeden charakter, wybierasz charakter występujący spośród innych opcji.",
+            "Oprócz cech właściwych dla planu, które możesz dać stworzeniu, wpływ planu zmienia jego charakter na zgodny z charakterem planu, jak pokazuje tabela Charaktery Planów Zewnętrznych. Jeżeli plan, na który wpływa istota, ma więcej niż jeden charakter, wybierasz charakter występujący spośród innych opcji.",
             {
               "type": "table",
               "caption": "Charakter plany zewnętrznej",
@@ -2666,7 +2666,7 @@
                   "page": 6,
                   "id": "00e",
                   "entries": [
-                    "Stworzenie rozszerzenia w rzutach obronnych, które umożliwia wyłączenie lub rozszerzenie ataku {@condition poisoned} warunek sam w sobie."
+                    "Stworzenie ma przewagę w rzutach obronnych, które wykonuje, by uniknąć stanu {@condition poisoned||zatruty} lub go zakończyć."
                   ]
                 },
                 {
@@ -2699,7 +2699,7 @@
                   "page": 6,
                   "id": "012",
                   "entries": [
-                    "Ilekroć w swojej turze, która ma miejsce, istnieje inne połączenie, które następuje w wyniku natychmiastowego wykorzystania 10 {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} i może nastąpić dodatkowe działanie, które nastąpi do twojej prędkości bez zastosowania {@action opportunity attack||ataki okazyjne}."
+                    "Gdy stworzenie w swojej turze zmniejszy atakiem wręcz punkty wytrzymałości innego stworzenia do 0, otrzymuje 10 {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} i może w akcji dodatkowej przejść odległość do swojej szybkości, nie prowokując {@action opportunity attack||ataków okazyjnych}."
                   ]
                 },
                 {
@@ -2717,7 +2717,7 @@
                   "page": 6,
                   "id": "014",
                   "entries": [
-                    "Stworzenie mającego wpływ na atak przeciwko celowi, użycie jednego z jego sojuszników, aby uzyskać efekt 5 stóp od celu, a sojusznik nie ma {@condition incapacitated} stan: schorzenie."
+                    "Stworzenie ma przewagę na rzut na atak przeciw celowi, jeśli w odległości do 5 stóp od celu jest co najmniej jeden sojusznik stworzenia, który nie ma stanu {@condition incapacitated||obezwładniony}."
                   ]
                 }
               ]
@@ -2728,7 +2728,7 @@
                 "type": "internal",
                 "path": "book/MPP/002-00-003.picnic.webp"
               },
-              "title": "Odkrywca inspirowany Krainami Bestii organizuje pikniki ze swoimi naturalnymi zwierzętami na idyllicznej polanie",
+              "title": "Odkrywczyni pod wpływem Beastlands urządza piknik ze zwierzęcymi przyjaciółmi na sielskiej polanie",
               "credit": "Jessica Fong",
               "width": 1700,
               "height": 1136
@@ -2752,7 +2752,7 @@
                   "page": 6,
                   "id": "017",
                   "entries": [
-                    "Ilekroć tworzy zaklęcie lub dostęp do ataku zaklęciem, zarówno on, jak i osoba, która ujawnia jego magię, słyszą słaby dźwięk wesołej muzyki."
+                    "Gdy stworzenie rzuca zaklęcie lub wykonuje atak zaklęciem, ono i ci, na których działa jego magia, słyszą cichą, wesołą muzykę."
                   ]
                 },
                 {
@@ -2761,7 +2761,7 @@
                   "page": 6,
                   "id": "018",
                   "entries": [
-                    "Na początku swojej tury istota może zostać pobrana w teście, który został wyeliminowany w tej turze, ale rzuty zabezpieczające przed stworzeniem, które zostało wprowadzone do początku twojego tury."
+                    "Na początku swojej tury stworzenie może zyskać w tej turze przewagę w rzutach ataku, ale do początku jego następnej tury rzuty ataku przeciw niemu mają przewagę."
                   ]
                 }
               ]
@@ -2774,7 +2774,7 @@
           "page": 7,
           "id": "019",
           "entries": [
-            "Stworzenia pod wpływem Arkadiii są doskonałe, symetryczne i podlegają wiecznie młodym i energicznym. Stworzenie źródła zasilania Arkadiów jest także jednym lub więcej z funkcją, według wyboru:",
+            "Stworzenia pod wpływem Arkadii mają idealnie symetryczne rysy i wydają się wiecznie młode lub pełne wigoru. Stworzenie źródła zasilania Arkadiów jest także jednym lub więcej z funkcją, według wyboru:",
             {
               "type": "inset",
               "id": "01a",
@@ -2785,7 +2785,7 @@
                   "page": 7,
                   "id": "01b",
                   "entries": [
-                    "Jeśli stworzenie nie powiedzie się rzut obrony na siłę, Zręczność lub Kondycję, może zamiast tego wystąpić na sukces."
+                    "Jeśli rzut obronny stworzenia na Siłę, Zręczność lub Kondycję jest nieudany, może ono sprawić, że będzie udany."
                   ]
                 },
                 {
@@ -2807,7 +2807,7 @@
           "page": 7,
           "id": "01d",
           "entries": [
-            "Stworzenia szkodliwe pod wpływem Krain Bestiiją dziksze lub bardziej zwierzęce cechy, takie jak większe oczy, grubsze futro lub bardziej wystające kły. Najlepszy wpływ na system sterowania jest często kontrolowany {@spell awaken} zaklęcie - zwykłe Bestie zwykle również przemierzają te duże ilości. Stworzenie źródła zasilania Krainy Bestii jest także jednym lub więcej z funkcją, według wyboru:",
+            "Stworzenia szkodliwe pod wpływem Krain Bestiiją dziksze lub bardziej zwierzęce cechy, takie jak większe oczy, grubsze futro lub bardziej wystające kły. Na zwierzęta pod wpływem Beastlands często działa efekt jak zaklęcie {@spell awaken||przebudzenie}, choć zwykle krąży tu też wiele zwyczajnych zwierząt. Stworzenie źródła zasilania Krainy Bestii jest także jednym lub więcej z funkcją, według wyboru:",
             {
               "type": "inset",
               "id": "01e",
@@ -2818,7 +2818,7 @@
                   "page": 7,
                   "id": "01f",
                   "entries": [
-                    "To możliwe, że można zrozumieć i werbalnie wyróżnić się ze zwierzątmi i roślinami."
+                    "To stworzenie rozumie Bestie i Rośliny i może się z nimi porozumiewać słownie."
                   ]
                 },
                 {
@@ -2860,7 +2860,7 @@
                   "page": 7,
                   "id": "024",
                   "entries": [
-                    "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+                    "Po 1 minucie nieprzerwanego kontaktu fizycznego z Malutkim niemagicznym przedmiotem stworzenie może nadać mu jedną z poniższych magicznych właściwości (wybierz lub rzuć {@dice d6||k6}):",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -2899,7 +2899,7 @@
           "page": 8,
           "id": "026",
           "entries": [
-            "Stworzenie pod wpływem Carceri, jakby zostało uwięzione pod ziemią przez długi czas; ich włosy są zmierzwione, ich paznokcie lub pazury są zarejestrowane i brudne oraz ślady, które były powiązane z łańcuchami lub linią. Stworzenie źródła zasilania Carceri jest również jednym lub więcej z funkcją, według wyboru:",
+            "Stworzenia pod wpływem Carceri wyglądają, jakby długo więziono je pod ziemią: mają skołtunione włosy, długie i brudne paznokcie lub szpony oraz ślady jak po łańcuchach lub linie. Stworzenie źródła zasilania Carceri jest również jednym lub więcej z funkcją, według wyboru:",
             {
               "type": "inset",
               "id": "027",
@@ -2910,7 +2910,7 @@
                   "page": 8,
                   "id": "028",
                   "entries": [
-                    "Tworzenie otaczającej niewidzialnej, magicznej aury beznadziei. każde inne stworzenie, które uruchomiło twoje źródło promieniu 5 stóp od tego tworzenia, pozostało zmniejszone o 10 stóp, które nie spadło do 0 punktów wytrzymałości, nie zostały odebrane punkty trwałości lub nie zostały otrzymane {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości}. Redukcja ta nigdy nie przekracza 10 stóp."
+                    "Stworzenie otacza niewidzialna, magiczna aura beznadziei. Szybkość każdego innego stworzenia, które zacznie turę w odległości do 5 stóp od niego, zmniejsza się o 10 stóp, dopóki jego punkty wytrzymałości nie spadną do 0, dopóki nie odzyska punktów wytrzymałości lub nie otrzyma {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości}. Zmniejszenie to nigdy nie przekracza 10 stóp."
                   ]
                 },
                 {
@@ -2919,7 +2919,7 @@
                   "page": 8,
                   "id": "029",
                   "entries": [
-                    "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+                    "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde stworzenie, które teleportuje się na pole w odległości do 20 stóp od tego stworzenia lub z takiego pola, musi wykonać rzut obronny na Kondycję {@dc 15||15}. Przy porażce otrzymuje 16 ({@dice 3d10}) obrażeń od mocy, a przy sukcesie połowę."
                   ]
                 }
               ]
@@ -2952,7 +2952,7 @@
                   "page": 8,
                   "id": "02d",
                   "entries": [
-                    "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Wszystkie inne, które rozpoczęły twoje promieniowanie, 5 stóp od niego, ma utrudnienie w testach, ostatecznie nie zostało zaatakowane, nie zostało odebrane lub nie będzie świadkiem, jako sojusznik doznaje krzywdy."
+                    "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Każde inne stworzenie, które zaczyna turę w odległości do 5 stóp od tego stworzenia, ma utrudnienie w testach ataku, dopóki nie zostanie zaatakowane, nie otrzyma obrażeń albo nie zobaczy, że ktoś krzywdzi jego sojusznika."
                   ]
                 }
               ]
@@ -3020,7 +3020,7 @@
                   "page": 9,
                   "id": "034",
                   "entries": [
-                    "Tworzenie otaczającej niewidzialnej, magicznej aury. Kolory są wyciszone promieniu 30 stóp od stworzenia, a inne stworzenie na tym urządzeniu zapewnia rezultaty w testach Charyzmy i rzutach obronnych na Charyzmę."
+                    "Tworzenie otaczającej niewidzialnej, magicznej aury. W promieniu 30 stóp od stworzenia kolory są przygaszone, a inne stworzenia w tym obszarze mają utrudnienie w testach Charyzmy i rzutach obronnych na Charyzmę."
                   ]
                 },
                 {
@@ -3029,7 +3029,7 @@
                   "page": 9,
                   "id": "035",
                   "entries": [
-                    "Niemagiczne płomienie emitują 10 stóp od tworzenia wygasają."
+                    "Niemagiczne płomienie w odległości do 10 stóp od stworzenia gasną."
                   ]
                 },
                 {
@@ -3080,7 +3080,7 @@
                   "page": 9,
                   "id": "03b",
                   "entries": [
-                    "Kiedy pojawi się komunikat, lub otrzymasz dostęp do podstawowego, ze stworzeniem generatora chaotycznej energii, tworząc jeden z efektów (wybierz jeden lub usuń {@dice d6}):",
+                    "Gdy stworzenie uzyska lub otrzyma trafienie krytyczne, wybucha z niego chaotyczna energia, która wywołuje jeden z następujących efektów (wybierz jeden lub rzuć {@dice d6}):",
                     {
                       "type": "list",
                       "style": "list-hang-notitle",
@@ -3088,17 +3088,17 @@
                         {
                           "type": "item",
                           "name": "1-2:",
-                          "entry": "Topniejący teren. Przez 1 część ziemia promieniu 20 stóp od zabezpieczenia topi się i przyjmuje błota, stając się {@book difficult terrain|PHB|8|Trudny teren}."
+                          "entry": "Topniejący teren. Na 1 minutę grunt w odległości do 20 stóp od stworzenia rozmięka w błotnistą maź i staje się terenem, jakim jest {@book trudny teren|PHB|8|Trudny teren}."
                         },
                         {
                           "type": "item",
                           "name": "3-4:",
-                          "entry": "Cudowna dostępna. Aby stworzyć zyski {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} Równie wysokie zadanych przez trafienie (zaokrąglone w górę)."
+                          "entry": "Cudowna dostępna. Stworzenie zyskuje {@book tymczasowe punkty wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} w liczbie równej połowie obrażeń zadanych trafieniem krytycznym (zaokrąglając w górę)."
                         },
                         {
                           "type": "item",
                           "name": "5-6:",
-                          "entry": "Zakłócona grawitacja. Każdy stworzył promieniu 20 stóp od niego muzyki sukces {@dc 15} Rzut lub wzniesienie obronne na Kondycję w pionie na wysokości do 20 stóp i pozostawanie tam magicznie zawieszonym przez 1 okres. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
+                          "entry": "Zakłócona grawitacja. Każde stworzenie w odległości do 20 stóp od tego stworzenia musi wykonać udany rzut obronny na Kondycję ({@dc 15||st15}). W przeciwnym razie unosi się pionowo na wysokość do 20 stóp i przez 1 minutę magicznie wisi w powietrzu. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
                         }
                       ]
                     }
@@ -3134,7 +3134,7 @@
           "page": 9,
           "id": "03d",
           "entries": [
-            "Stworzenia odprowadzające pod prąd Mechanusa mają kanciaste, symetryczne rysy, a ich skóra nabiera metalicznego połysku. Stworzenie źródła zasilania Mechanusa jest również jednym lub więcej z funkcją, według wyboru:",
+            "Stworzenia pod wpływem Mechanus mają kanciaste, symetryczne rysy, a ich skóra nabiera metalicznego połysku. Stworzenie źródła zasilania Mechanusa jest również jednym lub więcej z funkcją, według wyboru:",
             {
               "type": "inset",
               "id": "03e",
@@ -3145,7 +3145,7 @@
                   "page": 9,
                   "id": "03f",
                   "entries": [
-                    "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć pojawi się od razu, jedno inne utworzenie zostanie wysłane do niego (ustalone losowo) otrzymane o otrzymanie."
+                    "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć stworzenie otrzymuje obrażenia od błyskawic, inne losowo wybrane stworzenie w odległości do 5 stóp od niego otrzymuje połowę tych obrażeń."
                   ]
                 },
                 {
@@ -3167,7 +3167,7 @@
           "page": 10,
           "id": "041",
           "entries": [
-            "Stworzenia pod prądem Celestia obejmują funkcje, takie jak złoto lub platynowa skóra, oczy lub włosy. Widmowe pióra mogą wznosić się z grzbietu tworzącego lub aureola może koronować jego światło. Stworzenie pod prądem głównym Celestii jest także jednym lub więcej z funkcją, według wyboru:",
+            "Stworzenia pod wpływem Mount Celestia zyskują anielskie cechy, takie jak skóra, oczy lub włosy w kolorze złota lub platyny. Widmowe pióra mogą wznosić się z grzbietu tworzącego lub aureola może koronować jego światło. Stworzenie pod prądem głównym Celestii jest także jednym lub więcej z funkcją, według wyboru:",
             {
               "type": "inset",
               "id": "042",
@@ -3178,7 +3178,7 @@
                   "page": 10,
                   "id": "043",
                   "entries": [
-                    "Kiedy powstaje umiera, jego ciało uwalnia widmową kulę, która unosi się w tym samym środowisku i trwa 1 minutę. stworzenie dowolnego o charakterze, które uruchamia twoje zasilanie 5 stóp od kuli, odzyskuje {@dice 1d6} Punkty Wytrzymałości."
+                    "Gdy stworzenie umiera, z jego ciała uwalnia się widmowa kula, która unosi się w tej samej przestrzeni przez 1 minutę. Każde stworzenie o dobrym charakterze, które zaczyna turę w odległości do 5 stóp od kuli, odzyskuje {@dice 1d6} punktów wytrzymałości."
                   ]
                 },
                 {
@@ -3262,7 +3262,7 @@
                   "page": 10,
                   "id": "04b",
                   "entries": [
-                    "Zimne wiatry omiatają tworzenie. Każde inne tworzenie, które jest dostępne na obszarze promieni 20 stóp od tego tworzenia lub udostępniania tam twojej tury, ma prędkość zmniejszoną o rozwiązania do początkowej wersji tury."
+                    "Zimne wiatry omiatają tworzenie. Szybkość lotu każdego innego stworzenia, które wejdzie na przestrzeń w odległości do 20 stóp od stworzenia lub zacznie tam turę, zmniejsza się o połowę do początku jego następnej tury."
                   ]
                 },
                 {
@@ -3284,7 +3284,7 @@
           "page": 10,
           "id": "04d",
           "entries": [
-            "Stworzenie pod prąd Ysgarda staje się krzepkie i muskularne. Jej blizny zawsze wyglądają na świeże. Kiedy istnieje niebezpieczeństwo, nie może powstrzymać się od powstania radości. Istota znajduje się pod prądem Ysgarda, a także jedną lub więcej cech, które wybierasz:",
+            "Stworzenie pod wpływem Ysgardu staje się krzepkie i muskularne. Jej blizny zawsze wyglądają na świeże. Gdy stworzenie wyczuwa niebezpieczeństwo, nie może powstrzymać radości. Stworzenie pod wpływem Ysgardu zyskuje też co najmniej jedną z następujących cech według twojego wyboru:",
             {
               "type": "inset",
               "id": "04e",
@@ -3295,7 +3295,7 @@
                   "page": 10,
                   "id": "04f",
                   "entries": [
-                    "Stworzenie mającego miejsce w rzutach, które zostało przekazane przeciwko celowi, brakowało co najmniej jednego punktu."
+                    "Stworzenie ma przewagę w rzutach ataku wręcz przeciwko każdemu celowi, któremu brakuje co najmniej połowy punktów wytrzymałości."
                   ]
                 },
                 {
@@ -3319,7 +3319,7 @@
       "page": 6,
       "id": "00a",
       "entries": [
-        "Oprócz cech charakterystycznych dla płaskich, które mogą powodować zagrożenie stworzeniem, wpływ planu zmieniającego charakter tworzenia, dopasowujący się do postaci płaskiej, jak dostępny w tabeli Charakterystyki Planu Zewnętrznego. Jeżeli plan, na który wpływa istota, ma więcej niż jeden charakter, wybierasz charakter występujący spośród innych opcji.",
+        "Oprócz cech właściwych dla planu, które możesz dać stworzeniu, wpływ planu zmienia jego charakter na zgodny z charakterem planu, jak pokazuje tabela Charaktery Planów Zewnętrznych. Jeżeli plan, na który wpływa istota, ma więcej niż jeden charakter, wybierasz charakter występujący spośród innych opcji.",
         {
           "type": "table",
           "caption": "Charakter plany zewnętrznej",
@@ -3426,7 +3426,7 @@
               "page": 6,
               "id": "00e",
               "entries": [
-                "Stworzenie rozszerzenia w rzutach obronnych, które umożliwia wyłączenie lub rozszerzenie ataku {@condition poisoned} warunek sam w sobie."
+                "Stworzenie ma przewagę w rzutach obronnych, które wykonuje, by uniknąć stanu {@condition poisoned||zatruty} lub go zakończyć."
               ]
             },
             {
@@ -3457,7 +3457,7 @@
       "page": 6,
       "id": "00e",
       "entries": [
-        "Stworzenie rozszerzenia w rzutach obronnych, które umożliwia wyłączenie lub rozszerzenie ataku {@condition poisoned} warunek sam w sobie."
+        "Stworzenie ma przewagę w rzutach obronnych, które wykonuje, by uniknąć stanu {@condition poisoned||zatruty} lub go zakończyć."
       ]
     },
     "0:00f": {
@@ -3486,7 +3486,7 @@
               "page": 6,
               "id": "012",
               "entries": [
-                "Ilekroć w swojej turze, która ma miejsce, istnieje inne połączenie, które następuje w wyniku natychmiastowego wykorzystania 10 {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} i może nastąpić dodatkowe działanie, które nastąpi do twojej prędkości bez zastosowania {@action opportunity attack||ataki okazyjne}."
+                "Gdy stworzenie w swojej turze zmniejszy atakiem wręcz punkty wytrzymałości innego stworzenia do 0, otrzymuje 10 {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} i może w akcji dodatkowej przejść odległość do swojej szybkości, nie prowokując {@action opportunity attack||ataków okazyjnych}."
               ]
             },
             {
@@ -3504,7 +3504,7 @@
               "page": 6,
               "id": "014",
               "entries": [
-                "Stworzenie mającego wpływ na atak przeciwko celowi, użycie jednego z jego sojuszników, aby uzyskać efekt 5 stóp od celu, a sojusznik nie ma {@condition incapacitated} stan: schorzenie."
+                "Stworzenie ma przewagę na rzut na atak przeciw celowi, jeśli w odległości do 5 stóp od celu jest co najmniej jeden sojusznik stworzenia, który nie ma stanu {@condition incapacitated||obezwładniony}."
               ]
             }
           ]
@@ -3515,7 +3515,7 @@
             "type": "internal",
             "path": "book/MPP/002-00-003.picnic.webp"
           },
-          "title": "Odkrywca inspirowany Krainami Bestii organizuje pikniki ze swoimi naturalnymi zwierzętami na idyllicznej polanie",
+          "title": "Odkrywczyni pod wpływem Beastlands urządza piknik ze zwierzęcymi przyjaciółmi na sielskiej polanie",
           "credit": "Jessica Fong",
           "width": 1700,
           "height": 1136
@@ -3528,7 +3528,7 @@
       "page": 6,
       "id": "012",
       "entries": [
-        "Ilekroć w swojej turze, która ma miejsce, istnieje inne połączenie, które następuje w wyniku natychmiastowego wykorzystania 10 {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} i może nastąpić dodatkowe działanie, które nastąpi do twojej prędkości bez zastosowania {@action opportunity attack||ataki okazyjne}."
+        "Gdy stworzenie w swojej turze zmniejszy atakiem wręcz punkty wytrzymałości innego stworzenia do 0, otrzymuje 10 {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} i może w akcji dodatkowej przejść odległość do swojej szybkości, nie prowokując {@action opportunity attack||ataków okazyjnych}."
       ]
     },
     "0:013": {
@@ -3546,7 +3546,7 @@
       "page": 6,
       "id": "014",
       "entries": [
-        "Stworzenie mającego wpływ na atak przeciwko celowi, użycie jednego z jego sojuszników, aby uzyskać efekt 5 stóp od celu, a sojusznik nie ma {@condition incapacitated} stan: schorzenie."
+        "Stworzenie ma przewagę na rzut na atak przeciw celowi, jeśli w odległości do 5 stóp od celu jest co najmniej jeden sojusznik stworzenia, który nie ma stanu {@condition incapacitated||obezwładniony}."
       ]
     },
     "0:015": {
@@ -3566,7 +3566,7 @@
               "page": 6,
               "id": "017",
               "entries": [
-                "Ilekroć tworzy zaklęcie lub dostęp do ataku zaklęciem, zarówno on, jak i osoba, która ujawnia jego magię, słyszą słaby dźwięk wesołej muzyki."
+                "Gdy stworzenie rzuca zaklęcie lub wykonuje atak zaklęciem, ono i ci, na których działa jego magia, słyszą cichą, wesołą muzykę."
               ]
             },
             {
@@ -3575,7 +3575,7 @@
               "page": 6,
               "id": "018",
               "entries": [
-                "Na początku swojej tury istota może zostać pobrana w teście, który został wyeliminowany w tej turze, ale rzuty zabezpieczające przed stworzeniem, które zostało wprowadzone do początku twojego tury."
+                "Na początku swojej tury stworzenie może zyskać w tej turze przewagę w rzutach ataku, ale do początku jego następnej tury rzuty ataku przeciw niemu mają przewagę."
               ]
             }
           ]
@@ -3588,7 +3588,7 @@
       "page": 6,
       "id": "017",
       "entries": [
-        "Ilekroć tworzy zaklęcie lub dostęp do ataku zaklęciem, zarówno on, jak i osoba, która ujawnia jego magię, słyszą słaby dźwięk wesołej muzyki."
+        "Gdy stworzenie rzuca zaklęcie lub wykonuje atak zaklęciem, ono i ci, na których działa jego magia, słyszą cichą, wesołą muzykę."
       ]
     },
     "0:018": {
@@ -3597,7 +3597,7 @@
       "page": 6,
       "id": "018",
       "entries": [
-        "Na początku swojej tury istota może zostać pobrana w teście, który został wyeliminowany w tej turze, ale rzuty zabezpieczające przed stworzeniem, które zostało wprowadzone do początku twojego tury."
+        "Na początku swojej tury stworzenie może zyskać w tej turze przewagę w rzutach ataku, ale do początku jego następnej tury rzuty ataku przeciw niemu mają przewagę."
       ]
     },
     "0:019": {
@@ -3606,7 +3606,7 @@
       "page": 7,
       "id": "019",
       "entries": [
-        "Stworzenia pod wpływem Arkadiii są doskonałe, symetryczne i podlegają wiecznie młodym i energicznym. Stworzenie źródła zasilania Arkadiów jest także jednym lub więcej z funkcją, według wyboru:",
+        "Stworzenia pod wpływem Arkadii mają idealnie symetryczne rysy i wydają się wiecznie młode lub pełne wigoru. Stworzenie źródła zasilania Arkadiów jest także jednym lub więcej z funkcją, według wyboru:",
         {
           "type": "inset",
           "id": "01a",
@@ -3617,7 +3617,7 @@
               "page": 7,
               "id": "01b",
               "entries": [
-                "Jeśli stworzenie nie powiedzie się rzut obrony na siłę, Zręczność lub Kondycję, może zamiast tego wystąpić na sukces."
+                "Jeśli rzut obronny stworzenia na Siłę, Zręczność lub Kondycję jest nieudany, może ono sprawić, że będzie udany."
               ]
             },
             {
@@ -3639,7 +3639,7 @@
       "page": 7,
       "id": "01b",
       "entries": [
-        "Jeśli stworzenie nie powiedzie się rzut obrony na siłę, Zręczność lub Kondycję, może zamiast tego wystąpić na sukces."
+        "Jeśli rzut obronny stworzenia na Siłę, Zręczność lub Kondycję jest nieudany, może ono sprawić, że będzie udany."
       ]
     },
     "0:01c": {
@@ -3657,7 +3657,7 @@
       "page": 7,
       "id": "01d",
       "entries": [
-        "Stworzenia szkodliwe pod wpływem Krain Bestiiją dziksze lub bardziej zwierzęce cechy, takie jak większe oczy, grubsze futro lub bardziej wystające kły. Najlepszy wpływ na system sterowania jest często kontrolowany {@spell awaken} zaklęcie - zwykłe Bestie zwykle również przemierzają te duże ilości. Stworzenie źródła zasilania Krainy Bestii jest także jednym lub więcej z funkcją, według wyboru:",
+        "Stworzenia szkodliwe pod wpływem Krain Bestiiją dziksze lub bardziej zwierzęce cechy, takie jak większe oczy, grubsze futro lub bardziej wystające kły. Na zwierzęta pod wpływem Beastlands często działa efekt jak zaklęcie {@spell awaken||przebudzenie}, choć zwykle krąży tu też wiele zwyczajnych zwierząt. Stworzenie źródła zasilania Krainy Bestii jest także jednym lub więcej z funkcją, według wyboru:",
         {
           "type": "inset",
           "id": "01e",
@@ -3668,7 +3668,7 @@
               "page": 7,
               "id": "01f",
               "entries": [
-                "To możliwe, że można zrozumieć i werbalnie wyróżnić się ze zwierzątmi i roślinami."
+                "To stworzenie rozumie Bestie i Rośliny i może się z nimi porozumiewać słownie."
               ]
             },
             {
@@ -3699,7 +3699,7 @@
       "page": 7,
       "id": "01f",
       "entries": [
-        "To możliwe, że można zrozumieć i werbalnie wyróżnić się ze zwierzątmi i roślinami."
+        "To stworzenie rozumie Bestie i Rośliny i może się z nimi porozumiewać słownie."
       ]
     },
     "0:020": {
@@ -3737,7 +3737,7 @@
               "page": 7,
               "id": "024",
               "entries": [
-                "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+                "Po 1 minucie nieprzerwanego kontaktu fizycznego z Malutkim niemagicznym przedmiotem stworzenie może nadać mu jedną z poniższych magicznych właściwości (wybierz lub rzuć {@dice d6||k6}):",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -3776,7 +3776,7 @@
       "page": 7,
       "id": "024",
       "entries": [
-        "Po występowaniu w ciągłym fizycznym przypadku z Malutkim, niemagicznym obiektem przez 1, istota może nasycić obiekt jeden z charakterystycznych właściwości (wybierz jeden lub odrzuć {@dice d6}):",
+        "Po 1 minucie nieprzerwanego kontaktu fizycznego z Malutkim niemagicznym przedmiotem stworzenie może nadać mu jedną z poniższych magicznych właściwości (wybierz lub rzuć {@dice d6||k6}):",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -3811,7 +3811,7 @@
       "page": 8,
       "id": "026",
       "entries": [
-        "Stworzenie pod wpływem Carceri, jakby zostało uwięzione pod ziemią przez długi czas; ich włosy są zmierzwione, ich paznokcie lub pazury są zarejestrowane i brudne oraz ślady, które były powiązane z łańcuchami lub linią. Stworzenie źródła zasilania Carceri jest również jednym lub więcej z funkcją, według wyboru:",
+        "Stworzenia pod wpływem Carceri wyglądają, jakby długo więziono je pod ziemią: mają skołtunione włosy, długie i brudne paznokcie lub szpony oraz ślady jak po łańcuchach lub linie. Stworzenie źródła zasilania Carceri jest również jednym lub więcej z funkcją, według wyboru:",
         {
           "type": "inset",
           "id": "027",
@@ -3822,7 +3822,7 @@
               "page": 8,
               "id": "028",
               "entries": [
-                "Tworzenie otaczającej niewidzialnej, magicznej aury beznadziei. każde inne stworzenie, które uruchomiło twoje źródło promieniu 5 stóp od tego tworzenia, pozostało zmniejszone o 10 stóp, które nie spadło do 0 punktów wytrzymałości, nie zostały odebrane punkty trwałości lub nie zostały otrzymane {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości}. Redukcja ta nigdy nie przekracza 10 stóp."
+                "Stworzenie otacza niewidzialna, magiczna aura beznadziei. Szybkość każdego innego stworzenia, które zacznie turę w odległości do 5 stóp od niego, zmniejsza się o 10 stóp, dopóki jego punkty wytrzymałości nie spadną do 0, dopóki nie odzyska punktów wytrzymałości lub nie otrzyma {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości}. Zmniejszenie to nigdy nie przekracza 10 stóp."
               ]
             },
             {
@@ -3831,7 +3831,7 @@
               "page": 8,
               "id": "029",
               "entries": [
-                "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+                "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde stworzenie, które teleportuje się na pole w odległości do 20 stóp od tego stworzenia lub z takiego pola, musi wykonać rzut obronny na Kondycję {@dc 15||15}. Przy porażce otrzymuje 16 ({@dice 3d10}) obrażeń od mocy, a przy sukcesie połowę."
               ]
             }
           ]
@@ -3844,7 +3844,7 @@
       "page": 8,
       "id": "028",
       "entries": [
-        "Tworzenie otaczającej niewidzialnej, magicznej aury beznadziei. każde inne stworzenie, które uruchomiło twoje źródło promieniu 5 stóp od tego tworzenia, pozostało zmniejszone o 10 stóp, które nie spadło do 0 punktów wytrzymałości, nie zostały odebrane punkty trwałości lub nie zostały otrzymane {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości}. Redukcja ta nigdy nie przekracza 10 stóp."
+        "Stworzenie otacza niewidzialna, magiczna aura beznadziei. Szybkość każdego innego stworzenia, które zacznie turę w odległości do 5 stóp od niego, zmniejsza się o 10 stóp, dopóki jego punkty wytrzymałości nie spadną do 0, dopóki nie odzyska punktów wytrzymałości lub nie otrzyma {@book tymczasowych punktów wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości}. Zmniejszenie to nigdy nie przekracza 10 stóp."
       ]
     },
     "0:029": {
@@ -3853,7 +3853,7 @@
       "page": 8,
       "id": "029",
       "entries": [
-        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde utworzenie, które teleportuje się na obszar promieniu 20 stóp od niego, musi zostać zakończone rzut obronny na Kondycję {@dc 15}, wykonanie 16 ({@dice 3d10}) uzasadniony w przypadku nieudanego rzutu obronnego lub alternatywny w przypadku udanego rzutu."
+        "Tworzenie otaczającej niewidzialnej, zakłócającej magię aury. Każde stworzenie, które teleportuje się na pole w odległości do 20 stóp od tego stworzenia lub z takiego pola, musi wykonać rzut obronny na Kondycję {@dc 15||15}. Przy porażce otrzymuje 16 ({@dice 3d10}) obrażeń od mocy, a przy sukcesie połowę."
       ]
     },
     "0:02a": {
@@ -3882,7 +3882,7 @@
               "page": 8,
               "id": "02d",
               "entries": [
-                "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Wszystkie inne, które rozpoczęły twoje promieniowanie, 5 stóp od niego, ma utrudnienie w testach, ostatecznie nie zostało zaatakowane, nie zostało odebrane lub nie będzie świadkiem, jako sojusznik doznaje krzywdy."
+                "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Każde inne stworzenie, które zaczyna turę w odległości do 5 stóp od tego stworzenia, ma utrudnienie w testach ataku, dopóki nie zostanie zaatakowane, nie otrzyma obrażeń albo nie zobaczy, że ktoś krzywdzi jego sojusznika."
               ]
             }
           ]
@@ -3904,7 +3904,7 @@
       "page": 8,
       "id": "02d",
       "entries": [
-        "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Wszystkie inne, które rozpoczęły twoje promieniowanie, 5 stóp od niego, ma utrudnienie w testach, ostatecznie nie zostało zaatakowane, nie zostało odebrane lub nie będzie świadkiem, jako sojusznik doznaje krzywdy."
+        "Tworzenie otaczającej niewidzialnej, magicznej aury spokoju. Każde inne stworzenie, które zaczyna turę w odległości do 5 stóp od tego stworzenia, ma utrudnienie w testach ataku, dopóki nie zostanie zaatakowane, nie otrzyma obrażeń albo nie zobaczy, że ktoś krzywdzi jego sojusznika."
       ]
     },
     "0:02e": {
@@ -3986,7 +3986,7 @@
               "page": 9,
               "id": "034",
               "entries": [
-                "Tworzenie otaczającej niewidzialnej, magicznej aury. Kolory są wyciszone promieniu 30 stóp od stworzenia, a inne stworzenie na tym urządzeniu zapewnia rezultaty w testach Charyzmy i rzutach obronnych na Charyzmę."
+                "Tworzenie otaczającej niewidzialnej, magicznej aury. W promieniu 30 stóp od stworzenia kolory są przygaszone, a inne stworzenia w tym obszarze mają utrudnienie w testach Charyzmy i rzutach obronnych na Charyzmę."
               ]
             },
             {
@@ -3995,7 +3995,7 @@
               "page": 9,
               "id": "035",
               "entries": [
-                "Niemagiczne płomienie emitują 10 stóp od tworzenia wygasają."
+                "Niemagiczne płomienie w odległości do 10 stóp od stworzenia gasną."
               ]
             },
             {
@@ -4026,7 +4026,7 @@
       "page": 9,
       "id": "034",
       "entries": [
-        "Tworzenie otaczającej niewidzialnej, magicznej aury. Kolory są wyciszone promieniu 30 stóp od stworzenia, a inne stworzenie na tym urządzeniu zapewnia rezultaty w testach Charyzmy i rzutach obronnych na Charyzmę."
+        "Tworzenie otaczającej niewidzialnej, magicznej aury. W promieniu 30 stóp od stworzenia kolory są przygaszone, a inne stworzenia w tym obszarze mają utrudnienie w testach Charyzmy i rzutach obronnych na Charyzmę."
       ]
     },
     "0:035": {
@@ -4035,7 +4035,7 @@
       "page": 9,
       "id": "035",
       "entries": [
-        "Niemagiczne płomienie emitują 10 stóp od tworzenia wygasają."
+        "Niemagiczne płomienie w odległości do 10 stóp od stworzenia gasną."
       ]
     },
     "0:036": {
@@ -4082,7 +4082,7 @@
               "page": 9,
               "id": "03b",
               "entries": [
-                "Kiedy pojawi się komunikat, lub otrzymasz dostęp do podstawowego, ze stworzeniem generatora chaotycznej energii, tworząc jeden z efektów (wybierz jeden lub usuń {@dice d6}):",
+                "Gdy stworzenie uzyska lub otrzyma trafienie krytyczne, wybucha z niego chaotyczna energia, która wywołuje jeden z następujących efektów (wybierz jeden lub rzuć {@dice d6}):",
                 {
                   "type": "list",
                   "style": "list-hang-notitle",
@@ -4090,17 +4090,17 @@
                     {
                       "type": "item",
                       "name": "1-2:",
-                      "entry": "Topniejący teren. Przez 1 część ziemia promieniu 20 stóp od zabezpieczenia topi się i przyjmuje błota, stając się {@book difficult terrain|PHB|8|Trudny teren}."
+                      "entry": "Topniejący teren. Na 1 minutę grunt w odległości do 20 stóp od stworzenia rozmięka w błotnistą maź i staje się terenem, jakim jest {@book trudny teren|PHB|8|Trudny teren}."
                     },
                     {
                       "type": "item",
                       "name": "3-4:",
-                      "entry": "Cudowna dostępna. Aby stworzyć zyski {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} Równie wysokie zadanych przez trafienie (zaokrąglone w górę)."
+                      "entry": "Cudowna dostępna. Stworzenie zyskuje {@book tymczasowe punkty wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} w liczbie równej połowie obrażeń zadanych trafieniem krytycznym (zaokrąglając w górę)."
                     },
                     {
                       "type": "item",
                       "name": "5-6:",
-                      "entry": "Zakłócona grawitacja. Każdy stworzył promieniu 20 stóp od niego muzyki sukces {@dc 15} Rzut lub wzniesienie obronne na Kondycję w pionie na wysokości do 20 stóp i pozostawanie tam magicznie zawieszonym przez 1 okres. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
+                      "entry": "Zakłócona grawitacja. Każde stworzenie w odległości do 20 stóp od tego stworzenia musi wykonać udany rzut obronny na Kondycję ({@dc 15||st15}). W przeciwnym razie unosi się pionowo na wysokość do 20 stóp i przez 1 minutę magicznie wisi w powietrzu. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
                     }
                   ]
                 }
@@ -4145,7 +4145,7 @@
       "page": 9,
       "id": "03b",
       "entries": [
-        "Kiedy pojawi się komunikat, lub otrzymasz dostęp do podstawowego, ze stworzeniem generatora chaotycznej energii, tworząc jeden z efektów (wybierz jeden lub usuń {@dice d6}):",
+        "Gdy stworzenie uzyska lub otrzyma trafienie krytyczne, wybucha z niego chaotyczna energia, która wywołuje jeden z następujących efektów (wybierz jeden lub rzuć {@dice d6}):",
         {
           "type": "list",
           "style": "list-hang-notitle",
@@ -4153,17 +4153,17 @@
             {
               "type": "item",
               "name": "1-2:",
-              "entry": "Topniejący teren. Przez 1 część ziemia promieniu 20 stóp od zabezpieczenia topi się i przyjmuje błota, stając się {@book difficult terrain|PHB|8|Trudny teren}."
+              "entry": "Topniejący teren. Na 1 minutę grunt w odległości do 20 stóp od stworzenia rozmięka w błotnistą maź i staje się terenem, jakim jest {@book trudny teren|PHB|8|Trudny teren}."
             },
             {
               "type": "item",
               "name": "3-4:",
-              "entry": "Cudowna dostępna. Aby stworzyć zyski {@book temporary hit points|PHB|9|Tymczasowe punkty wytrzymałości} Równie wysokie zadanych przez trafienie (zaokrąglone w górę)."
+              "entry": "Cudowna dostępna. Stworzenie zyskuje {@book tymczasowe punkty wytrzymałości|PHB|9|Tymczasowe punkty wytrzymałości} w liczbie równej połowie obrażeń zadanych trafieniem krytycznym (zaokrąglając w górę)."
             },
             {
               "type": "item",
               "name": "5-6:",
-              "entry": "Zakłócona grawitacja. Każdy stworzył promieniu 20 stóp od niego muzyki sukces {@dc 15} Rzut lub wzniesienie obronne na Kondycję w pionie na wysokości do 20 stóp i pozostawanie tam magicznie zawieszonym przez 1 okres. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
+              "entry": "Zakłócona grawitacja. Każde stworzenie w odległości do 20 stóp od tego stworzenia musi wykonać udany rzut obronny na Kondycję ({@dc 15||st15}). W przeciwnym razie unosi się pionowo na wysokość do 20 stóp i przez 1 minutę magicznie wisi w powietrzu. Zawieszone w dziesięciu sposobach tworzenia ma {@condition restrained} stan: schorzenie."
             }
           ]
         }
@@ -4184,7 +4184,7 @@
       "page": 9,
       "id": "03d",
       "entries": [
-        "Stworzenia odprowadzające pod prąd Mechanusa mają kanciaste, symetryczne rysy, a ich skóra nabiera metalicznego połysku. Stworzenie źródła zasilania Mechanusa jest również jednym lub więcej z funkcją, według wyboru:",
+        "Stworzenia pod wpływem Mechanus mają kanciaste, symetryczne rysy, a ich skóra nabiera metalicznego połysku. Stworzenie źródła zasilania Mechanusa jest również jednym lub więcej z funkcją, według wyboru:",
         {
           "type": "inset",
           "id": "03e",
@@ -4195,7 +4195,7 @@
               "page": 9,
               "id": "03f",
               "entries": [
-                "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć pojawi się od razu, jedno inne utworzenie zostanie wysłane do niego (ustalone losowo) otrzymane o otrzymanie."
+                "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć stworzenie otrzymuje obrażenia od błyskawic, inne losowo wybrane stworzenie w odległości do 5 stóp od niego otrzymuje połowę tych obrażeń."
               ]
             },
             {
@@ -4217,7 +4217,7 @@
       "page": 9,
       "id": "03f",
       "entries": [
-        "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć pojawi się od razu, jedno inne utworzenie zostanie wysłane do niego (ustalone losowo) otrzymane o otrzymanie."
+        "Obrażenia od pioruna nie mogą zredukować powstania poniżej 1 punktu wytrzymałości. Ilekroć stworzenie otrzymuje obrażenia od błyskawic, inne losowo wybrane stworzenie w odległości do 5 stóp od niego otrzymuje połowę tych obrażeń."
       ]
     },
     "0:040": {
@@ -4235,7 +4235,7 @@
       "page": 10,
       "id": "041",
       "entries": [
-        "Stworzenia pod prądem Celestia obejmują funkcje, takie jak złoto lub platynowa skóra, oczy lub włosy. Widmowe pióra mogą wznosić się z grzbietu tworzącego lub aureola może koronować jego światło. Stworzenie pod prądem głównym Celestii jest także jednym lub więcej z funkcją, według wyboru:",
+        "Stworzenia pod wpływem Mount Celestia zyskują anielskie cechy, takie jak skóra, oczy lub włosy w kolorze złota lub platyny. Widmowe pióra mogą wznosić się z grzbietu tworzącego lub aureola może koronować jego światło. Stworzenie pod prądem głównym Celestii jest także jednym lub więcej z funkcją, według wyboru:",
         {
           "type": "inset",
           "id": "042",
@@ -4246,7 +4246,7 @@
               "page": 10,
               "id": "043",
               "entries": [
-                "Kiedy powstaje umiera, jego ciało uwalnia widmową kulę, która unosi się w tym samym środowisku i trwa 1 minutę. stworzenie dowolnego o charakterze, które uruchamia twoje zasilanie 5 stóp od kuli, odzyskuje {@dice 1d6} Punkty Wytrzymałości."
+                "Gdy stworzenie umiera, z jego ciała uwalnia się widmowa kula, która unosi się w tej samej przestrzeni przez 1 minutę. Każde stworzenie o dobrym charakterze, które zaczyna turę w odległości do 5 stóp od kuli, odzyskuje {@dice 1d6} punktów wytrzymałości."
               ]
             },
             {
@@ -4279,7 +4279,7 @@
       "page": 10,
       "id": "043",
       "entries": [
-        "Kiedy powstaje umiera, jego ciało uwalnia widmową kulę, która unosi się w tym samym środowisku i trwa 1 minutę. stworzenie dowolnego o charakterze, które uruchamia twoje zasilanie 5 stóp od kuli, odzyskuje {@dice 1d6} Punkty Wytrzymałości."
+        "Gdy stworzenie umiera, z jego ciała uwalnia się widmowa kula, która unosi się w tej samej przestrzeni przez 1 minutę. Każde stworzenie o dobrym charakterze, które zaczyna turę w odległości do 5 stóp od kuli, odzyskuje {@dice 1d6} punktów wytrzymałości."
       ]
     },
     "0:044": {
@@ -4366,7 +4366,7 @@
               "page": 10,
               "id": "04b",
               "entries": [
-                "Zimne wiatry omiatają tworzenie. Każde inne tworzenie, które jest dostępne na obszarze promieni 20 stóp od tego tworzenia lub udostępniania tam twojej tury, ma prędkość zmniejszoną o rozwiązania do początkowej wersji tury."
+                "Zimne wiatry omiatają tworzenie. Szybkość lotu każdego innego stworzenia, które wejdzie na przestrzeń w odległości do 20 stóp od stworzenia lub zacznie tam turę, zmniejsza się o połowę do początku jego następnej tury."
               ]
             },
             {
@@ -4388,7 +4388,7 @@
       "page": 10,
       "id": "04b",
       "entries": [
-        "Zimne wiatry omiatają tworzenie. Każde inne tworzenie, które jest dostępne na obszarze promieni 20 stóp od tego tworzenia lub udostępniania tam twojej tury, ma prędkość zmniejszoną o rozwiązania do początkowej wersji tury."
+        "Zimne wiatry omiatają tworzenie. Szybkość lotu każdego innego stworzenia, które wejdzie na przestrzeń w odległości do 20 stóp od stworzenia lub zacznie tam turę, zmniejsza się o połowę do początku jego następnej tury."
       ]
     },
     "0:04c": {
@@ -4406,7 +4406,7 @@
       "page": 10,
       "id": "04d",
       "entries": [
-        "Stworzenie pod prąd Ysgarda staje się krzepkie i muskularne. Jej blizny zawsze wyglądają na świeże. Kiedy istnieje niebezpieczeństwo, nie może powstrzymać się od powstania radości. Istota znajduje się pod prądem Ysgarda, a także jedną lub więcej cech, które wybierasz:",
+        "Stworzenie pod wpływem Ysgardu staje się krzepkie i muskularne. Jej blizny zawsze wyglądają na świeże. Gdy stworzenie wyczuwa niebezpieczeństwo, nie może powstrzymać radości. Stworzenie pod wpływem Ysgardu zyskuje też co najmniej jedną z następujących cech według twojego wyboru:",
         {
           "type": "inset",
           "id": "04e",
@@ -4417,7 +4417,7 @@
               "page": 10,
               "id": "04f",
               "entries": [
-                "Stworzenie mającego miejsce w rzutach, które zostało przekazane przeciwko celowi, brakowało co najmniej jednego punktu."
+                "Stworzenie ma przewagę w rzutach ataku wręcz przeciwko każdemu celowi, któremu brakuje co najmniej połowy punktów wytrzymałości."
               ]
             },
             {
@@ -4439,7 +4439,7 @@
       "page": 10,
       "id": "04f",
       "entries": [
-        "Stworzenie mającego miejsce w rzutach, które zostało przekazane przeciwko celowi, brakowało co najmniej jednego punktu."
+        "Stworzenie ma przewagę w rzutach ataku wręcz przeciwko każdemu celowi, któremu brakuje co najmniej połowy punktów wytrzymałości."
       ]
     },
     "0:050": {
@@ -4463,8 +4463,8 @@
           "id": "052",
           "entries": [
             "Przykłady planarne",
-            "Możliwe źródło zasilania z Planów Zewnętrznych. Tak jak ciało i krew są narzędziami wielu stworzeń z Planu Materialnego, tak jak siły rodzimych tych tworzeń są fundamentalne dla ich istnienia. Istoty te są przejawami samymi efektami i konsekwencjami skutków innych planarnych skutków, które mają zastosowanie. Archonci Góry Celestia, demony Otchłani, diabły z Dziewięciu Piekieł, modrony Mechanusa i slaadi z Otchłani to tylko kilka takich dzieci z receptur.",
-            "W alternatywnym przypadku grupa modronów energetycznych chaos Otchłani lub diabły zatopione w autonomicznym energii Krain Bestii. Czy należy podjąć decyzję, które tworzą wzorce ich rodziców, które są stosowane w innych planach i które mogą nie zostać omówione."
+            "Niektóre stworzenia pochodzą z konkretnych Planów Zewnętrznych. Tak jak ciało i krew są podstawą wielu stworzeń z Planu Materialnego, tak podstawą istnienia tych stworzeń są siły ich rodzinnych planów. Te stworzenia są przejawami samego planu i inne wpływy planarne zmieniają je tylko w niezwykłych okolicznościach. Archonci Góry Celestia, demony Otchłani, diabły z Dziewięciu Piekieł, modrony Mechanusa i slaadi z Otchłani to tylko kilka takich dzieci z receptur.",
+            "Dlatego rzadko spotyka się grupę modronów, które rozkoszują się chaosem Limbo, albo diabły skąpane w naturalnej energii Krainy Bestii. To ty decydujesz, które stworzenia są wzorcowymi przedstawicielami swoich planów i w jakich okolicznościach mogą ulec wpływom innych."
           ]
         },
         {
@@ -4473,7 +4473,7 @@
           "page": 11,
           "id": "053",
           "entries": [
-            "Aberracje o niezgłębionej biologii i zamiarach mogą wędrować do Rubieży w pogoni za najróżniejszymi knowaniami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
+            "Aberracje, o niepojętej biologii i celach, mogą przybywać do Outlands w pogoni za najróżniejszymi intrygami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
             {
               "type": "table",
               "caption": "Aberracje na Rubieżach",
@@ -4488,11 +4488,11 @@
               "rows": [
                 [
                   "1",
-                  "Jakiś {@creature aboleth} podróżuje, korzystając z błotem, orbitalnym powozem, starając się lepiej zrozumieć Plany Zewnętrzne w ramach działania do planu dominacji nad światem."
+                  "{@creature aboleth||Abolet} podróżuje w kulistym powozie pełnym szlamu i chce lepiej poznać Plany Zewnętrzne, bo szykuje się do przyszłego podboju świata."
                 ],
                 [
                   "2",
-                  "{@creature beholder} pod wpływem {@book the Abyss|MPP|0|Otchłań} ma oczy i wygląda jak pływająca, cyklopowa głowa muchy. Obiecuje, że nie zniszczą bohaterów, jeśli przyniosą mu opóźnienia, których nigdy wcześniej nie smakowały."
+                  "{@creature beholder} pod wpływem {@book Otchłani|MPP|0|Otchłań} ma oczy i wygląda jak pływająca, cyklopowa głowa muchy. Obiecuje, że nie zniszczą bohaterów, jeśli przyniosą mu opóźnienia, których nigdy wcześniej nie smakowały."
                 ],
                 [
                   "3",
@@ -4551,7 +4551,7 @@
           "page": 11,
           "id": "055",
           "entries": [
-            "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które graniczące z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
+            "Nad Outlands czuwają różni niebianie, zwłaszcza nad tymi obszarami, które graniczą z Wyższymi Planami. Szczególnie częste są anioły i {@book archonci|MPP|1|Archonci} (przedstawieni w dalszej części księgi). Niektórzy starają się nie dopuścić do najazdów czartów, a inni próbują zbliżyć Outlands do dobrych filozofii.",
             {
               "type": "table",
               "caption": "Niebiańscy Rubieże",
@@ -4570,7 +4570,7 @@
                 ],
                 [
                   "2",
-                  "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acheron} wyzywają wszystkich, których skutki są śmiertelnie groźne."
+                  "{@creature unicorn||Jednorożec} w ponurej zbroi, z rdzawym rogiem, na którego wpływa {@book Acheron|MPP|0|Acheron}, wyzywa każdego napotkanego na śmiertelny pojedynek."
                 ],
                 [
                   "3",
@@ -4613,11 +4613,11 @@
                 ],
                 [
                   "3",
-                  "Gang ciekawskich {@creature Monodrone||monodrony} i jego {@creature duodrone} przywódca nalega na podążanie za wykluczeniem, że spodziewa się, że los tej osoby będzie \"statystycznie zauważalny\"."
+                  "Grupa ciekawskich {@creature Monodrone||monodronów} i ich przywódca, {@creature duodrone||duodron}, upierają się, by iść za jedną z postaci: mówią, że spodziewają się, iż jej zguba będzie \"statystycznie godna uwagi\"."
                 ],
                 [
                   "4",
-                  "{@creature clay golem||Gliniany golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
+                  "{@creature clay golem||Gliniany golem} pod wpływem {@book Krain Bestii|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
                 ]
               ]
             },
@@ -4640,7 +4640,7 @@
           "page": 12,
           "id": "057",
           "entries": [
-            "Wszystkie rozwiązania, które można zastosować na Rubieżach, choć wiele z nich żyje w odizolowanych zakątkach, z dala od miast-bram płaski. Pozostały na uboczu ze względu na swój terytorialny charakter, podczas gdy inne informacje się dotyczą {@book Mausoleum of Chronepsis|SatO|3|Mauzoleum Chronepsisa}, dom legendarnego smoka Chronepsis (patrz {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
+            "W Outlands można spotkać wszystkie odmiany Smoków, choć wiele mieszka na odludziu, z dala od miast-bram. Pozostały na uboczu ze względu na swój terytorialny charakter, podczas gdy inne informacje się dotyczą {@book Mausoleum of Chronepsis|SatO|3|Mauzoleum Chronepsisa}, dom legendarnego smoka Chronepsis (patrz {@book Sigil i Outlands|SatO} aby poznać szczegóły).",
             {
               "type": "table",
               "caption": "Smoki Rubieży",
@@ -4698,7 +4698,7 @@
                 ],
                 [
                   "2",
-                  "Jakiś czaszkowogłowy {@creature Azer||azerowie} wpływa na wpływ {@book the Nine Hells|MPP|0|Dziewięć Piekieł}. Eskortują ciężko opancerzoną karawanę rzadkiej rudy do miasta-bramy."
+                  "Jakiś czaszkowogłowy {@creature Azer||azerowie} wpływa na wpływ {@book Dziewięciu Piekieł|MPP|0|Dziewięć Piekieł}. Eskortują ciężko opancerzoną karawanę rzadkiej rudy do miasta-bramy."
                 ],
                 [
                   "3",
@@ -4741,7 +4741,7 @@
                 ],
                 [
                   "3",
-                  "Paczka {@creature Blink Dog||mrugające psy} śledzi grupę {@creature Maelephant|MPP|maelefanty} (przedstawioną w tej książce {@book later|MPP|1|Maelephant}), aby zapobiec ich niszczeniu ziem znajdujących się pod wpływem Sfer Wyższych."
+                  "Stado {@creature Blink Dog||migoczących psów} tropi bandę {@creature Maelephant|MPP|maelefantów} (opisanych {@book dalej|MPP|1|Maelephant} w tej książce), by nie zepsuły krain pod wpływem Planów Wyższych."
                 ],
                 [
                   "4",
@@ -4757,7 +4757,7 @@
           "page": 13,
           "id": "05a",
           "entries": [
-            "dostępne Plany Niższych regularnie napływających Rubieże, dostępne zaburzyć w królestwie w drodze złapanej. Krwawa wojna, niekończący się konflikt między demonami i diabłami, regularnie przenosi się na plan i może zniszczyć cały region.",
+            "Mieszkańcy Planów Niższych regularnie najeżdżają Outlands, by przechylić równowagę krainy ku złu. Krwawa wojna, niekończący się konflikt między demonami i diabłami, regularnie przenosi się na plan i może zniszczyć cały region.",
             {
               "type": "table",
               "caption": "Bestie z Outlands",
@@ -4776,7 +4776,7 @@
                 ],
                 [
                   "2",
-                  "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
+                  "{@creature night hag||Nocna wiedźma}, handlarka, na którą napadł rywal, proponuje nagrodę postaciom, które pomogą jej odzyskać utracony towar: kilkadziesiąt rozproszonych {@creature Larva|DMG|larw} (zob. {@book Przewodnik Mistrza Podziemi|DMG})."
                 ],
                 [
                   "3",
@@ -4796,7 +4796,7 @@
           "page": 13,
           "id": "05b",
           "entries": [
-            "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book secret realm|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
+            "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book sekretne królestwo|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Outlands|SatO} aby poznać szczegóły).",
             {
               "type": "table",
               "caption": "Olbrzymi z Rubieży",
@@ -4811,11 +4811,11 @@
               "rows": [
                 [
                   "1",
-                  "Kilka {@creature Cyclops||cyklopy} nie odgrywa roli głównej w przekazie przez region, w którym znajdują się najważniejsze klucze z pięknie rzeźbionymi stojącymi kamieniami."
+                  "Kilku {@creature Cyclops||cyklopów} nie chce przepuścić postaci przez okolicę, w której budują ogromny krąg pięknie rzeźbionych stojących kamieni."
                 ],
                 [
                   "2",
-                  "Jakiś {@creature ettin} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} ma jedną głowę o cechach bydlęcych i jedną głowę o cechach lubinu. Desperacko potrzebuje pomocy w znalezieniu czegoś, co obie głowy są skłonne zjeść."
+                  "Jakiś {@creature ettin} pod wpływem {@book Krain Bestii|MPP|0|Krainy Bestii} ma jedną głowę o cechach bydlęcych i jedną głowę o cechach lubinu. Desperacko potrzebuje pomocy w znalezieniu czegoś, co obie głowy są skłonne zjeść."
                 ],
                 [
                   "3",
@@ -4823,7 +4823,7 @@
                 ],
                 [
                   "4",
-                  "Jadeitowa skóra {@creature oni} z Bytopii została oddzielona od ducha, została uderzona chronicznie. Prosi o pomoc w dogonieniu opiekuna pacjenta."
+                  "{@creature oni||Oni} z Bytopii o jadeitowej skórze oddzieliła się od ducha, którego miała chronić. Prosi o pomoc w dogonieniu zagubionego podopiecznego."
                 ]
               ]
             }
@@ -4854,15 +4854,15 @@
                 ],
                 [
                   "2",
-                  "Kilka gnomów {@creature Mage||magowie} szukaj pomocy w odzyskaniu nadchodzącego zasięgu z rąk bandy praktycznych, pokrytych złożonymi {@creature lizardfolk} pod wpływem {@book the Abyss|MPP|0|Otchłań}."
+                  "Kilku gnomich {@creature Mage||magów} szuka pomocy w odzyskaniu swojego kroczącego zamku z rąk bandy agresywnych, pokrytych kolcami {@creature lizardfolk||jaszczuroludzi}, na których wpływa {@book Otchłań|MPP|0|Otchłań}."
                 ],
                 [
                   "3",
-                  "Bohaterowie natrafiają na osobę młodą lub starszą {@creature commoner} który nie wie, jak znalazł się na Rubieżach i który chce tylko dotrzeć do domu."
+                  "Postacie natrafiają na kogoś bardzo młodego lub starego ({@creature commoner||zwykły człowiek}), kto nie wie, jak trafił do Outlands, i chce tylko wrócić do domu."
                 ],
                 [
                   "4",
-                  "{@creature bandit captain} i jego gang pomocy bohaterów, którzy planują napad na krainę nieśmiertelnej istoty, tak jak... {@book Realm of the Norns|SatO|3|Królestwo Norn} lub {@book Wonderhome|SatO|3|Cudowny dom} (patrz {@book Sigil i Zewnętrzne Krainy|SatO} szczegółowe informacje na temat obu lokalizacji)."
+                  "{@creature bandit captain} i jego gang pomocy bohaterów, którzy planują napad na krainę nieśmiertelnej istoty, tak jak... {@book Realm of the Norns|SatO|3|Królestwo Norn} lub {@book Wonderhome|SatO|3|Cudowny dom} (patrz {@book Sigil i Outlands|SatO} szczegółowe informacje na temat obu lokalizacji)."
                 ]
               ]
             }
@@ -4889,7 +4889,7 @@
               "rows": [
                 [
                   "1",
-                  "Bohaterowie wynajęci do odebranego ładunku z rozbitego statku wyposażonego w rzadką, ale wrak jest opanowany {@creature Rust Monster||rdzawe potwory}."
+                  "Postacie wynajęto, by odzyskały ładunek z rozbitego statku pełnego rzadkiej technologii, ale we wraku roi się od {@creature Rust Monster||rdzawców}."
                 ],
                 [
                   "2",
@@ -4901,7 +4901,7 @@
                 ],
                 [
                   "4",
-                  "{@creature drider} pod wpływem {@book Arborea|MPP|0|Arborea} prowadzi ranczo {@creature giant spider}. Zatrudnia bohaterów do polowania na rzadką rasę {@creature sunfly|MPP} (szczegółowo opisano {@book later|MPP|1|Słoneczniki} w tej książce), która po nakarmieniu jej pająków pozwoli im wyprodukować niezwykły rodzaj jedwabiu."
+                  "{@creature drider} pod wpływem {@book Arborea|MPP|0|Arborea} prowadzi ranczo {@creature giant spider}. Zatrudnia bohaterów do polowania na rzadką rasę {@creature sunfly|MPP} (szczegółowo opisano {@book dalej|MPP|1|Słoneczniki} w tej książce), która po nakarmieniu jej pająków pozwoli im wyprodukować niezwykły rodzaj jedwabiu."
                 ]
               ]
             }
@@ -4913,7 +4913,7 @@
           "page": 14,
           "id": "05e",
           "entries": [
-            "Często pojawia się na bagnistych lub podziemnych zastosowaniach Rubieży lub w regionach, które pojawiają się pod wpływem Sfer Niższych.",
+            "Szlamy często pojawiają się w bagnistych lub podziemnych częściach Outlands albo w regionach pod wpływem Niższych Planów.",
             {
               "type": "table",
               "caption": "Outlands emanuje",
@@ -4928,7 +4928,7 @@
               "rows": [
                 [
                   "1",
-                  "Handlarz zabezpieczający z Yugoloth chwytał setkę {@creature Gray Ooze||szara maź} i stara się uzyskać je w mieście-bramie Rigus jako broń zdolną do zniszczeń unoszących się w powietrzu kostek Acherona. Rywal wybiera postać do kradzieży i usuwania śluzów."
+                  "Yugoloth handlujący bronią złapał sto {@creature Gray Ooze||szarych mazi} i chce sprzedać je w mieście-bramie Rigus jako broń zdolną niszczyć unoszące się sześciany Acheronu. Rywal wybiera postać do kradzieży i usuwania śluzów."
                 ],
                 [
                   "2",
@@ -4936,7 +4936,7 @@
                 ],
                 [
                   "3",
-                  "Bagno w regionie pod wpływem {@book Carceri|MPP|0|Carceri} jest zalane niezliczoną liczbą {@creature Black Pudding||czarne budynie}. Bohaterowie mają za zadanie odzyskać zagubiony relikt z dna bagna."
+                  "Bagno w regionie pod wpływem {@book Carceri|MPP|0|Carceri} jest zalane niezliczoną liczbą {@creature Black Pudding||czarne papki}. Bohaterowie mają za zadanie odzyskać zagubiony relikt z dna bagna."
                 ],
                 [
                   "4",
@@ -4963,7 +4963,7 @@
           "page": 14,
           "id": "05f",
           "entries": [
-            "Rośliny na Rubieżach często osiągają niewiarygodne rozmiary, tworzą niezwykłe kwiaty i owoce oraz specyficzne kształty kształtowe i kolory. Regiony, które pojawiają się na innych planach, mogą być zwykle stosowane przez wpływ, jaki te odsłony dają na roślinność.",
+            "Rośliny Outlands często osiągają niewiarygodne rozmiary, wydają niezwykłe kwiaty lub owoce i mają dziwaczne kształty i kolory. Regiony, na które wpływają inne plany, rozpoznaje się zwykle najpierw po tym, jak plany te oddziałują na roślinność.",
             {
               "type": "table",
               "caption": "Rośliny Outlands",
@@ -4978,7 +4978,7 @@
               "rows": [
                 [
                   "1",
-                  "Młody {@creature treant} chce zapuścić korzenie. Użytkownicy mogą pomóc w podróżowaniu po Rubieżach, aby móc znaleźć miejsce, które może dotrzeć do domu."
+                  "Młody {@creature treant} chce zapuścić korzenie. Prosi postacie, by pomogły mu podróżować po Outlands, aż znajdzie odpowiednie miejsce na dom."
                 ],
                 [
                   "2",
@@ -4986,7 +4986,7 @@
                 ],
                 [
                   "3",
-                  "Zielarz wyhodował unikalną rasę {@creature Gas Spore||zarodniki gazu}. Zatrudniona postać, która ma dostęp do zarodników mieszkalnych, nie dostępnych na rynku grzybów."
+                  "Zielarz wyhodował unikalną rasę {@creature Gas Spore||zarodniki gazu}. Wynajmuje postacie, by zaniosły zarodniki jej kupcowi i nie pobudziły grzybów."
                 ],
                 [
                   "4",
@@ -5002,7 +5002,7 @@
           "page": 15,
           "id": "060",
           "entries": [
-            "Nieumarli często czają się w ponurych zakątkach Rubieży, ale działają wędrują po krainie, albo określone miejsca, w których rządzi przewoźnik wieczność, albo polując na żywych.",
+            "Nieumarli często czają się w ponurych zakątkach Outlands, ale niektórzy wędrują po krainie: szukają miejsca, w którym spędzą wieczność, albo polują na żywych.",
             {
               "type": "table",
               "caption": "Nieumarli na Rubieżach",
@@ -5025,11 +5025,11 @@
                 ],
                 [
                   "3",
-                  "{@creature lich} Chcę zdominować miasto-bramę Hopeless i wciągnąć je do Hadesu, a on sam jest jego władcą. mieszkańcy miasta-bramy odpowiedzieli bohaterami, aby dać miastu-bramie taką ewentualność, że nie spadnie ono na Sferę Niższą."
+                  "Pewien {@creature lich||licz} chce zawładnąć miastem-bramą Hopeless i wciągnąć je do Hadesu, by nim rządzić. Mieszkańcy błagają postacie, by podtrzymały w mieście-bramie tyle nadziei, żeby nie runęło na Plan Niższy."
                 ],
                 [
                   "4",
-                  "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petitioners|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
+                  "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petenci|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
                 ]
               ]
             },
@@ -5050,7 +5050,7 @@
       "page": 11,
       "id": "053",
       "entries": [
-        "Aberracje o niezgłębionej biologii i zamiarach mogą wędrować do Rubieży w pogoni za najróżniejszymi knowaniami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
+        "Aberracje, o niepojętej biologii i celach, mogą przybywać do Outlands w pogoni za najróżniejszymi intrygami lub pożywieniem. Slaadi z Otchłani to najczęstsze aberracje spotykane na Rubieżach.",
         {
           "type": "table",
           "caption": "Aberracje na Rubieżach",
@@ -5065,11 +5065,11 @@
           "rows": [
             [
               "1",
-              "Jakiś {@creature aboleth} podróżuje, korzystając z błotem, orbitalnym powozem, starając się lepiej zrozumieć Plany Zewnętrzne w ramach działania do planu dominacji nad światem."
+              "{@creature aboleth||Abolet} podróżuje w kulistym powozie pełnym szlamu i chce lepiej poznać Plany Zewnętrzne, bo szykuje się do przyszłego podboju świata."
             ],
             [
               "2",
-              "{@creature beholder} pod wpływem {@book the Abyss|MPP|0|Otchłań} ma oczy i wygląda jak pływająca, cyklopowa głowa muchy. Obiecuje, że nie zniszczą bohaterów, jeśli przyniosą mu opóźnienia, których nigdy wcześniej nie smakowały."
+              "{@creature beholder} pod wpływem {@book Otchłani|MPP|0|Otchłań} ma oczy i wygląda jak pływająca, cyklopowa głowa muchy. Obiecuje, że nie zniszczą bohaterów, jeśli przyniosą mu opóźnienia, których nigdy wcześniej nie smakowały."
             ],
             [
               "3",
@@ -5128,7 +5128,7 @@
       "page": 11,
       "id": "055",
       "entries": [
-        "Różni Niebiańscy czuwają nad Rubieżami, najważniejsze te, które graniczące z Wyższymi Sferami. Anioły i {@book archons|MPP|1|Archonci} (przedstawione w części tej książki) są szczególnie powszechne. alternatywne zapobieganie diabelskim najazdom na plan, podczas gdy inne rozwiązania się stosuje Rubieże do dobrej filozofii.",
+        "Nad Outlands czuwają różni niebianie, zwłaszcza nad tymi obszarami, które graniczą z Wyższymi Planami. Szczególnie częste są anioły i {@book archonci|MPP|1|Archonci} (przedstawieni w dalszej części księgi). Niektórzy starają się nie dopuścić do najazdów czartów, a inni próbują zbliżyć Outlands do dobrych filozofii.",
         {
           "type": "table",
           "caption": "Niebiańscy Rubieże",
@@ -5147,7 +5147,7 @@
             ],
             [
               "2",
-              "Nosząc ponurą zbroję i elektryczny rdzawy róg, {@creature unicorn} pod wpływem {@book Acheron|MPP|0|Acheron} wyzywają wszystkich, których skutki są śmiertelnie groźne."
+              "{@creature unicorn||Jednorożec} w ponurej zbroi, z rdzawym rogiem, na którego wpływa {@book Acheron|MPP|0|Acheron}, wyzywa każdego napotkanego na śmiertelny pojedynek."
             ],
             [
               "3",
@@ -5190,11 +5190,11 @@
             ],
             [
               "3",
-              "Gang ciekawskich {@creature Monodrone||monodrony} i jego {@creature duodrone} przywódca nalega na podążanie za wykluczeniem, że spodziewa się, że los tej osoby będzie \"statystycznie zauważalny\"."
+              "Grupa ciekawskich {@creature Monodrone||monodronów} i ich przywódca, {@creature duodrone||duodron}, upierają się, by iść za jedną z postaci: mówią, że spodziewają się, iż jej zguba będzie \"statystycznie godna uwagi\"."
             ],
             [
               "4",
-              "{@creature clay golem||Gliniany golem} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
+              "{@creature clay golem||Gliniany golem} pod wpływem {@book Krain Bestii|MPP|0|Krainy Bestii} zmienił się w chodzący ul, w którym mieszkają liczne {@creature Swarm of Wasps||roje owadów (os)}."
             ]
           ]
         },
@@ -5217,7 +5217,7 @@
       "page": 12,
       "id": "057",
       "entries": [
-        "Wszystkie rozwiązania, które można zastosować na Rubieżach, choć wiele z nich żyje w odizolowanych zakątkach, z dala od miast-bram płaski. Pozostały na uboczu ze względu na swój terytorialny charakter, podczas gdy inne informacje się dotyczą {@book Mausoleum of Chronepsis|SatO|3|Mauzoleum Chronepsisa}, dom legendarnego smoka Chronepsis (patrz {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
+        "W Outlands można spotkać wszystkie odmiany Smoków, choć wiele mieszka na odludziu, z dala od miast-bram. Pozostały na uboczu ze względu na swój terytorialny charakter, podczas gdy inne informacje się dotyczą {@book Mausoleum of Chronepsis|SatO|3|Mauzoleum Chronepsisa}, dom legendarnego smoka Chronepsis (patrz {@book Sigil i Outlands|SatO} aby poznać szczegóły).",
         {
           "type": "table",
           "caption": "Smoki Rubieży",
@@ -5275,7 +5275,7 @@
             ],
             [
               "2",
-              "Jakiś czaszkowogłowy {@creature Azer||azerowie} wpływa na wpływ {@book the Nine Hells|MPP|0|Dziewięć Piekieł}. Eskortują ciężko opancerzoną karawanę rzadkiej rudy do miasta-bramy."
+              "Jakiś czaszkowogłowy {@creature Azer||azerowie} wpływa na wpływ {@book Dziewięciu Piekieł|MPP|0|Dziewięć Piekieł}. Eskortują ciężko opancerzoną karawanę rzadkiej rudy do miasta-bramy."
             ],
             [
               "3",
@@ -5318,7 +5318,7 @@
             ],
             [
               "3",
-              "Paczka {@creature Blink Dog||mrugające psy} śledzi grupę {@creature Maelephant|MPP|maelefanty} (przedstawioną w tej książce {@book later|MPP|1|Maelephant}), aby zapobiec ich niszczeniu ziem znajdujących się pod wpływem Sfer Wyższych."
+              "Stado {@creature Blink Dog||migoczących psów} tropi bandę {@creature Maelephant|MPP|maelefantów} (opisanych {@book dalej|MPP|1|Maelephant} w tej książce), by nie zepsuły krain pod wpływem Planów Wyższych."
             ],
             [
               "4",
@@ -5334,7 +5334,7 @@
       "page": 13,
       "id": "05a",
       "entries": [
-        "dostępne Plany Niższych regularnie napływających Rubieże, dostępne zaburzyć w królestwie w drodze złapanej. Krwawa wojna, niekończący się konflikt między demonami i diabłami, regularnie przenosi się na plan i może zniszczyć cały region.",
+        "Mieszkańcy Planów Niższych regularnie najeżdżają Outlands, by przechylić równowagę krainy ku złu. Krwawa wojna, niekończący się konflikt między demonami i diabłami, regularnie przenosi się na plan i może zniszczyć cały region.",
         {
           "type": "table",
           "caption": "Bestie z Outlands",
@@ -5353,7 +5353,7 @@
             ],
             [
               "2",
-              "Po wpadnięciu w zasadzkę przez rywala, {@creature night hag} Kupiec oferuje postać, która ogranicza jej użycie utracony ekwipunek: dostępny bezdomnych {@creature Larva|DMG|larwy} (patrz {@book Przewodnik Mistrza Podziemi|DMG})."
+              "{@creature night hag||Nocna wiedźma}, handlarka, na którą napadł rywal, proponuje nagrodę postaciom, które pomogą jej odzyskać utracony towar: kilkadziesiąt rozproszonych {@creature Larva|DMG|larw} (zob. {@book Przewodnik Mistrza Podziemi|DMG})."
             ],
             [
               "3",
@@ -5373,7 +5373,7 @@
       "page": 13,
       "id": "05b",
       "entries": [
-        "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book secret realm|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Zewnętrzne Krainy|SatO} aby poznać szczegóły).",
+        "Olbrzymy są powszechne na Rubieżach. Wiele z nich opiera się na regionach, które spotykają się z ich ułożeniem, ale inne mogą zostać znalezione {@book sekretne królestwo|SatO|3|Ukryte Królestwo} gigantycznego boga Annama (zob {@book Sigil i Outlands|SatO} aby poznać szczegóły).",
         {
           "type": "table",
           "caption": "Olbrzymi z Rubieży",
@@ -5388,11 +5388,11 @@
           "rows": [
             [
               "1",
-              "Kilka {@creature Cyclops||cyklopy} nie odgrywa roli głównej w przekazie przez region, w którym znajdują się najważniejsze klucze z pięknie rzeźbionymi stojącymi kamieniami."
+              "Kilku {@creature Cyclops||cyklopów} nie chce przepuścić postaci przez okolicę, w której budują ogromny krąg pięknie rzeźbionych stojących kamieni."
             ],
             [
               "2",
-              "Jakiś {@creature ettin} pod wpływem {@book the Beastlands|MPP|0|Krainy Bestii} ma jedną głowę o cechach bydlęcych i jedną głowę o cechach lubinu. Desperacko potrzebuje pomocy w znalezieniu czegoś, co obie głowy są skłonne zjeść."
+              "Jakiś {@creature ettin} pod wpływem {@book Krain Bestii|MPP|0|Krainy Bestii} ma jedną głowę o cechach bydlęcych i jedną głowę o cechach lubinu. Desperacko potrzebuje pomocy w znalezieniu czegoś, co obie głowy są skłonne zjeść."
             ],
             [
               "3",
@@ -5400,7 +5400,7 @@
             ],
             [
               "4",
-              "Jadeitowa skóra {@creature oni} z Bytopii została oddzielona od ducha, została uderzona chronicznie. Prosi o pomoc w dogonieniu opiekuna pacjenta."
+              "{@creature oni||Oni} z Bytopii o jadeitowej skórze oddzieliła się od ducha, którego miała chronić. Prosi o pomoc w dogonieniu zagubionego podopiecznego."
             ]
           ]
         }
@@ -5431,15 +5431,15 @@
             ],
             [
               "2",
-              "Kilka gnomów {@creature Mage||magowie} szukaj pomocy w odzyskaniu nadchodzącego zasięgu z rąk bandy praktycznych, pokrytych złożonymi {@creature lizardfolk} pod wpływem {@book the Abyss|MPP|0|Otchłań}."
+              "Kilku gnomich {@creature Mage||magów} szuka pomocy w odzyskaniu swojego kroczącego zamku z rąk bandy agresywnych, pokrytych kolcami {@creature lizardfolk||jaszczuroludzi}, na których wpływa {@book Otchłań|MPP|0|Otchłań}."
             ],
             [
               "3",
-              "Bohaterowie natrafiają na osobę młodą lub starszą {@creature commoner} który nie wie, jak znalazł się na Rubieżach i który chce tylko dotrzeć do domu."
+              "Postacie natrafiają na kogoś bardzo młodego lub starego ({@creature commoner||zwykły człowiek}), kto nie wie, jak trafił do Outlands, i chce tylko wrócić do domu."
             ],
             [
               "4",
-              "{@creature bandit captain} i jego gang pomocy bohaterów, którzy planują napad na krainę nieśmiertelnej istoty, tak jak... {@book Realm of the Norns|SatO|3|Królestwo Norn} lub {@book Wonderhome|SatO|3|Cudowny dom} (patrz {@book Sigil i Zewnętrzne Krainy|SatO} szczegółowe informacje na temat obu lokalizacji)."
+              "{@creature bandit captain} i jego gang pomocy bohaterów, którzy planują napad na krainę nieśmiertelnej istoty, tak jak... {@book Realm of the Norns|SatO|3|Królestwo Norn} lub {@book Wonderhome|SatO|3|Cudowny dom} (patrz {@book Sigil i Outlands|SatO} szczegółowe informacje na temat obu lokalizacji)."
             ]
           ]
         }
@@ -5466,7 +5466,7 @@
           "rows": [
             [
               "1",
-              "Bohaterowie wynajęci do odebranego ładunku z rozbitego statku wyposażonego w rzadką, ale wrak jest opanowany {@creature Rust Monster||rdzawe potwory}."
+              "Postacie wynajęto, by odzyskały ładunek z rozbitego statku pełnego rzadkiej technologii, ale we wraku roi się od {@creature Rust Monster||rdzawców}."
             ],
             [
               "2",
@@ -5478,7 +5478,7 @@
             ],
             [
               "4",
-              "{@creature drider} pod wpływem {@book Arborea|MPP|0|Arborea} prowadzi ranczo {@creature giant spider}. Zatrudnia bohaterów do polowania na rzadką rasę {@creature sunfly|MPP} (szczegółowo opisano {@book later|MPP|1|Słoneczniki} w tej książce), która po nakarmieniu jej pająków pozwoli im wyprodukować niezwykły rodzaj jedwabiu."
+              "{@creature drider} pod wpływem {@book Arborea|MPP|0|Arborea} prowadzi ranczo {@creature giant spider}. Zatrudnia bohaterów do polowania na rzadką rasę {@creature sunfly|MPP} (szczegółowo opisano {@book dalej|MPP|1|Słoneczniki} w tej książce), która po nakarmieniu jej pająków pozwoli im wyprodukować niezwykły rodzaj jedwabiu."
             ]
           ]
         }
@@ -5490,7 +5490,7 @@
       "page": 14,
       "id": "05e",
       "entries": [
-        "Często pojawia się na bagnistych lub podziemnych zastosowaniach Rubieży lub w regionach, które pojawiają się pod wpływem Sfer Niższych.",
+        "Szlamy często pojawiają się w bagnistych lub podziemnych częściach Outlands albo w regionach pod wpływem Niższych Planów.",
         {
           "type": "table",
           "caption": "Outlands emanuje",
@@ -5505,7 +5505,7 @@
           "rows": [
             [
               "1",
-              "Handlarz zabezpieczający z Yugoloth chwytał setkę {@creature Gray Ooze||szara maź} i stara się uzyskać je w mieście-bramie Rigus jako broń zdolną do zniszczeń unoszących się w powietrzu kostek Acherona. Rywal wybiera postać do kradzieży i usuwania śluzów."
+              "Yugoloth handlujący bronią złapał sto {@creature Gray Ooze||szarych mazi} i chce sprzedać je w mieście-bramie Rigus jako broń zdolną niszczyć unoszące się sześciany Acheronu. Rywal wybiera postać do kradzieży i usuwania śluzów."
             ],
             [
               "2",
@@ -5513,7 +5513,7 @@
             ],
             [
               "3",
-              "Bagno w regionie pod wpływem {@book Carceri|MPP|0|Carceri} jest zalane niezliczoną liczbą {@creature Black Pudding||czarne budynie}. Bohaterowie mają za zadanie odzyskać zagubiony relikt z dna bagna."
+              "Bagno w regionie pod wpływem {@book Carceri|MPP|0|Carceri} jest zalane niezliczoną liczbą {@creature Black Pudding||czarne papki}. Bohaterowie mają za zadanie odzyskać zagubiony relikt z dna bagna."
             ],
             [
               "4",
@@ -5540,7 +5540,7 @@
       "page": 14,
       "id": "05f",
       "entries": [
-        "Rośliny na Rubieżach często osiągają niewiarygodne rozmiary, tworzą niezwykłe kwiaty i owoce oraz specyficzne kształty kształtowe i kolory. Regiony, które pojawiają się na innych planach, mogą być zwykle stosowane przez wpływ, jaki te odsłony dają na roślinność.",
+        "Rośliny Outlands często osiągają niewiarygodne rozmiary, wydają niezwykłe kwiaty lub owoce i mają dziwaczne kształty i kolory. Regiony, na które wpływają inne plany, rozpoznaje się zwykle najpierw po tym, jak plany te oddziałują na roślinność.",
         {
           "type": "table",
           "caption": "Rośliny Outlands",
@@ -5555,7 +5555,7 @@
           "rows": [
             [
               "1",
-              "Młody {@creature treant} chce zapuścić korzenie. Użytkownicy mogą pomóc w podróżowaniu po Rubieżach, aby móc znaleźć miejsce, które może dotrzeć do domu."
+              "Młody {@creature treant} chce zapuścić korzenie. Prosi postacie, by pomogły mu podróżować po Outlands, aż znajdzie odpowiednie miejsce na dom."
             ],
             [
               "2",
@@ -5563,7 +5563,7 @@
             ],
             [
               "3",
-              "Zielarz wyhodował unikalną rasę {@creature Gas Spore||zarodniki gazu}. Zatrudniona postać, która ma dostęp do zarodników mieszkalnych, nie dostępnych na rynku grzybów."
+              "Zielarz wyhodował unikalną rasę {@creature Gas Spore||zarodniki gazu}. Wynajmuje postacie, by zaniosły zarodniki jej kupcowi i nie pobudziły grzybów."
             ],
             [
               "4",
@@ -5579,7 +5579,7 @@
       "page": 15,
       "id": "060",
       "entries": [
-        "Nieumarli często czają się w ponurych zakątkach Rubieży, ale działają wędrują po krainie, albo określone miejsca, w których rządzi przewoźnik wieczność, albo polując na żywych.",
+        "Nieumarli często czają się w ponurych zakątkach Outlands, ale niektórzy wędrują po krainie: szukają miejsca, w którym spędzą wieczność, albo polują na żywych.",
         {
           "type": "table",
           "caption": "Nieumarli na Rubieżach",
@@ -5602,11 +5602,11 @@
             ],
             [
               "3",
-              "{@creature lich} Chcę zdominować miasto-bramę Hopeless i wciągnąć je do Hadesu, a on sam jest jego władcą. mieszkańcy miasta-bramy odpowiedzieli bohaterami, aby dać miastu-bramie taką ewentualność, że nie spadnie ono na Sferę Niższą."
+              "Pewien {@creature lich||licz} chce zawładnąć miastem-bramą Hopeless i wciągnąć je do Hadesu, by nim rządzić. Mieszkańcy błagają postacie, by podtrzymały w mieście-bramie tyle nadziei, żeby nie runęło na Plan Niższy."
             ],
             [
               "4",
-              "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petitioners|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
+              "Zgubiło się kilka zdezorientowanych {@creature ghost||duchów} ({@book petenci|MPP|0|Składający petycję}). Szukają kogoś, kto osądzi ich życie i odeśle ich na właściwe plany."
             ]
           ]
         },
@@ -5675,7 +5675,7 @@
         {
           "type": "quote",
           "entries": [
-            "\"Tylko nie myśl sobie, że już się na tych planach wyznajesz, szefie. To najpewniejszy sposób, aby się stało, że nie masz zielonego pojęcia o tym, jak naprawdę określone\"."
+            "\"Tylko nie myśl sobie, że już się na tych planach wyznajesz, szefie. To najpewniejszy sposób, by przekonać się, że nie masz pojęcia, jak naprawdę działają\"."
           ],
           "by": "Morte"
         }
@@ -5741,7 +5741,7 @@
           "page": 53,
           "id": "094",
           "entries": [
-            "Ta sekcja przedstawia bloki statystyki w systemie alfabetycznym dla członków dwunastki Sigil {@book ascendant factions|SatO|2|Frakcje Ascendentu}. Grupy te wraz z podsumowaniem ich, które pojawiło się na stronie {@book Ascendant Factions of Sigil table|MPP|1|Wschodzące frakcje Sigil}. Wszystkie są dostępne w wersji pomocniczej {@book Sigil i Zewnętrzne Krainy|SatO}.",
+            "Ta sekcja przedstawia bloki statystyki w systemie alfabetycznym dla członków dwunastki Sigil {@book frakcji Ascendentu|SatO|2|Frakcje Ascendentu}. Grupy te wraz z podsumowaniem ich, które pojawiło się na stronie {@book Ascendant Factions of Sigil table|MPP|1|Wschodzące frakcje Sigil}. Wszystkie opisano szerzej w książce {@book Sigil and the Outlands|SatO}.",
             {
               "type": "image",
               "href": {
@@ -5770,7 +5770,7 @@
                   "Twierdź, że bogowie do oszuści"
                 ],
                 [
-                  "{@book Bleak Cabal|SatO|2|Ponura Kabała}",
+                  "{@book Ponura Kabała|SatO|2|Ponura Kabała}",
                   "Nie szukaj sensu w wieloświecie"
                 ],
                 [
@@ -5794,7 +5794,7 @@
                   "Zaprowadzać pokój siłą"
                 ],
                 [
-                  "{@book Heralds of Dust|SatO|2|Heroldowie pyłu}",
+                  "{@book Heroldowie Pyłu|SatO|2|Heroldowie pyłu}",
                   "Uwierz, że już jesteśmy martwi"
                 ],
                 [
@@ -5846,7 +5846,7 @@
       "page": 53,
       "id": "094",
       "entries": [
-        "Ta sekcja przedstawia bloki statystyki w systemie alfabetycznym dla członków dwunastki Sigil {@book ascendant factions|SatO|2|Frakcje Ascendentu}. Grupy te wraz z podsumowaniem ich, które pojawiło się na stronie {@book Ascendant Factions of Sigil table|MPP|1|Wschodzące frakcje Sigil}. Wszystkie są dostępne w wersji pomocniczej {@book Sigil i Zewnętrzne Krainy|SatO}.",
+        "Ta sekcja przedstawia bloki statystyki w systemie alfabetycznym dla członków dwunastki Sigil {@book frakcji Ascendentu|SatO|2|Frakcje Ascendentu}. Grupy te wraz z podsumowaniem ich, które pojawiło się na stronie {@book Ascendant Factions of Sigil table|MPP|1|Wschodzące frakcje Sigil}. Wszystkie opisano szerzej w książce {@book Sigil and the Outlands|SatO}.",
         {
           "type": "image",
           "href": {
@@ -5875,7 +5875,7 @@
               "Twierdź, że bogowie do oszuści"
             ],
             [
-              "{@book Bleak Cabal|SatO|2|Ponura Kabała}",
+              "{@book Ponura Kabała|SatO|2|Ponura Kabała}",
               "Nie szukaj sensu w wieloświecie"
             ],
             [
@@ -5899,7 +5899,7 @@
               "Zaprowadzać pokój siłą"
             ],
             [
-              "{@book Heralds of Dust|SatO|2|Heroldowie pyłu}",
+              "{@book Heroldowie Pyłu|SatO|2|Heroldowie pyłu}",
               "Uwierz, że już jesteśmy martwi"
             ],
             [
@@ -6233,7 +6233,7 @@
                 "type": "internal",
                 "path": "book/MPP/credits3.webp"
               },
-              "title": "Na ilustracji okładce: Artysta Tony DiTerlizzi przedstawia wojownika githyanki, najnowszego z głównej tradycji gith, który badał plany i modelował okładki bestiariuszy w twardej oprawie.",
+              "title": "Na alternatywnej okładce: artysta Tony DiTerlizzi przedstawia wojowniczkę githyanki, najnowszą z długiego szeregu gith, które badają plany i pozują na okładki bestiariuszy w twardej oprawie.",
               "width": 850,
               "height": 579
             }

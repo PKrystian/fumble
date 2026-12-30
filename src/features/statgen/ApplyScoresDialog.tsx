@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { ABILITY_KEYS, type Character } from '@/features/character/model';
+import { abilitiesPatch, ABILITY_KEYS, type Character } from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select } from '@/features/ui/primitives';
@@ -35,7 +35,7 @@ export function ApplyScoresDialog({
     else
       useCharacterStore
         .getState()
-        .updateCharacter(character.id, { abilities: { ...scores } });
+        .updateCharacter(character.id, abilitiesPatch(character, { ...scores }));
     onApplied(character, previous);
   };
 

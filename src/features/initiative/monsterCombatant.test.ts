@@ -8,6 +8,7 @@ import {
   monsterInitiativeBonus,
   monsterInitiativeMode,
   monsterSaves,
+  sizeSpaces,
   withMonsterCombat,
 } from './monsterCombatant';
 
@@ -160,6 +161,17 @@ describe('initiative from a stat block', () => {
       lairActions: true,
     });
     expect(hasLairVariant(old)).toBe(true);
+    const strike = [{ name: 'Strike', entries: [] }];
+    expect(
+      [
+        'Adam can take 2 legendary actions, choosing from the options below.',
+        'It can take two legendary actions.',
+        'Potwór może wykonać 1 akcję legendarną.',
+      ].map(
+        (legendaryIntro) =>
+          monsterCombat({ legendaryActions: strike, legendaryIntro }).legendary,
+      ),
+    ).toEqual([2, 2, 1]);
     const plain = monsterCombat({ legendaryIntro: 'Uses: 5', traits: [{} as never] });
     expect(plain).toMatchObject({ legendary: 0, resistance: 0, lairActions: false });
     expect(hasLairVariant(plain)).toBe(false);
@@ -227,5 +239,45 @@ describe('initiative from a stat block', () => {
     expect(isMonsterCombat({ ...combat, legendary: 21 })).toBe(false);
     expect(isMonsterCombat({ ...combat, resistance: -1 })).toBe(false);
     expect(isMonsterCombat({ ...combat, lairActions: 'yes' })).toBe(false);
+  });
+
+  it('reads how many squares a creature takes in both languages', () => {
+    expect(
+      [
+        'Tiny',
+        'Medium',
+        'Large',
+        'Du\u017cy',
+        'Huge',
+        'Wielki',
+        'Gargantuan',
+        undefined,
+      ].map(sizeSpaces),
+    ).toEqual([1, 1, 2, 2, 3, 3, 4, 1]);
+    expect(monsterCombatant({ name: 'Ogre', size: 'Large' } as never)).toMatchObject({
+      size: 2,
+    });
+  });
+
+  it('reads advantage and disadvantage listed with the initiative', () => {
+    const row = (initiative: string) =>
+      monsterCombatant({ name: 'Modron', initiative, dex: 12, hp: '10', ac: '15' });
+    expect(row('+1 (16), Advantage')).toMatchObject({
+      initiative: 16,
+      initiativeBonus: 1,
+      initiativeMode: 'advantage',
+    });
+    expect(row('+1 (6), utrudnienie')).toMatchObject({
+      initiative: 6,
+      initiativeMode: 'disadvantage',
+    });
+  });
+
+  it('counts legendary spellcasting', () => {
+    expect(
+      monsterCombat({
+        spellcasting: [{ name: 'Lesser Magic', entries: [], displayAs: 'legendary' }],
+      }).legendary,
+    ).toBe(3);
   });
 });

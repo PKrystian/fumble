@@ -2,7 +2,7 @@
   "data": {
     "0:000": {
       "type": "section",
-      "name": "Pechowy lot statku Recluse",
+      "name": "Przeznaczony lot samotnika",
       "id": "000",
       "entries": [
         "{@i Przygoda dla postaci poziomu 3}",
@@ -54,7 +54,7 @@
                         "{@creature Cannith Artificer|EFA}",
                         "{@creature Guard Captain|XMM}",
                         "{@creature Helmed Horror|XMM}",
-                        "{@creature Warrior Veteran|XMM}"
+                        "{@creature Warrior Veteran|XMM|Weteran Wojowników}"
                       ]
                     }
                   ]
@@ -154,7 +154,7 @@
               "name": "Odzyskanie kontroli nad sterem",
               "id": "008",
               "entries": [
-                "Istota zajmująca stanowisko załogi Helma na sterowcu zazwyczaj potrzebuje Znaku Burzy, aby uzyskać dostęp do działań stacji (zobacz {@book chapter 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}, aby uzyskać więcej informacji na temat stanowisk załogi). {@i Pustelnik} jest jednak wyjątkowy, ponieważ sterowiec jest zasilany nie tylko przez pojmanego {@creature air elemental|XMM}, ale także przez ducha dawno zmarłego poprzedniego kapitana, który po wpadnięciu do pierścienia żywiołów został wchłonięty przez rdzeń żywiołu sterowca. Zamieszkanie ducha pozwala istocie zajmującej Hełm ominąć wymagania tej stacji i niezależnie od tego korzystać z jej akcji.",
+                "Istota zajmująca stanowisko załogi Helma na sterowcu zazwyczaj potrzebuje Znaku Burzy, aby uzyskać dostęp do działań stacji (zobacz {@book rozdział 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}, aby uzyskać więcej informacji na temat stanowisk załogi). {@i Pustelnik} jest jednak wyjątkowy, ponieważ sterowiec jest zasilany nie tylko przez pojmanego {@creature air elemental|XMM}, ale także przez ducha dawno zmarłego poprzedniego kapitana, który po wpadnięciu do pierścienia żywiołów został wchłonięty przez rdzeń żywiołu sterowca. Zamieszkanie ducha pozwala istocie zajmującej Hełm ominąć wymagania tej stacji i niezależnie od tego korzystać z jej akcji.",
                 "Postać, która bierze {@action Study|XPHB} akcji i odnosi sukces na test Inteligencji ({@skill Arcana|XPHB}) {@dc 9} przypomina nie tylko, że pilot musi nosić Znak Burzy, ale także, że Dom Lyrandarów ściśle kontroluje osoby noszące taki znak; biorąc pod uwagę, że poprzedni pilot nie był członkiem rodu Lyrandarów, jest bardziej prawdopodobne, że statkiem może sterować ktoś bez smoczego znaku, a kapitan Rallanith wymyślił inny sposób, aby to zrobić.",
                 "Statek jest obecnie przechylony na tyle stromo, że pionowe powierzchnie sterowca są poziome względem ziemi. Opcje postaci zależą teraz od tego, gdzie byli, gdy kapitan Rallanith wszedł do nurkowania. Daj graczom kilka minut na opisanie swoich postaci i tego, co robili, zanim zostali zaatakowani przez piratów.",
                 {
@@ -217,14 +217,14 @@
                   "name": "Duch w maszynie",
                   "id": "010",
                   "entries": [
-                    "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
+                    "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
                     "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
                     {
                       "type": "inset",
                       "name": "Kapitan Valthan D'lyrandar",
                       "id": "011",
                       "entries": [
-                        "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
+                        "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
                       ]
                     },
                     "Gdy postać przejmie kontrolę nad sterem, statek można ustawić prosto, a pozostałe postacie mogą obsługiwać jedno z pięciu innych stanowisk załogi {@i Pustelnik}: cztery {@vehicle Strider Airship|EFA|Tajemne Wyrzutnie} (dwa po obu stronach sterowca) i {@book Sky Veil|EFA|7|Niebiańska zasłona (15 000 sz)}.",
@@ -276,7 +276,7 @@
               "name": "Wyznaczanie kursu",
               "id": "015",
               "entries": [
-                "Korth znajduje się około 960 mil od miejsca, w którym zaatakowano {@i Pustelnik}. Postacie muszą skierować swój statek powietrzny do zamierzonego celu, jeśli mają jakąkolwiek nadzieję na przybycie przed wyczerpaniem się zapasów. Ta sekcja odnosi się do zasad i wskazówek zawartych w sekcji {@book \"Journeys in the Skies\"|EFA|7|Podniebne podróże} w {@book chapter 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}.",
+                "Korth znajduje się około 960 mil od miejsca, w którym zaatakowano {@i Pustelnik}. Postacie muszą skierować swój statek powietrzny do zamierzonego celu, jeśli mają jakąkolwiek nadzieję na przybycie przed wyczerpaniem się zapasów. Ta sekcja odnosi się do zasad i wskazówek zawartych w sekcji {@book \"Journeys in the Skies\"|EFA|7|Podniebne podróże} w {@book rozdziale 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}.",
                 {
                   "type": "entries",
                   "name": "Pogoda",
@@ -429,7 +429,7 @@
                   "name": "Ucieczka przed Smokiem",
                   "id": "023",
                   "entries": [
-                    "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+                    "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book rozdziale 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
                     {
                       "type": "entries",
                       "name": "Ukrywanie sterowca",
@@ -525,7 +525,7 @@
                     "Baron Cannith East jest człowiekiem niewielu słów. Zawsze szukając sposobu na przejęcie kontroli nad całym Domem Cannith, Zorlan skierował swój wzrok na dziedzinę specjalizacji Merrix d'Cannith: wykuwani w wojnie, szczególnie nieumarli. Dzięki swoim rozległym kontaktom od lat organizuje dostawy martwych żołnierzy do wykorzystania w swoich eksperymentach.",
                     "O ile bohaterowie nie sprawią problemu, spotkanie z baronem Zorlanem przebiega zwyczajnie: następuje wymiana pieniędzy (patrz \"{@area Treasure|02a|x}\"), nieumarli żołnierze ładują siedem skrzyń Kreffika na wózek znajdujący się na windzie, po czym strony się rozstają. Jeśli jednak bohaterowie odkryją, co zawierały skrzynie, mogą spróbować uniemożliwić wymianę.",
                     "Jeśli bohaterowie potraktują ładunek moralnie znieważony, barona Zorlana nie można lekceważyć; jego świta blokuje postacie, gdyby groziły przemocą. Jeśli Kreffik przeżyje, on i jego Helmed Horror będą bronić barona Zorlana w przypadku wybuchu walki.",
-                    "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. W rzeczywistości interesują go postacie, które wykazują szczególne umiejętności w stosowaniu przemocy, gdyby w ich stosunkach doszło do bójki."
+                    "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. Jeśli dojdzie do walki, interesują go nawet postacie, które wykazują szczególny talent do przemocy."
                   ]
                 },
                 {
@@ -655,7 +655,7 @@
                     "{@creature Cannith Artificer|EFA}",
                     "{@creature Guard Captain|XMM}",
                     "{@creature Helmed Horror|XMM}",
-                    "{@creature Warrior Veteran|XMM}"
+                    "{@creature Warrior Veteran|XMM|Weteran Wojowników}"
                   ]
                 }
               ]
@@ -755,7 +755,7 @@
           "name": "Odzyskanie kontroli nad sterem",
           "id": "008",
           "entries": [
-            "Istota zajmująca stanowisko załogi Helma na sterowcu zazwyczaj potrzebuje Znaku Burzy, aby uzyskać dostęp do działań stacji (zobacz {@book chapter 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}, aby uzyskać więcej informacji na temat stanowisk załogi). {@i Pustelnik} jest jednak wyjątkowy, ponieważ sterowiec jest zasilany nie tylko przez pojmanego {@creature air elemental|XMM}, ale także przez ducha dawno zmarłego poprzedniego kapitana, który po wpadnięciu do pierścienia żywiołów został wchłonięty przez rdzeń żywiołu sterowca. Zamieszkanie ducha pozwala istocie zajmującej Hełm ominąć wymagania tej stacji i niezależnie od tego korzystać z jej akcji.",
+            "Istota zajmująca stanowisko załogi Helma na sterowcu zazwyczaj potrzebuje Znaku Burzy, aby uzyskać dostęp do działań stacji (zobacz {@book rozdział 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}, aby uzyskać więcej informacji na temat stanowisk załogi). {@i Pustelnik} jest jednak wyjątkowy, ponieważ sterowiec jest zasilany nie tylko przez pojmanego {@creature air elemental|XMM}, ale także przez ducha dawno zmarłego poprzedniego kapitana, który po wpadnięciu do pierścienia żywiołów został wchłonięty przez rdzeń żywiołu sterowca. Zamieszkanie ducha pozwala istocie zajmującej Hełm ominąć wymagania tej stacji i niezależnie od tego korzystać z jej akcji.",
             "Postać, która bierze {@action Study|XPHB} akcji i odnosi sukces na test Inteligencji ({@skill Arcana|XPHB}) {@dc 9} przypomina nie tylko, że pilot musi nosić Znak Burzy, ale także, że Dom Lyrandarów ściśle kontroluje osoby noszące taki znak; biorąc pod uwagę, że poprzedni pilot nie był członkiem rodu Lyrandarów, jest bardziej prawdopodobne, że statkiem może sterować ktoś bez smoczego znaku, a kapitan Rallanith wymyślił inny sposób, aby to zrobić.",
             "Statek jest obecnie przechylony na tyle stromo, że pionowe powierzchnie sterowca są poziome względem ziemi. Opcje postaci zależą teraz od tego, gdzie byli, gdy kapitan Rallanith wszedł do nurkowania. Daj graczom kilka minut na opisanie swoich postaci i tego, co robili, zanim zostali zaatakowani przez piratów.",
             {
@@ -818,14 +818,14 @@
               "name": "Duch w maszynie",
               "id": "010",
               "entries": [
-                "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
+                "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
                 "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
                 {
                   "type": "inset",
                   "name": "Kapitan Valthan D'lyrandar",
                   "id": "011",
                   "entries": [
-                    "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
+                    "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
                   ]
                 },
                 "Gdy postać przejmie kontrolę nad sterem, statek można ustawić prosto, a pozostałe postacie mogą obsługiwać jedno z pięciu innych stanowisk załogi {@i Pustelnik}: cztery {@vehicle Strider Airship|EFA|Tajemne Wyrzutnie} (dwa po obu stronach sterowca) i {@book Sky Veil|EFA|7|Niebiańska zasłona (15 000 sz)}.",
@@ -871,7 +871,7 @@
       "name": "Odzyskanie kontroli nad sterem",
       "id": "008",
       "entries": [
-        "Istota zajmująca stanowisko załogi Helma na sterowcu zazwyczaj potrzebuje Znaku Burzy, aby uzyskać dostęp do działań stacji (zobacz {@book chapter 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}, aby uzyskać więcej informacji na temat stanowisk załogi). {@i Pustelnik} jest jednak wyjątkowy, ponieważ sterowiec jest zasilany nie tylko przez pojmanego {@creature air elemental|XMM}, ale także przez ducha dawno zmarłego poprzedniego kapitana, który po wpadnięciu do pierścienia żywiołów został wchłonięty przez rdzeń żywiołu sterowca. Zamieszkanie ducha pozwala istocie zajmującej Hełm ominąć wymagania tej stacji i niezależnie od tego korzystać z jej akcji.",
+        "Istota zajmująca stanowisko załogi Helma na sterowcu zazwyczaj potrzebuje Znaku Burzy, aby uzyskać dostęp do działań stacji (zobacz {@book rozdział 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}, aby uzyskać więcej informacji na temat stanowisk załogi). {@i Pustelnik} jest jednak wyjątkowy, ponieważ sterowiec jest zasilany nie tylko przez pojmanego {@creature air elemental|XMM}, ale także przez ducha dawno zmarłego poprzedniego kapitana, który po wpadnięciu do pierścienia żywiołów został wchłonięty przez rdzeń żywiołu sterowca. Zamieszkanie ducha pozwala istocie zajmującej Hełm ominąć wymagania tej stacji i niezależnie od tego korzystać z jej akcji.",
         "Postać, która bierze {@action Study|XPHB} akcji i odnosi sukces na test Inteligencji ({@skill Arcana|XPHB}) {@dc 9} przypomina nie tylko, że pilot musi nosić Znak Burzy, ale także, że Dom Lyrandarów ściśle kontroluje osoby noszące taki znak; biorąc pod uwagę, że poprzedni pilot nie był członkiem rodu Lyrandarów, jest bardziej prawdopodobne, że statkiem może sterować ktoś bez smoczego znaku, a kapitan Rallanith wymyślił inny sposób, aby to zrobić.",
         "Statek jest obecnie przechylony na tyle stromo, że pionowe powierzchnie sterowca są poziome względem ziemi. Opcje postaci zależą teraz od tego, gdzie byli, gdy kapitan Rallanith wszedł do nurkowania. Daj graczom kilka minut na opisanie swoich postaci i tego, co robili, zanim zostali zaatakowani przez piratów.",
         {
@@ -934,14 +934,14 @@
           "name": "Duch w maszynie",
           "id": "010",
           "entries": [
-            "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
+            "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
             "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
             {
               "type": "inset",
               "name": "Kapitan Valthan D'lyrandar",
               "id": "011",
               "entries": [
-                "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
+                "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
               ]
             },
             "Gdy postać przejmie kontrolę nad sterem, statek można ustawić prosto, a pozostałe postacie mogą obsługiwać jedno z pięciu innych stanowisk załogi {@i Pustelnik}: cztery {@vehicle Strider Airship|EFA|Tajemne Wyrzutnie} (dwa po obu stronach sterowca) i {@book Sky Veil|EFA|7|Niebiańska zasłona (15 000 sz)}.",
@@ -1053,14 +1053,14 @@
       "name": "Duch w maszynie",
       "id": "010",
       "entries": [
-        "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
+        "Postać próbująca obsługiwać Hełm (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Sterowanie statkiem powietrznym}) zauważa niezwykłą telepatyczną obecność, która dociera do niej, gdy jej dotyka. Obecność (opisana na pasku bocznym \"{@area Captain Valthan d'Lyrandar|011|x}\") jest początkowo {@variantrule Indifferent [Attitude]|XPHB|Obojętny} dla znaku.",
         "Postać, która bierze {@action Influence|XPHB} akcji i odnosi sukces na test Charyzmy {@dc 17} ({@skill Deception|XPHB}, {@skill Intimidation|XPHB} lub {@skill Persuasion|XPHB}) test zmienia nastawienie obecności do {@variantrule Friendly [Attitude]|XPHB|Przyjazny} i przekonuje go, aby pozwolił im uzyskać dostęp do działań Hełmu. Postacie posiadające biegłość w Narzędziach Nawigatora dokonują tego testu za pomocą {@variantrule Advantage|XPHB|przewagi}, podczas gdy postacie posiadające Znak Burzy automatycznie pomyślnie przechodzą ten test. Nastawienie obecności zmienia się na {@variantrule Hostile [Attitude]|XPHB|Wrogi} jeśli test nie uda się o 5 lub więcej.",
         {
           "type": "inset",
           "name": "Kapitan Valthan D'lyrandar",
           "id": "011",
           "entries": [
-            "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book chapter 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
+            "{@i Pustelnik} to według większości standardów stary statek, który służył podczas Ostatniej Wojny. Stary kapitan sterowca, {@race shifter|EFA} imieniem Valthan d'Lyrandar, był utalentowanym pilotem sterowca, ale był aż do przesady ostrożny - cecha, która odegrała dużą rolę w jego śmierci. Zamiast szlachetnie zginąć w bitwie, podczas potyczki wypadł za burtę i wpadł do pierścienia żywiołów statku (patrz {@book Eberron: Kuźnia Artificera|EFA}, {@book rozdział 7|EFA|7|Silniki Żywiołów}). Statek wchłonął duszę Valthana do rdzenia żywiołów, gdzie pozostaje do dziś."
           ]
         },
         "Gdy postać przejmie kontrolę nad sterem, statek można ustawić prosto, a pozostałe postacie mogą obsługiwać jedno z pięciu innych stanowisk załogi {@i Pustelnik}: cztery {@vehicle Strider Airship|EFA|Tajemne Wyrzutnie} (dwa po obu stronach sterowca) i {@book Sky Veil|EFA|7|Niebiańska zasłona (15 000 sz)}.",
@@ -1117,7 +1117,7 @@
           "name": "Wyznaczanie kursu",
           "id": "015",
           "entries": [
-            "Korth znajduje się około 960 mil od miejsca, w którym zaatakowano {@i Pustelnik}. Postacie muszą skierować swój statek powietrzny do zamierzonego celu, jeśli mają jakąkolwiek nadzieję na przybycie przed wyczerpaniem się zapasów. Ta sekcja odnosi się do zasad i wskazówek zawartych w sekcji {@book \"Journeys in the Skies\"|EFA|7|Podniebne podróże} w {@book chapter 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}.",
+            "Korth znajduje się około 960 mil od miejsca, w którym zaatakowano {@i Pustelnik}. Postacie muszą skierować swój statek powietrzny do zamierzonego celu, jeśli mają jakąkolwiek nadzieję na przybycie przed wyczerpaniem się zapasów. Ta sekcja odnosi się do zasad i wskazówek zawartych w sekcji {@book \"Journeys in the Skies\"|EFA|7|Podniebne podróże} w {@book rozdziale 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}.",
             {
               "type": "entries",
               "name": "Pogoda",
@@ -1270,7 +1270,7 @@
               "name": "Ucieczka przed Smokiem",
               "id": "023",
               "entries": [
-                "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+                "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book rozdziale 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
                 {
                   "type": "entries",
                   "name": "Ukrywanie sterowca",
@@ -1366,7 +1366,7 @@
                 "Baron Cannith East jest człowiekiem niewielu słów. Zawsze szukając sposobu na przejęcie kontroli nad całym Domem Cannith, Zorlan skierował swój wzrok na dziedzinę specjalizacji Merrix d'Cannith: wykuwani w wojnie, szczególnie nieumarli. Dzięki swoim rozległym kontaktom od lat organizuje dostawy martwych żołnierzy do wykorzystania w swoich eksperymentach.",
                 "O ile bohaterowie nie sprawią problemu, spotkanie z baronem Zorlanem przebiega zwyczajnie: następuje wymiana pieniędzy (patrz \"{@area Treasure|02a|x}\"), nieumarli żołnierze ładują siedem skrzyń Kreffika na wózek znajdujący się na windzie, po czym strony się rozstają. Jeśli jednak bohaterowie odkryją, co zawierały skrzynie, mogą spróbować uniemożliwić wymianę.",
                 "Jeśli bohaterowie potraktują ładunek moralnie znieważony, barona Zorlana nie można lekceważyć; jego świta blokuje postacie, gdyby groziły przemocą. Jeśli Kreffik przeżyje, on i jego Helmed Horror będą bronić barona Zorlana w przypadku wybuchu walki.",
-                "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. W rzeczywistości interesują go postacie, które wykazują szczególne umiejętności w stosowaniu przemocy, gdyby w ich stosunkach doszło do bójki."
+                "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. Jeśli dojdzie do walki, interesują go nawet postacie, które wykazują szczególny talent do przemocy."
               ]
             },
             {
@@ -1396,7 +1396,7 @@
       "name": "Wyznaczanie kursu",
       "id": "015",
       "entries": [
-        "Korth znajduje się około 960 mil od miejsca, w którym zaatakowano {@i Pustelnik}. Postacie muszą skierować swój statek powietrzny do zamierzonego celu, jeśli mają jakąkolwiek nadzieję na przybycie przed wyczerpaniem się zapasów. Ta sekcja odnosi się do zasad i wskazówek zawartych w sekcji {@book \"Journeys in the Skies\"|EFA|7|Podniebne podróże} w {@book chapter 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}.",
+        "Korth znajduje się około 960 mil od miejsca, w którym zaatakowano {@i Pustelnik}. Postacie muszą skierować swój statek powietrzny do zamierzonego celu, jeśli mają jakąkolwiek nadzieję na przybycie przed wyczerpaniem się zapasów. Ta sekcja odnosi się do zasad i wskazówek zawartych w sekcji {@book \"Journeys in the Skies\"|EFA|7|Podniebne podróże} w {@book rozdziale 7|EFA|7|Sterowce żywiołów} w {@book Eberron: Kuźnia Artificera|EFA}.",
         {
           "type": "entries",
           "name": "Pogoda",
@@ -1609,7 +1609,7 @@
           "name": "Ucieczka przed Smokiem",
           "id": "023",
           "entries": [
-            "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+            "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book rozdziale 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
             {
               "type": "entries",
               "name": "Ukrywanie sterowca",
@@ -1754,7 +1754,7 @@
       "name": "Ucieczka przed Smokiem",
       "id": "023",
       "entries": [
-        "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book chapter 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
+        "Jeśli bohaterowie zdecydują się raczej uciec niż walczyć, Brynshal'duun rusza w pościg. Skorzystaj z zasad uruchamiania pościgów w {@book rozdziale 3|XDMG|2|Pościgi} z {@i Przewodnik Mistrza Podziemi} oprócz poniższych sekcji. Pościg rozpoczyna się, gdy smok krąży 120 stóp za {@i Pustelnik}. Smok inicjuje walkę, jeśli złapie statek.",
         {
           "type": "entries",
           "name": "Ukrywanie sterowca",
@@ -1914,7 +1914,7 @@
             "Baron Cannith East jest człowiekiem niewielu słów. Zawsze szukając sposobu na przejęcie kontroli nad całym Domem Cannith, Zorlan skierował swój wzrok na dziedzinę specjalizacji Merrix d'Cannith: wykuwani w wojnie, szczególnie nieumarli. Dzięki swoim rozległym kontaktom od lat organizuje dostawy martwych żołnierzy do wykorzystania w swoich eksperymentach.",
             "O ile bohaterowie nie sprawią problemu, spotkanie z baronem Zorlanem przebiega zwyczajnie: następuje wymiana pieniędzy (patrz \"{@area Treasure|02a|x}\"), nieumarli żołnierze ładują siedem skrzyń Kreffika na wózek znajdujący się na windzie, po czym strony się rozstają. Jeśli jednak bohaterowie odkryją, co zawierały skrzynie, mogą spróbować uniemożliwić wymianę.",
             "Jeśli bohaterowie potraktują ładunek moralnie znieważony, barona Zorlana nie można lekceważyć; jego świta blokuje postacie, gdyby groziły przemocą. Jeśli Kreffik przeżyje, on i jego Helmed Horror będą bronić barona Zorlana w przypadku wybuchu walki.",
-            "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. W rzeczywistości interesują go postacie, które wykazują szczególne umiejętności w stosowaniu przemocy, gdyby w ich stosunkach doszło do bójki."
+            "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. Jeśli dojdzie do walki, interesują go nawet postacie, które wykazują szczególny talent do przemocy."
           ]
         },
         {
@@ -1945,7 +1945,7 @@
         "Baron Cannith East jest człowiekiem niewielu słów. Zawsze szukając sposobu na przejęcie kontroli nad całym Domem Cannith, Zorlan skierował swój wzrok na dziedzinę specjalizacji Merrix d'Cannith: wykuwani w wojnie, szczególnie nieumarli. Dzięki swoim rozległym kontaktom od lat organizuje dostawy martwych żołnierzy do wykorzystania w swoich eksperymentach.",
         "O ile bohaterowie nie sprawią problemu, spotkanie z baronem Zorlanem przebiega zwyczajnie: następuje wymiana pieniędzy (patrz \"{@area Treasure|02a|x}\"), nieumarli żołnierze ładują siedem skrzyń Kreffika na wózek znajdujący się na windzie, po czym strony się rozstają. Jeśli jednak bohaterowie odkryją, co zawierały skrzynie, mogą spróbować uniemożliwić wymianę.",
         "Jeśli bohaterowie potraktują ładunek moralnie znieważony, barona Zorlana nie można lekceważyć; jego świta blokuje postacie, gdyby groziły przemocą. Jeśli Kreffik przeżyje, on i jego Helmed Horror będą bronić barona Zorlana w przypadku wybuchu walki.",
-        "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. W rzeczywistości interesują go postacie, które wykazują szczególne umiejętności w stosowaniu przemocy, gdyby w ich stosunkach doszło do bójki."
+        "Barona Zorlana nie obchodzi, kto otrzyma zapłatę; tak długo jak odbiera ładunek, jest zadowolony z pozostawienia swojej zapłaty na doku każdemu, kto chce o nią walczyć. Jeśli dojdzie do walki, interesują go nawet postacie, które wykazują szczególny talent do przemocy."
       ]
     },
     "0:02a": {

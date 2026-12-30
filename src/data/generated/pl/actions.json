@@ -10,7 +10,7 @@
             "type": "entries",
             "name": "Zakładanie i zdejmowanie broni",
             "entries": [
-              "W ramach tej akcji możesz założyć lub zdjąć jedną broń podczas wykonywania ataku. Robisz to przed atakiem lub po nim. Jeśli założysz broń przed atakiem, nie musisz jej używać do tego ataku. Zakładanie broni obejmuje wyciąganie jej z pochwy lub podnoszenie z ziemi. Zdejmowanie broni obejmuje chowanie jej do pochwy, chowanie lub upuszczenie."
+              "W ramach tej akcji możesz dobyć lub schować jedną broń, gdy wykonujesz atak. Robisz to przed atakiem lub po nim. Jeśli dobędziesz broni przed atakiem, nie musisz jej używać do tego ataku. Dobycie broni obejmuje wyciągnięcie jej z pochwy lub podniesienie z ziemi. Schowanie broni obejmuje włożenie jej do pochwy, odłożenie lub upuszczenie."
             ]
           },
           {
@@ -28,7 +28,7 @@
   "cast-a-spell": {
     "name": "Rzucenie Zaklęcia",
     "entries": [
-      "Osoby rzucające zaklęcia, takie jak czarodzieje i kapłani, a także wiele potworów, mają dostęp do zaklęć i mogą ich używać z wielkim skutkiem w walce. Każde zaklęcie ma czas rzucania, który określa, czy rzucający musi użyć akcji, reakcji, minut, czy nawet godzin, aby rzucić zaklęcie. Rzucanie zaklęcia nie jest zatem koniecznie akcją. Czas rzucania większości zaklęć wynosi 1 akcję, więc osoba rzucająca często wykorzystuje swoją akcję w walce, aby rzucić takie zaklęcie. Zobacz {@book chapter 10|phb|10|rzucanie zaklęcia}, aby zapoznać się z zasadami rzucania zaklęć."
+      "Osoby rzucające zaklęcia, takie jak czarodzieje i kapłani, a także wiele potworów, mają dostęp do zaklęć i mogą ich używać z wielkim skutkiem w walce. Każde zaklęcie ma czas rzucania, który określa, czy rzucający musi użyć akcji, reakcji, minut, czy nawet godzin, aby rzucić zaklęcie. Rzucanie zaklęcia nie jest zatem koniecznie akcją. Czas rzucania większości zaklęć wynosi 1 akcję, więc osoba rzucająca często wykorzystuje swoją akcję w walce, aby rzucić takie zaklęcie. Zobacz {@book rozdział 10|phb|10|rzucanie zaklęcia}, aby zapoznać się z zasadami rzucania zaklęć."
     ],
     "time": "Zmienny"
   },
@@ -36,7 +36,7 @@
     "name": "Bieg",
     "entries": [
       "Gdy podejmujesz akcję Bieg, zyskujesz dodatkowy ruch w bieżącej turze. Wzrost równy jest twojej {@variantrule Speed|XPHB|szybkości} po zastosowaniu wszelkich modyfikatorów. Przy {@variantrule Speed|XPHB|szybkości} 30 stóp, na przykład, możesz poruszyć się o 60 stóp w swojej turze, jeśli Biegniesz. Jeśli twoja {@variantrule Speed|XPHB|szybkość} wynosząca 30 stóp zostanie zmniejszona do 15 stóp, możesz poruszyć się o 30 stóp w tej turze, jeśli Biegniesz.",
-      "Jeśli posiadasz specjalną prędkość, taką jak {@variantrule Fly Speed|XPHB|Szybkość Latania} lub {@variantrule Swim Speed|XPHB|Szybkość Pływania}, możesz użyć tej prędkości zamiast swojej {@variantrule Speed|XPHB|szybkości}, podejmując tę akcję. Wybierasz, której prędkości użyć za każdym razem, gdy ją podejmujesz."
+      "Jeśli posiadasz specjalną szybkość, taką jak {@variantrule Fly Speed|XPHB|Szybkość Latania} lub {@variantrule Swim Speed|XPHB|Szybkość Pływania}, możesz użyć tej szybkości zamiast swojej {@variantrule Speed|XPHB|szybkości}, podejmując tę akcję. Wybierasz, której szybkości użyć za każdym razem, gdy ją podejmujesz."
     ],
     "time": "1 akcja"
   },
@@ -64,7 +64,7 @@
         "type": "entries",
         "name": "Przemieszczanie chwyconego celu",
         "entries": [
-          "Gdy się poruszasz, możesz ciągnąć lub nieść {@condition grappled||Chwycony} stworzenie ze sobą, ale twoja prędkość zostaje zmniejszona o połowę, chyba że stworzenie jest o dwa lub więcej rozmiarów mniejsze od ciebie."
+          "Gdy się poruszasz, możesz ciągnąć lub nieść {@condition grappled||Chwycone} stworzenie ze sobą, ale twoja szybkość zostaje zmniejszona o połowę, chyba że stworzenie jest o dwa lub więcej rozmiarów mniejsze od ciebie."
         ]
       }
     ],
@@ -93,7 +93,7 @@
           }
         ]
       },
-      "{@note Dodatkowo akcja Pomoc może zostać użyta, aby {@book stabilize a creature|XPHB|1|Stabilizowanie Postaci}.}"
+      "{@note Dodatkowo akcja Pomoc może zostać użyta, aby {@book ustabilizować stworzenie|XPHB|1|Stabilizowanie Postaci}.}"
     ],
     "time": "1 akcja"
   },
@@ -184,7 +184,7 @@
   "opportunity-attack": {
     "name": "Atak Okazyjny",
     "entries": [
-      "Możesz wykonać Atak Okazyjny, gdy widziane przez ciebie stworzenie opuszcza twój zasięg, używając swojej akcji, {@variantrule Bonus Action|XPHB|Akcja Dodatkowa}, {@variantrule Reaction|XPHB|Reakcja} lub jednej ze swoich prędkości. Aby wykonać Atak Okazyjny, użyj {@variantrule Reaction|XPHB|reakcji}, aby wykonać jeden atak wręcz bronią lub {@variantrule Unarmed Strike|XPHB|atakiem bez broni} przeciwko prowokującemu stworzeniu. Atak następuje tuż przed opuszczeniem przez stworzenie twoje zasięgu."
+      "Możesz wykonać Atak Okazyjny, gdy widziane przez ciebie stworzenie opuszcza twój zasięg, używając swojej akcji, {@variantrule Bonus Action|XPHB|Akcji Dodatkowej}, {@variantrule Reaction|XPHB|Reakcji} lub jednej ze swoich szybkości. Aby wykonać Atak Okazyjny, użyj {@variantrule Reaction|XPHB|reakcji}, aby wykonać jeden atak wręcz bronią lub {@variantrule Unarmed Strike|XPHB|atakiem bez broni} przeciwko prowokującemu stworzeniu. Atak następuje tuż przed opuszczeniem przez stworzenie twojego zasięgu."
     ],
     "time": "1 reakcja"
   },
@@ -303,7 +303,7 @@
     "name": "Aktywacja Przedmiotu",
     "entries": [
       "Aktywacja niektórych magicznych przedmiotów wymaga od użytkownika wykonania konkretnej czynności, na przykład trzymania przedmiotu i wypowiedzenia słowa-klucza, odczytania go, jeśli jest zwojem, lub wypicia go, jeśli jest eliksirem. Opis każdej kategorii przedmiotów lub pojedynczego przedmiotu określa, w jaki sposób jest on aktywowany. Niektóre przedmioty stosują jedną lub więcej z poniższych zasad związanych z ich aktywacją.",
-      "Jeśli przedmiot wymaga akcji do aktywacji, akcja ta nie jest funkcją akcji {@action Use an Object}, więc cecha taka jak {@subclassFeature Fast Hands|Rogue||Thief||3} łotrzyka nie może zostać użyta do aktywacji przedmiotu.",
+      "Jeśli przedmiot wymaga akcji do aktywacji, akcja ta nie jest funkcją akcji {@action Use an Object||Użycie Przedmiotu}, więc cecha taka jak {@subclassFeature Fast Hands|Rogue||Thief||3} łotrzyka nie może zostać użyta do aktywacji przedmiotu.",
       {
         "type": "entries",
         "name": "Słowo-Klucz",
@@ -351,15 +351,16 @@
     "entries": [
       "Jeśli jedno stworzenie chce wskoczyć na drugiego, może to zrobić poprzez {@action grapple||chwyt}. Małe lub Średnie stworzenie ma jednak niewielkie szanse na udany chwyt Wielkiego lub Gigantycznego stworzenia, chyba że magia obdarzyła chwytającego nadnaturalną mocą.",
       "Alternatywnie, odpowiednio duży przeciwnik może zostać potraktowany jak teren na potrzeby wskoczenia na jego plecy lub uczepienia się jego kończyny. Po wykonaniu wszelkich testów cech niezbędnych, by zająć pozycję i wspiąć się na większe stworzenie, mniejsze stworzenie używa swojej akcji, by wykonać test Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) przeciwstawiony testowi Zręczności ({@skill Acrobatics}) celu. Jeśli wygra tę rywalizację, mniejsze stworzenie z powodzeniem przemieszcza się do przestrzeni celu, porusza się razem z celem i ma przewagę na rzutach ataku przeciwko niemu.",
-      "Mniejsze stworzenie może poruszać się w obrębie przestrzeni większego stworzenia, traktując tę przestrzeń jako {@quickref difficult terrain||3||trudny teren}. Zdolność większego stworzenia do zaatakowania mniejszego zależy od położenia mniejszego stworzenia i pozostaje w gestii MG. Większe stworzenie może zrzucić z siebie mniejsze stworzenie jako akcję - strącając je, ocierając nim o ścianę lub chwytając i rzucając nim - wykonując test Siły ({@skill Athletics}) przeciwstawiony testowi Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) mniejszego stworzenia. Mniejsze stworzenie wybiera, której cechy użyć."
+      "Mniejsze stworzenie może poruszać się w obrębie przestrzeni większego stworzenia, traktując tę przestrzeń jako {@quickref difficult terrain||3||trudny teren}. Zdolność większego stworzenia do zaatakowania mniejszego zależy od położenia mniejszego stworzenia i pozostaje w gestii MG. Większe stworzenie może zrzucić z siebie mniejsze stworzenie jako akcję - strącając je, ocierając nim o ścianę lub chwytając i rzucając nim - wykonując test Siły ({@skill Athletics}) przeciwstawiony testowi Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) mniejszego stworzenia. Mniejsze stworzenie wybiera, której cechy użyć.",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Action Options|DMG}."
     ],
     "time": "1 akcja"
   },
   "dash-phb": {
     "name": "Bieg",
     "entries": [
-      "Gdy podejmujesz akcję Bieg, zyskujesz dodatkowy ruch w bieżącej turze. Wzrost ten jest równy twojej prędkości, po zastosowaniu wszelkich modyfikatorów. Przy prędkości 30 stóp, na przykład, możesz poruszyć się o 60 stóp w swojej turze, jeśli biegniesz.",
-      "Wszelki wzrost lub spadek twojej prędkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja prędkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
+      "Gdy podejmujesz akcję Bieg, zyskujesz dodatkowy ruch w bieżącej turze. Wzrost ten jest równy twojej szybkości, po zastosowaniu wszelkich modyfikatorów. Przy szybkości 30 stóp, na przykład, możesz poruszyć się o 60 stóp w swojej turze, jeśli biegniesz.",
+      "Wszelki wzrost lub spadek twojej szybkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja szybkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
     ],
     "time": "1 akcja"
   },
@@ -367,7 +368,8 @@
     "name": "Rozbrojenie",
     "entries": [
       "Stworzenie może użyć ataku bronią, by wytrącić broń lub inny przedmiot z uchwytu celu. Atakujący wykonuje rzut ataku przeciwstawiony testowi Siły ({@skill Athletics}) lub Zręczności ({@skill Acrobatics}) celu. Jeśli atakujący wygra tę rywalizację, atak nie zadaje obrażeń ani nie wywołuje innego negatywnego efektu, ale obrońca upuszcza przedmiot.",
-      "Atakujący ma utrudnienie przy rzucie na atak, jeśli cel trzyma przedmiot dwiema lub więcej rękami. Cel ma przewagę na teście cechy, jeśli jest większy od atakującego stworzenia, lub utrudnienie, jeśli jest mniejszy."
+      "Atakujący ma utrudnienie przy rzucie na atak, jeśli cel trzyma przedmiot dwiema lub więcej rękami. Cel ma przewagę na teście cechy, jeśli jest większy od atakującego stworzenia, lub utrudnienie, jeśli jest mniejszy.",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Action Options|DMG}."
     ],
     "time": "1 akcja"
   },
@@ -381,7 +383,7 @@
   "dodge-phb": {
     "name": "Unik",
     "entries": [
-      "Gdy podejmujesz akcję Unik, koncentrujesz się wyłącznie na unikaniu ataków. Do początku twojej następnej tury każdy rzut ataku wykonany przeciwko tobie ma utrudnienie, jeśli widzisz atakującego, a ty wykonujesz rzuty obronne na Zręczność z przewagą. Tracisz tę korzyść, jeśli jesteś bezradny (jak wyjaśniono w dodatku) lub jeśli twoja prędkość spada do 0."
+      "Gdy podejmujesz akcję Unik, koncentrujesz się wyłącznie na unikaniu ataków. Do początku twojej następnej tury każdy rzut ataku wykonany przeciwko tobie ma utrudnienie, jeśli widzisz atakującego, a ty wykonujesz rzuty obronne na Zręczność z przewagą. Tracisz tę korzyść, jeśli jesteś bezradny (jak wyjaśniono w dodatku) lub jeśli twoja szybkość spada do 0."
     ],
     "time": "1 akcja"
   },
@@ -416,7 +418,7 @@
   "escape-a-grapple": {
     "name": "Ucieczka z Chwytu",
     "entries": [
-      "Chwycone stworzenie może wykorzystać swoją akcję do wykonania testu Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Acrobatics|XPHB}) przeciwko ST ucieczki chwytaka, kończąc na sobie {@variantrule Condition|XPHB|stan} po sukcesie. {@variantrule Condition|XPHB|stan} kończy się również, jeśli chwytak ma stan {@condition Incapacitated|XPHB|Bezradny} lub jeśli odległość pomiędzy chwytanym celem a chwytakiem przekracza zasięg chwytaka."
+      "Chwycone stworzenie może wykorzystać swoją akcję do wykonania testu Siły ({@skill Athletics|XPHB}) lub Zręczności ({@skill Acrobatics|XPHB}) przeciwko ST ucieczki z chwytu, kończąc na sobie {@variantrule Condition|XPHB|stan} po sukcesie. {@variantrule Condition|XPHB|stan} kończy się również, jeśli chwytający ma stan {@condition Incapacitated|XPHB|Bezradny} lub jeśli odległość pomiędzy chwyconym celem a chwytającym przekracza zasięg chwytu."
     ],
     "time": "1 akcja"
   },
@@ -431,7 +433,8 @@
     "name": "Uzdrawiający Zryw",
     "entries": [
       "Jako akcję, postać może użyć uzdrawiającego zrywu i wydać do połowy swoich Kości Wytrzymałości. Za każdą wydaną w ten sposób Kość Wytrzymałości, gracz rzuca kością i dodaje modyfikator Kondycji postaci. Postać odzyskuje punkty wytrzymałości równe sumie. Gracz może zdecydować się wydać dodatkową Kość Wytrzymałości po każdym rzucie.",
-      "Postać, która użyje uzdrawiającego zrywu, nie może zrobić tego ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku. Zgodnie z tą opcjonalną zasadą, postać odzyskuje wszystkie wydane Kości Wytrzymałości po zakończeniu długiego odpoczynku. Podczas krótkiego odpoczynku postać odzyskuje Kości Wytrzymałości równe swojemu poziomowi podzielonemu przez cztery (minimum jedną kość)."
+      "Postać, która użyje uzdrawiającego zrywu, nie może zrobić tego ponownie, dopóki nie zakończy krótkiego lub długiego odpoczynku. Zgodnie z tą opcjonalną zasadą, postać odzyskuje wszystkie wydane Kości Wytrzymałości po zakończeniu długiego odpoczynku. Podczas krótkiego odpoczynku postać odzyskuje Kości Wytrzymałości równe swojemu poziomowi podzielonemu przez cztery (minimum jedną kość).",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Healing|DMG}."
     ],
     "time": "1 akcja"
   },
@@ -446,7 +449,7 @@
   "hide-phb": {
     "name": "Ukrycie",
     "entries": [
-      "Kiedy podejmujesz akcję Ukrywania, wykonujesz test Zręczności ({@skill Stealth}), próbując się ukryć, zgodnie z zasadami ukrywania się zawartymi w {@book chapter 7|phb|7|ukrywanie}. Jeśli ci się to uda, zyskasz określone korzyści, jak opisano w sekcji \"{@book Unseen Attackers and Targets|PHB|9|niewidzialni atakujący i cele}\" w Podręczniku Gracza."
+      "Kiedy podejmujesz akcję Ukrywania, wykonujesz test Zręczności ({@skill Stealth}), próbując się ukryć, zgodnie z zasadami ukrywania się zawartymi w {@book rozdziale 7|phb|7|ukrywanie}. Jeśli ci się to uda, zyskasz określone korzyści, jak opisano w sekcji \"{@book Niewidzialni atakujący i cele|PHB|9|niewidzialni atakujący i cele}\" w Podręczniku Gracza."
     ],
     "time": "1 akcja"
   },
@@ -455,7 +458,8 @@
     "entries": [
       "Czasami postać chce rozpoznać zaklęcie, które ktoś inny rzuca lub już rzucił. Aby to zrobić, postać może użyć swojej reakcji, by rozpoznać zaklęcie w trakcie jego rzucania, albo może użyć akcji w swojej turze, by rozpoznać zaklęcie po jego efekcie już po tym, jak zostało rzucone.",
       "Jeśli postać zaobserwowała rzucanie zaklęcia, jego efekt, lub jedno i drugie, może wykonać test Inteligencji ({@skill Arcana}) z reakcją lub akcją. ST wynosi 15 plus poziom zaklęcia. Jeśli zaklęcie zostało rzucone jako zaklęcie klasowe, a postać jest członkiem tej klasy, test wykonywany jest z przewagą. Na przykład, jeśli zaklinający rzuca zaklęcie jako kapłan, inny kapłan ma przewagę przy teście rozpoznania zaklęcia. Niektóre zaklęcia nie są powiązane z żadną klasą podczas ich rzucania, na przykład gdy potwór korzysta ze swojej cechy Wrodzone Rzucanie Zaklęć.",
-      "Ten test Inteligencji ({@skill Arcana}) odzwierciedla fakt, że rozpoznanie zaklęcia wymaga bystrego umysłu i znajomości teorii oraz praktyki rzucania zaklęć. Dotyczy to nawet postaci, której cechą rzucania zaklęć jest Mądrość lub Charyzma. Sama cecha rzucania zaklęć nie czyni cię jeszcze biegłym w dokładnym wywnioskowaniu, co robią inni, gdy rzucają swoje zaklęcia."
+      "Ten test Inteligencji ({@skill Arcana}) odzwierciedla fakt, że rozpoznanie zaklęcia wymaga bystrego umysłu i znajomości teorii oraz praktyki rzucania zaklęć. Dotyczy to nawet postaci, której cechą rzucania zaklęć jest Mądrość lub Charyzma. Sama cecha rzucania zaklęć nie czyni cię jeszcze biegłym w dokładnym wywnioskowaniu, co robią inni, gdy rzucają swoje zaklęcia.",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Spellcasting|XGE}."
     ],
     "time": "1 reakcja lub 1 akcja"
   },
@@ -469,7 +473,7 @@
   "improvising-an-action-phb": {
     "name": "Improwizowanie Akcji",
     "entries": [
-      "Twoja postać może robić rzeczy, które nie są ujęte w akcjach opisanych w tym rozdziale, takie jak wyważanie drzwi, zastraszanie wrogów, wyczuwanie słabych punktów magicznej obrony lub wzywanie do pertraktacji z wrogiem. Jedynymi ograniczeniami działań, jakie możesz podjąć, są twoja wyobraźnia i wartości cech twojej postaci. Zobacz opisy wartości cech w {@book chapter 7|phb|7|Wartości cech i modyfikatory}, aby uzyskać inspirację podczas improwizacji.",
+      "Twoja postać może robić rzeczy, które nie są ujęte w akcjach opisanych w tym rozdziale, takie jak wyważanie drzwi, zastraszanie wrogów, wyczuwanie słabych punktów magicznej obrony lub wzywanie do pertraktacji z wrogiem. Jedynymi ograniczeniami działań, jakie możesz podjąć, są twoja wyobraźnia i wartości cech twojej postaci. Zobacz opisy wartości cech w {@book rozdziale 7|phb|7|Wartości cech i modyfikatory}, aby uzyskać inspirację podczas improwizacji.",
       "Gdy opisujesz akcję nieszczegółowo opisaną nigdzie indziej w zasadach, MG mówi ci, czy taka akcja jest możliwa i jakiego rodzaju rzut musisz wykonać, jeśli w ogóle, by ustalić sukces lub porażkę."
     ],
     "time": "Zmienny"
@@ -478,7 +482,8 @@
     "name": "Oznaczenie",
     "entries": [
       "Ta opcja ułatwia walczącym wręcz nękanie się nawzajem atakami okazyjnymi.",
-      "Kiedy stworzenie wykonuje atak wręcz, może również oznaczyć swój cel. Do końca następnej tury atakującego każdy atak okazyjny, jaki wykonuje na oznaczony cel, ma przewagę. Atak okazyjny nie zużywa reakcji atakującego, ale atakujący nie może wykonać ataku, jeśli cokolwiek, na przykład stan {@condition incapacitated||Bezradny} lub zaklęcie {@spell shocking grasp||Porażający Chwyt}, uniemożliwia mu przyjęcie reakcji. Atakujący może wykonać jeden atak okazyjny na turę."
+      "Kiedy stworzenie wykonuje atak wręcz, może również oznaczyć swój cel. Do końca następnej tury atakującego każdy atak okazyjny, jaki wykonuje na oznaczony cel, ma przewagę. Atak okazyjny nie zużywa reakcji atakującego, ale atakujący nie może wykonać ataku, jeśli cokolwiek, na przykład stan {@condition incapacitated||Bezradny} lub zaklęcie {@spell shocking grasp||Porażający Chwyt}, uniemożliwia mu przyjęcie reakcji. Atakujący może wykonać jeden atak okazyjny na turę.",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Action Options|DMG}."
     ],
     "time": ""
   },
@@ -538,7 +543,8 @@
   "overrun": {
     "name": "Przebicie",
     "entries": [
-      "Gdy stworzenie próbuje przemieścić się przez przestrzeń wrogiego stworzenia, może spróbować przebić się przez niego siłą. Jako akcję lub akcję dodatkową, przemieszczające się stworzenie wykonuje test Siły ({@skill Athletics}) przeciwstawiony testowi Siły ({@skill Athletics}) wrogiego stworzenia. Stworzenie próbujące przebicia ma przewagę przy tym teście, jeśli jest większe od wrogiego stworzenia, lub utrudnienie, jeśli jest mniejsze. Jeśli przemieszczające się stworzenie wygra tę rywalizację, może w tej turze raz przemieścić się przez przestrzeń wrogiego stworzenia."
+      "Gdy stworzenie próbuje przemieścić się przez przestrzeń wrogiego stworzenia, może spróbować przebić się przez niego siłą. Jako akcję lub akcję dodatkową, przemieszczające się stworzenie wykonuje test Siły ({@skill Athletics}) przeciwstawiony testowi Siły ({@skill Athletics}) wrogiego stworzenia. Stworzenie próbujące przebicia ma przewagę przy tym teście, jeśli jest większe od wrogiego stworzenia, lub utrudnienie, jeśli jest mniejsze. Jeśli przemieszczające się stworzenie wygra tę rywalizację, może w tej turze raz przemieścić się przez przestrzeń wrogiego stworzenia.",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Action Options|DMG}."
     ],
     "time": "1 akcja lub 1 akcja dodatkowa"
   },
@@ -546,9 +552,9 @@
     "name": "Gotowość",
     "entries": [
       "Czasami chcesz zaskoczyć wroga lub poczekać na konkretną okoliczność, zanim zaczniesz działać. Aby to zrobić, możesz podjąć akcję Gotowość w swojej turze, co pozwala ci zadziałać za pomocą reakcji przed początkiem twojej następnej tury.",
-      "Najpierw decydujesz, jaka postrzegalna okoliczność wywoła twoją reakcję. Następnie wybierasz akcję, którą podejmiesz w odpowiedzi na ten wyzwalacz, lub decydujesz się poruszyć na odległość do swojej prędkości w odpowiedzi na niego. Przykłady obejmują: \"Jeśli kultysta stanie na zapadni, pociągnę dźwignię, która ją otworzy\" oraz \"Jeśli goblin stanie obok mnie, odsunę się\".",
+      "Najpierw decydujesz, jaka postrzegalna okoliczność wywoła twoją reakcję. Następnie wybierasz akcję, którą podejmiesz w odpowiedzi na ten wyzwalacz, lub decydujesz się poruszyć na odległość do swojej szybkości w odpowiedzi na niego. Przykłady obejmują: \"Jeśli kultysta stanie na zapadni, pociągnę dźwignię, która ją otworzy\" oraz \"Jeśli goblin stanie obok mnie, odsunę się\".",
       "Gdy wyzwalacz wystąpi, możesz podjąć swoją reakcję zaraz po jego zakończeniu lub zignorować wyzwalacz. Pamiętaj, że możesz wykonać tylko jedną reakcję na rundę.",
-      "Kiedy przygotowujesz zaklęcie, rzucasz je w normalny sposób, ale zatrzymujesz jego energię, którą uwalniasz wraz z reakcją, gdy nastąpi aktywacja. Aby zaklęcie było gotowe, czas rzucania musi wynosić 1 akcję, a utrzymanie magii zaklęcia wymaga {@status concentration||koncentracji} (wyjaśnione w {@book chapter 10|phb|10|Koncentracja}). Jeśli twoja {@status concentration||koncentracja} zostanie uszkodzony, zaklęcie rozproszy się bez efektu. Na przykład, jeśli jesteś {@status concentration||koncentrując się} w sieci i jesteś gotowym magicznym pociskiem, twoje zaklęcie sieci dobiegnie końca, a jeśli otrzymasz obrażenia przed wypuszczeniem magicznego pocisku w wyniku swojej reakcji, twoja {@status concentration||koncentracja} może zostać uszkodzony.",
+      "Kiedy przygotowujesz zaklęcie, rzucasz je w normalny sposób, ale zatrzymujesz jego energię, którą uwalniasz wraz z reakcją, gdy nastąpi aktywacja. Aby zaklęcie było gotowe, czas rzucania musi wynosić 1 akcję, a utrzymanie magii zaklęcia wymaga {@status concentration||koncentracji} (wyjaśnione w {@book rozdziale 10|phb|10|Koncentracja}). Jeśli twoja {@status concentration||koncentracja} zostanie uszkodzony, zaklęcie rozproszy się bez efektu. Na przykład, jeśli jesteś {@status concentration||koncentrując się} w sieci i jesteś gotowym magicznym pociskiem, twoje zaklęcie sieci dobiegnie końca, a jeśli otrzymasz obrażenia przed wypuszczeniem magicznego pocisku w wyniku swojej reakcji, twoja {@status concentration||koncentracja} może zostać uszkodzony.",
       "Masz czas do początku swojej następnej tury, by wykorzystać przygotowaną akcję."
     ],
     "time": "1 akcja"
@@ -563,22 +569,24 @@
   "shove-aside": {
     "name": "Odepchnięcie na Bok",
     "entries": [
-      "Dzięki tej opcji istota używa specjalnego ataku {@action shove} z {@book Player's Handbook|PHB|9|Popychanie stworzenia}, aby zmusić cel do odsunięcia się na bok, a nie do oddalenia. Atakujący ma wtedy utrudnienie w teście Siły ({@skill Athletics}). Jeśli ten test wypadnie pomyślnie, atakujący przesuwa cel na odległość 5 stóp na inne miejsce w jego zasięgu."
+      "Dzięki tej opcji istota używa specjalnego ataku {@action shove||Pchnięcie} z {@book Podręcznika Gracza|PHB|9|Popychanie stworzenia}, aby zmusić cel do odsunięcia się na bok, a nie do oddalenia. Atakujący ma wtedy utrudnienie w teście Siły ({@skill Athletics}). Jeśli ten test wypadnie pomyślnie, atakujący przesuwa cel na odległość 5 stóp na inne miejsce w jego zasięgu.",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Action Options|DMG}."
     ],
     "time": "1 akcja"
   },
   "stabilize-a-creature": {
     "name": "Stabilizacja Stworzenia",
     "entries": [
-      "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious||Nieprzytomny} stworzeniu i spróbować je ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o {@dc 10}.",
-      "Ustabilizowane stworzenie nie wykonuje rzutów przeciw śmierci, mimo że ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious||Nieprzytomny}. Stworzenie przestaje być ustabilizowane i musi ponownie zacząć wykonywać rzuty przeciw śmierci, jeśli otrzyma jakiekolwiek obrażenia. Ustabilizowane stworzenie, które nie zostaje uzdrowione, odzyskuje 1 punkt wytrzymałości po {@dice 1d4} godzinach."
+      "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious||Nieprzytomnemu} stworzeniu i spróbować je ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o {@dc 10}.",
+      "Ustabilizowane stworzenie nie wykonuje rzutów przeciw śmierci, mimo że ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious||Nieprzytomne}. Stworzenie przestaje być ustabilizowane i musi ponownie zacząć wykonywać rzuty przeciw śmierci, jeśli otrzyma jakiekolwiek obrażenia. Ustabilizowane stworzenie, które nie zostaje uzdrowione, odzyskuje 1 punkt wytrzymałości po {@dice 1d4} godzinach."
     ],
     "time": "1 akcja"
   },
   "tumble": {
     "name": "Przetoczenie",
     "entries": [
-      "Stworzenie może spróbować przetoczyć się przez przestrzeń wrogiego stworzenia, uchylając się i wymijając przeciwnika. Jako akcję lub akcję dodatkową, przetaczające się stworzenie wykonuje test Zręczności ({@skill Acrobatics}) przeciwstawiony testowi Zręczności ({@skill Acrobatics}) wrogiego stworzenia. Jeśli przetaczające się stworzenie wygra tę rywalizację, może w tej turze raz przemieścić się przez przestrzeń wrogiego stworzenia."
+      "Stworzenie może spróbować przetoczyć się przez przestrzeń wrogiego stworzenia, uchylając się i wymijając przeciwnika. Jako akcję lub akcję dodatkową, przetaczające się stworzenie wykonuje test Zręczności ({@skill Acrobatics}) przeciwstawiony testowi Zręczności ({@skill Acrobatics}) wrogiego stworzenia. Jeśli przetaczające się stworzenie wygra tę rywalizację, może w tej turze raz przemieścić się przez przestrzeń wrogiego stworzenia.",
+      "Ta akcja jest dodatkiem do gry z opcjonalnej zasady: {@variantrule Action Options|DMG}."
     ],
     "time": "1 akcja lub 1 akcja dodatkowa"
   },
@@ -586,7 +594,7 @@
     "name": "Walka Dwiema Broniami",
     "entries": [
       "Gdy podejmujesz akcję {@action Attack} i atakujesz Lekką bronią wręcz, którą trzymasz w jednej ręce, możesz użyć akcji dodatkowej, by zaatakować inną Lekką bronią wręcz, którą trzymasz w drugiej ręce. Nie dodajesz swojego modyfikatora cechy do obrażeń ataku wykonanego akcją dodatkową, chyba że modyfikator ten jest ujemny.",
-      "Jeśli którakolwiek z broni posiada właściwość rzucaną, możesz rzucić tą bronią zamiast wykonywać nią atak wręcz."
+      "Jeśli którakolwiek z broni posiada właściwość miotana, możesz rzucić tą bronią zamiast wykonywać nią atak wręcz."
     ],
     "time": "1 akcja dodatkowa"
   },

@@ -115,7 +115,7 @@ function namedFacet(names: Record<string, string>): NamedFacet {
     valuesFor: (value) => [
       ...new Set(
         value
-          .replace(/\b(?:choose \d+ from|\d+ z:)\s*/gi, '')
+          .replace(/\b(?:choose \d+ from|choose any \d+|\d+ z:)\s*/gi, '')
           .split(/[,;]\s*/)
           .map((part) => part.trim())
           .filter(Boolean)

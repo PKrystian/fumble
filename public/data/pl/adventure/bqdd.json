@@ -75,8 +75,8 @@
                         {
                           "type": "list",
                           "items": [
-                            "{@creature Animated Flying Sword|XMM}",
-                            "{@creature Bugbear Warrior|XMM}",
+                            "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+                            "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                             "{@creature Commoner|XMM}",
                             "{@creature Cultist|XMM}",
                             "{@creature Zombie|XMM}"
@@ -438,7 +438,7 @@
               "entries": [
                 "Wczoraj widziałeś zadanie umieszczone na tablicy zadań w Twierdzy na Pograniczach. Zadanie zostało wysłane przez Quintannę Zorn, poszukiwaczkę przygód z dziwną prośbą. W punkcie zadań proszono kogoś o udanie się do Jaskini Koboldów, jednej z tajemniczych i niebezpiecznych Jaskiń Chaosu, i odzyskanie cennej pamiątki, którą Zorn upuścił, gdy była tam siedem dni temu.",
                 "Ona i jej grupa pokonały tam grupę koboldów i splądrowały ich dobytek. Znaleźli także małego smoka trzymanego przez koboldy, którego zabrali na dzicz, aby bezpiecznie wypuścić. Zorn wróci za kilka dni, więc w międzyczasie wysłała zadanie dla kogoś, kto odzyska ten sztylet.",
-                "Jak wynika z opisu zadania, sztylet jest pamiątką rodziny Zornów. Nie jest to ani magiczne, ani nawet bardzo cenne, ale dla Quintanny ma wartość sentymentalną. To prosty stalowy sztylet z opalem osadzonym w głowicy. W poście obiecywano nagrodę w wysokości 100 sztuk złota dla osoby lub grupy, która przyniesie sztylet Zornowi w Gospodzie Podróżnika, gdy ta wróci z podróży.",
+                "Według ogłoszenia sztylet to pamiątka rodu Zorn. Nie jest to ani magiczne, ani nawet bardzo cenne, ale dla Quintanny ma wartość sentymentalną. To prosty stalowy sztylet z opalem osadzonym w głowicy. W poście obiecywano nagrodę w wysokości 100 sztuk złota dla osoby lub grupy, która przyniesie sztylet Zornowi w Gospodzie Podróżnika, gdy ta wróci z podróży.",
                 "Teraz stoisz przed Jaskinią Koboldów, gotowy odzyskać sztylet i otrzymać nagrodę."
               ]
             },
@@ -929,7 +929,7 @@
                   "name": "Przeprawa przez Pit",
                   "id": "034",
                   "entries": [
-                    "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+                    "Postać z Siłą 10 lub wyższą może przeskoczyć dół, jeśli weźmie co najmniej 10 stóp rozbiegu. Ląduje jednak wtedy na zatłuszczonym obszarze (to pułapka zastawiona przez nowego pana tych jaskiń) i musi wykonać udany rzut obronny na Zręczność {@dc 10}. W przeciwnym razie ślizga się na smarze i uderza w ścianę na północ od dołu, otrzymuje 3 ({@dice 1d6}) obrażenia obuchowe i jest {@condition Prone|XPHB|powalona}, dopóki nie wstanie.",
                     "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
                     {
                       "type": "inset",
@@ -1278,7 +1278,7 @@
               "id": "055",
               "entries": [
                 "Jeśli postacie pomyślnie ukończą tę przygodę, masz wiele możliwości kontynuowania ich przygód. Oto tylko kilka. Wszystko to jest dostępne cyfrowo lub fizycznie {@adventure D&D Beyond|HotDQ} oraz w lokalnym sklepie z grami.",
-                "Sprawdź {@adventure D&D Starter Set: Heroes of the Borderlands|HotB}, który jest tematycznie powiązany z tą przygodą i ma wszystko, czego potrzebujesz, aby rozpocząć grę D&D z nowymi graczami!",
+                "Sprawdź {@adventure D&D Starter Set: Heroes of the Borderlands|HotB}: zestaw łączy się tematycznie z tą przygodą i ma wszystko, by zacząć grę w D&D z nowymi graczami!",
                 "Podnieś {@book Podręcznik Gracza|XPHB} aby uzyskać solidną podstawę do wszelkiego rodzaju przygód!",
                 "Aby zapoznać się z antologią przygód ze smokami, {@adventure Dragon Delves|DrDe-DaS} oferuje grę na poziomach 1-12!",
                 "Jeśli chcesz zanurzyć się w świecie D&D, {@book Forgotten Realms: Adventures in Faerûn|FRAiF} ma cały świat do odkrycia!",
@@ -1400,8 +1400,8 @@
                     {
                       "type": "list",
                       "items": [
-                        "{@creature Animated Flying Sword|XMM}",
-                        "{@creature Bugbear Warrior|XMM}",
+                        "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+                        "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                         "{@creature Commoner|XMM}",
                         "{@creature Cultist|XMM}",
                         "{@creature Zombie|XMM}"
@@ -1441,8 +1441,8 @@
                 {
                   "type": "list",
                   "items": [
-                    "{@creature Animated Flying Sword|XMM}",
-                    "{@creature Bugbear Warrior|XMM}",
+                    "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+                    "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                     "{@creature Commoner|XMM}",
                     "{@creature Cultist|XMM}",
                     "{@creature Zombie|XMM}"
@@ -1476,8 +1476,8 @@
             {
               "type": "list",
               "items": [
-                "{@creature Animated Flying Sword|XMM}",
-                "{@creature Bugbear Warrior|XMM}",
+                "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+                "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                 "{@creature Commoner|XMM}",
                 "{@creature Cultist|XMM}",
                 "{@creature Zombie|XMM}"
@@ -1505,8 +1505,8 @@
         {
           "type": "list",
           "items": [
-            "{@creature Animated Flying Sword|XMM}",
-            "{@creature Bugbear Warrior|XMM}",
+            "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+            "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
             "{@creature Commoner|XMM}",
             "{@creature Cultist|XMM}",
             "{@creature Zombie|XMM}"
@@ -2319,7 +2319,7 @@
           "entries": [
             "Wczoraj widziałeś zadanie umieszczone na tablicy zadań w Twierdzy na Pograniczach. Zadanie zostało wysłane przez Quintannę Zorn, poszukiwaczkę przygód z dziwną prośbą. W punkcie zadań proszono kogoś o udanie się do Jaskini Koboldów, jednej z tajemniczych i niebezpiecznych Jaskiń Chaosu, i odzyskanie cennej pamiątki, którą Zorn upuścił, gdy była tam siedem dni temu.",
             "Ona i jej grupa pokonały tam grupę koboldów i splądrowały ich dobytek. Znaleźli także małego smoka trzymanego przez koboldy, którego zabrali na dzicz, aby bezpiecznie wypuścić. Zorn wróci za kilka dni, więc w międzyczasie wysłała zadanie dla kogoś, kto odzyska ten sztylet.",
-            "Jak wynika z opisu zadania, sztylet jest pamiątką rodziny Zornów. Nie jest to ani magiczne, ani nawet bardzo cenne, ale dla Quintanny ma wartość sentymentalną. To prosty stalowy sztylet z opalem osadzonym w głowicy. W poście obiecywano nagrodę w wysokości 100 sztuk złota dla osoby lub grupy, która przyniesie sztylet Zornowi w Gospodzie Podróżnika, gdy ta wróci z podróży.",
+            "Według ogłoszenia sztylet to pamiątka rodu Zorn. Nie jest to ani magiczne, ani nawet bardzo cenne, ale dla Quintanny ma wartość sentymentalną. To prosty stalowy sztylet z opalem osadzonym w głowicy. W poście obiecywano nagrodę w wysokości 100 sztuk złota dla osoby lub grupy, która przyniesie sztylet Zornowi w Gospodzie Podróżnika, gdy ta wróci z podróży.",
             "Teraz stoisz przed Jaskinią Koboldów, gotowy odzyskać sztylet i otrzymać nagrodę."
           ]
         },
@@ -2810,7 +2810,7 @@
               "name": "Przeprawa przez Pit",
               "id": "034",
               "entries": [
-                "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+                "Postać z Siłą 10 lub wyższą może przeskoczyć dół, jeśli weźmie co najmniej 10 stóp rozbiegu. Ląduje jednak wtedy na zatłuszczonym obszarze (to pułapka zastawiona przez nowego pana tych jaskiń) i musi wykonać udany rzut obronny na Zręczność {@dc 10}. W przeciwnym razie ślizga się na smarze i uderza w ścianę na północ od dołu, otrzymuje 3 ({@dice 1d6}) obrażenia obuchowe i jest {@condition Prone|XPHB|powalona}, dopóki nie wstanie.",
                 "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
                 {
                   "type": "inset",
@@ -3191,7 +3191,7 @@
           "name": "Przeprawa przez Pit",
           "id": "034",
           "entries": [
-            "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+            "Postać z Siłą 10 lub wyższą może przeskoczyć dół, jeśli weźmie co najmniej 10 stóp rozbiegu. Ląduje jednak wtedy na zatłuszczonym obszarze (to pułapka zastawiona przez nowego pana tych jaskiń) i musi wykonać udany rzut obronny na Zręczność {@dc 10}. W przeciwnym razie ślizga się na smarze i uderza w ścianę na północ od dołu, otrzymuje 3 ({@dice 1d6}) obrażenia obuchowe i jest {@condition Prone|XPHB|powalona}, dopóki nie wstanie.",
             "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
             {
               "type": "inset",
@@ -3210,7 +3210,7 @@
       "name": "Przeprawa przez Pit",
       "id": "034",
       "entries": [
-        "Postać z Siłą 10 lub wyższą może przeskoczyć przepaść, jeśli wystartuje z biegu na odległość co najmniej 10 stóp. Jeśli jednak to zrobią, wylądują na tłustym obszarze (pułapka zastawiona przez nowego pana tych jaskiń) i muszą odnieść {@dc 10} Rzuć lub poślizgnij się na smarze i wsuń się w ścianę na północ od dołu, zabierając 3 ({@dice 1d6}) Zadawanie obrażeń obuchowych i posiadanie {@condition Prone|XPHB} stanie, dopóki nie wstaną.",
+        "Postać z Siłą 10 lub wyższą może przeskoczyć dół, jeśli weźmie co najmniej 10 stóp rozbiegu. Ląduje jednak wtedy na zatłuszczonym obszarze (to pułapka zastawiona przez nowego pana tych jaskiń) i musi wykonać udany rzut obronny na Zręczność {@dc 10}. W przeciwnym razie ślizga się na smarze i uderza w ścianę na północ od dołu, otrzymuje 3 ({@dice 1d6}) obrażenia obuchowe i jest {@condition Prone|XPHB|powalona}, dopóki nie wstanie.",
         "Jeśli postać spróbuje przejść przez dół, schodząc do dołu lub wzdłuż ścian tunelu, może to zrobić bez konieczności wykonywania {@variantrule D20 Test|XPHB|testu k20} jeśli poruszają się z połową prędkości i nie ślizgają się w smarze.",
         {
           "type": "inset",
@@ -3967,7 +3967,7 @@
           "id": "055",
           "entries": [
             "Jeśli postacie pomyślnie ukończą tę przygodę, masz wiele możliwości kontynuowania ich przygód. Oto tylko kilka. Wszystko to jest dostępne cyfrowo lub fizycznie {@adventure D&D Beyond|HotDQ} oraz w lokalnym sklepie z grami.",
-            "Sprawdź {@adventure D&D Starter Set: Heroes of the Borderlands|HotB}, który jest tematycznie powiązany z tą przygodą i ma wszystko, czego potrzebujesz, aby rozpocząć grę D&D z nowymi graczami!",
+            "Sprawdź {@adventure D&D Starter Set: Heroes of the Borderlands|HotB}: zestaw łączy się tematycznie z tą przygodą i ma wszystko, by zacząć grę w D&D z nowymi graczami!",
             "Podnieś {@book Podręcznik Gracza|XPHB} aby uzyskać solidną podstawę do wszelkiego rodzaju przygód!",
             "Aby zapoznać się z antologią przygód ze smokami, {@adventure Dragon Delves|DrDe-DaS} oferuje grę na poziomach 1-12!",
             "Jeśli chcesz zanurzyć się w świecie D&D, {@book Forgotten Realms: Adventures in Faerûn|FRAiF} ma cały świat do odkrycia!",

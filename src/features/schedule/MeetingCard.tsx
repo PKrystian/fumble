@@ -70,7 +70,9 @@ export function MeetingCard({
             {whenText(
               meeting,
               locale,
-              t('schedule.hoursValue', { hours: meeting.hours ?? 0 }),
+              t('schedule.hoursValue', {
+                hours: (meeting.hours ?? 0).toLocaleString(locale),
+              }),
             )}
           </p>
           {details && <p className="text-sm text-ink-300">{details}</p>}

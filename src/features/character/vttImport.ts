@@ -1,6 +1,9 @@
 import type { ItemEntry } from '@/data/compendium/types';
 import { FOUNDRY_SKILLS } from '@/features/vtt/foundry';
+import { OWN_VALUES, readOwnSheetValues, type OwnValues } from '@/features/vtt/ownValues';
+import { featureHitPoints, findSubclass } from './compendiumSync';
 import { itemRow } from './compendiumRows';
+import { finishImport } from './importSync';
 import {
   DDB_TEXT_LIMIT,
   byName,
@@ -21,6 +24,8 @@ import {
   ABILITY_KEYS,
   LIMITS,
   SKILLS,
+  abilityScore,
+  classLevel,
   clampXp,
   createCharacter,
   uid,
@@ -79,6 +84,7 @@ const ROLL20_FIELDS = [
   'equipped',
   'description',
   'prof_type',
+  'source_type',
   'name',
 ] as const;
 
@@ -169,7 +175,7 @@ function inventoryRow(
 }
 
 function featureRows(
-  list: { name: string; notes: string }[],
+  list: Sheet['features'],
   catalog: DdbCatalog,
   feat: string,
   source: string,
@@ -181,7 +187,7 @@ function featureRows(
       return {
         id: uid(),
         name: match?.name ?? entry.name.trim(),
-        source: match ? feat : source,
+        source: entry.source || (match ? feat : source),
         notes: match ? '' : entry.notes,
         ...(match ? { featId: match.id } : {}),
       };
@@ -211,7 +217,7 @@ interface Sheet {
   currency: Partial<Record<'cp' | 'sp' | 'ep' | 'gp' | 'pp', number | null>>;
   spellcastingAbility: AbilityKey | null;
   spells: { name: string; level: number; prepared: boolean }[];
-  features: { name: string; notes: string }[];
+  features: { name: string; notes: string; source: string }[];
   inventory: {
     name: string;
     quantity: number;
@@ -224,6 +230,7 @@ interface Sheet {
   armor: string;
   tools: string;
   notes: string;
+  own: OwnValues | null;
 }
 
 function abilityKey(value: string): AbilityKey | null {
@@ -330,6 +337,7 @@ function foundrySheet(data: Raw): Sheet {
     features: typed('feat').map((item) => ({
       name: str(item.name),
       notes: description(item),
+      source: str(sys(item).requirements).trim(),
     })),
     inventory: items
       .filter((item) => FOUNDRY_ITEM_TYPES.has(str(item.type)) && str(item.name).trim())
@@ -345,6 +353,7 @@ function foundrySheet(data: Raw): Sheet {
     armor: traitList(child(traits, 'armorProf'), FOUNDRY_ARMOR),
     tools: joined(Object.keys(child(system, 'tools'))),
     notes: stripHtml(str(child(details, 'biography').value)),
+    own: readOwnSheetValues(child(child(data, 'flags'), 'fumble')[OWN_VALUES]),
   };
 }
 
@@ -449,6 +458,7 @@ function roll20Sheet(data: Raw): Sheet {
     features: rows('traits').map((row) => ({
       name: row.name,
       notes: row.description,
+      source: row.source_type.trim(),
     })),
     inventory: rows('inventory')
       .filter((row) => row.itemname.trim())
@@ -464,15 +474,109 @@ function roll20Sheet(data: Raw): Sheet {
     armor: proficiencies('ARMOR'),
     tools: joined([proficiencies('TOOL'), proficiencies('OTHER')]),
     notes: stripHtml(str(data.bio)),
+    own: readOwnSheetValues(json(get(OWN_VALUES))),
   };
 }
 
-export function fromVtt(input: VttData, catalog: DdbCatalog, feat: string): DdbResult {
+function json(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+function countedHitPoints(character: Character, catalog: DdbCatalog): number {
+  const { className, subclass, level, multiclass, species, features } = character;
+  const classes = [
+    { className, subclass, level: classLevel(character) },
+    ...multiclass,
+  ].map((entry) => {
+    const cls = catalog.classes.find((item) => item.id === entry.className);
+    return { cls, subclass: findSubclass(cls, entry.subclass), level: entry.level };
+  });
+  return featureHitPoints({
+    classes,
+    species: catalog.species.find((item) => item.id === species),
+    level,
+    feats: features.flatMap(({ featId, name }) => (featId ? [{ id: featId, name }] : [])),
+  }).bonus;
+}
+
+function ownScore(character: Character, own: OwnValues, key: AbilityKey): number {
+  const kept = own.abilities[key];
+  const score = character.abilities[key];
+  const change = score - own.shown.abilities[key];
+  if (!change) return kept;
+  return (
+    [kept + change, score].find(
+      (value) =>
+        value >= LIMITS.ability.min &&
+        value <= LIMITS.ability.max &&
+        abilityScore(
+          { ...character, abilities: { ...own.abilities, [key]: value } },
+          key,
+        ) === score,
+    ) ?? kept
+  );
+}
+
+function withOwnValues(
+  character: Character,
+  own: OwnValues,
+  sheet: Sheet,
+  counted: number,
+): Character {
+  const change = character.hp.max - own.shown.maxHp;
+  const fromFeatures = Math.max(0, own.shown.maxHp - own.maxHp - own.maxHpBonus);
+  const grown = change ? Math.max(0, counted - fromFeatures) : 0;
+  const featureBonus = fromFeatures + grown;
+  const read = {
+    ...character,
+    hp: {
+      ...character.hp,
+      max: bounded(own.maxHp + change - grown, LIMITS.hp.min, LIMITS.hp.max, 0),
+      ...(own.maxHpBonus ? { maxBonus: own.maxHpBonus } : {}),
+      ...(featureBonus ? { featureBonus } : {}),
+    },
+    inventory: character.inventory.map((item, index) =>
+      item.attunement && own.attuned.includes(sheet.inventory[index]!.name)
+        ? { ...item, attuned: true }
+        : item,
+    ),
+  };
+  return {
+    ...read,
+    abilities: Object.fromEntries(
+      ABILITY_KEYS.map((key) => [key, ownScore(read, own, key)]),
+    ) as Record<AbilityKey, number>,
+  };
+}
+
+function withoutCounted(character: Character, counted: number): Character {
+  const { max } = character.hp;
+  const featureBonus = Math.min(counted, max - 1);
+  return {
+    ...character,
+    hp: {
+      ...character.hp,
+      max: Math.max(1, max - counted),
+      ...(featureBonus ? { featureBonus } : {}),
+    },
+  };
+}
+
+export function fromVtt(
+  input: VttData,
+  catalog: DdbCatalog,
+  feat: string,
+  english: DdbCatalog = catalog,
+): DdbResult {
   const sheet =
     input.format === 'foundry' ? foundrySheet(input.data) : roll20Sheet(input.data);
   const source = input.format === 'foundry' ? 'Foundry VTT' : 'Roll20';
   const warnings: DdbWarning[] = [];
-  const setup = importClasses(catalog.classes, sheet.classes);
+  const setup = importClasses(catalog.classes, sheet.classes, english.classes);
   if (setup.unmatched) warnings.push('class');
   const species = byName(catalog.species, sheet.species);
   if (sheet.species && !species) warnings.push('species');
@@ -541,9 +645,35 @@ export function fromVtt(input: VttData, catalog: DdbCatalog, feat: string): DdbR
     features: featureRows(sheet.features, catalog, feat, source),
     armorProficiencies: sheet.armor,
     weaponProficiencies: sheet.weapons,
-    toolProficiencies: sheet.tools,
+    toolProficiencies: sheet.own?.tools || sheet.tools,
     languages: sheet.languages,
     notes: sheet.notes,
   };
-  return { character, warnings };
+  const counted = countedHitPoints(character, english);
+  const own = sheet.own
+    ? withOwnValues(character, sheet.own, sheet, counted)
+    : withoutCounted(character, counted);
+  return { character: finishImport(own, catalog, english), warnings };
+}
+
+export function missingNames(input: VttData, catalog: DdbCatalog): number {
+  const { classes, species, background, spells } =
+    input.format === 'foundry' ? foundrySheet(input.data) : roll20Sheet(input.data);
+  const missing = (list: readonly { name: string }[], names: readonly string[]) => {
+    const known = new Set(list.map((entry) => entry.name.toLowerCase()));
+    return names.filter((name) => name.trim() && !known.has(name.trim().toLowerCase()))
+      .length;
+  };
+  return (
+    missing(
+      catalog.classes,
+      classes.map((entry) => entry.name),
+    ) +
+    missing(catalog.species, [species]) +
+    missing(catalog.backgrounds, [background]) +
+    missing(
+      catalog.spells,
+      spells.map((entry) => entry.name),
+    )
+  );
 }

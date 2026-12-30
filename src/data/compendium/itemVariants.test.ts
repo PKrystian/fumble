@@ -4,7 +4,6 @@ import {
   interpolateVariantEntries,
   resolveVariantBaseItems,
   variantBaseItems,
-  variantInheritedString,
   variantInheritedStrings,
   variantInherits,
 } from './itemVariants';
@@ -152,8 +151,6 @@ describe('item variant helpers', () => {
     expect(variantInherits(variant)).toMatchObject({ namePrefix: '+1 ' });
     expect(variantInherits({ direct: 'value' })).toEqual({ direct: 'value' });
     expect(variantInherits(undefined)).toEqual({});
-    expect(variantInheritedString(variant, 'namePrefix')).toBe('+1 ');
-    expect(variantInheritedString(variant, 'nameSuffix')).toBeUndefined();
     expect(variantInheritedStrings(variant, 'classFeatures')).toEqual([
       'Replicate Magic Item',
     ]);

@@ -133,14 +133,6 @@ export function variantBaseItems(variant: JsonObject | undefined): ItemVariantBa
   });
 }
 
-export function variantInheritedString(
-  variant: JsonObject | undefined,
-  key: string,
-): string | undefined {
-  const value = variantInherits(variant)[key];
-  return typeof value === 'string' ? value : undefined;
-}
-
 export function variantInheritedStrings(
   variant: JsonObject | undefined,
   key: string,

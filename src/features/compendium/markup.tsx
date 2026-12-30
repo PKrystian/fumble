@@ -5,8 +5,9 @@ import { RollableDice } from '@/features/dice/RollableDice';
 import { RechargeRoll } from '@/features/dice/RechargeRoll';
 import { DEFAULT_LOCALE, type Locale } from '@/i18n/locales';
 import { translate } from '@/i18n/useT';
-import { stripMarkup } from '@/data/transform/util';
+import { bonusLabel, stripMarkup } from '@/data/transform/util';
 import { polishNumbers } from '@/data/compendium/localizeValue';
+import { bookLabel } from './bookLabel';
 import { localizeFormula } from './formula';
 import { ReferenceLink } from './ReferenceLink';
 import { bookAnchorHash } from '@/features/books/readerAnchor';
@@ -62,7 +63,7 @@ const SAVE_ABILITY: Record<Locale, Record<string, string>> = {
     dex: 'Zręczności',
     con: 'Kondycji',
     int: 'Inteligencji',
-    wis: 'Roztropności',
+    wis: 'Mądrości',
     cha: 'Charyzmy',
   },
 };
@@ -75,6 +76,9 @@ const ATTACK_TYPES: Record<Locale, Record<string, string>> = {
     ms: 'Melee Spell Attack:',
     rs: 'Ranged Spell Attack:',
     'ms,rs': 'Melee or Ranged Spell Attack:',
+    mp: 'Melee Power Attack:',
+    rp: 'Ranged Power Attack:',
+    'mp,rp': 'Melee or Ranged Power Attack:',
     m: 'Melee Attack Roll:',
     r: 'Ranged Attack Roll:',
     'm,r': 'Melee or Ranged Attack Roll:',
@@ -86,6 +90,9 @@ const ATTACK_TYPES: Record<Locale, Record<string, string>> = {
     ms: 'Atak Zaklęciem Wręcz:',
     rs: 'Atak Zaklęciem na Dystans:',
     'ms,rs': 'Atak Zaklęciem Wręcz lub na Dystans:',
+    mp: 'Atak Mocą Wręcz:',
+    rp: 'Atak Mocą na Dystans:',
+    'mp,rp': 'Atak Mocą Wręcz lub na Dystans:',
     m: 'Rzut na Atak Wręcz:',
     r: 'Rzut na Atak Dystansowy:',
     'm,r': 'Rzut na Atak Wręcz lub Dystansowy:',
@@ -148,7 +155,7 @@ const POLISH_REFERENCE_LABELS: Record<string, string> = {
   'eberron: rising from the last war': 'Eberron: Powstanie z Ostatniej Wojny',
   'ever-full sails': 'Zawsze Pełne Żagle',
   'explosive rounds': 'Wybuchowe Pociski',
-  'fey wanderer': 'Wróżkowy Wędrowiec',
+  'fey wanderer': 'Feeryczny Wędrowiec',
   "fizban's treasury of dragons": 'Skarbiec Smoków Fizbana',
   flames: 'Płomienie',
   'flapjack the flumph': 'Flapjack, flumph',
@@ -410,7 +417,7 @@ const POLISH_LORE_LABELS: Record<string, string> = {
   'merrshaulk, master of the pit': 'Merrshaulk, Władca Jamy',
   'minions of rak tulkhesh': 'Słudzy Raka Tulkhesha',
   'note to the dm: playing an angelic guide':
-    'Uwaga dla MP: Odgrywanie Anielskiego Przewodnika',
+    'Uwaga dla MG: Odgrywanie Anielskiego Przewodnika',
   'obsession with tragedy': 'Obsesja na Punkcie Tragedii',
   'obedience and ambition': 'Posłuszeństwo i Ambicja',
   'ogres of war': 'Ogry Wojny',
@@ -579,8 +586,8 @@ const POLISH_CREATURE_LABELS: Record<string, string> = {
     'Feeryczny Smok (jeśli jest czerwony, pomarańczowy lub żółty)',
   'faerie dragon (jeśli jest zielony, niebieski, indygo lub fioletowy)':
     'Feeryczny Smok (jeśli jest zielony, niebieski, indygo lub fioletowy)',
-  'fey dotknął': 'Dotknięty przez Wróżki',
-  'fey wędrowiec': 'Wróżkowy Wędrowiec',
+  'fey dotknął': 'Dotknięty przez Feerie',
+  'fey wędrowiec': 'Feeryczny Wędrowiec',
   'humanoid mutuje': 'Humanoidalna Mutacja',
   piercing: 'Przebijacz',
   piercer: 'Przebijacz',
@@ -848,11 +855,15 @@ const POLISH_TITLE_WORDS: Record<string, string> = {
 
 interface LabelSet {
   hit: string;
+  hitOrMiss: string;
   miss: string;
   dc: string;
   dcYourSpellSave: string;
+  hitYourSpellAttack: string;
   saveSuffix: string;
   failure: string;
+  firstFailure: string;
+  secondFailure: string;
   success: string;
   failureOrSuccess: string;
   trigger: string;
@@ -863,11 +874,15 @@ interface LabelSet {
 const LABELS: Record<Locale, LabelSet> = {
   en: {
     hit: 'Hit:',
+    hitOrMiss: 'Hit or Miss:',
     miss: 'Miss:',
     dc: 'DC',
     dcYourSpellSave: 'your spell save DC',
+    hitYourSpellAttack: 'your spell attack modifier',
     saveSuffix: ' Saving Throw:',
     failure: 'Failure:',
+    firstFailure: 'First Failure:',
+    secondFailure: 'Second Failure:',
     success: 'Success:',
     failureOrSuccess: 'Failure or Success:',
     trigger: 'Trigger:',
@@ -876,11 +891,15 @@ const LABELS: Record<Locale, LabelSet> = {
   },
   pl: {
     hit: 'Trafienie:',
+    hitOrMiss: 'Trafienie lub chybienie:',
     miss: 'Chybienie:',
     dc: 'ST',
     dcYourSpellSave: 'ST rzutu obronnego twojego zaklęcia',
+    hitYourSpellAttack: 'twój modyfikator ataku zaklęciem',
     saveSuffix: '',
     failure: 'Niepowodzenie:',
+    firstFailure: 'Pierwsze niepowodzenie:',
+    secondFailure: 'Drugie niepowodzenie:',
     success: 'Powodzenie:',
     failureOrSuccess: 'Niepowodzenie lub Powodzenie:',
     trigger: 'Wyzwalacz:',
@@ -1195,14 +1214,14 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/^druid$/i, 'Druid')
     .replace(/^serpents$/i, 'węże')
     .replace(/^Vision and Light$/i, 'Wizja i Światło')
-    .replace(/^Fey Wanderer$/i, 'Wróżkowy Wędrowiec')
+    .replace(/^Fey Wanderer$/i, 'Feeryczny Wędrowiec')
     .replace(/^Diviner$/i, 'Wróżbita')
     .replace(/^Archfey Patron$/i, 'Patron Arcyfeja')
     .replace(/^Wild Magic Sorcery$/i, 'Dzika Magia')
     .replace(/\bKnights of the Mystic Fire\b/gi, 'Rycerze Mistycznego Ognia')
     .replace(/\bPaladins\b/gi, 'Paladyni')
     .replace(/\bEldritch Knights\b/gi, 'Rycerze Eldryccy')
-    .replace(/\bEldritch Knight\b/gi, 'Rycerz Eldrycki')
+    .replace(/\bEldritch Knight\b/gi, 'Mistyczny Rycerz')
     .replace(/\bBladesingingu\b/gi, 'Śpiewu Ostrzy')
     .replace(/\bBladesinging\b/gi, 'Śpiew Ostrzy')
     .replace(/\bBladesingerzy\b/gi, 'Śpiewacy Ostrzy')
@@ -1267,25 +1286,10 @@ function localizePolishLabel(text: string, locale: Locale): string {
     .replace(/\bUnderdarku\b/gi, 'Podmroku')
     .replace(/\bUnderdark\b/gi, 'Podmrok')
     .replace(/\bw Shadowfell\b/gi, 'w Krainie Cieni')
-    .replace(/\bShadowfell\b/gi, 'Krainie Cieni')
-    .replace(/\bkrainie Faerie\b/gi, 'Krainie Wróżek')
-    .replace(/\bkrainę Faerie\b/gi, 'Krainę Wróżek')
-    .replace(/\bPlan Faerie\b/gi, 'Kraina Wróżek')
-    .replace(/\bPochodzenie Faerie\b/gi, 'Pochodzenie Wróżek')
-    .replace(/\bkrólową faerie\b/gi, 'królową wróżek')
-    .replace(/\bsmokami faerie\b/gi, 'wróżkowymi smokami')
-    .replace(/\bsmoki faerie\b/gi, 'wróżkowe smoki')
-    .replace(/\bsmokiem faerie\b/gi, 'wróżkowym smokiem')
-    .replace(/\bsmoka faerie\b/gi, 'wróżkowego smoka')
-    .replace(/\bsmok faerie\b/gi, 'wróżkowy smok')
-    .replace(/\bfaerie smoki\b/gi, 'wróżkowe smoki')
-    .replace(/\bfaerie smoka\b/gi, 'wróżkowego smoka')
-    .replace(/\bfaerie smok\b/gi, 'wróżkowy smok')
-    .replace(/\bblaskiem faerie\b/gi, 'blaskiem wróżkowym')
-    .replace(/\bfaerie\b/gi, 'wróżkowy');
+    .replace(/\bShadowfell\b/gi, 'Krainie Cieni');
   localized = localized
-    .replace(/^Fey Dotknął$/i, 'Dotknięty przez Wróżki')
-    .replace(/^Fey Wędrowiec$/i, 'Wróżkowy Wędrowiec')
+    .replace(/^Fey Dotknął$/i, 'Dotknięty przez Feerie')
+    .replace(/^Fey Wędrowiec$/i, 'Feeryczny Wędrowiec')
     .replace(/\bFey\b/gi, 'Fej')
     .replace(/\bTortles\b/gi, 'Żółwiołaki')
     .replace(/\bTortle\b/gi, 'Żółwiołak')
@@ -1602,8 +1606,12 @@ export function statblockLabel(
       return `${labels.hit} `;
     case 'm':
       return `${labels.miss} `;
+    case 'hom':
+      return `${labels.hitOrMiss} `;
     case 'dcYourSpellSave':
       return labels.dcYourSpellSave;
+    case 'hitYourSpellAttack':
+      return first ? undefined : labels.hitYourSpellAttack;
     case 'chance':
       return `${first}%`;
     case 'recharge':
@@ -1613,7 +1621,7 @@ export function statblockLabel(
     case 'actSave':
       return saveLabel(locale, first);
     case 'actSaveFail':
-      return labels.failure;
+      return failureLabel(locale, first);
     case 'actSaveSuccess':
       return labels.success;
     case 'actSaveSuccessOrFail':
@@ -1627,6 +1635,15 @@ export function statblockLabel(
     default:
       return undefined;
   }
+}
+
+function failureLabel(locale: Locale, step: string): string {
+  const labels = LABELS[locale];
+  return { '1': labels.firstFailure, '2': labels.secondFailure }[step] ?? labels.failure;
+}
+
+export function abilityGenitive(locale: Locale, ability: string): string | undefined {
+  return SAVE_ABILITY[locale][ability];
 }
 
 function saveLabel(locale: Locale, ability: string): string {
@@ -1662,13 +1679,12 @@ function featureLabel(first: string, parts: string[], sourceIndexes: number[]): 
 
 function bookReference(
   tag: 'book' | 'adventure',
-  first: string,
   parts: string[],
   key: number,
   locale: Locale,
 ): ReactNode {
   const source = parts[1]?.trim();
-  const display = localizePolishLabel(parts[3]?.trim() || first, locale);
+  const display = localizePolishLabel(bookLabel(parts.join('|'), locale), locale);
   const bookId = source?.toLowerCase();
   if (!bookId || !hasBook(bookId)) return <Fragment key={key}>{display}</Fragment>;
   const chapter = Number(parts[2]);
@@ -1742,13 +1758,12 @@ function diceLabel(
 ): string {
   if (label && !expression.includes('summonSpellLevel')) return label;
   return expression
-    .split(';')[0]!
+    .replaceAll(';', '/')
     .replace(/#\$prompt_number.*?\$#/g, translate(locale, 'compendium.detail.modifier'));
 }
 
 function skillCheckLabel(first: string, parts: string[]): string {
-  const match = /^\S+\s+(.+)$/.exec(first.trim());
-  return match?.[1] ?? parts[2]?.trim() ?? parts[1]?.trim() ?? first;
+  return parts[2]?.trim() ?? parts[1]?.trim() ?? first;
 }
 
 function slugify(value: string): string {
@@ -1779,6 +1794,8 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
   const first = parts[0]!;
   const source = parts[1] || undefined;
   const display = parts[2] || first;
+  const bonus = bonusLabel(tag, first);
+  if (bonus) return <Fragment key={key}>{parts[1] || bonus}</Fragment>;
 
   switch (tag) {
     case 'b':
@@ -1820,6 +1837,12 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
           <em className="text-ink-300">{LABELS[locale].miss}</em>{' '}
         </Fragment>
       );
+    case 'hom':
+      return (
+        <Fragment key={key}>
+          <em className="text-ink-300">{LABELS[locale].hitOrMiss}</em>{' '}
+        </Fragment>
+      );
     case 'dc':
       return (
         <Fragment key={key}>
@@ -1848,7 +1871,7 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
     case 'actSaveFail':
       return (
         <em key={key} className="font-semibold not-italic text-ink-100">
-          {LABELS[locale].failure}
+          {failureLabel(locale, first)}
         </em>
       );
     case 'actSaveSuccess':
@@ -1881,9 +1904,14 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
           {LABELS[locale].response}
         </em>
       );
+    case 'hitYourSpellAttack':
+      return (
+        <Fragment key={key}>
+          {first ? localizePolishLabel(first, locale) : LABELS[locale].hitYourSpellAttack}
+        </Fragment>
+      );
     case 'filter':
     case 'footnote':
-    case 'hitYourSpellAttack':
       return <Fragment key={key}>{localizePolishLabel(first, locale)}</Fragment>;
     case 'language':
       return (
@@ -1929,7 +1957,7 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
       return <Fragment key={key}>{localizePolishLabel(first, locale)}</Fragment>;
     case 'book':
     case 'adventure':
-      return bookReference(tag, first, parts, key, locale);
+      return bookReference(tag, parts, key, locale);
     case 'quickref':
       return <Fragment key={key}>{quickrefLabel(locale, parts)}</Fragment>;
     case 'card': {
@@ -1941,7 +1969,7 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
           key={key}
           category="decks"
           slug={slugify(deckName)}
-          label={localizePolishLabel(first, locale)}
+          label={localizePolishLabel(parts[3]?.trim() || first, locale)}
           {...(deckSource ? { source: deckSource } : {})}
         />
       );
@@ -1972,6 +2000,16 @@ function renderTag(content: string, key: number, locale: Locale): ReactNode {
         </span>
       );
     }
+    case 'deity':
+      return (
+        <ReferenceLink
+          key={key}
+          category="deities"
+          slug={slugify(first)}
+          label={parts[3] || fullyTranslated(first, localizePolishLabel(first, locale))}
+          {...(parts[2] ? { source: parts[2] } : {})}
+        />
+      );
     default: {
       const category = LINKABLE[tag];
       if (category) {

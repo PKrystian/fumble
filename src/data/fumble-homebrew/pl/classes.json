@@ -394,7 +394,7 @@
             "type": "entries",
             "name": "Ognisko magiczne na czarowaniu",
             "entries": [
-              "Możesz używać ogniska magicznego tajemnego jako {@variantrule Spellcasting Focus|XPHB|ognisko magiczne} swoich zaklęć Wiedźmy. Wiedźmy mogą również używać jako ogniska magicznego tajemnego nietypowych, własnoręcznie wykonanych lub przerobionych przedmiotów, takich jak miotły, noże kuchenne, czajniki, lalki lub podobne domowe przedmioty. Aby użyć takiego przedmiotu jako ogniska magicznego tajemnego, musisz poświęcić 1 godzinę na medytację i przeznaczyć go do tego celu."
+              "Możesz używać ogniska magicznego tajemnego jako {@variantrule Spellcasting Focus|XPHB|ogniska magicznego} swoich zaklęć Wiedźmy. Wiedźmy mogą również używać jako ogniska magicznego tajemnego nietypowych, własnoręcznie wykonanych lub przerobionych przedmiotów, takich jak miotły, noże kuchenne, czajniki, lalki lub podobne domowe przedmioty. Aby użyć takiego przedmiotu jako ogniska magicznego tajemnego, musisz poświęcić 1 godzinę na medytację i przeznaczyć go do tego celu."
             ]
           },
           {
@@ -828,7 +828,7 @@
                   ],
                   [
                     "9",
-                    "{@spell Insect Plague|XPHB|Plaga Owadów}, {@spell Hold Monster|XPHB|Unieruchom Potwora}"
+                    "{@spell Insect Plague|XPHB|Plaga Owadów}, {@spell Hold Monster|XPHB|Spętanie Potwora}"
                   ]
                 ]
               },
@@ -1313,7 +1313,7 @@
               {
                 "type": "item",
                 "name": "Ręka Węża",
-                "entry": "Twoje dodatkowe obrażenia od trucizny rosną do {@damage 1d8}. Po godzinnym rytuale twoja wężowa ręka może skopiować właściwości magicznej broni do walki wręcz, którą posiadasz, zajmując przy tym jeden komórka dostrojenia. Nie działa to na artefakty. Skopiowana w ten sposób broń legendarna zajmuje dwa komórki dostrojenia."
+                "entry": "Twoje dodatkowe obrażenia od trucizny rosną do {@damage 1d8}. Po godzinnym rytuale twoja wężowa ręka może skopiować właściwości magicznej broni do walki wręcz, którą posiadasz, zajmując przy tym jedno miejsce dostrojenia. Nie działa to na artefakty. Skopiowana w ten sposób broń legendarna zajmuje dwa miejsca dostrojenia."
               }
             ]
           }
@@ -1705,7 +1705,7 @@
     "primaryAbility": "Inteligencja",
     "savingThrows": "Kondycja, Inteligencja",
     "proficiencies": "Pancerz: Lekki - Broń: Maczuga, Sztylet, Lekka kusza, Kostur, Proca, Włócznia - Umiejętności: wybierz 2 z Opieki nad zwierzętami, Arkana, Oszustwo, Historia, Intuicja, Śledztwo, Percepcja, Perswazja",
-    "armorProficiencies": "Światło",
+    "armorProficiencies": "Lekki",
     "weaponProficiencies": "Maczuga, sztylet, lekka kusza, kij, proca, włócznia",
     "toolProficiencies": "",
     "subclassTitle": "Specjalizacje psioniczne",
@@ -1716,7 +1716,7 @@
         "entries": [
           "Człowiek w skórzanej zbroi unosi ręce w górę, jakby dyrygował orkiestrą. Kiedy naczynie krwionośne pęka w ich oczach, a nos zaczyna krwawić, człowiek ignoruje ból i powoduje, że na orbicie wokół niego pojawiają się trzy kule wirującej energii. Kiedy kule tworzą barierę ochronną, człowiek rusza w stronę szarżującego stada gnolli, a jego szczęki są zaciśnięte z ponurą determinacją.",
           "Dwóch monarchów siedzi przy tabeli i negocjuje traktat, podczas gdy elf w szatach czuwa nad przebiegiem obrad. Elf przykłada palec do ich skroni, uspokajając ich umysł i po kolei czytając w myślach przywódców, aby wyeliminować wszelkie kłamstwa przed podpisaniem monarchów.",
-          "Rycząc ze złości, Rubinowe Smocze Dziecię podnosi pięść w rękawiczce w kierunku nadchodzącej sowoniedźwiedzia. Z nagłym przypływem ciepła, kolumna płomieni wystrzeliwuje z ziemi i zwęgla mięso, pióra i futro, powodując ucieczkę sowoniedźwiedzia. Następnie Smocze Dziecię upada na ziemię, walcząc o oddychanie, pomimo wysiłku wywołanego mocą, która uratowała im życie.",
+          "Rycząc ze złości, Rubinowe Smocze Dziecię podnosi pięść w rękawiczce w kierunku nadchodzącej sowoniedźwiedzia. Z nagłym przypływem ciepła, kolumna płomieni wystrzeliwuje z ziemi i zwęgla mięso, pióra i futro, powodując ucieczkę sowoniedźwiedzia. Następnie Smocze Dziecię upada na ziemię, walcząc o oddychanie, pomimo obciążenia wywołanego mocą, która uratowała im życie.",
           "Talent jest mistrzem psioniki - źródłem niesamowitej mocy powstałej dzięki samej sile woli. Talent może poruszać i zmieniać materię, czas, grawitację, prawa fizyki lub umysł innej istoty. W rzadkich przypadkach rodzi się istota z potencjałem wykorzystania mocy psionicznej. Ale tylko ci, którzy doświadczą przebudzenia, wydarzenia aktywującego zdolności talentu, mogą wykorzystać pełną siłę umysłu.",
           {
             "type": "section",
@@ -1795,7 +1795,7 @@
         "level": 1,
         "name": "Moce psioniczne",
         "entries": [
-          "Po przebudzeniu twojego psionicznego potencjału możesz manifestować moce samą siłą woli. Zobacz \"{@book Psionics|TalPsi|1}\", aby zapoznać się z ogólnymi zasadami manifestowania mocy i \"{@filter Powers|psionics|source=talpsi}\", aby zapoznać się z listą mocy, z których możesz wybierać.",
+          "Po przebudzeniu twojego psionicznego potencjału możesz manifestować moce samą siłą woli. Zobacz \"{@book Psionics|TalPsi|1}\", aby zapoznać się z ogólnymi zasadami manifestowania mocy i \"{@filter Moce|psionics|source=talpsi}\", aby zapoznać się z listą mocy, z których możesz wybierać.",
           {
             "type": "entries",
             "name": "Zdolność manifestacji",
@@ -1831,7 +1831,7 @@
             "name": "Wynik manifestacji",
             "page": 13,
             "entries": [
-              "Każda potęga {@filter 2nd order or higher|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend} ma wynik manifestacji równy jej kręgowi. Wynik manifestacji mocy zwiększa się o 1 za każdą inną moc, na której się koncentrujesz, kiedy ją manifestujesz. Na przykład, jeśli spróbujesz zamanifestować moc {@i {@psionic Again|TalPsi|ponownie}} 2. kręgu, koncentrując się na {@i {@psionic Apparition|TalPsi|zjawa}} i {@i {@psionic Caress of Fire|TalPsi|Pieszczota Ognia}}, wynik manifestacji {@i again} wynosi 4."
+              "Każda potęga {@filter 2. rzędu lub wyższego|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend} ma wynik manifestacji równy jej kręgowi. Wynik manifestacji mocy zwiększa się o 1 za każdą inną moc, na której się koncentrujesz, kiedy ją manifestujesz. Na przykład, jeśli spróbujesz zamanifestować moc {@i {@psionic Again|TalPsi|ponownie}} 2. kręgu, koncentrując się na {@i {@psionic Apparition|TalPsi|zjawa}} i {@i {@psionic Caress of Fire|TalPsi|Pieszczota Ognia}}, wynik manifestacji {@i again} wynosi 4."
             ]
           },
           {
@@ -1839,61 +1839,61 @@
             "name": "Testy manifestacyjne",
             "page": 13,
             "entries": [
-              "Ilekroć {@action Manifest a Power|TalPsi|manifestowanie mocy} z {@filter 2nd order or higher|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend}, musisz wykonać test manifestacji na koniec czasu manifestacji mocy. Aby wykonać test manifestacji, rzuć kością manifestacji i zanotuj wynik:",
+              "Ilekroć {@action Manifest a Power|TalPsi|manifestowanie mocy} z {@filter 2. rzędu lub wyższego|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend}, musisz wykonać test manifestacji na koniec czasu manifestacji mocy. Aby wykonać test manifestacji, rzuć kością manifestacji i zanotuj wynik:",
               {
                 "type": "list",
                 "items": [
                   "Jeśli wynik rzutu jest wyższy niż wynik manifestacji mocy, manifestujesz moc.",
-                  "Jeśli wynik jest równy wynikowi manifestacji mocy, manifestujesz moc, a następnie zyskujesz 1 obciążenie.",
-                  "Jeśli wynik rzutu jest niższy niż wynik manifestacji mocy, manifestujesz moc, a następnie zyskujesz napięcie równe kręgowi mocy."
+                  "Jeśli wynik jest równy wynikowi manifestacji mocy, manifestujesz moc, a następnie zyskujesz 1 punkt obciążenia.",
+                  "Jeśli wynik rzutu jest niższy niż wynik manifestacji mocy, manifestujesz moc, a następnie zyskujesz obciążenie równe kręgowi mocy."
                 ]
               },
-              "Jeśli poziom wysiłku, jaki uzyskasz w wyniku manifestacji mocy, spowoduje przekroczenie maksymalnego wysiłku (patrz \"Wysiłek\" poniżej), możesz wybrać albo zamanifestowanie mocy, a następnie natychmiastową śmierć; lub nie manifestować mocy, nie zyskiwać napięcia i spadać do 0 punktów wytrzymałości."
+              "Jeśli poziom obciążenia, jaki uzyskasz w wyniku manifestacji mocy, spowoduje przekroczenie maksymalnego obciążenia (patrz \"Obciążenie\" poniżej), możesz wybrać albo zamanifestowanie mocy, a następnie natychmiastową śmierć; lub nie manifestować mocy, nie zyskiwać obciążenia i spadać do 0 punktów wytrzymałości."
             ]
           },
           {
             "type": "entries",
-            "name": "Napięcie",
+            "name": "Obciążenie",
             "page": 13,
             "entries": [
-              "Manifestowanie mocy psionicznych może wywrzeć stres na ciało, umysł i duszę manifestującego. Mechanika napięcia reprezentuje stres dla twojej postaci talentu.",
+              "Manifestowanie mocy psionicznych może wywrzeć stres na ciało, umysł i duszę manifestującego. Mechanika obciążenia reprezentuje stres dla twojej postaci talentu.",
               {
                 "type": "entries",
                 "name": "Maksymalne obciążenie",
                 "entries": [
-                  "Na 1. poziomie maksymalne obciążenie wynosi 5. Jeśli kiedykolwiek przekroczysz maksymalne obciążenie, umierasz. Jeśli po śmierci powrócisz do życia w wyniku wzrostu napięcia, wrócisz do życia z napięciem równym maksymalnemu obciążeniu.",
+                  "Na 1. poziomie maksymalne obciążenie wynosi 5. Jeśli kiedykolwiek przekroczysz maksymalne obciążenie, umierasz. Jeśli po śmierci powrócisz do życia w wyniku wzrostu obciążenia, wrócisz do życia z obciążeniem równym maksymalnemu obciążeniu.",
                   "Maksymalne obciążenie wzrasta wraz ze zdobywaniem poziomów talentu, jak pokazano w kolumnie Maksymalne obciążenie w tabeli Talentów."
                 ]
               },
               {
                 "type": "entries",
-                "name": "Zdobywanie napięcia",
+                "name": "Zdobywanie obciążenia",
                 "entries": [
-                  "W przypadku talentu napięcie może objawiać się na trzy różne sposoby:",
+                  "W przypadku talentu obciążenie może objawiać się na trzy różne sposoby:",
                   {
                     "type": "list",
                     "items": [
-                      "Kiedy zdobędziesz {@b body strain}, twoja sprawność fizyczna zostanie wyczerpana.",
-                      "Kiedy zdobędziesz {@b mind strain}, twoja siła psychiczna słabnie.",
-                      "Kiedy zyskujesz {@b soul strain}, twoje połączenie z sobą i rzeczywistością słabnie."
+                      "Kiedy zdobędziesz {@b obciążenie ciała}, twoja sprawność fizyczna zostanie wyczerpana.",
+                      "Kiedy zdobędziesz {@b obciążenie umysłu}, twoja siła psychiczna słabnie.",
+                      "Kiedy zyskujesz {@b obciążenie duszy}, twoje połączenie z sobą i rzeczywistością słabnie."
                     ]
                   },
-                  "Za każdym razem, gdy zwiększasz napięcie, wybierasz, jakiego rodzaju jest to napięcie i jak duże jest to obciążenie. Na przykład, jeśli zyskasz 3 napięcie podczas manifestowania {@filter 3rd-order power|psionics|order=3rd-order|source=talpsi==extend}, możesz wybrać wzmocnienie wszystkich 3 jako napięcie ciała, umysłu lub duszy; możesz zyskać 2 obciążenia w ciele i 1 w umyśle; możesz zyskać po 1 obciążeniu ciała, umysłu i duszy; i tak dalej."
+                  "Za każdym razem, gdy zwiększasz obciążenie, wybierasz, jakiego rodzaju jest to obciążenie i jak duże jest to obciążenie. Na przykład, jeśli zyskasz 3 punkty obciążenia podczas manifestowania {@filter mocy 3. rzędu|psionics|order=3rd-order|source=talpsi==extend}, możesz wybrać wzmocnienie wszystkich 3 jako obciążenie ciała, umysłu lub duszy; możesz zyskać 2 punkty obciążenia w ciele i 1 w umyśle; możesz zyskać po 1 obciążeniu ciała, umysłu i duszy; i tak dalej."
                 ]
               },
               {
                 "type": "entries",
-                "name": "Efekty napięcia",
+                "name": "Efekty obciążenia",
                 "entries": [
-                  "Gdy zyskujesz obciążenie, zyskujesz szkodliwe efekty wysiłku, jak pokazano w tabeli Obciążenie talentów. Efekty te kumulują się. Na przykład, jeśli masz 3 obciążenie ciała, masz utrudnienie w testach Siły i Zręczności, a twoja prędkość spada o połowę.",
+                  "Gdy zyskujesz obciążenie, zyskujesz szkodliwe efekty obciążenia, jak pokazano w tabeli Obciążenie talentów. Efekty te kumulują się. Na przykład, jeśli masz 3 obciążenie ciała, masz utrudnienie w testach Siły i Zręczności, a twoja szybkość spada o połowę.",
                   {
                     "type": "table",
-                    "caption": "Szczep talentów",
+                    "caption": "Obciążenie talentu",
                     "page": 13,
                     "colLabels": [
-                      "Napięcie",
-                      "Skutki napięcia ciała",
-                      "Skutki napięcia umysłu",
+                      "Obciążenie",
+                      "Skutki obciążenia ciała",
+                      "Skutki obciążenia umysłu",
                       "Efekty zmęczenia duszy"
                     ],
                     "colStyles": [
@@ -1917,7 +1917,7 @@
                       ],
                       [
                         "3",
-                        "Prędkość zmniejszona o połowę",
+                        "Szybkość zmniejszona o połowę",
                         "Stracić biegłość we wszystkich umiejętnościach",
                         "Utrudnieniem rzutów obronnych na śmierć"
                       ],
@@ -1958,7 +1958,7 @@
                     "page": 13,
                     "name": "To mnóstwo efektów!",
                     "entries": [
-                      "Chociaż talent może zyskać w sumie dwanaście efektów wysiłku, tylko talenty na najwyższym poziomie muszą się martwić o kumulację wszystkich tych efektów - a nawet wtedy są wystarczająco wytrzymałe, aby sobie z tym poradzić. Na przykład, jako talent pierwszego poziomu, możesz mieć obciążenie równe maksymalnie 5 i cierpieć tylko trzy efekty wysiłku, niezależnie od tego, czy przyjmiesz 2 wysiłki ciała, 2 wysiłki umysłu i 1 wysiłek duszy, czy wszystkie 5 wysiłku ciała, umysłu lub duszy. W miarę postępów w tej klasie i maksymalnego wzrostu obciążenia, będziesz w stanie poradzić sobie z większymi efektami obciążenia i przyzwyczaić się do systemu.",
+                      "Chociaż talent może zyskać w sumie dwanaście efektów obciążenia, tylko talenty na najwyższym poziomie muszą się martwić o kumulację wszystkich tych efektów - a nawet wtedy są wystarczająco wytrzymałe, aby sobie z tym poradzić. Na przykład, jako talent pierwszego poziomu, możesz mieć obciążenie równe maksymalnie 5 i cierpieć tylko trzy efekty obciążenia, niezależnie od tego, czy przyjmiesz 2 obciążenia ciała, 2 obciążenia umysłu i 1 obciążenie duszy, czy wszystkie 5 obciążenia ciała, umysłu lub duszy. W miarę postępów w tej klasie i maksymalnego wzrostu obciążenia, będziesz w stanie poradzić sobie z większymi efektami obciążenia i przyzwyczaić się do systemu.",
                       "Wersja PDF tej klasy zawiera {@link custom character sheet|https://mcdm.gg/TalentSheet}, który ułatwia śledzenie naprężenia."
                     ]
                   },
@@ -1966,10 +1966,10 @@
                     "type": "entries",
                     "name": "Opcjonalne efekty kosmetyczne",
                     "entries": [
-                      "Za każdym razem, gdy zwiększysz napięcie, możesz także rzucić lub wybrać efekt kosmetyczny w tabeli Opcjonalnych efektów zmęczenia. Te efekty kosmetyczne nie mają wpływu na mechanikę gry, ale mogą pomóc ci w odgrywaniu ról, jakie odczuwa twoja postać, gdy przyjmuje na siebie większe obciążenie. Możesz łatwo stworzyć własne opcjonalne efekty obciążenia, które będą używane jako dodatek do efektów na stole lub zamiast nich.",
+                      "Za każdym razem, gdy zwiększysz obciążenie, możesz także rzucić lub wybrać efekt kosmetyczny w tabeli Opcjonalnych efektów zmęczenia. Te efekty kosmetyczne nie mają wpływu na mechanikę gry, ale mogą pomóc ci w odgrywaniu ról, jakie odczuwa twoja postać, gdy przyjmuje na siebie większe obciążenie. Możesz łatwo stworzyć własne opcjonalne efekty obciążenia, które będą używane jako dodatek do efektów na stole lub zamiast nich.",
                       {
                         "type": "table",
-                        "caption": "Opcjonalne efekty napięcia",
+                        "caption": "Opcjonalne efekty obciążenia",
                         "page": 13,
                         "colLabels": [
                           "{@dice d8}",
@@ -2018,7 +2018,7 @@
                   },
                   {
                     "type": "entries",
-                    "name": "Zmniejszenie napięcia",
+                    "name": "Zmniejszenie obciążenia",
                     "entries": [
                       "Kiedy skończysz krótki odpoczynek, możesz wydać Kości wytrzymałości, aby usunąć zmęczenie, zamiast używać ich do odzyskiwania punktów wytrzymałości. Za każdą wydaną w ten sposób Kość wytrzymałości tracisz 1 obciążenie ciała, umysłu lub duszy (twój wybór). Po zakończeniu długiego odpoczynku obciążenie zmniejsza się do 0.",
                       {
@@ -2027,7 +2027,7 @@
                         "name": "Pomoc Talentowi",
                         "entries": [
                           "Podczas testów inni gracze często chcieli znaleźć sposoby, aby pomóc talentowi obciążonemu stresem i jego szkodliwymi skutkami. Na szczęście można to osiągnąć na kilka sposobów.",
-                          "Używanie magii lub innych zasobów do przywracania punktów wytrzymałości jest wielką pomocą dla talentu cierpiącego na zmęczenie, ponieważ oznacza, że podczas krótkiego odpoczynku talent nie musi się martwić o wydanie Kości wytrzymałości, aby odzyskać punkty wytrzymałości i zamiast tego może zmniejszyć swoje zmęczenie. Podobnie zaklęcia takie jak {@spell enhance ability||Wzmocnienie Cechy} lub {@spell expeditious retreat||Szybki Odwrót} mogą minimalizować lub kompensować szkodliwe skutki napięcia. Nasze testy wykazały, że chociaż większość talentów rzadko potrzebuje takiej pomocy, jest ona jednak zwykle doceniana."
+                          "Używanie magii lub innych zasobów do przywracania punktów wytrzymałości jest wielką pomocą dla talentu cierpiącego na zmęczenie, ponieważ oznacza, że podczas krótkiego odpoczynku talent nie musi się martwić o wydanie Kości wytrzymałości, aby odzyskać punkty wytrzymałości i zamiast tego może zmniejszyć swoje zmęczenie. Podobnie zaklęcia takie jak {@spell enhance ability||Wzmocnienie Cechy} lub {@spell expeditious retreat||Szybki Odwrót} mogą minimalizować lub kompensować szkodliwe skutki obciążenia. Nasze testy wykazały, że chociaż większość talentów rzadko potrzebuje takiej pomocy, jest ona jednak zwykle doceniana."
                         ]
                       }
                     ]
@@ -2039,7 +2039,7 @@
                 "name": "Moce 1. kręgu",
                 "page": 14,
                 "entries": [
-                  "Na pierwszym poziomie znasz cztery {@filter 1st-order powers|psionics|order=1st-order}. Na wyższych poziomach uczysz się dodatkowego wybranego {@filter 1st-order powers|psionics|order=1st-order|source=talpsi==extend}, jak pokazano w kolumnie Mocy 1. kręgu w tabeli Talentów. Manifestowanie mocy 1. kręgu nie wymaga testu manifestacji."
+                  "Na pierwszym poziomie znasz cztery {@filter moce 1. rzędu|psionics|order=1st-order}. Na wyższych poziomach uczysz się dodatkowych wybranych {@filter mocy 1. rzędu|psionics|order=1st-order|source=talpsi==extend}, jak pokazano w kolumnie Mocy 1. kręgu w tabeli Talentów. Manifestowanie mocy 1. kręgu nie wymaga testu manifestacji."
                 ]
               },
               {
@@ -2047,7 +2047,7 @@
                 "name": "Znane moce",
                 "page": 14,
                 "entries": [
-                  "Na pierwszym poziomie znasz dwie moce 2. kręgu, które są mocami najwyższego kręgu, jakie możesz zamanifestować. Kiedy osiągniesz określone poziomy tej klasy, możesz manifestować moce wyższego kręgu: {@filter 3rd-order powers|psionics|order=3rd-order|source=talpsi==extend} na 5. poziomie, {@filter 4th-order powers|psionics|order=4th-order} na 9. poziomie, {@filter 5th-order powers|psionics|order=5th-order|source=talpsi==extend} na 13. poziomie i {@filter 6th-order powers|psionics|order=6th-order|source=talpsi==extend} na 17. poziomie."
+                  "Na pierwszym poziomie znasz dwie moce 2. kręgu, które są mocami najwyższego kręgu, jakie możesz zamanifestować. Kiedy osiągniesz określone poziomy tej klasy, możesz manifestować moce wyższego kręgu: {@filter moce 3. rzędu|psionics|order=3rd-order|source=talpsi==extend} na 5. poziomie, {@filter moce 4. rzędu|psionics|order=4th-order} na 9. poziomie, {@filter moce 5. rzędu|psionics|order=5th-order|source=talpsi==extend} na 13. poziomie i {@filter moce 6. rzędu|psionics|order=6th-order|source=talpsi==extend} na 17. poziomie."
                 ]
               },
               {
@@ -2055,13 +2055,13 @@
                 "name": "Nauka nowych mocy",
                 "page": 14,
                 "entries": [
-                  "Na pierwszym poziomie możesz nauczyć się tylko {@filter 2nd-order powers|psionics|order=2nd-order|source=talpsi==extend} i możesz manifestować {@filter 1st-order and 2nd-order powers|psionics|order=2nd-order;1st-order|source=talpsi==extend}. Jednak wraz ze wzrostem poziomu nie ma ograniczeń co do liczby mocy {@filter 2nd order or higher|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend}, których możesz się nauczyć. Ilekroć jesteś w stanie zamanifestować moce określonego kręgu, możesz nauczyć się mocy tego kręgu.",
+                  "Na pierwszym poziomie możesz nauczyć się tylko {@filter mocy 2. rzędu|psionics|order=2nd-order|source=talpsi==extend} i możesz manifestować {@filter moce 1. i 2. rzędu|psionics|order=2nd-order;1st-order|source=talpsi==extend}. Jednak wraz ze wzrostem poziomu nie ma ograniczeń co do liczby mocy {@filter 2. rzędu lub wyższego|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend}, których możesz się nauczyć. Ilekroć jesteś w stanie zamanifestować moce określonego kręgu, możesz nauczyć się mocy tego kręgu.",
                   "Za każdym razem, gdy zdobędziesz poziom w tej klasie, możesz nauczyć się jednej nowej mocy dowolnego kręgu od 2. do najwyższego kręgu mocy, jaki możesz zamanifestować. Dodatkowo, gdy zdobędziesz poziom w tej klasie, możesz wybrać jedną ze znanych ci mocy i zastąpić ją inną mocą tego samego lub niższego kręgu (minimum 2. kręgu).",
                   {
                     "type": "entries",
                     "name": "Uczenie się od innych",
                     "entries": [
-                      "Ilekroć inna istota, którą widzisz w promieniu 30 stóp od ciebie, manifestuje psioniczną moc {@filter 2nd order or higher|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend}, a tej mocy możesz się nauczyć, a której jeszcze nie znasz, możesz użyć reakcji, aby rzucić kością manifestacji. Jeśli wyrzucisz wynik wyższy niż podstawowy krąg mocy (ignorując wszelkie zwiększenie kręgu, gdy moc się manifestuje), zaczynasz uczyć się tej mocy. Jeśli wyrzucisz niżej niż podstawowy krąg mocy, nie nauczysz się mocy i nie będziesz mógł próbować zrobić tego ponownie, dopóki nie zakończysz długiego odpoczynku.",
+                      "Ilekroć inna istota, którą widzisz w promieniu 30 stóp od ciebie, manifestuje psioniczną moc {@filter 2. rzędu lub wyższego|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend}, a tej mocy możesz się nauczyć, a której jeszcze nie znasz, możesz użyć reakcji, aby rzucić kością manifestacji. Jeśli wyrzucisz wynik wyższy niż podstawowy krąg mocy (ignorując wszelkie zwiększenie kręgu, gdy moc się manifestuje), zaczynasz uczyć się tej mocy. Jeśli wyrzucisz niżej niż podstawowy krąg mocy, nie nauczysz się mocy i nie będziesz mógł próbować zrobić tego ponownie, dopóki nie zakończysz długiego odpoczynku.",
                       "Tabela Uczenie się nowych mocy pokazuje, ile czasu zajmuje nauczenie się nowej mocy, którą pomyślnie zaobserwowałeś. Musisz spędzić 1 godzinę na niczym innym, jak tylko ćwicząc daną moc każdego dnia okresu nauki i nie możesz w tym czasie próbować uczyć się żadnych innych nowych mocy. Ten 1-godzinny okres ćwiczeń można potraktować jako krótki odpoczynek. Jeśli nie poświęcisz 1 godziny każdego dnia okresu nauki na studiowanie mocy lub jeśli zaczniesz uczyć się innej mocy przed zakończeniem okresu nauki, musisz pomyślnie obserwować tę moc jeszcze raz, zanim ponownie spróbujesz nauczyć się jej w ten sposób.",
                       {
                         "type": "table",
@@ -2111,7 +2111,7 @@
             "page": 15,
             "name": "Zaczynając od wyższych poziomów",
             "entries": [
-              "Jeśli tworzysz nowy talent do gry rozpoczynającej się powyżej 1. poziomu, MG może zdecydować o nadaniu twojej postaci dodatkowych mocy, których się nauczy, po zobaczeniu ich manifestacji przez inne talenty lub psioniczne stworzenia. Zgodnie z wytyczną, którą twój MG może dostosować według potrzeb, zyskujesz pewną liczbę dodatkowych mocy {@filter 2nd order or higher|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend} równą połowie twojego poziomu talentu.",
+              "Jeśli tworzysz nowy talent do gry rozpoczynającej się powyżej 1. poziomu, MG może zdecydować o nadaniu twojej postaci dodatkowych mocy, których się nauczy, po zobaczeniu ich manifestacji przez inne talenty lub psioniczne stworzenia. Zgodnie z wytyczną, którą twój MG może dostosować według potrzeb, zyskujesz pewną liczbę dodatkowych mocy {@filter 2. rzędu lub wyższego|psionics|order=2nd-order;3rd-order;4th-order;5th-order;6th-order|source=talpsi==extend} równą połowie twojego poziomu talentu.",
               "Ta opcjonalna zasada nie jest konieczna, aby twój talent zachował równowagę mocy z resztą postaci w twojej drużynie. Nawet jeśli nigdy nie spotkasz innego psionicznego stworzenia, które mogłoby skorzystać z możliwości uczenia się nowych mocy poprzez obserwację, zyskasz wystarczające moce, aby pozostać imponującym i wpływowym."
             ]
           }
@@ -2119,9 +2119,9 @@
       },
       {
         "level": 1,
-        "name": "Szczep do utrzymania",
+        "name": "Obciążenie za podtrzymywanie",
         "entries": [
-          "Za każdym razem, gdy nie uda ci się wykonać rzutu obronnego na Kondycję, aby utrzymać koncentrację na jednej lub większej liczbie mocy uzyskanych od tej klasy, możesz zwiększyć napięcie, aby utrzymać wszystkie moce, na których się koncentrujesz, aktywne. Odkształcenie to jest równe sumie kręgów tych mocy."
+          "Za każdym razem, gdy nie uda ci się wykonać rzutu obronnego na Kondycję, aby utrzymać koncentrację na jednej lub większej liczbie mocy uzyskanych od tej klasy, możesz zwiększyć obciążenie, aby utrzymać wszystkie moce, na których się koncentrujesz, aktywne. Obciążenie to jest równe sumie kręgów tych mocy."
         ]
       },
       {
@@ -2181,14 +2181,14 @@
         "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 4. poziom, możesz zwiększyć jedną wybraną zdolność o 2 lub dwie wybrane zdolności o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
-          "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany {@filter feat|feats|source=}."
+          "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać dowolny {@filter atut|feats|source=}."
         ]
       },
       {
         "level": 5,
         "name": "Moce 3. kręgu",
         "entries": [
-          "Kiedy osiągniesz 5 poziom, możesz nauczyć się i zamanifestować {@filter 3rd-order powers|psionics|order=3rd-order|source=talpsi==extend}."
+          "Kiedy osiągniesz 5 poziom, możesz nauczyć się i zamanifestować {@filter moce 3. rzędu|psionics|order=3rd-order|source=talpsi==extend}."
         ]
       },
       {
@@ -2218,14 +2218,14 @@
         "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 8. poziom, możesz zwiększyć jeden wybrany wynik umiejętności o 2 lub możesz zwiększyć dwa wybrane przez siebie wyniki zdolności o 1. Jak zwykle, nie możesz zwiększyć wyniku zdolności powyżej 20 za pomocą tej funkcji.",
-          "Korzystając z zasady opcjonalnych atutów {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany przez siebie {@filter feat|feats|source=}."
+          "Korzystając z zasady opcjonalnych atutów {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać dowolny {@filter atut|feats|source=}."
         ]
       },
       {
         "level": 9,
         "name": "Moce 4. kręgu",
         "entries": [
-          "Kiedy osiągniesz 9 poziom, będziesz mógł nauczyć się i zamanifestować {@filter 4th-order powers|psionics|order=4th-order|source=talpsi==extend}."
+          "Kiedy osiągniesz 9 poziom, będziesz mógł nauczyć się i zamanifestować {@filter moce 4. rzędu|psionics|order=4th-order|source=talpsi==extend}."
         ]
       },
       {
@@ -2239,7 +2239,7 @@
         "level": 11,
         "name": "Bastion Psioniczny",
         "entries": [
-          "Zyskasz panowanie nad swoim umysłem i emocjami. Nie możesz być {@condition charmed} ani {@condition frightened}, a magia ani psionika nie mogą cię uśpić. Dodatkowo posiadasz odporność na obrażenia psychiczne."
+          "Zyskasz panowanie nad swoim umysłem i emocjami. Nie możesz być {@condition charmed||Oczarowanym} ani {@condition frightened||Przestraszonym}, a magia ani psionika nie mogą cię uśpić. Dodatkowo posiadasz odporność na obrażenia psychiczne."
         ]
       },
       {
@@ -2254,7 +2254,7 @@
         "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 12. poziom, możesz zwiększyć jedną wybraną zdolność o 2 lub dwie wybrane zdolności o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
-          "Korzystając z zasady opcjonalnych atutów {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany przez siebie {@filter feat|feats|source=}."
+          "Korzystając z zasady opcjonalnych atutów {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać dowolny {@filter atut|feats|source=}."
         ]
       },
       {
@@ -2268,7 +2268,7 @@
         "level": 13,
         "name": "Moce 5. kręgu",
         "entries": [
-          "Kiedy osiągniesz 13 poziom, będziesz mógł nauczyć się i zamanifestować {@filter 5th-order powers|psionics|order=5th-order|source=talpsi==extend}."
+          "Kiedy osiągniesz 13 poziom, będziesz mógł nauczyć się i zamanifestować {@filter moce 5. rzędu|psionics|order=5th-order|source=talpsi==extend}."
         ]
       },
       {
@@ -2290,14 +2290,14 @@
         "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 16. poziom, możesz zwiększyć jedną wybraną umiejętność o 2 lub dwie wybrane przez siebie wartości cech o 1. Jak zwykle, nie możesz zwiększyć zdolności powyżej 20 za pomocą tej funkcji.",
-          "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany {@filter feat|feats|source=}."
+          "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać dowolny {@filter atut|feats|source=}."
         ]
       },
       {
         "level": 17,
         "name": "Moce 6. kręgu",
         "entries": [
-          "Kiedy osiągniesz 17 poziom, możesz uczyć się i manifestować {@filter 6th-order powers|psionics|order=6th-order|source=talpsi==extend}."
+          "Kiedy osiągniesz 17 poziom, możesz uczyć się i manifestować {@filter moce 6. rzędu|psionics|order=6th-order|source=talpsi==extend}."
         ]
       },
       {
@@ -2319,14 +2319,14 @@
         "name": "Zwiększenie Wartości Cech",
         "entries": [
           "Kiedy osiągniesz 19. poziom, możesz zwiększyć jeden wybrany wynik umiejętności o 2 lub możesz zwiększyć dwa wybrane przez siebie wyniki zdolności o 1. Jak zwykle, nie możesz zwiększyć wyniku zdolności powyżej 20 za pomocą tej funkcji.",
-          "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać wybrany {@filter feat|feats|source=}."
+          "Korzystając z opcjonalnej reguły {@variantrule feats|PHB}, możesz zrezygnować z tej funkcji i zamiast tego wybrać dowolny {@filter atut|feats|source=}."
         ]
       },
       {
         "level": 20,
-        "name": "Ignoruj napięcie",
+        "name": "Ignoruj obciążenie",
         "entries": [
-          "Używasz mocy tak często, że twoje ciało przystosowało się do wysiłku, jaki jest poddawany tej mocy. Za każdym razem, gdy kończysz długi odpoczynek, wybierz napięcie ciała, napięcie umysłu lub napięcie duszy. Ignorujesz skutki wybranego rodzaju wysiłku, dopóki nie zakończysz długiego odpoczynku."
+          "Używasz mocy tak często, że twoje ciało przystosowało się do obciążenia, jakiemu jest poddawane tej mocy. Za każdym razem, gdy kończysz długi odpoczynek, wybierz obciążenie ciała, obciążenie umysłu lub obciążenie duszy. Ignorujesz skutki wybranego rodzaju obciążenia, dopóki nie zakończysz długiego odpoczynku."
         ]
       }
     ],
@@ -2371,15 +2371,15 @@
             "level": 6,
             "name": "Rozkład",
             "entries": [
-              "Za pomocą umysłu szybko przyspieszasz wiek obiektów, powodując ich obrócenie w pył. Możesz użyć akcji, aby zyskać 1 obciążenie podczas dotykania zwykłego przedmiotu, którego nie nosi ani nie nosi inna istota. Jeśli obiekt jest średni lub mniejszy, rozpada się w kupkę pyłu. Jeśli obiekt jest duży lub większy, rozkładasz jego część o powierzchni 5 stóp sześciennych.",
-              "Dodatkowo, dotykając Konstruktu, możesz użyć akcji, aby zwiększyć obciążenie do poziomu premii biegłości. Konstrukt musi wykonać rzut obronny na Mądrość przeciwko ST rzutu obronnego mocy twojego talentu, otrzymując {@damage 2d10} obrażenia nekrotyczne za każde napięcie, które uzyskasz w przypadku nieudanego rzutu obronnego, lub o połowę mniej w przypadku udanego rzutu."
+              "Za pomocą umysłu szybko przyspieszasz wiek obiektów, powodując ich obrócenie w pył. Możesz użyć akcji, aby zyskać 1 punkt obciążenia podczas dotykania zwykłego przedmiotu, którego nie nosi ani nie nosi inna istota. Jeśli obiekt jest średni lub mniejszy, rozpada się w kupkę pyłu. Jeśli obiekt jest duży lub większy, rozkładasz jego część o powierzchni 5 stóp sześciennych.",
+              "Dodatkowo, dotykając Konstruktu, możesz użyć akcji, aby zwiększyć obciążenie do poziomu premii biegłości. Konstrukt musi wykonać rzut obronny na Mądrość przeciwko ST rzutu obronnego mocy twojego talentu, otrzymując {@damage 2d10} obrażenia nekrotyczne za każde obciążenie, które uzyskasz w przypadku nieudanego rzutu obronnego, lub o połowę mniej w przypadku udanego rzutu."
             ]
           },
           {
             "level": 10,
             "name": "Zmienna gotowość",
             "entries": [
-              "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 odkształcenie, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 90 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
+              "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 punkt obciążenia, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 90 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
               "Dodatkowo, za każdym razem, gdy rzucasz inicjatywą, możesz zmienić liczbę inicjatyw dwóch stworzeń, które widzisz w promieniu 90 stóp od ciebie, które wyrzuciły inicjatywę w tym samym czasie co ty."
             ]
           },
@@ -2387,7 +2387,7 @@
             "level": 14,
             "name": "Kieszeń czasu",
             "entries": [
-              "Za pomocą umysłu tymczasowo usuwasz istotę z przestrzeni i czasu. W ramach akcji zyskujesz 3 Wysiłek i skupiasz swój umysł na zaginaniu czasu wokół stworzenia, które widzisz w promieniu 120 stóp od ciebie, które musi wykonać rzut obronny na Charyzmę przeciwko ST obrony mocy twojego talentu. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d10} obrażenia psychiczne i znika, pojawiając się ponownie pod koniec twojej tury {@dice 1d4 + 1} rund później. Stworzenie pojawia się ponownie na polu, które poprzednio zajmowało lub na najbliższym niezajętym polu. W przypadku powodzenia istota otrzymuje o połowę mniejsze obrażenia, a jej prędkość zmniejsza się o połowę do końca następnej tury."
+              "Za pomocą umysłu tymczasowo usuwasz istotę z przestrzeni i czasu. W ramach akcji zyskujesz 3 punkty obciążenia i skupiasz swój umysł na zaginaniu czasu wokół stworzenia, które widzisz w promieniu 120 stóp od ciebie, które musi wykonać rzut obronny na Charyzmę przeciwko ST obrony mocy twojego talentu. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d10} obrażenia psychiczne i znika, pojawiając się ponownie pod koniec twojej tury {@dice 1d4 + 1} rund później. Stworzenie pojawia się ponownie na polu, które poprzednio zajmowało lub na najbliższym niezajętym polu. W przypadku powodzenia istota otrzymuje o połowę mniejsze obrażenia, a jej szybkość zmniejsza się o połowę do końca następnej tury."
             ]
           }
         ]
@@ -2412,7 +2412,7 @@
                 "type": "entries",
                 "name": "Zmniejsz stres",
                 "entries": [
-                  "Wytrenowałeś swój umysł, aby znosić mniej stresu. Kiedy zyskujesz napięcie w wyniku manifestacji mocy, możesz zmniejszyć o połowę zyskane napięcie, do co najmniej 1 obciążenia. Gdy skorzystasz z tej funkcji, nie możesz jej użyć ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+                  "Wytrenowałeś swój umysł, aby znosić mniej stresu. Kiedy zyskujesz obciążenie w wyniku manifestacji mocy, możesz zmniejszyć o połowę zyskane obciążenie, do co najmniej 1 punktu obciążenia. Gdy skorzystasz z tej funkcji, nie możesz jej użyć ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
                 ]
               }
             ]
@@ -2421,12 +2421,12 @@
             "level": 6,
             "name": "Energia uwolniona",
             "entries": [
-              "Kiedy twoje moce cię obciążają, uwalniasz część tej wyniszczającej energii w świat. Ilekroć nabierzesz napięcia, możesz wybrać stworzenie, które widzisz w promieniu 60 stóp od ciebie. Stworzenie to musi zdać rzut obronny na Mądrość przeciwko ST obrony mocy twojego talentu lub otrzymać obrażenia psychiczne {@damage 1d6} za każdy zyskany przez ciebie wysiłek.",
+              "Kiedy twoje moce cię obciążają, uwalniasz część tej wyniszczającej energii w świat. Ilekroć nabierzesz obciążenia, możesz wybrać stworzenie, które widzisz w promieniu 60 stóp od ciebie. Stworzenie to musi zdać rzut obronny na Mądrość przeciwko ST obrony mocy twojego talentu lub otrzymać obrażenia psychiczne {@damage 1d6} za każdy zyskany przez ciebie punkt obciążenia.",
               {
                 "type": "inset",
-                "name": "Kolejność operacji związanych z odkształceniem",
+                "name": "Kolejność operacji związanych z obciążeniem",
                 "entries": [
-                  "Ilekroć cecha, cecha lub inna opcja pozwala na utworzenie efektu w oparciu o stopień zdobytego wysiłku, najpierw zastosuj wszelkie cechy, cechy lub inne opcje, które zmniejszają lub zwiększają obciążenie, zanim stworzysz efekt. Na przykład, jeśli niezależny talent przejawia moc 4. kręgu, wyrzuci 1 w teście manifestacji i w rezultacie zyskuje 4 szczepy, może wykorzystać wszystkie 4 szczepy, aby napędzać swoją funkcję Wyzwolenia energii; lub mogą użyć funkcji Redukcji Stresu, aby przyjąć tylko 2 obciążenia, a następnie użyć tych 2, aby zasilić Uwolnioną Energię. Nie mogą najpierw użyć Uwolnionej Energii, aby zadać pełne obrażenia w oparciu o uzyskane napięcie, a następnie użyć Zmniejszenia Stresu, aby wyeliminować część tego napięcia."
+                  "Ilekroć cecha, cecha lub inna opcja pozwala na utworzenie efektu w oparciu o stopień zdobytego obciążenia, najpierw zastosuj wszelkie cechy, cechy lub inne opcje, które zmniejszają lub zwiększają obciążenie, zanim stworzysz efekt. Na przykład, jeśli niezależny talent przejawia moc 4. kręgu, wyrzuci 1 w teście manifestacji i w rezultacie zyskuje 4 punkty obciążenia, może wykorzystać wszystkie 4 punkty obciążenia, aby napędzać swoją funkcję Wyzwolenia energii; lub mogą użyć funkcji Redukcji Stresu, aby przyjąć tylko 2 punkty obciążenia, a następnie użyć tych 2, aby zasilić Uwolnioną Energię. Nie mogą najpierw użyć Uwolnionej Energii, aby zadać pełne obrażenia w oparciu o uzyskane obciążenie, a następnie użyć Zmniejszenia Stresu, aby wyeliminować część tego obciążenia."
                 ]
               }
             ]
@@ -2435,7 +2435,7 @@
             "level": 10,
             "name": "Amortyzacja",
             "entries": [
-              "Wykorzystując swoją energię psychiczną, chronisz się przed krzywdą. Za każdym razem, gdy otrzymasz obrażenia, możesz wykorzystać swoją reakcję, aby zyskać 1 obciążenie i zmniejszyć obrażenia o połowę."
+              "Wykorzystując swoją energię psychiczną, chronisz się przed krzywdą. Za każdym razem, gdy otrzymasz obrażenia, możesz wykorzystać swoją reakcję, aby zyskać 1 punkt obciążenia i zmniejszyć obrażenia o połowę."
             ]
           },
           {
@@ -2485,7 +2485,7 @@
             "level": 6,
             "name": "Chirurg Umysłu",
             "entries": [
-              "Sama siłą woli zamykasz rany istoty lub leczysz jej dolegliwości. W ramach akcji dotykasz jednego stworzenia (którym może być ty) i zyskujesz obciążenie aż do uzyskania premii biegłości. Za każdy szczep, który zdobędziesz w ten sposób, cel odzyskuje punkty wytrzymałości {@damage 1d10}, możesz wyleczyć cel z jednej choroby lub zneutralizować jedną działającą na niego truciznę."
+              "Sama siłą woli zamykasz rany istoty lub leczysz jej dolegliwości. W ramach akcji dotykasz jednego stworzenia (którym może być ty) i zyskujesz obciążenie aż do uzyskania premii biegłości. Za każdy punkt obciążenia, który zdobędziesz w ten sposób, cel odzyskuje punkty wytrzymałości {@damage 1d10}, możesz wyleczyć cel z jednej choroby lub zneutralizować jedną działającą na niego truciznę."
             ]
           },
           {
@@ -2500,7 +2500,7 @@
             "name": "Śmierć udaremniona",
             "entries": [
               "Wydając energię psioniczną, przywracasz martwe stworzenie do życia. Po spędzeniu 1 godziny na koncentrowaniu się i dotykaniu szczątków stworzenia, które zginęło w ciągu ostatnich 8 godzin, zyskujesz 8 wytrzymałości, a stworzenie powraca do życia z 1 punktem wytrzymałości. Wszelkie trucizny lub choroby, które dotknęły stworzenie w chwili jego śmierci, zostają zneutralizowane lub wyleczone, gdy powrócą do życia. Moc ta zamyka wszystkie śmiertelne rany i przywraca brakujące części ciała.",
-              "Dodatkowo, jeśli umrzesz i możesz zyskać 8 odkształcenia bez przekraczania maksymalnego odkształcenia, zyskujesz 8 odkształcenia, a twoje szczątki zregenerują się 1 godzinę po twojej śmierci. Kiedy twoje szczątki się zregenerują, powrócisz do życia jak powyżej.",
+              "Dodatkowo, jeśli umrzesz i możesz zyskać 8 punktów obciążenia bez przekraczania maksymalnego obciążenia, zyskujesz 8 punktów obciążenia, a twoje szczątki zregenerują się 1 godzinę po twojej śmierci. Kiedy twoje szczątki się zregenerują, powrócisz do życia jak powyżej.",
               "Możesz użyć tej funkcji, aby jednokrotnie przywrócić do życia stworzenie (w tym siebie), odzyskując tę możliwość po zakończeniu długiego odpoczynku."
             ]
           },
@@ -2532,7 +2532,7 @@
               "Wchodząc w interakcję z energią wybuchową znajdującą się we wszystkim, możesz tworzyć i manipulować ogniem za pomocą umysłu. Dla ciebie płomienie, którymi władasz, mogą być pięknym dziełem sztuki, reprezentacją twojej płonącej pasji lub wściekłości, albo po prostu narzędziem, którego używasz do wykonywania swojej pracy. Pirokinetyka czasami nazywana jest palaczami, a ci, którzy podejmują specjalizację pirokinetyczną, robią to w Akademii Ognia.",
               {
                 "type": "entries",
-                "name": "Włącz płomień",
+                "name": "Płomień",
                 "entries": [
                   "W ramach akcji psionicznie tworzysz kulę ognia, która pojawia się na twoim ciele. Płomień nie szkodzi ani tobie, ani twojemu sprzętowi i rzuca jasne światło w promieniu 20 stóp i słabe światło na dodatkowe 20 stóp. W ten sposób możesz stworzyć tylko jeden płomień na raz.",
                   "W ramach akcji tworzenia płomienia lub akcji, jeśli wcześniej stworzyłeś płomień, możesz wykonać nim mocny atak wręcz lub dystansowy. Jeśli wykonasz atak dystansowy, możesz rzucić płomieniem w cel znajdujący się maksymalnie 60 stóp od ciebie. Po trafieniu cel otrzymuje obrażenia od ognia równe 1k6 + twój modyfikator z Intelektu (minimum +1). Każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nie jest noszony lub noszony.",
@@ -2569,7 +2569,7 @@
             "name": "Poszukiwanie ciepła",
             "entries": [
               "Twoje psioniczne ognie mogą szukać i niszczyć twoje cele. Ataki dystansowe, które wykonujesz płomieniami stworzonymi przez funkcję Flame On, mają zasięg 120 stóp. Wszystkie ataki przeprowadzane za pomocą funkcji Włącz ogień ignorują połowę osłony i trzy czwarte osłony.",
-              "Dodatkowo obrażenia od ognia zadawane atakami wykonanymi za pomocą funkcji Włącz płomień zwiększają się do 1k8 + twój modyfikator z Intelektu (minimum +1)."
+              "Dodatkowo obrażenia od ognia zadawane atakami wykonanymi za pomocą funkcji Płomień zwiększają się do 1k8 + twój modyfikator z Intelektu (minimum +1)."
             ]
           },
           {
@@ -2613,7 +2613,7 @@
             "level": 6,
             "name": "Manifestowany sojusznik",
             "entries": [
-              "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz wysiłek, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Beast|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której skala wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Wysiłek, który zyskujesz, jest równy skali wyzwania stworzenia (minimum 1).",
+              "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz obciążenie, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Bestii|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której skala wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Obciążenie, które zyskujesz, jest równe skali wyzwania stworzenia (minimum 1).",
               "Stworzenie pojawia się na wybranym przez ciebie niezajętym obszarze w promieniu 30 stóp od ciebie, które możesz zobaczyć, i działa za tobą zgodnie z twoją inicjatywą. Stworzenie rozumie każdy język, którym mówisz i wykonuje twoje polecenia najlepiej jak potrafi. Jeśli nie wydasz temu stworzeniu żadnych poleceń, ono broni się przed wrogimi stworzeniami, ale poza tym nie podejmuje żadnych działań. Twój zamanifestowany sojusznik znika, jeśli jego punkty wytrzymałości zostaną zredukowane do 0, jeśli umrzesz, jeśli ponownie użyjesz tej funkcji, aby stworzyć kolejnego sojusznika, lub po 10 minutach."
             ]
           },
@@ -2665,7 +2665,7 @@
             "name": "Silny Umysł",
             "entries": [
               "Ilekroć {@action Manifest a Power|TalPsi|manifestowanie mocy} pozwala na poruszanie jednym lub większą liczbą stworzeń lub obiektów, możesz zwiększyć odległość, na jaką moc pozwala przesuwać cele o 10 stóp.",
-              "Dodatkowo, gdy wykonujesz rzut obronny na Siłę lub Zręczność, możesz zyskać 1 Wysiłek, aby zamiast tego wykonać rzut obronny na Inteligencję."
+              "Dodatkowo, gdy wykonujesz rzut obronny na Siłę lub Zręczność, możesz zyskać 1 punkt obciążenia, aby zamiast tego wykonać rzut obronny na Inteligencję."
             ]
           },
           {
@@ -2679,7 +2679,7 @@
             "level": 14,
             "name": "Skrzydła Umysłu",
             "entries": [
-              "Siła twojego umysłu pozwala ci z łatwością poruszać siebie i swoich sojuszników. Zyskujesz prędkość lotu wynoszącą 60 stóp.",
+              "Siła twojego umysłu pozwala ci z łatwością poruszać siebie i swoich sojuszników. Zyskujesz szybkość lotu wynoszącą 60 stóp.",
               "Dodatkowo, w ramach akcji dodatkowej, możesz przesunąć chętną istotę, którą widzisz w promieniu 60 stóp od ciebie, na odległość do 15 stóp w dowolnym kierunku, włączając w to górę. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
             ]
           }
@@ -2724,7 +2724,7 @@
             "level": 6,
             "name": "Nie w Twarz",
             "entries": [
-              "Twoi wrogowie obdarzają cię przytłaczającą sympatią dzięki twoim mocom telepatii. Kiedy stworzeniu nie uda się wykonać rzutu obronnego przeciwko mocy, którą manifestujesz, możesz na chwilę zalać je sprzecznymi emocjami, które uniemożliwią mu zaatakowanie ciebie aż do początku twojej następnej tury. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na ten efekt."
+              "Twoi wrogowie obdarzają cię przytłaczającą sympatią dzięki twoim mocom telepatii. Kiedy stworzeniu nie uda się wykonać rzutu obronnego przeciwko mocy, którą manifestujesz, możesz na chwilę zalać je sprzecznymi emocjami, które uniemożliwią mu zaatakowanie ciebie aż do początku twojej następnej tury. Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na ten efekt."
             ]
           },
           {
@@ -2750,8 +2750,8 @@
               {
                 "type": "list",
                 "items": [
-                  "Otrzymujesz dowolną ilość napięcia, a następnie zadajesz stworzeniu obrażenia psychiczne równe {@damage 2d8} za każde napięcie, które zyskasz w ten sposób.",
-                  "Otrzymujesz 2 siły, aby telepatycznie zadać stworzeniu jedno pytanie, na które odpowiada telepatycznie, szczerze i w pełni, najlepiej jak potrafi. Stworzenie, które nie może być {@condition charmed}, jest niewrażliwe na ten efekt."
+                  "Otrzymujesz dowolną ilość obciążenia, a następnie zadajesz stworzeniu obrażenia psychiczne równe {@damage 2d8} za każde obciążenie, które zyskasz w ten sposób.",
+                  "Otrzymujesz 2 siły, aby telepatycznie zadać stworzeniu jedno pytanie, na które odpowiada telepatycznie, szczerze i w pełni, najlepiej jak potrafi. Stworzenie, które nie może być {@condition charmed||Oczarowanym}, jest niewrażliwe na ten efekt."
                 ]
               }
             ]
@@ -2802,15 +2802,15 @@
         "level": 6,
         "name": "Rozkład",
         "entries": [
-          "Za pomocą umysłu szybko przyspieszasz wiek obiektów, powodując ich obrócenie w pył. Możesz użyć akcji, aby zyskać 1 obciążenie podczas dotykania zwykłego przedmiotu, którego nie nosi ani nie nosi inna istota. Jeśli obiekt jest średni lub mniejszy, rozpada się w kupkę pyłu. Jeśli obiekt jest duży lub większy, rozkładasz jego część o powierzchni 5 stóp sześciennych.",
-          "Dodatkowo, dotykając Konstruktu, możesz użyć akcji, aby zwiększyć obciążenie do poziomu premii biegłości. Konstrukt musi wykonać rzut obronny na Mądrość przeciwko ST rzutu obronnego mocy twojego talentu, otrzymując {@damage 2d10} obrażenia nekrotyczne za każde napięcie, które uzyskasz w przypadku nieudanego rzutu obronnego, lub o połowę mniej w przypadku udanego rzutu."
+          "Za pomocą umysłu szybko przyspieszasz wiek obiektów, powodując ich obrócenie w pył. Możesz użyć akcji, aby zyskać 1 punkt obciążenia podczas dotykania zwykłego przedmiotu, którego nie nosi ani nie nosi inna istota. Jeśli obiekt jest średni lub mniejszy, rozpada się w kupkę pyłu. Jeśli obiekt jest duży lub większy, rozkładasz jego część o powierzchni 5 stóp sześciennych.",
+          "Dodatkowo, dotykając Konstruktu, możesz użyć akcji, aby zwiększyć obciążenie do poziomu premii biegłości. Konstrukt musi wykonać rzut obronny na Mądrość przeciwko ST rzutu obronnego mocy twojego talentu, otrzymując {@damage 2d10} obrażenia nekrotyczne za każde obciążenie, które uzyskasz w przypadku nieudanego rzutu obronnego, lub o połowę mniej w przypadku udanego rzutu."
         ]
       },
       {
         "level": 10,
         "name": "Zmienna gotowość",
         "entries": [
-          "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 odkształcenie, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 90 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
+          "Na początku walki naginasz czas na swoją korzyść. Jeśli jesteś zaskoczony na początku walki i nie jesteś {@condition incapacitated}, możesz działać normalnie w swojej pierwszej turze. Możesz także zyskać 1 punkt obciążenia, aby pozwolić zaskoczonej istocie znajdującej się w promieniu 90 stóp od ciebie, która, jak widzisz, zachowuje się normalnie w swojej pierwszej turze.",
           "Dodatkowo, za każdym razem, gdy rzucasz inicjatywą, możesz zmienić liczbę inicjatyw dwóch stworzeń, które widzisz w promieniu 90 stóp od ciebie, które wyrzuciły inicjatywę w tym samym czasie co ty."
         ]
       },
@@ -2818,7 +2818,7 @@
         "level": 14,
         "name": "Kieszeń czasu",
         "entries": [
-          "Za pomocą umysłu tymczasowo usuwasz istotę z przestrzeni i czasu. W ramach akcji zyskujesz 3 Wysiłek i skupiasz swój umysł na zaginaniu czasu wokół stworzenia, które widzisz w promieniu 120 stóp od ciebie, które musi wykonać rzut obronny na Charyzmę przeciwko ST obrony mocy twojego talentu. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d10} obrażenia psychiczne i znika, pojawiając się ponownie pod koniec twojej tury {@dice 1d4 + 1} rund później. Stworzenie pojawia się ponownie na polu, które poprzednio zajmowało lub na najbliższym niezajętym polu. W przypadku powodzenia istota otrzymuje o połowę mniejsze obrażenia, a jej prędkość zmniejsza się o połowę do końca następnej tury."
+          "Za pomocą umysłu tymczasowo usuwasz istotę z przestrzeni i czasu. W ramach akcji zyskujesz 3 punkty obciążenia i skupiasz swój umysł na zaginaniu czasu wokół stworzenia, które widzisz w promieniu 120 stóp od ciebie, które musi wykonać rzut obronny na Charyzmę przeciwko ST obrony mocy twojego talentu. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 6d10} obrażenia psychiczne i znika, pojawiając się ponownie pod koniec twojej tury {@dice 1d4 + 1} rund później. Stworzenie pojawia się ponownie na polu, które poprzednio zajmowało lub na najbliższym niezajętym polu. W przypadku powodzenia istota otrzymuje o połowę mniejsze obrażenia, a jej szybkość zmniejsza się o połowę do końca następnej tury."
         ]
       }
     ]
@@ -2845,7 +2845,7 @@
             "type": "entries",
             "name": "Zmniejsz stres",
             "entries": [
-              "Wytrenowałeś swój umysł, aby znosić mniej stresu. Kiedy zyskujesz napięcie w wyniku manifestacji mocy, możesz zmniejszyć o połowę zyskane napięcie, do co najmniej 1 obciążenia. Gdy skorzystasz z tej funkcji, nie możesz jej użyć ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
+              "Wytrenowałeś swój umysł, aby znosić mniej stresu. Kiedy zyskujesz obciążenie w wyniku manifestacji mocy, możesz zmniejszyć o połowę zyskane obciążenie, do co najmniej 1 punktu obciążenia. Gdy skorzystasz z tej funkcji, nie możesz jej użyć ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku."
             ]
           }
         ]
@@ -2854,12 +2854,12 @@
         "level": 6,
         "name": "Energia uwolniona",
         "entries": [
-          "Kiedy twoje moce cię obciążają, uwalniasz część tej wyniszczającej energii w świat. Ilekroć nabierzesz napięcia, możesz wybrać stworzenie, które widzisz w promieniu 60 stóp od ciebie. Stworzenie to musi zdać rzut obronny na Mądrość przeciwko ST obrony mocy twojego talentu lub otrzymać obrażenia psychiczne {@damage 1d6} za każdy zyskany przez ciebie wysiłek.",
+          "Kiedy twoje moce cię obciążają, uwalniasz część tej wyniszczającej energii w świat. Ilekroć nabierzesz obciążenia, możesz wybrać stworzenie, które widzisz w promieniu 60 stóp od ciebie. Stworzenie to musi zdać rzut obronny na Mądrość przeciwko ST obrony mocy twojego talentu lub otrzymać obrażenia psychiczne {@damage 1d6} za każdy zyskany przez ciebie punkt obciążenia.",
           {
             "type": "inset",
-            "name": "Kolejność operacji związanych z odkształceniem",
+            "name": "Kolejność operacji związanych z obciążeniem",
             "entries": [
-              "Ilekroć cecha, cecha lub inna opcja pozwala na utworzenie efektu w oparciu o stopień zdobytego wysiłku, najpierw zastosuj wszelkie cechy, cechy lub inne opcje, które zmniejszają lub zwiększają obciążenie, zanim stworzysz efekt. Na przykład, jeśli niezależny talent przejawia moc 4. kręgu, wyrzuci 1 w teście manifestacji i w rezultacie zyskuje 4 szczepy, może wykorzystać wszystkie 4 szczepy, aby napędzać swoją funkcję Wyzwolenia energii; lub mogą użyć funkcji Redukcji Stresu, aby przyjąć tylko 2 obciążenia, a następnie użyć tych 2, aby zasilić Uwolnioną Energię. Nie mogą najpierw użyć Uwolnionej Energii, aby zadać pełne obrażenia w oparciu o uzyskane napięcie, a następnie użyć Zmniejszenia Stresu, aby wyeliminować część tego napięcia."
+              "Ilekroć cecha, cecha lub inna opcja pozwala na utworzenie efektu w oparciu o stopień zdobytego obciążenia, najpierw zastosuj wszelkie cechy, cechy lub inne opcje, które zmniejszają lub zwiększają obciążenie, zanim stworzysz efekt. Na przykład, jeśli niezależny talent przejawia moc 4. kręgu, wyrzuci 1 w teście manifestacji i w rezultacie zyskuje 4 punkty obciążenia, może wykorzystać wszystkie 4 punkty obciążenia, aby napędzać swoją funkcję Wyzwolenia energii; lub mogą użyć funkcji Redukcji Stresu, aby przyjąć tylko 2 punkty obciążenia, a następnie użyć tych 2, aby zasilić Uwolnioną Energię. Nie mogą najpierw użyć Uwolnionej Energii, aby zadać pełne obrażenia w oparciu o uzyskane obciążenie, a następnie użyć Zmniejszenia Stresu, aby wyeliminować część tego obciążenia."
             ]
           }
         ]
@@ -2868,7 +2868,7 @@
         "level": 10,
         "name": "Amortyzacja",
         "entries": [
-          "Wykorzystując swoją energię psychiczną, chronisz się przed krzywdą. Za każdym razem, gdy otrzymasz obrażenia, możesz wykorzystać swoją reakcję, aby zyskać 1 obciążenie i zmniejszyć obrażenia o połowę."
+          "Wykorzystując swoją energię psychiczną, chronisz się przed krzywdą. Za każdym razem, gdy otrzymasz obrażenia, możesz wykorzystać swoją reakcję, aby zyskać 1 punkt obciążenia i zmniejszyć obrażenia o połowę."
         ]
       },
       {
@@ -2920,7 +2920,7 @@
         "level": 6,
         "name": "Chirurg Umysłu",
         "entries": [
-          "Sama siłą woli zamykasz rany istoty lub leczysz jej dolegliwości. W ramach akcji dotykasz jednego stworzenia (którym może być ty) i zyskujesz obciążenie aż do uzyskania premii biegłości. Za każdy szczep, który zdobędziesz w ten sposób, cel odzyskuje punkty wytrzymałości {@damage 1d10}, możesz wyleczyć cel z jednej choroby lub zneutralizować jedną działającą na niego truciznę."
+          "Sama siłą woli zamykasz rany istoty lub leczysz jej dolegliwości. W ramach akcji dotykasz jednego stworzenia (którym może być ty) i zyskujesz obciążenie aż do uzyskania premii biegłości. Za każdy punkt obciążenia, który zdobędziesz w ten sposób, cel odzyskuje punkty wytrzymałości {@damage 1d10}, możesz wyleczyć cel z jednej choroby lub zneutralizować jedną działającą na niego truciznę."
         ]
       },
       {
@@ -2935,7 +2935,7 @@
         "name": "Śmierć udaremniona",
         "entries": [
           "Wydając energię psioniczną, przywracasz martwe stworzenie do życia. Po spędzeniu 1 godziny na koncentrowaniu się i dotykaniu szczątków stworzenia, które zginęło w ciągu ostatnich 8 godzin, zyskujesz 8 wytrzymałości, a stworzenie powraca do życia z 1 punktem wytrzymałości. Wszelkie trucizny lub choroby, które dotknęły stworzenie w chwili jego śmierci, zostają zneutralizowane lub wyleczone, gdy powrócą do życia. Moc ta zamyka wszystkie śmiertelne rany i przywraca brakujące części ciała.",
-          "Dodatkowo, jeśli umrzesz i możesz zyskać 8 odkształcenia bez przekraczania maksymalnego odkształcenia, zyskujesz 8 odkształcenia, a twoje szczątki zregenerują się 1 godzinę po twojej śmierci. Kiedy twoje szczątki się zregenerują, powrócisz do życia jak powyżej.",
+          "Dodatkowo, jeśli umrzesz i możesz zyskać 8 punktów obciążenia bez przekraczania maksymalnego obciążenia, zyskujesz 8 punktów obciążenia, a twoje szczątki zregenerują się 1 godzinę po twojej śmierci. Kiedy twoje szczątki się zregenerują, powrócisz do życia jak powyżej.",
           "Możesz użyć tej funkcji, aby jednokrotnie przywrócić do życia stworzenie (w tym siebie), odzyskując tę możliwość po zakończeniu długiego odpoczynku."
         ]
       },
@@ -2969,7 +2969,7 @@
           "Wchodząc w interakcję z energią wybuchową znajdującą się we wszystkim, możesz tworzyć i manipulować ogniem za pomocą umysłu. Dla ciebie płomienie, którymi władasz, mogą być pięknym dziełem sztuki, reprezentacją twojej płonącej pasji lub wściekłości, albo po prostu narzędziem, którego używasz do wykonywania swojej pracy. Pirokinetyka czasami nazywana jest palaczami, a ci, którzy podejmują specjalizację pirokinetyczną, robią to w Akademii Ognia.",
           {
             "type": "entries",
-            "name": "Włącz płomień",
+            "name": "Płomień",
             "entries": [
               "W ramach akcji psionicznie tworzysz kulę ognia, która pojawia się na twoim ciele. Płomień nie szkodzi ani tobie, ani twojemu sprzętowi i rzuca jasne światło w promieniu 20 stóp i słabe światło na dodatkowe 20 stóp. W ten sposób możesz stworzyć tylko jeden płomień na raz.",
               "W ramach akcji tworzenia płomienia lub akcji, jeśli wcześniej stworzyłeś płomień, możesz wykonać nim mocny atak wręcz lub dystansowy. Jeśli wykonasz atak dystansowy, możesz rzucić płomieniem w cel znajdujący się maksymalnie 60 stóp od ciebie. Po trafieniu cel otrzymuje obrażenia od ognia równe 1k6 + twój modyfikator z Intelektu (minimum +1). Każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nie jest noszony lub noszony.",
@@ -3006,7 +3006,7 @@
         "name": "Poszukiwanie ciepła",
         "entries": [
           "Twoje psioniczne ognie mogą szukać i niszczyć twoje cele. Ataki dystansowe, które wykonujesz płomieniami stworzonymi przez funkcję Flame On, mają zasięg 120 stóp. Wszystkie ataki przeprowadzane za pomocą funkcji Włącz ogień ignorują połowę osłony i trzy czwarte osłony.",
-          "Dodatkowo obrażenia od ognia zadawane atakami wykonanymi za pomocą funkcji Włącz płomień zwiększają się do 1k8 + twój modyfikator z Intelektu (minimum +1)."
+          "Dodatkowo obrażenia od ognia zadawane atakami wykonanymi za pomocą funkcji Płomień zwiększają się do 1k8 + twój modyfikator z Intelektu (minimum +1)."
         ]
       },
       {
@@ -3052,7 +3052,7 @@
         "level": 6,
         "name": "Manifestowany sojusznik",
         "entries": [
-          "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz wysiłek, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Beast|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której skala wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Wysiłek, który zyskujesz, jest równy skali wyzwania stworzenia (minimum 1).",
+          "Siła twojego umysłu tworzy jedną lub więcej żywych stworzeń, które przychodzą ci z pomocą. Jako akcję dodatkową zyskujesz obciążenie, aby stworzyć bezduszną istotę o statystykach wybranego przez ciebie {@filter Bestii|bestiary|source=|Challenge Rating=[&0;&6]|type=beast}, której skala wyzwania nie jest wyższa niż poziom talentu podzielony przez 3 (zaokrąglony w dół). Obciążenie, które zyskujesz, jest równe skali wyzwania stworzenia (minimum 1).",
           "Stworzenie pojawia się na wybranym przez ciebie niezajętym obszarze w promieniu 30 stóp od ciebie, które możesz zobaczyć, i działa za tobą zgodnie z twoją inicjatywą. Stworzenie rozumie każdy język, którym mówisz i wykonuje twoje polecenia najlepiej jak potrafi. Jeśli nie wydasz temu stworzeniu żadnych poleceń, ono broni się przed wrogimi stworzeniami, ale poza tym nie podejmuje żadnych działań. Twój zamanifestowany sojusznik znika, jeśli jego punkty wytrzymałości zostaną zredukowane do 0, jeśli umrzesz, jeśli ponownie użyjesz tej funkcji, aby stworzyć kolejnego sojusznika, lub po 10 minutach."
         ]
       },
@@ -3106,7 +3106,7 @@
         "name": "Silny Umysł",
         "entries": [
           "Ilekroć {@action Manifest a Power|TalPsi|manifestowanie mocy} pozwala na poruszanie jednym lub większą liczbą stworzeń lub obiektów, możesz zwiększyć odległość, na jaką moc pozwala przesuwać cele o 10 stóp.",
-          "Dodatkowo, gdy wykonujesz rzut obronny na Siłę lub Zręczność, możesz zyskać 1 Wysiłek, aby zamiast tego wykonać rzut obronny na Inteligencję."
+          "Dodatkowo, gdy wykonujesz rzut obronny na Siłę lub Zręczność, możesz zyskać 1 punkt obciążenia, aby zamiast tego wykonać rzut obronny na Inteligencję."
         ]
       },
       {
@@ -3120,7 +3120,7 @@
         "level": 14,
         "name": "Skrzydła Umysłu",
         "entries": [
-          "Siła twojego umysłu pozwala ci z łatwością poruszać siebie i swoich sojuszników. Zyskujesz prędkość lotu wynoszącą 60 stóp.",
+          "Siła twojego umysłu pozwala ci z łatwością poruszać siebie i swoich sojuszników. Zyskujesz szybkość lotu wynoszącą 60 stóp.",
           "Dodatkowo, w ramach akcji dodatkowej, możesz przesunąć chętną istotę, którą widzisz w promieniu 60 stóp od ciebie, na odległość do 15 stóp w dowolnym kierunku, włączając w to górę. Stworzenie przesunięte w górę zaczyna spadać natychmiast po zakończeniu tego ruchu."
         ]
       }
@@ -3167,7 +3167,7 @@
         "level": 6,
         "name": "Nie w Twarz",
         "entries": [
-          "Twoi wrogowie obdarzają cię przytłaczającą sympatią dzięki twoim mocom telepatii. Kiedy stworzeniu nie uda się wykonać rzutu obronnego przeciwko mocy, którą manifestujesz, możesz na chwilę zalać je sprzecznymi emocjami, które uniemożliwią mu zaatakowanie ciebie aż do początku twojej następnej tury. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na ten efekt."
+          "Twoi wrogowie obdarzają cię przytłaczającą sympatią dzięki twoim mocom telepatii. Kiedy stworzeniu nie uda się wykonać rzutu obronnego przeciwko mocy, którą manifestujesz, możesz na chwilę zalać je sprzecznymi emocjami, które uniemożliwią mu zaatakowanie ciebie aż do początku twojej następnej tury. Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na ten efekt."
         ]
       },
       {
@@ -3193,8 +3193,8 @@
           {
             "type": "list",
             "items": [
-              "Otrzymujesz dowolną ilość napięcia, a następnie zadajesz stworzeniu obrażenia psychiczne równe {@damage 2d8} za każde napięcie, które zyskasz w ten sposób.",
-              "Otrzymujesz 2 siły, aby telepatycznie zadać stworzeniu jedno pytanie, na które odpowiada telepatycznie, szczerze i w pełni, najlepiej jak potrafi. Stworzenie, które nie może być {@condition charmed}, jest niewrażliwe na ten efekt."
+              "Otrzymujesz dowolną ilość obciążenia, a następnie zadajesz stworzeniu obrażenia psychiczne równe {@damage 2d8} za każde obciążenie, które zyskasz w ten sposób.",
+              "Otrzymujesz 2 siły, aby telepatycznie zadać stworzeniu jedno pytanie, na które odpowiada telepatycznie, szczerze i w pełni, najlepiej jak potrafi. Stworzenie, które nie może być {@condition charmed||Oczarowanym}, jest niewrażliwe na ten efekt."
             ]
           }
         ]
@@ -3218,7 +3218,7 @@
         "page": 132,
         "type": "section",
         "entries": [
-          "Mężczyzna w okularach stoi przy tabeli operacyjnym i przygląda się wyciętemu potworowi spoczywającemu na płycie. Trzaski przewodów elektrycznych harmonizują z jego tajemniczym mamrotaniem, gdy podnosi skalpele i piły. Kiedy kończy ostatni ścieg, dłoń stworzenia drga i ponownie ożywa.",
+          "Mężczyzna w okularach stoi przy stole operacyjnym i przygląda się wyciętemu potworowi spoczywającemu na płycie. Trzaski przewodów elektrycznych harmonizują z jego tajemniczym mamrotaniem, gdy podnosi skalpele i piły. Kiedy kończy ostatni ścieg, dłoń stworzenia drga i ponownie ożywa.",
           "Odziany w gruby, poplamiony kwasem płaszcz, wysoki półelf warzy nalewki i toniki. Jej twarz jest ukryta za grubymi czarnymi goglami i ciężką maską do oddychania, gdy wykonuje niezwykłą kombinację zielarstwa, alchemii, medycyny i magii. Jej mikstury bulgoczą i gotują się, gdy zastanawia się, czy lekarstwo będzie gorsze od choroby.",
           "Gibkie diabelstwo uspokaja cierpiącego pacjenta, gdy pobiera próbkę skażonej krwi. Podnosząc fiolkę, aby zbadać znajdujący się w niej płyn, czerpią niesamowitą energię, aby destylować próbkę w czystą zarazę. Zapisując swoje odkrycia w wyschniętym notatniku, dodają fiolkę do swojej kolekcji patogenów i plag, których mogą użyć przeciwko swoim wrogom.",
           {
@@ -3327,7 +3327,7 @@
             "name": "Przygotowanie i rzucanie zaklęć",
             "entries": [
               "Tabela Aptekarza pokazuje, ile miejsc zaklęć potrzebujesz, aby rzucić zaklęcia aptekarskie od 1 do 5 poziomu. Tabela pokazuje również, jaki jest poziom tych komórek; wszystkie twoje miejsca zaklęć są na tym samym poziomie. Aby rzucić jedno ze swoich zaklęć aptekarskich pierwszego poziomu lub wyższego, musisz wydać miejsce zaklęcia. Odzyskujesz wszystkie wydane miejsca zaklęć po zakończeniu krótkiego lub długiego odpoczynku.",
-              "Przygotowujesz listę zaklęć aptekarskich, które możesz rzucić, wybierając je z listy zaklęć aptekarskich. Gdy to zrobisz, wybierz tyle zaklęć aptekarskich, ile wynosi twój modyfikator Inteligencji + poziom aptekarza (minimum jedno zaklęcie). Zaklęcie, które przygotowujesz, nie może być wyższego poziomu niż ten pokazany w kolumnie Poziom komórki tabeli Aptekarz dla twojego poziomu.",
+              "Przygotowujesz listę zaklęć aptekarskich, które możesz rzucić, wybierając je z listy zaklęć aptekarskich. Gdy to zrobisz, wybierz tyle zaklęć aptekarskich, ile wynosi twój modyfikator Inteligencji + poziom aptekarza (minimum jedno zaklęcie). Zaklęcie, które przygotowujesz, nie może być wyższego poziomu niż ten pokazany w kolumnie Poziom Miejsca tabeli Aptekarz dla twojego poziomu.",
               "Na przykład, jeśli jesteś aptekarzem 5. poziomu, masz trzy miejsca zaklęć 3. poziomu. Przy Inteligencji wynoszącej 16, lista przygotowanych zaklęć może zawierać osiem zaklęć 1., 2. lub 3. poziomu, w dowolnej kombinacji. Aby rzucić zaklęcie leczące rany pierwszego poziomu, musisz wydać jedno z tych miejsc i rzucić je jako zaklęcie trzeciego poziomu. Rzucenie zaklęcia nie usuwa go z listy przygotowanych zaklęć.",
               "Listę przygotowanych zaklęć możesz zmienić po zakończeniu długiego odpoczynku. Przygotowanie nowej listy zaklęć aptekarskich wymaga co najmniej 1 minuty na każdy poziom zaklęcia dla każdego zaklęcia na twojej liście."
             ]
@@ -3382,7 +3382,7 @@
         "name": "Teorie ezoteryczne",
         "entries": [
           "Odkryłeś ezoteryczne teorie, skrawki zakazanej wiedzy, które możesz wykorzystać do wzmocnienia swoich magicznych zdolności.",
-          "Na drugim poziomie zyskujesz dwie wybrane przez siebie teorie ezoteryczne. Opcje teorii są szczegółowo opisane na końcu opisu zajęć. Gdy osiągniesz określony poziom aptekarza, zyskasz dodatkowe wybrane przez siebie teorie, jak pokazano w kolumnie Znane teorie w tabeli Aptekarz. Dodatkowo, gdy zdobędziesz poziom w tych zajęciach, możesz wybrać jedną ze znanych ci teorii i zastąpić ją inną teorią, której mógłbyś się nauczyć na tym poziomie."
+          "Na drugim poziomie zyskujesz dwie wybrane przez siebie teorie ezoteryczne. Opcje teorii są szczegółowo opisane na końcu opisu klasy. Gdy osiągniesz określony poziom aptekarza, zyskasz dodatkowe wybrane przez siebie teorie, jak pokazano w kolumnie Znane teorie w tabeli Aptekarz. Dodatkowo, gdy zdobędziesz poziom w tych zajęciach, możesz wybrać jedną ze znanych ci teorii i zastąpić ją inną teorią, której mógłbyś się nauczyć na tym poziomie."
         ]
       },
       {
@@ -3427,7 +3427,7 @@
         "name": "Większa formuła (6.)",
         "entries": [
           "Odkryłeś ezoteryczne teorie, skrawki zakazanej wiedzy, które możesz wykorzystać do wzmocnienia swoich magicznych zdolności.",
-          "Na 11. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedną listę {@filter 6th-level spell from the apothecary spell|spells|source=|level=6|class=apothecary (scgtd)} jako tę formułę.",
+          "Na 11. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedno {@filter zaklęcie aptekarza 6. poziomu|spells|source=|level=6|class=apothecary (scgtd)} jako tę formułę.",
           "Możesz rzucić Większą Formułę raz, nie wydając miejsca zaklęć. Musisz zakończyć długi odpoczynek, zanim będziesz mógł to zrobić ponownie.",
           {
             "type": "entries",
@@ -3455,7 +3455,7 @@
         "level": 13,
         "name": "Większa formuła (7.)",
         "entries": [
-          "Na 13. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedną listę {@filter 7th-level spell from the apothecary spell|spells|source=|level=7|class=apothecary (scgtd)} jako tę formułę.",
+          "Na 13. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedno {@filter zaklęcie aptekarza 7. poziomu|spells|source=|level=7|class=apothecary (scgtd)} jako tę formułę.",
           "Możesz rzucić tę Większą Formułę raz, nie wydając miejsca zaklęć. Musisz zakończyć długi odpoczynek, zanim będziesz mógł to zrobić ponownie."
         ]
       },
@@ -3470,7 +3470,7 @@
         "level": 15,
         "name": "Większa formuła (8. miejsce)",
         "entries": [
-          "Na 15. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedną listę {@filter 8th-level spell from the apothecary spell|spells|source=|level=8|class=apothecary (scgtd)} jako tę formułę.",
+          "Na 15. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedno {@filter zaklęcie aptekarza 8. poziomu|spells|source=|level=8|class=apothecary (scgtd)} jako tę formułę.",
           "Możesz rzucić tę Większą Formułę raz, nie wydając miejsca zaklęć. Musisz zakończyć długi odpoczynek, zanim będziesz mógł to zrobić ponownie."
         ]
       },
@@ -3486,7 +3486,7 @@
         "level": 17,
         "name": "Większa formuła (9.)",
         "entries": [
-          "Na 17. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedną listę {@filter 9th-level spell from the apothecary spell|spells|source=|level=9|class=apothecary (scgtd)} jako tę formułę.",
+          "Na 17. poziomie odkrywasz magiczny sekret zwany Większą Formułą. Wybierz jedno {@filter zaklęcie aptekarza 9. poziomu|spells|source=|level=9|class=apothecary (scgtd)} jako tę formułę.",
           "Możesz rzucić tę Większą Formułę raz, nie wydając miejsca zaklęć. Musisz zakończyć długi odpoczynek, zanim będziesz mógł to zrobić ponownie."
         ]
       },
@@ -3613,7 +3613,7 @@
             "level": 6,
             "name": "Manipulacja siłą",
             "entries": [
-              "Twoja sprawność umysłowa pozwala ci kontrolować strukturę otaczającej cię rzeczywistości, pozwalając ci przeciwstawić się grawitacji i unosić się w powietrzu, używając wyłącznie umysłu. Jako akcję dodatkową możesz wydać Punkt Psychiczny, aby zapewnić sobie prędkość lotu równą szybkości chodzenia na 1 minutę, podczas której możesz się unosić."
+              "Twoja sprawność umysłowa pozwala ci kontrolować strukturę otaczającej cię rzeczywistości, pozwalając ci przeciwstawić się grawitacji i unosić się w powietrzu, używając wyłącznie umysłu. Jako akcję dodatkową możesz wydać Punkt Psychiczny, aby zapewnić sobie szybkość lotu równą szybkości chodzenia na 1 minutę, podczas której możesz się unosić."
             ]
           },
           {
@@ -3841,7 +3841,7 @@
                 "type": "entries",
                 "name": "Wypędź zło",
                 "entries": [
-                  "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, wróżkowy lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworzeniu nie powiedzie się rzut obronny, zostaje ono obrócone na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
+                  "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, feeryczny lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworzeniu nie powiedzie się rzut obronny, zostaje ono obrócone na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
                   "Odwrócone stworzenie musi spędzać swoje tury, próbując odsunąć się jak najdalej od ciebie i nie może dobrowolnie poruszyć się na obszar w promieniu 30 stóp od ciebie. Nie może także przyjmować reakcji. Do swojej akcji może użyć wyłącznie akcji {@action Dash} lub spróbować uciec przed efektem uniemożliwiającym mu poruszanie się. Jeśli nie ma gdzie się ruszyć, istota może skorzystać z akcji {@action Dodge}."
                 ]
               },
@@ -3849,7 +3849,7 @@
                 "type": "entries",
                 "name": "Oczyść korupcję",
                 "entries": [
-                  "Dotykasz stworzenia lub przedmiotu i możesz zakończyć jeden ze stanów, który je dotyka. Warunek może mieć postać {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition paralyzed} lub {@condition poisoned}.",
+                  "Dotykasz stworzenia lub przedmiotu i możesz zakończyć jeden ze stanów, który je dotyka. Może to być stan {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition paralyzed} lub {@condition poisoned}.",
                   "Dodatkowo, jeśli stworzenie jest opętane lub umysłem kontrolowanym przez ducha lub obcą istotę, możesz użyć tej funkcji, aby usunąć wszelkie cechy lub inne cechy związane z opętaniem. Jeśli jest opętany, posiadająca go istota zostaje wyrzucona ze swojego żywiciela na niezajęte miejsce w promieniu 5 stóp i otrzymuje obrażenia psychiczne równe {@dice 2d8} + twój poziom aptekarza."
                 ]
               }
@@ -3955,7 +3955,7 @@
             "level": 3,
             "name": "Eliksir Transmogryfikujący",
             "entries": [
-              "Jako akcję dodatkową możesz wydać miejsce zaklęcia, aby przejść groteskową transformację. Transformacja kończy się po jednej minucie lub jeśli spadniesz do 0 punktów wytrzymałości lub {@condition incapacitated}. Kiedy przechodzisz tę transformację, zachowujesz swoją osobowość, charakter i statystyki gry. Jednakże następuje kilka zmian:",
+              "Jako akcję dodatkową możesz wydać miejsce zaklęcia, aby przejść groteskową transformację. Transformacja kończy się po jednej minucie lub jeśli spadniesz do 0 punktów wytrzymałości lub będziesz {@condition incapacitated||Bezradny}. Kiedy przechodzisz tę transformację, zachowujesz swoją osobowość, charakter i statystyki gry. Jednakże następuje kilka zmian:",
               {
                 "type": "list",
                 "items": [
@@ -3971,7 +3971,7 @@
               {
                 "type": "list",
                 "items": [
-                  "Twoja prędkość wzrasta o 5 stóp na każdy poziom użytego miejsca zaklęć.",
+                  "Twoja szybkość wzrasta o 5 stóp na każdy poziom użytego miejsca zaklęć.",
                   "Twoje KP wynosi 13 + poziom użytego miejsca zaklęć.",
                   "Na początku każdej swojej tury i dopóki pozostał ci co najmniej 1 punkt wytrzymałości, odzyskujesz liczbę punktów wytrzymałości równą poziomowi użytego miejsca zaklęć."
                 ]
@@ -4015,7 +4015,7 @@
               {
                 "type": "list",
                 "items": [
-                  "{@i {@b Smoczy genom.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz prędkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciw ST twoich zaklęć lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
+                  "{@i {@b Smoczy genom.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz szybkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciw ST twoich zaklęć lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
                   "{@i {@b Genom olbrzyma.}} Stajesz się potężną masą ciała i mięśni, zamieniając się w żywą broń oblężniczą. Twój rozmiar staje się Wielki, a wszystkie obrażenia zadawane obiektom i budowlom są teraz podwojone. W ramach akcji możesz w swojej turze wydać miejsce zaklęcia, aby walnąć pięściami w ziemię, wywołując wokół ciebie fale uderzeniowe i gruz. Wszystkie stworzenia w promieniu 30 stóp od ciebie muszą zakończyć się sukcesem w rzucie obronnym na Zręczność przeciw ST twoich zaklęć, w przeciwnym razie otrzymają {@damage 8d6} obrażenia obuchowe i zostaną powalone. Jeśli uda im się wykonać rzut obronny, otrzymują połowę obrażeń i nie są przewracani.",
                   "{@i {@b Genom móżdżku.}} Podczas transformacji zachowujesz część swojego umysłu, pozwalając pozostałościom swoich badań pozostać w twoim potwornym mózgu. Masz teraz możliwość utrzymania koncentracji na zaklęciach, będąc w transmogryfikowanej formie. Podczas transmogryfikacji twoja koncentracja nie może zostać przerwana w wyniku otrzymania obrażeń."
                 ]
@@ -4153,7 +4153,7 @@
                     "type": "entries",
                     "name": "Zmęczenie",
                     "entries": [
-                      "Za każdym razem, gdy cel nie wykona rzutu obronnego na twoją chorobę, jego prędkość zostanie zmniejszona do pięciu stóp aż do rozpoczęcia następnej tury."
+                      "Za każdym razem, gdy cel nie wykona rzutu obronnego na twoją chorobę, jego szybkość zostanie zmniejszona do pięciu stóp aż do rozpoczęcia następnej tury."
                     ]
                   },
                   {
@@ -4343,7 +4343,7 @@
             "level": 10,
             "name": "Oto Moje Stworzenie",
             "entries": [
-              "Rozmiar twojego trupiego stworzenia wzrasta do Dużego, a jego prędkość wzrasta do 40 stóp.",
+              "Rozmiar twojego trupiego stworzenia wzrasta do Dużego, a jego szybkość wzrasta do 40 stóp.",
               "Kiedy twoje trupie stworzenie trafi istotę atakiem wręcz, może natychmiast podjąć próbę chwytu przeciwko celowi. ST potrzebny do ucieczki z tego chwytania wynosi 8 + modyfikator siły trupiego stworzenia (+4) + twoje PB."
             ]
           },
@@ -4358,7 +4358,7 @@
             "level": 18,
             "name": "Nie mogę powstrzymać potwora, którego stworzyłem",
             "entries": [
-              "Twoje trupie stworzenie zwiększa swój rozmiar do Wielkiego, zyskuje zasięg 10 stóp, a jego prędkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
+              "Twoje trupie stworzenie zwiększa swój rozmiar do Wielkiego, zyskuje zasięg 10 stóp, a jego szybkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
               "Dodatkowo ciężar, który twoje trupie stworzenie może pchać lub podnosić, jest podwojony."
             ]
           }
@@ -4453,7 +4453,7 @@
         "level": 6,
         "name": "Manipulacja siłą",
         "entries": [
-          "Twoja sprawność umysłowa pozwala ci kontrolować strukturę otaczającej cię rzeczywistości, pozwalając ci przeciwstawić się grawitacji i unosić się w powietrzu, używając wyłącznie umysłu. Jako akcję dodatkową możesz wydać Punkt Psychiczny, aby zapewnić sobie prędkość lotu równą szybkości chodzenia na 1 minutę, podczas której możesz się unosić."
+          "Twoja sprawność umysłowa pozwala ci kontrolować strukturę otaczającej cię rzeczywistości, pozwalając ci przeciwstawić się grawitacji i unosić się w powietrzu, używając wyłącznie umysłu. Jako akcję dodatkową możesz wydać Punkt Psychiczny, aby zapewnić sobie szybkość lotu równą szybkości chodzenia na 1 minutę, podczas której możesz się unosić."
         ]
       },
       {
@@ -4685,7 +4685,7 @@
             "type": "entries",
             "name": "Wypędź zło",
             "entries": [
-              "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, wróżkowy lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworzeniu nie powiedzie się rzut obronny, zostaje ono obrócone na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
+              "W ramach akcji przedstawiasz swój święty symbol i odmawiasz modlitwę potępiającą stworzenia, które chcą cię skrzywdzić. Każdy nieumarły, niebiański, feeryczny lub diabeł, który może cię zobaczyć lub usłyszeć w promieniu 30 stóp od ciebie, musi wykonać rzut obronny na Mądrość. Jeżeli stworzeniu nie powiedzie się rzut obronny, zostaje ono obrócone na 1 minutę lub do momentu, gdy otrzyma jakiekolwiek obrażenia.",
               "Odwrócone stworzenie musi spędzać swoje tury, próbując odsunąć się jak najdalej od ciebie i nie może dobrowolnie poruszyć się na obszar w promieniu 30 stóp od ciebie. Nie może także przyjmować reakcji. Do swojej akcji może użyć wyłącznie akcji {@action Dash} lub spróbować uciec przed efektem uniemożliwiającym mu poruszanie się. Jeśli nie ma gdzie się ruszyć, istota może skorzystać z akcji {@action Dodge}."
             ]
           },
@@ -4693,7 +4693,7 @@
             "type": "entries",
             "name": "Oczyść korupcję",
             "entries": [
-              "Dotykasz stworzenia lub przedmiotu i możesz zakończyć jeden ze stanów, który je dotyka. Warunek może mieć postać {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition paralyzed} lub {@condition poisoned}.",
+              "Dotykasz stworzenia lub przedmiotu i możesz zakończyć jeden ze stanów, który je dotyka. Może to być stan {@condition blinded}, {@condition charmed}, {@condition deafened}, {@condition frightened}, {@condition paralyzed} lub {@condition poisoned}.",
               "Dodatkowo, jeśli stworzenie jest opętane lub umysłem kontrolowanym przez ducha lub obcą istotę, możesz użyć tej funkcji, aby usunąć wszelkie cechy lub inne cechy związane z opętaniem. Jeśli jest opętany, posiadająca go istota zostaje wyrzucona ze swojego żywiciela na niezajęte miejsce w promieniu 5 stóp i otrzymuje obrażenia psychiczne równe {@dice 2d8} + twój poziom aptekarza."
             ]
           }
@@ -4801,7 +4801,7 @@
         "level": 3,
         "name": "Eliksir Transmogryfikujący",
         "entries": [
-          "Jako akcję dodatkową możesz wydać miejsce zaklęcia, aby przejść groteskową transformację. Transformacja kończy się po jednej minucie lub jeśli spadniesz do 0 punktów wytrzymałości lub {@condition incapacitated}. Kiedy przechodzisz tę transformację, zachowujesz swoją osobowość, charakter i statystyki gry. Jednakże następuje kilka zmian:",
+          "Jako akcję dodatkową możesz wydać miejsce zaklęcia, aby przejść groteskową transformację. Transformacja kończy się po jednej minucie lub jeśli spadniesz do 0 punktów wytrzymałości lub będziesz {@condition incapacitated||Bezradny}. Kiedy przechodzisz tę transformację, zachowujesz swoją osobowość, charakter i statystyki gry. Jednakże następuje kilka zmian:",
           {
             "type": "list",
             "items": [
@@ -4817,7 +4817,7 @@
           {
             "type": "list",
             "items": [
-              "Twoja prędkość wzrasta o 5 stóp na każdy poziom użytego miejsca zaklęć.",
+              "Twoja szybkość wzrasta o 5 stóp na każdy poziom użytego miejsca zaklęć.",
               "Twoje KP wynosi 13 + poziom użytego miejsca zaklęć.",
               "Na początku każdej swojej tury i dopóki pozostał ci co najmniej 1 punkt wytrzymałości, odzyskujesz liczbę punktów wytrzymałości równą poziomowi użytego miejsca zaklęć."
             ]
@@ -4861,7 +4861,7 @@
           {
             "type": "list",
             "items": [
-              "{@i {@b Smoczy genom.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz prędkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciw ST twoich zaklęć lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
+              "{@i {@b Smoczy genom.}} Z pleców wyrastają ci mięsiste skrzydła, a twoja skóra nabiera łuszczącego się wyglądu. Zyskujesz szybkość lotu równą szybkości chodzenia, a podczas akcji możesz wypluć żółć w kształcie stożka o długości 30 stóp. Wszystkie stworzenia na obszarze muszą wykonać pomyślny rzut obronny na Kondycję przeciw ST twoich zaklęć lub otrzymać 8k6 obrażeń od kwasu lub o połowę mniej w przypadku udanego rzutu obronnego. Gdy skorzystasz z tej funkcji, nie możesz tego zrobić ponownie, dopóki nie zakończysz krótkiego lub długiego odpoczynku.",
               "{@i {@b Genom olbrzyma.}} Stajesz się potężną masą ciała i mięśni, zamieniając się w żywą broń oblężniczą. Twój rozmiar staje się Wielki, a wszystkie obrażenia zadawane obiektom i budowlom są teraz podwojone. W ramach akcji możesz w swojej turze wydać miejsce zaklęcia, aby walnąć pięściami w ziemię, wywołując wokół ciebie fale uderzeniowe i gruz. Wszystkie stworzenia w promieniu 30 stóp od ciebie muszą zakończyć się sukcesem w rzucie obronnym na Zręczność przeciw ST twoich zaklęć, w przeciwnym razie otrzymają {@damage 8d6} obrażenia obuchowe i zostaną powalone. Jeśli uda im się wykonać rzut obronny, otrzymują połowę obrażeń i nie są przewracani.",
               "{@i {@b Genom móżdżku.}} Podczas transformacji zachowujesz część swojego umysłu, pozwalając pozostałościom swoich badań pozostać w twoim potwornym mózgu. Masz teraz możliwość utrzymania koncentracji na zaklęciach, będąc w transmogryfikowanej formie. Podczas transmogryfikacji twoja koncentracja nie może zostać przerwana w wyniku otrzymania obrażeń."
             ]
@@ -5001,7 +5001,7 @@
                 "type": "entries",
                 "name": "Zmęczenie",
                 "entries": [
-                  "Za każdym razem, gdy cel nie wykona rzutu obronnego na twoją chorobę, jego prędkość zostanie zmniejszona do pięciu stóp aż do rozpoczęcia następnej tury."
+                  "Za każdym razem, gdy cel nie wykona rzutu obronnego na twoją chorobę, jego szybkość zostanie zmniejszona do pięciu stóp aż do rozpoczęcia następnej tury."
                 ]
               },
               {
@@ -5193,7 +5193,7 @@
         "level": 10,
         "name": "Oto Moje Stworzenie",
         "entries": [
-          "Rozmiar twojego trupiego stworzenia wzrasta do Dużego, a jego prędkość wzrasta do 40 stóp.",
+          "Rozmiar twojego trupiego stworzenia wzrasta do Dużego, a jego szybkość wzrasta do 40 stóp.",
           "Kiedy twoje trupie stworzenie trafi istotę atakiem wręcz, może natychmiast podjąć próbę chwytu przeciwko celowi. ST potrzebny do ucieczki z tego chwytania wynosi 8 + modyfikator siły trupiego stworzenia (+4) + twoje PB."
         ]
       },
@@ -5208,7 +5208,7 @@
         "level": 18,
         "name": "Nie mogę powstrzymać potwora, którego stworzyłem",
         "entries": [
-          "Twoje trupie stworzenie zwiększa swój rozmiar do Wielkiego, zyskuje zasięg 10 stóp, a jego prędkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
+          "Twoje trupie stworzenie zwiększa swój rozmiar do Wielkiego, zyskuje zasięg 10 stóp, a jego szybkość wzrasta do 50 stóp. Jego atak uderzający zadaje dodatkowe obrażenia obuchowe {@damage 1d8}.",
           "Dodatkowo ciężar, który twoje trupie stworzenie może pchać lub podnosić, jest podwojony."
         ]
       }

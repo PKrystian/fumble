@@ -142,11 +142,12 @@ export const useBattleMapStore = create<BattleMapState>()(
             !row.isPlayer,
             state.grid,
             TOKEN_SPREAD,
+            row.size,
           );
           if (
             !state.addToken({
               name: row.name.trim(),
-              size: 1,
+              size: row.size ?? 1,
               color: row.isPlayer ? 'blue' : 'red',
               combatantId: row.id,
               hidden: Boolean(row.hidden),

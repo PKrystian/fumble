@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { MAX_IMAGE_LENGTH } from './model';
 import { storeImage } from '@/features/storage/imageStore';
 
@@ -50,4 +51,22 @@ export function imageAspect(source: string): Promise<number> {
     image.onerror = () => reject(new Error('read'));
     image.src = source;
   });
+}
+
+export function useImageAspect(source: string): number | null {
+  const [known, setKnown] = useState<{ source: string; aspect: number } | null>(null);
+  useEffect(() => {
+    if (!source) return;
+    let active = true;
+    imageAspect(source).then(
+      (aspect) => {
+        if (active) setKnown({ source, aspect });
+      },
+      () => undefined,
+    );
+    return () => {
+      active = false;
+    };
+  }, [source]);
+  return known?.source === source ? known.aspect : null;
 }

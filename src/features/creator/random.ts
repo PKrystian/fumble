@@ -222,7 +222,7 @@ export function randomDraft(data: CreatorData, request: RandomOptions): CreatorD
         rng,
       )!;
     const spellIds = (level: 0 | 1) =>
-      featSpellOptions(data.spells, list, level)
+      featSpellOptions(data.spells, list, level, choice.ritual && level === 1)
         .filter((spell) => options.visible(spell.id) && !taken.has(spell.id))
         .map((spell) => spell.id);
     const chosenPick = {
@@ -240,13 +240,7 @@ export function randomDraft(data: CreatorData, request: RandomOptions): CreatorD
         options.visible(spell.id) &&
         !taken.has(spell.id) &&
         spell.level <= profile.maxSpellLevel &&
-        onSpellList(
-          spell,
-          profile.listClass,
-          englishName(cls.en),
-          chosen && englishName(chosen),
-          profile.spellList,
-        ),
+        onSpellList(spell, profile, englishName(cls.en), chosen && englishName(chosen)),
     );
     draft.cantrips = sample(
       list.filter((spell) => spell.level === 0).map((spell) => spell.id),

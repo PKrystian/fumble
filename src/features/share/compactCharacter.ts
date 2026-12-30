@@ -1,4 +1,6 @@
 import { createCharacter, uid, type Character } from '@/features/character/model';
+import { ownNamesPatch, ownValues } from '@/features/character/ownContent';
+import { useHomebrewStore } from '@/features/homebrew/store';
 import {
   contentLocale,
   linkContainers,
@@ -37,12 +39,13 @@ export function compactCharacter(
   character: Character,
   catalog: ShareCatalog | null = null,
 ): unknown {
-  const kept = character.autoSyncFeatures
-    ? {
-        features: character.features.filter((feature) => !feature.auto),
-        spells: character.spells.filter((spell) => !spell.auto),
-      }
-    : {};
+  const kept =
+    character.autoSyncFeatures && !ownValues(character).length
+      ? {
+          features: character.features.filter((feature) => !feature.auto),
+          spells: character.spells.filter((spell) => !spell.auto),
+        }
+      : {};
   const full: Row = {
     ...character,
     ...kept,
@@ -102,7 +105,11 @@ export function expandCharacter(
   return expandRows(unpackedFields(value), catalog);
 }
 
-export async function packCharacter(character: Character): Promise<unknown> {
+export async function packCharacter(source: Character): Promise<unknown> {
+  const character = {
+    ...source,
+    ...ownNamesPatch(source, useHomebrewStore.getState().entries),
+  };
   const linked = REFERENCED.some(([key, { id }]) =>
     (character[key as 'features'] as unknown as Row[]).some(id),
   );

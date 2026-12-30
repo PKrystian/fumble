@@ -47,7 +47,13 @@ import {
   PRIMARY_IMAGE_HEIGHT,
   PRIMARY_IMAGE_WIDTH,
 } from '@/data/compendium/images';
-import { hasBook, isUaSource, sourceName } from '@/data/compendium/sources';
+import {
+  hasBook,
+  isUaSource,
+  sharedNames,
+  sourceAbbrev,
+  sourceName,
+} from '@/data/compendium/sources';
 import {
   homebrewSubclassesFor,
   isHomebrew,
@@ -116,6 +122,7 @@ import { findSubclassByRouteKey, subclassRouteKey } from './subclassRoute';
 
 const OWN_CONTENT_SEO: ReturnType<typeof compendiumPrintingSeo> = { indexable: true };
 import { localizePlainText, parseMarkup } from './markup';
+import { EntryLanguage, ownTextLanguage } from './entryLanguage';
 import { hasPrerenderedPage, revealApp, showPrerenderedRetry } from '@/seo/prerendered';
 
 function categoryLabel(category: CompendiumCategory, t: (key: string) => string): string {
@@ -425,6 +432,7 @@ function CompendiumBrowser({
       ),
     [items, contentFilter, selected, fumbleVisible],
   );
+  const repeated = useMemo(() => sharedNames(visibleItems), [visibleItems]);
   const normalizedNames = useMemo(
     () =>
       new Map(
@@ -969,6 +977,11 @@ function CompendiumBrowser({
                 >
                   <span className="flex flex-wrap items-baseline gap-x-2">
                     <span className="font-medium text-ink-50">{item.name}</span>
+                    {repeated.has(item.name) &&
+                      !isHomebrew(item) &&
+                      !isFumbleHomebrew(item) && (
+                        <span className="badge">{sourceAbbrev(item.source)}</span>
+                      )}
                     <OriginalName name={item.englishName} className="text-xs" />
                     {isHomebrew(item) && (
                       <span className="badge border-ember-500/50 text-ember-400">
@@ -1188,11 +1201,13 @@ function CompendiumBrowser({
                     </Link>
                   )}
                   <CampaignBlockButton entry={selected} category={category.id} />
-                  <FavoriteButton target={bookmarkTarget!} />
-                  <NoteButton
-                    target={bookmarkTarget!}
-                    onOpen={() => setNoteEditing(selected.id)}
-                  />
+                  <span className="flex gap-2">
+                    <FavoriteButton target={bookmarkTarget!} />
+                    <NoteButton
+                      target={bookmarkTarget!}
+                      onOpen={() => setNoteEditing(selected.id)}
+                    />
+                  </span>
                 </div>
                 <EntryNote
                   key={selected.id}
@@ -1208,7 +1223,9 @@ function CompendiumBrowser({
                   ) : isHomebrew(selected) && selected._manual ? (
                     <HomebrewDetail item={selected} />
                   ) : (
-                    category.renderDetail(selected)
+                    <EntryLanguage.Provider value={ownTextLanguage(selected)}>
+                      {category.renderDetail(selected)}
+                    </EntryLanguage.Provider>
                   )}
                 </DetailContents>
 

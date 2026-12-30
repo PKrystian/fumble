@@ -134,6 +134,12 @@ describe('reference hints', () => {
     expect(hint?.description).not.toBe('A '.repeat(120).trim());
   });
 
+  it('lists the names of a category in one language', async () => {
+    const { loadReferenceNames } = await import('./referenceHint');
+    const names = await loadReferenceNames('spells-names', 'pl');
+    expect(names.get('fireball')).toBe('Kula Ognia');
+  });
+
   it('handles missing categories and entries without descriptions', async () => {
     const { loadReferenceHint, loadReferenceName } = await import('./referenceHint');
     await expect(loadReferenceHint('missing', 'none', 'pl')).resolves.toBeNull();

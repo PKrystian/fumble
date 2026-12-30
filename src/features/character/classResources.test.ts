@@ -4,6 +4,7 @@ import { generatedItems } from '@/features/spellbook/testCatalog';
 import {
   SUBCLASS_RULES,
   classResources,
+  isClassFreeCast,
   mergeResources,
   resourcesOutdated,
 } from './classResources';
@@ -38,6 +39,7 @@ describe('class resources', () => {
     expect(at('paladin', 3)).toEqual([
       ['lay-on-hands', 15, 'long'],
       ['paladin-channel-divinity', 2, 'oneShort'],
+      ['paladins-smite', 1, 'long'],
     ]);
     expect(at('ranger', 1)).toEqual([['favored-enemy', 2, 'long']]);
     expect(at('sorcerer', 2)).toEqual([
@@ -135,7 +137,7 @@ describe('class resources', () => {
     expect(withSubclass('warlock', 'Fiend Patron|XPHB', 5)).toHaveLength(1);
     expect(last('warlock', 'Fiend Patron|XPHB', 6)?.[1]).toBe("Dark One's Own Luck");
     expect(withSubclass('fighter', 'Battle Master|XPHB', 2)).toHaveLength(2);
-    expect(at('warlock', 13)).toContainEqual(['mystic-arcanum', 2, 'long']);
+    expect(at('warlock', 13)).toContainEqual(['mystic-arcanum-7', 1, 'long']);
   });
 
   it('counts all points of Lay on Hands at level 20', () => {
@@ -312,5 +314,39 @@ describe('class resources', () => {
     ]);
     const luck = { id: 'luck', name: 'Luck', max: 3, used: 1, reset: 'long' } as const;
     expect(mergeResources([luck], four, two)).toEqual([luck]);
+  });
+
+  it('tracks each Mystic Arcanum and the free casts of a class', () => {
+    expect(at('warlock', 13)).toEqual(
+      expect.arrayContaining([
+        ['mystic-arcanum-6', 1, 'long'],
+        ['mystic-arcanum-7', 1, 'long'],
+      ]),
+    );
+    expect(at('warlock', 13).map(([key]) => key)).not.toContain('mystic-arcanum-8');
+    expect(at('paladin', 5)).toContainEqual(['faithful-steed', 1, 'long']);
+    expect(at('druid', 5)).toContainEqual(['wild-resurgence', 1, 'long']);
+    expect(at('druid', 20)).toContainEqual(['nature-magician', 1, 'long']);
+    const names = classResources(
+      [{ cls: cls('warlock'), english: cls('warlock'), subclass: undefined, level: 11 }],
+      abilities,
+    ).map((resource) => resource.name);
+    expect(names).toContain('Mystic Arcanum 6');
+
+    const arcanum = { key: 'mystic-arcanum-6', name: 'Mystic Arcanum 6' };
+    const spell = {
+      spellId: 'mass-suggestion',
+      level: 6,
+      extra: true,
+      source: 'Mystic Arcanum',
+    };
+    expect(isClassFreeCast(arcanum, spell)).toBe(true);
+    expect(isClassFreeCast(arcanum, { ...spell, level: 7 })).toBe(false);
+    expect(isClassFreeCast(arcanum, { spellId: 'eyebite', level: 6 })).toBe(false);
+    const smite = { key: 'paladins-smite', name: "Paladin's Smite" };
+    expect(isClassFreeCast(smite, { spellId: 'divine-smite', level: 1 })).toBe(true);
+    expect(isClassFreeCast(smite, { spellId: 'bless', level: 1 })).toBe(false);
+    expect(isClassFreeCast({ name: 'Own' }, { spellId: 'bless', level: 1 })).toBe(false);
+    expect(isClassFreeCast(smite, { level: 1 })).toBe(false);
   });
 });

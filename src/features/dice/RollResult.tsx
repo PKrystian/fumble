@@ -32,6 +32,8 @@ function SumLine({ outcome, type }: { outcome: RollOutcome; type?: DamageType })
       )}
       {dropped.length > 0 && (
         <p className="line-clamp-2 text-sm text-ink-400">
+          {outcome.mode !== 'normal' &&
+            `${t(outcome.mode === 'advantage' ? 'dice.modeAdvantage' : 'dice.modeDisadvantage')}. `}
           {t('dice.droppedDice', { values: dropped.join(', ') })}
         </p>
       )}

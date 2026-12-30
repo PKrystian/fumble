@@ -28,6 +28,7 @@ import {
   hitDicePools,
   hitDieSize,
   longRest,
+  ownShape,
   averageHitPoints,
   longRestHitDice,
   savingThrowBonus,
@@ -223,8 +224,9 @@ export function HitPointsPanel({ character, update }: SectionProps) {
   const amountInvalid = amount.trim() !== '' && value === null;
   const die = hitDieSize(character);
   const pools = hitDicePools(character.hitDice);
+  const sizes = [...new Set(pools.map((pool) => pool.size))].sort((a, b) => b - a);
   const remainingDice = hitDiceRemaining(character);
-  const con = abilityModifier(abilityScore(character, 'con'));
+  const con = abilityModifier(abilityScore(ownShape(character), 'con'));
 
   const dead = character.deathSaves.failures >= 3;
   const apply = async (kind: 'heal' | 'damage' | 'temp', amountValue: number) => {
@@ -245,6 +247,12 @@ export function HitPointsPanel({ character, update }: SectionProps) {
     else {
       const patch = damageCharacter(character, amountValue);
       update(patch);
+      if (patch.activeForm === null)
+        setStatus(
+          t('character.sheet.hp.applied.formBroken', {
+            lost: hp.current - patch.hp!.current,
+          }),
+        );
       if (patch.deathSaves)
         setStatus(
           t(
@@ -284,7 +292,11 @@ export function HitPointsPanel({ character, update }: SectionProps) {
             max: maxHp,
             dice: longRestHitDice(character),
           });
-    const ok = await confirmDialog(summary, {
+    const unconscious = kind === 'long' && hp.current === 0 && maxHp > 0;
+    const text = unconscious
+      ? `${t('character.sheet.rest.longAtZero')} ${summary}`
+      : summary;
+    const ok = await confirmDialog(text, {
       title: t(`character.sheet.rest.${kind}Title`),
       confirmLabel: t(`character.sheet.rest.${kind}`),
     });
@@ -315,6 +327,7 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           value={hp.max}
           min={LIMITS.hp.min}
           max={LIMITS.hp.max}
+          commitOnBlur
           onChange={(max) =>
             update({
               hp: {
@@ -330,6 +343,7 @@ export function HitPointsPanel({ character, update }: SectionProps) {
           value={bonus}
           min={LIMITS.hp.min}
           max={LIMITS.hp.max}
+          commitOnBlur
           onChange={(value) => update({ hp: setMaxHpBonus(hp, value) })}
         />
         <NumberField
@@ -481,14 +495,19 @@ export function HitPointsPanel({ character, update }: SectionProps) {
                 })}
         </p>
         <div className="flex flex-wrap gap-2">
-          <Button
-            size="sm"
-            onClick={() => spendDie(die!)}
-            disabled={!die || remainingDice === 0 || hp.current >= maxHp}
-          >
-            <Dices size={16} aria-hidden="true" />
-            {t('character.sheet.hitDice.spend')}
-          </Button>
+          {(pools.length > 1 ? sizes : [die]).map((size) => (
+            <Button
+              key={size}
+              size="sm"
+              onClick={() => spendDie(size!)}
+              disabled={!size || remainingDice === 0 || hp.current >= maxHp}
+            >
+              <Dices size={16} aria-hidden="true" />
+              {pools.length > 1
+                ? t('character.sheet.hitDice.spendSize', { size: size! })
+                : t('character.sheet.hitDice.spend')}
+            </Button>
+          ))}
           <Button size="sm" onClick={() => void rest('short')}>
             <BedDouble size={16} aria-hidden="true" />
             {t('character.sheet.rest.short')}
