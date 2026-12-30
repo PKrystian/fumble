@@ -1,3 +1,5 @@
+import { createCharacter } from '@/features/character/model';
+import { useCharacterStore } from '@/features/character/store';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -88,6 +90,7 @@ function renderPage(path = '/homebrew') {
         ),
       },
       { path: '/other', element: <h1>Other page</h1> },
+      { path: '/dm/monster-builder', element: <h1>Monster builder</h1> },
     ],
     { initialEntries: [path] },
   );
@@ -259,6 +262,38 @@ describe('personal Homebrew', () => {
     click('Undo deletion');
     expect(await screen.findByRole('link', { name: 'One' })).toBeVisible();
     expect(entries()).toHaveLength(2);
+  });
+
+  it('names the characters that use a deleted entry and keeps its name on them', async () => {
+    const hero = { ...createCharacter('Ada'), species: 'one' };
+    useCharacterStore.setState({ characters: { [hero.id]: hero }, order: [hero.id] });
+    seed([{ ...manual('One', 'one'), category: 'species' }]);
+    renderPage();
+    click('Delete One');
+    const dialog = await screen.findByRole('alertdialog');
+    expect(dialog).toHaveTextContent('Used by: Ada.');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Delete' }));
+    await waitFor(() => expect(entries()).toHaveLength(0));
+    expect(useCharacterStore.getState().characters[hero.id]!.ownNames).toEqual({
+      one: 'One',
+    });
+  });
+
+  it('opens own creatures in the monster builder', async () => {
+    useHomebrewStore
+      .getState()
+      .addImported(
+        [
+          { category: 'bestiary', data: { ...spell, id: 'ogre', name: 'Own ogre' } },
+        ] as never,
+        'en',
+      );
+    const { router } = renderPage();
+    click('Edit Own ogre');
+    await screen.findByRole('heading', { name: 'Monster builder' });
+    expect(router.state.location.search).toBe(
+      `?from=${encodeURIComponent(entries()[0]!.id)}`,
+    );
   });
 
   it('saves and edits individual subclass features and links by stable identifiers', async () => {

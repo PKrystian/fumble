@@ -177,7 +177,7 @@
         "type": "entries",
         "name": "Klątwa Feja",
         "entries": [
-          "Możesz wybrać atut {@feat Fey Touched|TCE|Dotknięty przez Wróżki} lub {@feat Shadow Touched|TCE|Dotknięty przez Cień}. Wybierz z Mistrzem Gry tabu, czyli rzecz, której twoja postać nie może zrobić, bez względu na to, jak bardzo chce. Przykłady to Tabu przejścia, które uniemożliwia korzystanie z teleportacji i dróg oraz wejście do miejsca wpływu bez zaproszenia jego opiekuna, a także Tabu słońca, które uniemożliwia odzyskiwanie Punktów Wytrzymałości w bezpośrednim świetle słońca i sprawia, że pojawiasz się w swojej prawdziwej formie."
+          "Możesz wybrać atut {@feat Fey Touched|TCE|Dotknięty przez Feerie} lub {@feat Shadow Touched|TCE|Dotknięty przez Cień}. Wybierz z Mistrzem Gry tabu, czyli rzecz, której twoja postać nie może zrobić, bez względu na to, jak bardzo chce. Przykłady to Tabu przejścia, które uniemożliwia korzystanie z teleportacji i dróg oraz wejście do miejsca wpływu bez zaproszenia jego opiekuna, a także Tabu słońca, które uniemożliwia odzyskiwanie Punktów Wytrzymałości w bezpośrednim świetle słońca i sprawia, że pojawiasz się w swojej prawdziwej formie."
         ]
       }
     ]
@@ -314,7 +314,7 @@
         "items": [
           "Masz przewagę w rzutach obronnych na Kondycję wykonywanych w celu utrzymania {@status concentration||koncentracji} na twoich aktywnych mocach, gdy otrzymujesz obrażenia.",
           "Kiedy ruch wrogiej istoty prowokuje twój atak okazyjny, możesz wykorzystać swoją reakcję na {@action Manifest a Power|TalPsi|manifestowanie mocy}, który celuje w to stworzenie, zamiast wykonywać atak okazyjny. Moc musi mieć czas manifestacji równy 1 akcji i musi obierać za cel tylko to stworzenie.",
-          "Za każdym razem, gdy wzrasta napięcie, stres uruchamia bufor ochronny, który zapewnia tymczasowe punkty wytrzymałości {@dice 1d4}."
+          "Za każdym razem, gdy wzrasta obciążenie, stres uruchamia bufor ochronny, który zapewnia tymczasowe punkty wytrzymałości {@dice 1d4}."
         ]
       }
     ]
@@ -323,9 +323,9 @@
     "name": "Lepiej pod presją",
     "subtitle": "Atut ogólny",
     "category": "feats",
-    "prerequisite": "Zdolność do manifestowania co najmniej jednej mocy i wzmocnienia napięcia",
+    "prerequisite": "Zdolność do manifestowania co najmniej jednej mocy i wzmocnienia obciążenia",
     "entries": [
-      "Jesteś w stanie zamienić napięcie ciała, umysłu i duszy w wybuchy skupionej energii, śledzone jako punkty nacisku. Ilekroć zyskujesz napięcie, zyskujesz także 1 punkt nacisku za każde napięcie, które zyskujesz w ten sposób. Następnie za każdym razem, gdy wykonasz test umiejętności, rzut ataku lub rzut obronny, możesz wydać do 3 punktów nacisku i dodać 1 do rzutu za każdy wydany punkt. Możesz poczekać, aż rzucisz {@dice d20}, zanim zdecydujesz się wydać punkty nacisku. Po zakończeniu długiego odpoczynku tracisz wszystkie punkty nacisku."
+      "Jesteś w stanie zamienić obciążenie ciała, umysłu i duszy w wybuchy skupionej energii, śledzone jako punkty nacisku. Ilekroć zyskujesz obciążenie, zyskujesz także 1 punkt nacisku za każde obciążenie, które zyskujesz w ten sposób. Następnie za każdym razem, gdy wykonasz test umiejętności, rzut ataku lub rzut obronny, możesz wydać do 3 punktów nacisku i dodać 1 do rzutu za każdy wydany punkt. Możesz poczekać, aż rzucisz {@dice d20}, zanim zdecydujesz się wydać punkty nacisku. Po zakończeniu długiego odpoczynku tracisz wszystkie punkty nacisku."
     ]
   },
   "psionic-initiate": {

@@ -145,4 +145,33 @@ describe('5etools homebrew import', () => {
       unsupported: 0,
     });
   });
+
+  it('keeps the classes of an imported spell in both languages', () => {
+    const spell = {
+      name: 'Ember',
+      source: 'HB',
+      level: 1,
+      school: 'V',
+      entries: ['Fire.'],
+      classes: {
+        fromClassList: [
+          { name: 'Wizard', source: 'PHB' },
+          { name: 'Gunslinger', source: 'HB' },
+        ],
+        fromClassListVariant: [{ name: 'sorcerer', source: 'TCE' }, null],
+      },
+    };
+    const classesOf = (raw: object, locale: 'en' | 'pl') =>
+      parse5etoolsHomebrew({ spell: [raw] }, locale).entries[0]!.data as {
+        classes?: string[];
+        _englishClasses?: string[];
+      };
+    expect(classesOf(spell, 'en')).toMatchObject({ classes: ['Sorcerer', 'Wizard'] });
+    expect(classesOf(spell, 'en')).not.toHaveProperty('_englishClasses');
+    expect(classesOf(spell, 'pl')).toMatchObject({
+      classes: ['Zaklinacz', 'Czarodziej'],
+      _englishClasses: ['Sorcerer', 'Wizard'],
+    });
+    expect(classesOf({ ...spell, classes: undefined }, 'en').classes ?? []).toEqual([]);
+  });
 });

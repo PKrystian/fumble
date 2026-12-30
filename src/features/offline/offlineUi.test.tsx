@@ -216,6 +216,23 @@ describe('OfflinePanel', () => {
     );
   });
 
+  it('follows a download that goes on in the background', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    stubStorage();
+    stubFetch(serveAll);
+    const files = await caches.open(FILES_CACHE);
+    await files.put(`${SCOPE}assets/spells-abcdefgh.json`, new Response('x'));
+    mountPanel();
+    const row = (await screen.findByText('Compendium')).closest('li')!;
+    await waitFor(() => expect(row).toHaveTextContent('86% downloaded'));
+    await files.put(`${SCOPE}assets/items-abcdefgh.json`, new Response('x'));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(3100);
+    });
+    await waitFor(() => expect(row).toHaveTextContent('Available offline'));
+    vi.useRealTimers();
+  });
+
   it('reports failures, cancellation, and an unreadable manifest', async () => {
     stubStorage(true);
     let fail = true;

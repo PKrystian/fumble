@@ -1,5 +1,5 @@
 import { ArrowDownWideNarrow, Plus, Trash2, X } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { includesTerm, normalizeSearchText } from '@/data/compendium/searchText';
 import type { MonsterEntry } from '@/data/compendium/types';
@@ -18,6 +18,7 @@ import { sortMonsters } from './monsterCards';
 import { defaultPaper, type Paper, paperStyle } from './printLayout';
 import { PrintToolbar } from './PrintToolbar';
 import { CARD_LIMIT, cardGridCss, parseCardIds } from './spellCards';
+import { useFontRevision } from './useFontRevision';
 
 const bestiary = getCategory('bestiary');
 
@@ -32,18 +33,8 @@ export function MonsterCardsPage() {
   const [encounterId, setEncounterId] = useState('');
   const [query, setQuery] = useState('');
   const [paper, setPaper] = useState<Paper>(defaultPaper(locale));
-  const [fontsReady, setFontsReady] = useState(false);
+  const fonts = useFontRevision();
   const collator = useMemo(() => new Intl.Collator(locale), [locale]);
-
-  useEffect(() => {
-    let active = true;
-    void document.fonts?.ready.then(() => {
-      if (active) setFontsReady(true);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const byId = useMemo(
     () => new Map((items as MonsterEntry[]).map((item) => [item.id, item])),
@@ -229,7 +220,7 @@ export function MonsterCardsPage() {
             <StaticReading.Provider value>
               <div className="hb-card-grid" style={paperStyle(paper)}>
                 {monsters.map((monster) => (
-                  <MonsterCardSet key={`${monster.id}-${fontsReady}`} monster={monster} />
+                  <MonsterCardSet key={`${monster.id}-${fonts}`} monster={monster} />
                 ))}
               </div>
             </StaticReading.Provider>

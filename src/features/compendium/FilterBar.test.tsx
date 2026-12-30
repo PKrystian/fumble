@@ -82,6 +82,14 @@ describe('FilterBar', () => {
     ).toBeVisible();
   });
 
+  it('opens the filters above the whole page', () => {
+    setup();
+    fireEvent.click(screen.getByRole('button', { name: /Filters/ }));
+    expect(screen.getByRole('dialog', { name: 'Filters' }).parentElement).toBe(
+      document.body,
+    );
+  });
+
   it('uses checkbox lists for large facets and collapses sections', () => {
     const many = Array.from({ length: 45 }, (_, index) => ({
       ...items[0]!,

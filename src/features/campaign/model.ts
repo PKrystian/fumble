@@ -46,6 +46,7 @@ export interface CampaignProfile {
 export interface CampaignsData {
   profiles: CampaignProfile[];
   activeId: string | null;
+  priorMode?: ContentMode | undefined;
 }
 
 export type ProfileFields = Omit<CampaignProfile, 'id' | 'updatedAt'>;
@@ -252,6 +253,8 @@ export function readSentProfile(value: unknown): CampaignProfile | null {
   return readProfile(value);
 }
 
+const CONTENT_MODES: readonly ContentMode[] = ['2024', '2014', 'all'];
+
 export function readCampaigns(value: unknown): CampaignsData | null {
   if (!record(value) || !Array.isArray(value.profiles)) return null;
   const profiles = value.profiles
@@ -266,7 +269,8 @@ export function readCampaigns(value: unknown): CampaignsData | null {
     typeof value.activeId === 'string' && findProfile(profiles, value.activeId)
       ? value.activeId
       : null;
-  return { profiles, activeId };
+  const priorMode = CONTENT_MODES.find((mode) => mode === value.priorMode);
+  return { profiles, activeId, ...(activeId && priorMode ? { priorMode } : {}) };
 }
 
 export function isCampaignsBackup(value: unknown): boolean {

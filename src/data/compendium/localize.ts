@@ -6,6 +6,7 @@ import type {
   CompendiumEntryBase,
   JsonObject,
   SpellEntry,
+  StatBlockSection,
 } from './types';
 import { localizeCompendiumValue, repairLocalizedMeasurements } from './localizeValue';
 import type { Locale } from '../../i18n/locales';
@@ -241,6 +242,15 @@ function preserveEnglishFields<T extends CompendiumEntryBase>(entry: T, merged: 
   return result as unknown as T;
 }
 
+function withSpellPlaces(base: StatBlockSection[], translated: unknown): unknown {
+  if (!Array.isArray(translated) || !base.some((section) => section.displayAs))
+    return translated;
+  return (translated as StatBlockSection[]).map((section, index) => {
+    const place = base[index]?.displayAs;
+    return place ? { ...section, displayAs: place } : section;
+  });
+}
+
 export function localizeEntry<T extends CompendiumEntryBase>(
   entry: T,
   overlay: CategoryOverlay | undefined,
@@ -304,6 +314,11 @@ export function localizeEntry<T extends CompendiumEntryBase>(
         value;
     }
   }
+  if (Array.isArray(sourceFields.spellcasting))
+    translatedFields.spellcasting = withSpellPlaces(
+      sourceFields.spellcasting as StatBlockSection[],
+      translatedFields.spellcasting,
+    );
   localized.id = entry.id;
   localized.source = entry.source;
   if ('collection' in entry) {

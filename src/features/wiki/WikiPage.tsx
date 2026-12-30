@@ -1,3 +1,4 @@
+import { JumpLink } from '@/features/ui/JumpLink';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { ArrowLeft, Map as MapIcon, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
@@ -287,9 +288,9 @@ function WikiArticle({ page }: { page: WikiPageData }) {
             <ul className="space-y-2">
               {headings.map((heading) => (
                 <li key={heading.id} className={heading.level === 'H2' ? '' : 'pl-4'}>
-                  <a href={`#${heading.id}`} className="back-link mb-0 underline">
+                  <JumpLink target={heading.id} className="back-link mb-0 underline">
                     {heading.title}
-                  </a>
+                  </JumpLink>
                 </li>
               ))}
             </ul>

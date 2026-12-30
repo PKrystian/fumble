@@ -300,24 +300,29 @@ export function EncounterCalculatorPage() {
                 )}
               </div>
             ))}
-            {ownParty.length > 0 &&
-              ownParty.length <= ENCOUNTER_GROUP_LIMIT &&
-              !usesOwnParty && (
-                <Button onClick={() => edit({ party: ownParty })}>
-                  <Users size={16} aria-hidden="true" /> {t('encounter.useOwnParty')}
-                </Button>
-              )}
-            <Button
-              ref={addGroup}
-              disabled={party.length >= ENCOUNTER_GROUP_LIMIT}
-              onClick={() =>
-                edit({
-                  party: [...party, { id: crypto.randomUUID(), count: '1', level: '1' }],
-                })
-              }
-            >
-              <Plus size={16} aria-hidden="true" /> {t('encounter.addLevelGroup')}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {ownParty.length > 0 &&
+                ownParty.length <= ENCOUNTER_GROUP_LIMIT &&
+                !usesOwnParty && (
+                  <Button onClick={() => edit({ party: ownParty })}>
+                    <Users size={16} aria-hidden="true" /> {t('encounter.useOwnParty')}
+                  </Button>
+                )}
+              <Button
+                ref={addGroup}
+                disabled={party.length >= ENCOUNTER_GROUP_LIMIT}
+                onClick={() =>
+                  edit({
+                    party: [
+                      ...party,
+                      { id: crypto.randomUUID(), count: '1', level: '1' },
+                    ],
+                  })
+                }
+              >
+                <Plus size={16} aria-hidden="true" /> {t('encounter.addLevelGroup')}
+              </Button>
+            </div>
           </div>
           <div className="space-y-3">
             <label className="block">

@@ -137,10 +137,14 @@ export function daysBetween(from: string, to: string): number {
 
 export function repeatedFields(fields: MeetingFields, index: number): MeetingFields {
   if (index === 0) return fields;
-  const numbered = /^(\D*)(\d+)/.exec(fields.title);
+  const numbered = /^(\D*)(\d+)(.*)$/.exec(fields.title);
+  const counts =
+    numbered && (/^\s*$|^\s*[.:,)-]/.test(numbered[3]!) || /^\S+\s*$/.test(numbered[1]!));
   return {
     ...fields,
-    title: numbered ? `${numbered[1]}${Number(numbered[2]) + index}` : fields.title,
+    title: counts
+      ? `${numbered[1]}${Number(numbered[2]) + index}${numbered[3]}`
+      : fields.title,
     plan: '',
     recap: '',
   };
@@ -213,31 +217,27 @@ function escapeIcs(value: string) {
 }
 
 function fold(line: string) {
+  const encoder = new TextEncoder();
   const parts: string[] = [];
-  let rest = line;
-  while (rest.length > 74) {
-    parts.push(rest.slice(0, 74));
-    rest = ' ' + rest.slice(74);
+  let part = '';
+  let size = 0;
+  for (const character of line) {
+    const bytes = encoder.encode(character).length;
+    if (size + bytes > 75) {
+      parts.push(part);
+      part = ' ';
+      size = 1;
+    }
+    part += character;
+    size += bytes;
   }
-  parts.push(rest);
-  return parts.join('\r\n');
+  return [...parts, part].join('\r\n');
 }
 
-function stamp(date: string, time: string) {
-  return date.replace(/-/g, '') + 'T' + time.replace(':', '') + '00';
-}
+const HOUR = 3_600_000;
 
-function endOf(date: string, time: string, hours: number) {
-  const [h, m] = time.split(':').map(Number);
-  const minutes = h! * 60 + m! + Math.round(hours * 60);
-  const day = addDays(date, Math.floor(minutes / 1440));
-  const rest = minutes % 1440;
-  return stamp(
-    day,
-    String(Math.floor(rest / 60)).padStart(2, '0') +
-      ':' +
-      String(rest % 60).padStart(2, '0'),
-  );
+function stamp(time: number) {
+  return `${new Date(time).toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
 }
 
 export function meetingName(meeting: Meeting, fallback: string) {
@@ -245,7 +245,7 @@ export function meetingName(meeting: Meeting, fallback: string) {
 }
 
 export function toIcs(meetings: Meeting[], fallback: string, now = Date.now()): string {
-  const created = new Date(now).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const created = stamp(now);
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -255,8 +255,9 @@ export function toIcs(meetings: Meeting[], fallback: string, now = Date.now()): 
   for (const meeting of [...meetings].sort(compare)) {
     lines.push('BEGIN:VEVENT', `UID:${meeting.id}@fumble`, `DTSTAMP:${created}`);
     if (meeting.time) {
-      lines.push(`DTSTART:${stamp(meeting.date, meeting.time)}`);
-      lines.push(`DTEND:${endOf(meeting.date, meeting.time, meeting.hours ?? 4)}`);
+      const start = new Date(`${meeting.date}T${meeting.time}`).getTime();
+      lines.push(`DTSTART:${stamp(start)}`);
+      lines.push(`DTEND:${stamp(start + (meeting.hours ?? 4) * HOUR)}`);
     } else {
       lines.push(`DTSTART;VALUE=DATE:${meeting.date.replace(/-/g, '')}`);
       lines.push(`DTEND;VALUE=DATE:${addDays(meeting.date, 1).replace(/-/g, '')}`);

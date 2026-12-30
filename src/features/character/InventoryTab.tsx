@@ -24,7 +24,7 @@ import {
 import { ItemDetails } from './ItemDetails';
 import { UsesTracker } from './UsesTracker';
 import { itemRow } from './compendiumRows';
-import { addedItem } from './situations';
+import { addedItem, wearItem } from './situations';
 import { NumberField, TextField } from './fields';
 import { CompendiumPicker } from './CompendiumPicker';
 import type { SectionProps } from './sections';
@@ -48,8 +48,11 @@ function ItemRow({
   onPatch: (change: ItemPatch) => void;
   onRemove: () => void;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const [open, setOpen] = useState(false);
+  const [fresh] = useState(!item.name.trim());
+  const compact = !open && !fresh;
+  const phoneHidden = compact ? 'max-sm:hidden' : '';
   const name = item.name.trim() || t('character.sheet.rows.unnamed');
   const equippable = Boolean(
     item.armorType ||
@@ -73,9 +76,25 @@ function ItemRow({
         inputClassName="text-center"
         onChange={(quantity) => onPatch({ quantity })}
       />
-      <div className="flex min-w-0 flex-[1_1_11rem] flex-col gap-2">
+      <div
+        className={`flex min-w-0 flex-[1_1_11rem] flex-col gap-2 ${
+          compact
+            ? 'max-sm:basis-0 max-sm:flex-row max-sm:flex-wrap max-sm:items-center'
+            : ''
+        }`}
+      >
+        {compact && (
+          <p className="w-full font-semibold text-ink-50 [overflow-wrap:anywhere] sm:hidden">
+            {name}
+            {item.attuned && (
+              <span className="ml-2 text-xs font-normal text-arcane-300">
+                {t('character.sheet.inventoryTab.attuned')}
+              </span>
+            )}
+          </p>
+        )}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div className="min-w-0 flex-[1_1_12rem]">
+          <div className={`min-w-0 flex-[1_1_12rem] ${phoneHidden}`}>
             <TextField
               label={t('character.sheet.inventoryTab.nameLabel')}
               hideLabel
@@ -106,7 +125,9 @@ function ItemRow({
             </label>
           )}
           {(item.attunement || item.attuned || !item.itemId) && (
-            <label className="flex items-center gap-2 text-sm text-ink-300">
+            <label
+              className={`flex items-center gap-2 text-sm text-ink-300 ${phoneHidden}`}
+            >
               <input
                 type="checkbox"
                 checked={item.attuned ?? false}
@@ -118,9 +139,9 @@ function ItemRow({
             </label>
           )}
           {item.weight !== undefined && (
-            <span className="text-xs tabular-nums text-ink-400">
+            <span className={`text-xs tabular-nums text-ink-400 ${phoneHidden}`}>
               {t('character.sheet.inventoryTab.itemWeight', {
-                weight: item.weight,
+                weight: formatWeight(item.weight, locale),
                 count: item.weight,
               })}
             </span>
@@ -128,7 +149,7 @@ function ItemRow({
           {item.itemId && (
             <Link
               to={`/compendium/items/${item.itemId}`}
-              className="back-link mb-0"
+              className={`back-link mb-0 ${phoneHidden}`}
               aria-label={t('character.sheet.inventoryTab.openItem', { name })}
               title={t('character.sheet.inventoryTab.openItem', { name })}
             >
@@ -137,16 +158,20 @@ function ItemRow({
           )}
         </div>
         {item.charges && (
-          <UsesTracker
-            name={name}
-            max={item.charges.max}
-            used={item.charges.used}
-            caption={t(`character.sheet.itemDetails.resets.${item.charges.reset}`)}
-            onUsed={(used) => onPatch({ charges: { ...item.charges!, used } })}
-          />
+          <div className="w-full">
+            <UsesTracker
+              name={name}
+              max={item.charges.max}
+              used={item.charges.used}
+              caption={t(`character.sheet.itemDetails.resets.${item.charges.reset}`)}
+              onUsed={(used) => onPatch({ charges: { ...item.charges!, used } })}
+            />
+          </div>
         )}
         {!open && item.notes.trim() && (
-          <p className="truncate text-xs text-ink-400">{item.notes}</p>
+          <p className={`w-full truncate text-xs text-ink-400 ${phoneHidden}`}>
+            {item.notes}
+          </p>
         )}
         <details
           className="text-sm"
@@ -168,7 +193,9 @@ function ItemRow({
           <ItemDetails item={item} containers={containers} onPatch={onPatch} />
         </details>
       </div>
-      <RemoveButton onClick={onRemove} name={item.name} />
+      <div className={phoneHidden}>
+        <RemoveButton onClick={onRemove} name={item.name} />
+      </div>
     </div>
   );
 }
@@ -184,12 +211,12 @@ export function InventoryTab({ character, update }: SectionProps) {
     });
     focusNewRow(id);
   };
-  const patch = (id: string, change: ItemPatch) =>
-    update({
-      inventory: character.inventory.map((item) =>
-        item.id === id ? applyItemPatch(item, change) : item,
-      ),
-    });
+  const patch = (id: string, change: ItemPatch) => {
+    const inventory = character.inventory.map((item) =>
+      item.id === id ? applyItemPatch(item, change) : item,
+    );
+    update({ inventory: change.equipped ? wearItem(inventory, id) : inventory });
+  };
   const addFromCompendium = (entry: ItemEntry) =>
     update({
       inventory: [

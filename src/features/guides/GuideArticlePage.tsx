@@ -1,3 +1,4 @@
+import { JumpLink } from '@/features/ui/JumpLink';
 import { ArrowRight } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import { NotFoundPage } from '@/features/NotFoundPage';
@@ -37,12 +38,12 @@ function Article({ slug }: { slug: GuideSlug }) {
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
           {article.sections.map((key) => (
             <li key={key}>
-              <a
-                href={`#${key}`}
+              <JumpLink
+                target={key}
                 className="text-arcane-300 underline underline-offset-4"
               >
                 {t(`${base}.sections.${key}.title`)}
-              </a>
+              </JumpLink>
             </li>
           ))}
         </ol>

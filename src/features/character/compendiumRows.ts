@@ -1,4 +1,7 @@
 import type { FeatEntry, ItemEntry, SpellEntry } from '@/data/compendium/types';
+import type { Entry } from '@/data/compendium/entry';
+import type { Locale } from '@/i18n/locales';
+import { noteText } from '@/features/compendium/plainText';
 import {
   ABILITY_KEYS,
   BONUS_CONDITIONS,
@@ -7,6 +10,7 @@ import {
   parseArmorType,
   uid,
   type Character,
+  type FeatureGrants,
   type FeatureItem,
   type InventoryItem,
   type ItemBonuses,
@@ -102,7 +106,8 @@ function explicitCharges(entry: ItemEntry): ItemCharges | undefined {
   };
 }
 
-export const ITEM_RULES = 1;
+export const ITEM_RULES = 2;
+const LOST_DECIMAL_POINT = 1000;
 
 function isPersonal(entry: ItemEntry): boolean {
   return (entry as { _homebrew?: unknown })._homebrew === true;
@@ -312,6 +317,13 @@ export function itemRow(
   };
 }
 
+const REPEATABLE =
+  /\brepeatable\b|this feat multiple times|\bpowtarzaln|ten atut wielokrotnie/i;
+
+export function isRepeatable(feat: Pick<FeatEntry, 'entries'>): boolean {
+  return REPEATABLE.test(JSON.stringify(feat.entries ?? []));
+}
+
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 export function refreshedItem(
@@ -324,6 +336,13 @@ export function refreshedItem(
   const fresh = itemRow(entry, item.quantity);
   const described = entries.map((version) => describedRules(version, true));
   const next: InventoryItem = { ...item, rules: ITEM_RULES };
+  if (
+    fresh.weight &&
+    item.weight === Math.round(fresh.weight * LOST_DECIMAL_POINT) &&
+    fresh.weight < 1
+  )
+    next.weight = fresh.weight;
+  if (item.rules !== undefined) return next;
   const known = (key: 'bonuses' | 'container' | 'weightless') =>
     item[key] === undefined || described.some((rules) => same(rules[key], item[key]));
   const set = <K extends keyof InventoryItem>(key: K, value: InventoryItem[K]) => {
@@ -391,16 +410,25 @@ export function featRow(entry: FeatEntry, source: string): FeatureItem {
   return { id: uid(), name: entry.name, source, notes: '', featId: entry.id };
 }
 
+const BOON_GRANTS: Readonly<Record<string, FeatureGrants>> = {
+  'blessing-of-protection': { acBonus: 1, saveBonus: 1 },
+  'blessing-of-protection-dmg': { acBonus: 1, saveBonus: 1 },
+  'boon-of-speed': { speed: { bonus: 30 } },
+};
+
 export function boonRow(
   kind: 'boons' | 'charoptions',
-  entry: { id: string; name: string },
+  entry: { id: string; name: string; entries?: Entry[] },
   source: string,
+  locale: Locale,
 ): FeatureItem {
+  const grants = kind === 'boons' ? BOON_GRANTS[entry.id] : undefined;
   return {
     id: uid(),
     name: entry.name,
     source,
-    notes: '',
+    notes: noteText(entry.entries ?? [], locale),
+    ...(grants ? { grants } : {}),
     ...(kind === 'boons' ? { boonId: entry.id } : { optionId: entry.id }),
   };
 }

@@ -55,7 +55,7 @@ export function plainDraft(draft: MonsterDraft, locale: Locale): MonsterDraft {
     sections: Object.fromEntries(
       SECTION_KINDS.map((kind) => [
         kind,
-        draft.sections[kind].map((section) => ({
+        (draft.sections[kind] ?? []).map((section) => ({
           ...section,
           name: text(section.name),
           text: text(section.text),

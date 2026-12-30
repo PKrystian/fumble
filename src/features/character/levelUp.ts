@@ -30,7 +30,14 @@ const CHOICE_NAMES: Record<string, ChoiceKind> = {
   'ability score improvement': 'asi',
   'epic boon': 'epicBoon',
   'fighting style': 'fightingStyle',
+  'zwi\u0119kszenie warto\u015bci cech': 'asi',
+  'epicki dar': 'epicBoon',
+  'styl walki': 'fightingStyle',
 };
+
+export function choiceKind(name: string): ChoiceKind | undefined {
+  return CHOICE_NAMES[name.trim().toLowerCase()];
+}
 
 export const FEAT_CATEGORIES: Record<
   ChoiceKind,
@@ -75,7 +82,7 @@ export function choicesAt(english: ClassEntry | undefined, level: number): Choic
   return [
     ...new Set(
       featuresAt(english?.features, level).flatMap(
-        (feature) => CHOICE_NAMES[feature.name.trim().toLowerCase()] ?? [],
+        (feature) => choiceKind(feature.name) ?? [],
       ),
     ),
   ];
@@ -290,6 +297,41 @@ function withAll(list: readonly string[], added: readonly string[]): string[] {
   return [...new Set([...list, ...added])];
 }
 
+export type GainedChoices = Partial<
+  Pick<
+    LevelUpChanges,
+    'features' | 'skills' | 'expertise' | 'spells' | 'languages' | 'spellcastingAbility'
+  >
+>;
+
+export function gainsPatch(
+  character: Character,
+  gains: GainedChoices,
+): Partial<Character> {
+  return {
+    ...(gains.features?.length
+      ? { features: [...character.features, ...gains.features] }
+      : {}),
+    ...(gains.spellcastingAbility && !character.spellcastingAbility
+      ? { spellcastingAbility: gains.spellcastingAbility }
+      : {}),
+    ...(gains.skills?.length
+      ? { skillProficiencies: withAll(character.skillProficiencies, gains.skills) }
+      : {}),
+    ...(gains.languages?.length
+      ? {
+          languages: [character.languages.trim(), ...gains.languages]
+            .filter(Boolean)
+            .join(', '),
+        }
+      : {}),
+    ...(gains.expertise?.length
+      ? { skillExpertise: withAll(character.skillExpertise, gains.expertise) }
+      : {}),
+    ...(gains.spells?.length ? { spells: [...character.spells, ...gains.spells] } : {}),
+  };
+}
+
 export function levelUpPatch(
   character: Character,
   changes: LevelUpChanges,
@@ -339,29 +381,8 @@ export function levelUpPatch(
       ? { subclass: changes.subclass }
       : {}),
     ...(multiclass ? { multiclass } : {}),
-    ...(changes.features.length
-      ? { features: [...character.features, ...changes.features] }
-      : {}),
+    ...gainsPatch(character, changes),
     ...(changes.spellSlots ? { spellSlots: changes.spellSlots } : {}),
-    ...(changes.spellcastingAbility && !character.spellcastingAbility
-      ? { spellcastingAbility: changes.spellcastingAbility }
-      : {}),
-    ...(changes.skills?.length
-      ? { skillProficiencies: withAll(character.skillProficiencies, changes.skills) }
-      : {}),
-    ...(changes.languages?.length
-      ? {
-          languages: [character.languages.trim(), ...changes.languages]
-            .filter(Boolean)
-            .join(', '),
-        }
-      : {}),
-    ...(changes.expertise?.length
-      ? { skillExpertise: withAll(character.skillExpertise, changes.expertise) }
-      : {}),
-    ...(changes.spells?.length
-      ? { spells: [...character.spells, ...changes.spells] }
-      : {}),
     ...(changes.resources &&
     JSON.stringify(changes.resources) !== JSON.stringify(character.resources)
       ? { resources: changes.resources }

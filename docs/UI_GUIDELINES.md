@@ -90,6 +90,10 @@ associate validation errors with `aria-describedby`.
 A label that wraps its field (`label.field-label`) stacks the text above the field with a
 4 px gap, the same as a label next to the field, so fields in one row line up.
 
+`NumberField` keeps a rejected value only while the field has focus. After leaving it the
+last valid value comes back, and a message under the field gives the range and says that the
+previous value is back, until the next edit.
+
 Fields use a 40 px default height, an `ink-950` background, an `ink-600` border, and an
 `arcane-500` focus border. Do not use a different field height on the same toolbar. The
 focus ring of a field lies on its border, so it never covers the label above it.
@@ -125,6 +129,10 @@ Search behavior:
   categories.
 - Keep keyboard navigation in command palettes. Standard list searches do not capture
   arrow keys.
+- The search palette also finds the user's own characters, NPCs, spellbooks, and session
+  log entries. They have their own kind label and open the entry, not the tool.
+- Two results or list rows with the same name from different books show the short source
+  code next to the name (`sharedNames` in `data/compendium/sources.ts`).
 - Show an explicit empty state when there are no matches.
 
 ### Filters and selection
@@ -204,6 +212,15 @@ Filter behavior:
 - Omit empty metadata containers. Preserve the exact source when inheriting species fields.
 - Long details use a collapsible table of contents. Subclass search and view mode belong
   in the URL. Keep printing sources alongside subclass names without duplicating them.
+- A class feature shows its options (invocations, Metamagic, maneuvers, infusions, fighting
+  styles) as full entries with the requirements and the rules text, not as a list of names.
+  Each name links to the entry of the option. A list in alphabetical order is sorted again by
+  the names of the current language. A feature that only points to a list on another page
+  gets the same list below its text (`classOptions.ts`, `OptionRecords.tsx`).
+- Sections inside a class feature use headings below the name of the feature, so the table of
+  contents lists features only.
+- A catalog filter must not use the name of another URL parameter: `q`, `sort`, `order`,
+  `includeAny`, `view`, `page`, or `searchIn`.
 - The list and the entry stand side by side from the `lg` breakpoint. Below it a page shows
   the list or the entry, never both, so an entry keeps a readable width on tablets.
 - From the `lg` breakpoint a selected entry shows a Hide list / Show list button above its
@@ -248,7 +265,8 @@ Filter behavior:
 - Use a bounded desktop contents pane and a mobile contents dialog. Keep the reading
   controls reachable while scrolling. Mark the selected chapter, focus the target after
   navigation, and leave room above anchors for the controls. Preserve published chapter
-  URLs and legacy anchors. Distinguish exact from approximate source jumps.
+  URLs and legacy anchors. Distinguish exact from approximate source jumps. Chapter titles
+  carry no extra number in front, because books number their chapters themselves.
 - Localize and render only the chapters being shown. In whole-book view start with the
   selected chapter and allow loading adjacent chapters in batches. Keep chapter jumps,
   readable static HTML, and a visible retry for unavailable translations.
@@ -291,7 +309,9 @@ with the middle button; its secondary actions sit above it.
 - Breakpoints in `src/index.css` (`xs` 380 px, then `sm` to `2xl`) grow with the text size
   from 125% up: at 150% `lg` starts at 1536 px. A breakpoint that
   Tailwind does not have, such as `xs`, also needs its `--breakpoint-` value in `@theme`;
-  without it its classes override larger breakpoints. Do not write `min-[...]` widths by hand. In
+  without it its classes override larger breakpoints. `short` means a narrow window that is
+  also low for the chosen text size, such as a phone at 125% text: use it to drop extras from
+  sticky bars and keep them reachable elsewhere on the page. Do not write `min-[...]` widths by hand. In
   code read the width with `useMinWidth` from `src/features/ui/viewport.ts`, which follows
   the same rule.
 - Count the 256 px sidebar and any second column before you choose a breakpoint. Two dense
@@ -320,6 +340,9 @@ with the middle button; its secondary actions sit above it.
   hidden on desktop, reveal it on `group-focus-within` and keep it visible on touch layouts.
 - Enter submits a single-purpose text action, such as rolling a dice expression. Escape
   closes the topmost dialog or menu.
+- A dialog opened from a sticky or otherwise positioned container renders through
+  `createPortal` into `document.body`. Inside the container later page content, such as
+  artwork, paints over it.
 - Opening a dialog moves focus inside it. Closing it should return focus to the control
   that opened it when practical.
 - Status changes use an `aria-live` region. Errors that need immediate attention use
@@ -380,7 +403,11 @@ with the middle button; its secondary actions sit above it.
   base language it lists the rules fields (selects, checkboxes in bordered groups, number
   fields with a hint below the field) and then the texts; in another language it shows only
   the name and texts, with the base text as the placeholder. Saving writes the entry in
-  every language, and an entry made with a form opens in the same form, not as JSON.
+  every language, and an entry made with a form opens in the same form, not as JSON. An own
+  creature opens in the monster builder, the same as from the Compendium.
+- Deleting an own class, subclass, species, or background names the characters that use it in
+  the confirmation. Their sheets keep its name (`Character.ownNames`), stop following its
+  rules, and show a notice. A raw `hb-` identifier never reaches the screen.
 - Repeating parts of a rules form, such as species traits, are bordered groups with a
   numbered legend and a danger icon button to remove them, plus an Add button below the
   last group. Lists with a required count (three ability scores, two skills) are checkbox
@@ -600,7 +627,8 @@ with the middle button; its secondary actions sit above it.
   refresh, and language changes. Results own immutable generation parameters; rerolling
   items uses those parameters rather than the current form. Explain pending form changes.
 - Use canonical item metadata for eligibility and the shared content edition filter.
-  Skip incomplete entries with a named Homebrew link. Unknown rarities require opt-in.
+  Skip incomplete entries with a named Homebrew link. Unknown rarities require opt-in. The
+  campaign in use limits the pool, and the settings name it.
 - Party selection searches names, classes, and subclasses locally with Polish normalization.
   Keep role filtering, stable sorting, counts, and actions for matching results together.
   Default to party characters. Bound the scrolling list and paginate fifty entries so
@@ -743,6 +771,10 @@ with the middle button; its secondary actions sit above it.
   encounter keeps the creature id and has a Show lair actions button with the creature's
   lair actions from the Bestiary; the text opens on its own when the entry's turn comes.
   Add lair actions next to Add from roster adds a plain entry for homebrew or custom lairs.
+  Rolling initiative never changes a lair entry; it stays at 20.
+- Start combat asks for confirmation while a participant has no initiative and names them.
+  Current HP above the maximum is an error in the form, and a cleared HP field gets its value
+  back.
 - Area effect opens a dialog with the effect name, damage (a number, or dice rolled into
   the shared roll dock), a saving throw select with No saving throw, the DC (required to
   roll saves), and Half damage on a successful save. Targets are unchecked checkboxes,
@@ -794,8 +826,9 @@ with the middle button; its secondary actions sit above it.
   button. The selected token shows its size (Medium or smaller to Gargantuan), color, Hide
   from players (locked when the Initiative participant is hidden), and, with fog, a reveal
   radius and Reveal around. Add tokens from Initiative adds every participant without a
-  token, except lair entries (player characters from the top left, others 14 columns away) and reports the count; Add token needs a name and moves focus to the field when
-  it is empty. Tokens linked to Initiative use the participant's name, show the active
+  token, except lair entries (player characters from the top left, others 14 columns away),
+  gives creatures from the Bestiary their size, keeps large tokens from overlapping, and
+  reports the count; Add token needs a name and moves focus to the field when it is empty. Tokens linked to Initiative use the participant's name, show the active
   turn with a gold ring, and fade at 0 hit points.
 - Map settings is a closed disclosure with columns, rows, and feet per square (one inline
   error, applied with Apply size, keeping revealed squares and tokens inside the grid), the
@@ -804,7 +837,9 @@ with the middle button; its secondary actions sit above it.
 - Open the player view opens `/dm/battle-map/players` in its own window. It follows the
   map and Initiative from storage, shows the round and the visible turn, hides tokens
   that are hidden or have no revealed square, draws fog as solid black, and offers full
-  screen like the Initiative player screen.
+  screen like the Initiative player screen. The board fits the window without scrolling.
+- A board without a grid takes the proportions of its image, so no empty strip remains, and
+  Full width fits the map to the panel.
 - The empty board follows the theme through `--map-board`, `--map-grid`, and
   `--map-measure`. A background image keeps the light grid lines.
 
@@ -859,6 +894,14 @@ with the middle button; its secondary actions sit above it.
   Rests summarize their effects before confirmation and announce the result.
 - Number fields keep the typed draft, commit only valid whole numbers within their
   documented range, describe errors with the field, and restore the saved value on blur.
+  A field whose value recalculates hit points (level, Constitution, Max, Max bonus) uses
+  `commitOnBlur`, so it commits on blur or Enter and never counts half-typed numbers.
+- Changing the class, a class level, or Constitution on the sheet moves the hit point
+  maximum by the change in the average, so rolled hit points keep their difference. A
+  sheet without a maximum takes the average, and dropping to level 1 resets it. The
+  Level up dialog shows the whole new maximum with Max bonus and features.
+- The note under Armor Class lists each source once as `name: value`, separated by commas.
+  The magic bonus of armor or a shield is part of the value of that item.
 - Sheet panels have a layout menu with named moves between positions and columns.
   Pointer dragging is an addition, not the only way to reorder. On narrow screens
   panels collapse individually, keep their own order, and start with hit points and combat.
@@ -929,7 +972,7 @@ with the middle button; its secondary actions sit above it.
   minimums (13 in the primary abilities of the main and the new class) show as amber
   text under the row and never block the choice. Synchronization adds every class's
   features, the multiclass armor, weapon, and tool proficiencies, mixed hit dice (one
-  shared counter that spends the largest die), and granted spells. The list and header
+  shared counter with a Spend button per die size), and granted spells. The list and header
   show classes as Wizard 4 / Fighter 1.
 - Level up is the primary header button, disabled at level 20. Its dialog shows the level
   plan notes for the next level, a Class to level up select (main class, each extra class
@@ -970,7 +1013,10 @@ with the middle button; its secondary actions sit above it.
   block on demand (loaded only then) and link to the Bestiary. Add to Initiative adds the
   creature as a player participant named with its owner. A form has Take this form and
   Return to your own form; the active form is highlighted and appears in the status bar
-  effects with its HP and an end button. Removing offers Undo.
+  effects with an end button. Removing offers Undo. While a form is active the sheet uses its
+  Armor Class, speed, Strength, Dexterity, and Constitution and lists its actions. In the 2024
+  rules the character keeps its hit points and gets temporary ones; in the 2014 rules the
+  status bar shows the form's hit points, damage lowers them first, and the rest carries over.
 - The Downtime tab keeps projects with a name, kind (nonmagical item, magic item, spell
   scroll, Potion of Healing, other activity), days needed, cost in GP, notes, days spent
   as text and a labelled progress bar, and a named remove button with Undo. Spend days
@@ -990,14 +1036,21 @@ with the middle button; its secondary actions sit above it.
 - An active effect is a badge in the status bar with a named Turn off action. A
   concentration effect works only while the character concentrates on its name; turning
   it on starts that concentration, and the dialog marks it as not working otherwise.
+  Ready-made spells have a Cast by someone else checkbox, checked when the spell is not on
+  the sheet; such an effect needs no concentration from this character.
+- Mage Armor works only without armor. Putting on armor or a shield takes off the piece it
+  replaces.
 - Effects change AC (with the effect named in the breakdown), saving throws, ability
   checks, skills and passives, initiative, walking speed, and weapon and spell attacks.
   Effect dice and advantage or disadvantage are added only to rolls made from the sheet.
 - Every spell row with a Compendium entry opens its description on the sheet and has Cast,
   which spends the lowest free slot or offers a higher one or a free use, and
   starts concentration. The result says what was spent and offers Undo. A linked spellbook and its characters share used spell slots.
-- On phones the status bar has shortcuts to combat, spells, and equipment.
-- Inventory rows are compact; the description, container, and weapon data are in Details.
+- On phones the status bar has shortcuts to combat, spells, and equipment. In a `short` window
+  the bar leaves out the shortcuts and experience, and experience shows in the row under it.
+- Inventory rows are compact; the description, container, and weapon data are in Details. On
+  phones a closed row shows the name, the quantity, Equipped, and Use; the name field,
+  attunement, weight, and Remove appear with Details. A new row without a name stays open.
 - War Caster, Eldritch Mind, and similar traits give Advantage on concentration saves.
 - Classes of sidekicks and playtest material are a separate group at the end of the class
   list.
@@ -1182,6 +1235,8 @@ with the middle button; its secondary actions sit above it.
 - Group answers combine every sheet and show the strictest rating for each topic, with the
   count of players who gave it. Custom topics with the same name in different sheets are
   merged.
+- Answers from a player who already sent some ask whether to replace them or keep both. Player
+  notes are part of the copied summary.
 - Table cards open as a full screen dialog with X-Card, Rewind, Pause, and Fast forward. Each
   card fills the screen with a short message for the table and returns to the card grid.
   On phones the four cards form a 2 by 2 grid that fills the screen below the title, so all
@@ -1252,10 +1307,10 @@ with the middle button; its secondary actions sit above it.
   session log entry with the date's title, date, and campaign, Open in Session Log, and Use
   as player recap. A deleted entry is reported as missing. Removing a date offers Undo.
 - Share and Download dates (.ics) leave out plans and session log links. The .ics file
-  holds upcoming dates as local-time events (4 hours when no length is set) or all-day
-  events without a start time.
-- Repeated dates continue the number in the title (Session 1, Session 2) and leave out the
-  private plan and recap of the first date.
+  holds upcoming dates as UTC events (4 hours when no length is set), so every calendar shows
+  the right local hour, or all-day events without a start time.
+- Repeated dates continue the session number in the title (Session 1: The Mine, Session 2:
+  The Mine) and leave out the private plan and recap of the first date.
 
 ### Campaign calendar
 
@@ -1266,6 +1321,8 @@ with the middle button; its secondary actions sit above it.
   whose month and weekday names come from `Intl` in the current language. A custom
   calendar is edited in a draft form and saved only when every month has a name and 1 to
   100 days.
+- Changing the calendar asks first when there are events or weather, and the notice after it
+  has Undo, which brings back the exact dates.
 - The month grid uses one button per day, named with the full date, today, and the number
   of events. Festival days of Harptos show as a single cell. Weekday headers use three
   letters, or numbers when the short names would repeat.
@@ -1310,7 +1367,8 @@ with the middle button; its secondary actions sit above it.
   left column; a stat block preview in the print style and the challenge rating calculator
   below it sit in a sticky right column on wide screens.
 - Hit points come from hit dice, size, Constitution, and an extra value; Armor Class is a
-  number with an optional note. Saving throw bonuses and initiative are calculated.
+  number with an optional note. Saving throw bonuses are calculated. Initiative bonus and
+  proficiency bonus show the calculated value until the user types their own.
 - The calculator follows the Dungeon Master's Guide (2014) table: defensive and offensive
   ratings adjusted by 1 for every 2 points of AC, attack bonus, or save DC difference, then
   their average. A button applies the suggested rating when it differs from the chosen one.
@@ -1386,10 +1444,12 @@ with the middle button; its secondary actions sit above it.
 - An entry's action row has Add to favorites (a pressed toggle that reads In favorites) and
   Add note while the entry has no note. The note panel sits under the action row: the note as
   plain text with Edit note and Delete note, or a labelled text area with a character count,
-  Save, and Cancel. Notes are plain text; nothing is rendered as markup.
+  Save, and Cancel. The note is saved while you type; Cancel brings back the earlier text.
+  Notes are plain text; nothing is rendered as markup.
 - Favorite entries show a star with an accessible name in the compendium list.
 - The Favorites and notes page (`/favorites`, not indexed) groups bookmarks by category with
-  headings, sorted by name, with search over names and notes and All, Favorites, and With
+  headings, sorted by name in the current language, with search over names and notes and All,
+  Favorites, and With
   notes chips. Remove asks for confirmation only when it would delete a note; Remove from
   favorites keeps the note.
 
@@ -1439,6 +1499,9 @@ with the middle button; its secondary actions sit above it.
   D&D 5E by Roll20 sheet: plain attributes plus repeating rows for traits, spells,
   inventory, and NPC sections. The dialog says that the extension and the 2014 sheet are
   needed, since Roll20 has no built-in import.
+- Both files carry a `fumble_values` marker with values that the tabletop formats cannot
+  hold, such as an own class. Import from Foundry VTT or Roll20 reads it back, so a character
+  exported from Fumble returns with the same Armor Class, hit points, and bonuses.
 - The character download waits for the spell list so spell schools and descriptions come
   along. Nothing is sent anywhere; the files only download.
 
@@ -1536,7 +1599,8 @@ with the middle button; its secondary actions sit above it.
   history, and notes, each in a panel.
 - The turn panel has a Maintain checkbox for the whole bastion and one select per
   special facility with the facility's named order options. Shut-down facilities and
-  the Maintain order disable the selects. End bastion turn records the turn, rolls the
+  the Maintain order disable the selects. The Recruit order shows a New defenders field with
+  the facility's limit. End bastion turn records the turn, adds the recruits, rolls the
   event for Maintain, and applies its effects (lost or gained defenders, shut-down
   facilities).
 - Events in the history show the d100 roll, the rolled details in plain lines, inline
@@ -1563,7 +1627,8 @@ with the middle button; its secondary actions sit above it.
 - The backstory generator rolls the This Is Your Life tables. Race, background, class,
   and age are selects with a Random option; the Charisma modifier is a number field.
   Options and the last result are kept under `fumble-backstory` as table references, so
-  the text follows the language. Results are panels of labeled lines with indented
+  the text follows the language. Dice inside a row are rolled at once and kept with the
+  result. Results are panels of labeled lines with indented
   follow-up rolls. Copy as text and Add to character notes (appended after a blank line)
   share the same plain text.
 
@@ -1653,6 +1718,8 @@ with the middle button; its secondary actions sit above it.
 - The campaign in use filters every catalog through `applyContentMode` with
   `useContentFilter()`. Entries already chosen (in a sheet, the creator draft, a spellbook,
   or the open Compendium entry) stay available. Own homebrew is never filtered by source.
+- Using a campaign with one edition switches the content edition, and Stop using brings back
+  the edition from before (`priorMode`). A choice made in between stays.
 - A Compendium entry shows Block in the campaign in use (ghost button, `aria-pressed`) only
   for your own campaign, never for examples, homebrew, or Fumble extras.
 

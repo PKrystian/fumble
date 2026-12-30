@@ -4,6 +4,7 @@ import { createCharacter } from './model';
 import {
   consumableEntry,
   featRow,
+  isRepeatable,
   itemRow,
   ownedEntry,
   spellRow,
@@ -174,5 +175,16 @@ describe('compendium rows', () => {
     expect(proficient(weapon('shortsword', 'L|XPHB'), monk)).toBe(true);
     expect(proficient(weapon('rapier', 'F|XPHB'), monk)).toBe(false);
     expect(proficient(weapon('greatsword'), 'Martial weapons')).toBe(true);
+  });
+
+  it('knows feats that can be taken again', () => {
+    expect(isRepeatable({ entries: ['You can take this feat multiple times.'] })).toBe(
+      true,
+    );
+    expect(
+      isRepeatable({ entries: [{ type: 'entries', name: 'Repeatable', entries: [] }] }),
+    ).toBe(true);
+    expect(isRepeatable({ entries: ['You gain a benefit.'] })).toBe(false);
+    expect(isRepeatable({} as FeatEntry)).toBe(false);
   });
 });

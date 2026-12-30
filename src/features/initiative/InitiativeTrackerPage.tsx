@@ -112,6 +112,23 @@ export function InitiativeTrackerPage() {
     } else if (clear()) focusRow();
   };
 
+  const advance = async () => {
+    const undecided = sorted.filter((row) => row.initiative === null);
+    if (
+      !active &&
+      undecided.length > 0 &&
+      !(await confirmDialog(
+        t('initiative.startUndecided', {
+          names: undecided.map((row) => displayName(row.name)).join(', '),
+        }),
+        { confirmLabel: t('initiative.start'), initialFocus: 'cancel' },
+      ))
+    )
+      return;
+    setApplied(null);
+    next();
+  };
+
   const close = () => setDialog(null);
 
   const addition = (
@@ -277,10 +294,7 @@ export function InitiativeTrackerPage() {
             <ChevronLeft size={16} aria-hidden="true" />
           </IconButton>
           <Button
-            onClick={() => {
-              setApplied(null);
-              next();
-            }}
+            onClick={() => void advance()}
             disabled={blocked || sorted.length === 0}
             variant="primary"
           >

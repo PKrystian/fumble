@@ -224,13 +224,19 @@ export const conditionValues = namedValues(
 );
 
 const languagePatterns = languageNames.map(
-  (name) => [name, wordPattern([name], 'g')] as const,
+  (name) =>
+    [
+      name,
+      wordPattern([name, localizeCompendiumValue(name, 'pl', 'languages') ?? name], 'g'),
+    ] as const,
 );
+const ANY_LANGUAGE =
+  /\b(?:all|any)\b.*\blanguages?\b|\b(?:dowoln\w*|wszystkie)\b.*\bjezyk\w*/;
 
 export const languageValues = remembered((value) => {
   let text = normalizeSearchText(value);
   const found: string[] = [];
-  if (/\b(?:all|any)\b.*\blanguages?\b/.test(text)) found.push('Any');
+  if (ANY_LANGUAGE.test(text)) found.push('Any');
   for (const [name, pattern] of languagePatterns) {
     const rest = text.replace(pattern, ' ');
     if (rest === text) continue;
@@ -240,15 +246,28 @@ export const languageValues = remembered((value) => {
   return found;
 });
 
+const COIN_VALUES: Readonly<Record<string, number>> = {
+  cp: 0.01,
+  sm: 0.01,
+  sp: 0.1,
+  ss: 0.1,
+  ep: 0.5,
+  se: 0.5,
+  gp: 1,
+  sz: 1,
+  pp: 10,
+};
+
 export function numericValue(
   value: string,
   quantity: 'number' | 'money' | 'weight' | 'distance' | 'time' = 'number',
 ): number | undefined {
   const text = value.trim().toLowerCase();
-  if (quantity === 'time' && text === 'instantaneous') return 0;
-  if (quantity === 'time' && text === 'until dispelled') return 1e12;
+  if (quantity === 'time' && /^(?:instantaneous|natychmiastow)/.test(text)) return 0;
+  if (quantity === 'time' && /^(?:until dispelled|do rozproszenia)/.test(text))
+    return 1e12;
   if (quantity === 'distance') {
-    if (/^self|^siebie/.test(text)) return 0;
+    if (/^self|^siebie|^własny/.test(text)) return 0;
     if (/^touch|^dotyk/.test(text)) return 1;
     if (/unlimited|nieogranicz/.test(text)) return 1e12;
   }
@@ -256,27 +275,29 @@ export function numericValue(
   if (!match) return undefined;
   const amount = Number(match[1]!.replaceAll(',', ''));
   if (quantity === 'money') {
-    const unit = /(cp|sp|ep|gp|pp)\b/.exec(text)?.[1];
-    return unit
-      ? amount * { cp: 0.01, sp: 0.1, ep: 0.5, gp: 1, pp: 10 }[unit]!
-      : undefined;
+    const unit = /(cp|sp|ep|gp|pp|sm|ss|se|sz)\b/.exec(text)?.[1];
+    return unit ? amount * COIN_VALUES[unit]! : undefined;
   }
   if (quantity === 'weight')
-    return /oz\b/.test(text) ? amount / 16 : /lb\b/.test(text) ? amount : undefined;
+    return /oz\b|uncj/.test(text)
+      ? amount / 16
+      : /lb\b|funt/.test(text)
+        ? amount
+        : undefined;
   if (quantity === 'distance')
-    return /mile/.test(text)
+    return /\bmil/.test(text)
       ? amount * 5280
-      : /feet|foot|ft\b/.test(text)
+      : /feet|foot|ft\b|stóp|stop/.test(text)
         ? amount
         : undefined;
   if (quantity === 'time') {
-    if (/bonus\b/.test(text)) return 0.5;
-    if (/reaction/.test(text)) return 0.25;
-    if (/round/.test(text)) return amount * 6;
-    if (/minute/.test(text)) return amount * 60;
-    if (/hour/.test(text)) return amount * 3600;
-    if (/day/.test(text)) return amount * 86400;
-    return /action/.test(text) ? amount * 6 : undefined;
+    if (/bonus\b|dodatkow/.test(text)) return 0.5;
+    if (/reac|reakc/.test(text)) return 0.25;
+    if (/round|rund/.test(text)) return amount * 6;
+    if (/minut/.test(text)) return amount * 60;
+    if (/hour|godzin/.test(text)) return amount * 3600;
+    if (/day|dzie|dni/.test(text)) return amount * 86400;
+    return /action|akcj/.test(text) ? amount * 6 : undefined;
   }
   return amount;
 }
@@ -359,12 +380,18 @@ function numberSort(
   };
 }
 
+const MOVEMENT: Readonly<Record<string, RegExp>> = {
+  fly: /\bfly\b|\blot\b/i,
+  swim: /\bswim\b|pływani/i,
+  climb: /\bclimb\b|wspinaczk/i,
+  burrow: /\bburrow\b|kopani/i,
+};
+
 function movement(item: CompendiumEntryBase): string[] {
   const speed = stringValue(item, 'speed');
-  return ['fly', 'swim', 'climb', 'burrow'].filter(
+  return Object.keys(MOVEMENT).filter(
     (type) =>
-      new RegExp(`\\b${type}\\b`, 'i').test(speed) ||
-      Number(sourceRecord(item)[`${type}Speed`]) > 0,
+      MOVEMENT[type]!.test(speed) || Number(sourceRecord(item)[`${type}Speed`]) > 0,
   );
 }
 
@@ -661,7 +688,7 @@ export function configureCatalog(category: CompendiumCategory): void {
   )
     extras.push(simpleFilter('collection'));
   if (category.id === 'psionics')
-    extras.push(dataFilter('psionicType', 'type'), dataFilter('order', 'order'));
+    extras.push(dataFilter('psionicType', 'type'), dataFilter('psionicOrder', 'order'));
   if (category.id === 'homecrafts')
     extras.push(
       dataFilter('difficulty', 'level'),
@@ -703,4 +730,14 @@ export function configureCatalog(category: CompendiumCategory): void {
   if (collection)
     collection.labelFor = (value, locale = 'en') =>
       translatedLabel(locale, 'compendium.sourceData.collections', value);
+}
+
+export function featCategoryLabel(
+  category: string,
+  t: (key: string, vars?: Record<string, string | number>) => string,
+  locale: Locale,
+): string {
+  return category === 'Feat' || category === 'Atut'
+    ? t('compendium.detail.feat')
+    : t('compendium.detail.featCategory', { category: codeLabel(category, locale) });
 }

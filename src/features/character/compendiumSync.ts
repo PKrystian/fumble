@@ -13,11 +13,12 @@ import { getCategory } from '@/features/compendium/categories';
 import { loadLocalizedItems } from '@/data/compendium/overlay';
 import type { Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
-import { entriesToPlainText } from '@/features/compendium/plainText';
+import { entriesToPlainText, noteText } from '@/features/compendium/plainText';
 import { sourceEdition, sourceRank } from '@/data/compendium/sources';
 import { useHomebrewStore } from '@/features/homebrew/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { loadFumbleContent } from '@/features/homebrew/fumbleContent';
+import { withOptionalChoices } from './optionalFeatures';
 import { withCampaignContent, withCampaignSpells } from './campaignContent';
 import {
   CASTER_ABILITIES,
@@ -34,6 +35,7 @@ import {
   type Training,
 } from './trainingRules';
 import {
+  ownShape,
   ABILITY_KEYS,
   SKILLS,
   abilityBonusItems,
@@ -335,17 +337,22 @@ export function findSubclassPair(
 
   const localizedList = pair.localized!.subclasses;
   const englishList = pair.english?.subclasses ?? [];
-  const index = localizedList.indexOf(localized);
+  const key = subclassKey(localized);
   const english =
-    englishList.length === localizedList.length && index >= 0
-      ? englishList[index]
-      : englishList.find((s) => s.source === localized.source);
+    englishList.find((s) => subclassKey(s) === key) ??
+    (englishList.length === localizedList.length
+      ? englishList[localizedList.indexOf(localized)]
+      : englishList.find((s) => s.source === localized.source));
 
   return { localized, english };
 }
 
-export function subclassKey(subclass: { name: string; source: string }): string {
-  return `${subclass.name}|${subclass.source}`;
+export function subclassKey(subclass: {
+  name: string;
+  englishName?: string;
+  source: string;
+}): string {
+  return `${subclass.englishName ?? subclass.name}|${subclass.source}`;
 }
 
 const RENAMED_SUBCLASSES: Readonly<Record<string, string>> = {
@@ -361,19 +368,14 @@ export function findSubclass(
   if (!cls || !subclass.trim()) return undefined;
   const typed = subclass.trim().toLowerCase();
   const term = RENAMED_SUBCLASSES[typed] ?? typed;
-  const english = (s: ClassSubclass) =>
-    s.englishName ? { name: s.englishName, source: s.source } : null;
   const byName = (name: string) =>
     cls.subclasses.find(
       (s) => s.name.toLowerCase() === name || s.englishName?.toLowerCase() === name,
     );
   const bare = term.replace(/\s*\([^)]*\)$/, '');
   return (
+    cls.subclasses.find((s) => `${s.name}|${s.source}`.toLowerCase() === term) ??
     cls.subclasses.find((s) => subclassKey(s).toLowerCase() === term) ??
-    cls.subclasses.find((s) => {
-      const key = english(s);
-      return key !== null && subclassKey(key).toLowerCase() === term;
-    }) ??
     cls.subclasses.find((s) => s.id === subclass.trim()) ??
     byName(term) ??
     (bare && bare !== term ? byName(bare) : undefined)
@@ -761,13 +763,26 @@ function dieOf(cls: ClassEntry): number {
   return Number(/d(\d+)/i.exec(cls.hitDie)?.[1] ?? 0);
 }
 
+function withoutRepeats(names: string): string {
+  const seen = new Set<string>();
+  return names
+    .split(', ')
+    .filter((name) => {
+      const key = name.toLowerCase();
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .join(', ');
+}
+
 export function syncClassFeatures(
-  character: Character,
-  cls: ClassEntry | undefined,
-  subclass: ClassSubclass | undefined,
+  sheet: Character,
+  localClass: ClassEntry | undefined,
+  localSubclass: ClassSubclass | undefined,
   species: SpeciesEntry | undefined,
   background: BackgroundEntry | undefined,
-  mechanics: {
+  rules: {
     cls?: ClassEntry | undefined;
     background?: BackgroundEntry | undefined;
     subclass?: ClassSubclass | undefined;
@@ -781,15 +796,27 @@ export function syncClassFeatures(
     originFeat?: FeatEntry | undefined;
   } = {},
 ): Partial<Character> {
-  const clsMechanics = mechanics.cls ?? cls;
+  const character = ownShape(sheet);
   const primaryLevel = classLevel(character);
-  const extras = (mechanics.multiclass ?? []).filter((entry) => entry.cls);
+  const active = (entry: SyncedClass) =>
+    withOptionalChoices(entry, character.optionalFeatures);
+  const main = active({
+    level: primaryLevel,
+    cls: localClass,
+    english: rules.cls,
+    subclass: localSubclass,
+    englishSubclass: rules.subclass,
+  });
+  const { cls, subclass } = main;
+  const mechanics = { ...rules, cls: main.english, subclass: main.englishSubclass };
+  const clsMechanics = mechanics.cls ?? cls;
+  const extras = (mechanics.multiclass ?? []).filter((entry) => entry.cls).map(active);
   const backgroundMechanics = mechanics.background ?? background;
   const manualFeatures = character.features.filter((f) => !f.auto);
   const autoFeatures: FeatureItem[] = [];
   const autoId = () => `auto-feature-${autoFeatures.length}`;
   const labels = mechanics.labels ?? DEFAULT_LABELS;
-  const plainText = (entries: Entry[]) => entriesToPlainText(entries, mechanics.locale);
+  const plainText = (entries: Entry[]) => noteText(entries, mechanics.locale);
   const isPlaceholder = (feature: ClassFeature, source: string, english: string) =>
     / feature$/i.test(english) ||
     (/^(?:ability score improvement|epic boon)$/i.test(english) &&
@@ -813,6 +840,7 @@ export function syncClassFeatures(
         const source = `${group!.name} ${feature.level}`;
         const own = group === entry;
         const mechanical = own ? english?.features[index] : undefined;
+        if (/ Options$/.test(mechanical?.name ?? '')) continue;
         if (
           mechanical &&
           (isPlaceholder(feature, source, mechanical.name) ||
@@ -964,7 +992,7 @@ export function syncClassFeatures(
     ],
     mechanics.proficiencyLabels,
   );
-  if (cls || background) patch.toolProficiencies = toolProficiencies;
+  if (cls || background) patch.toolProficiencies = withoutRepeats(toolProficiencies);
 
   if (species) {
     const speeds = mechanics.baseline

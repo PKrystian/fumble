@@ -187,6 +187,33 @@ describe('casting from the sheet', () => {
     );
     expect(screen.queryByRole('button')).toBeNull();
   });
+
+  it('casts the spell of an invocation without a slot', () => {
+    mount(
+      <Sheet
+        row={spell({ name: 'Mage Armor', spellId: 'mage-armor', extra: true })}
+        start={{
+          ...createCharacter('Mira'),
+          spellSlots: [slots(1, 2)],
+          features: [
+            {
+              id: 'f',
+              name: 'Armor of Shadows',
+              notes: '',
+              source: '',
+              optionalFeatureId: 'armor-of-shadows',
+            },
+          ],
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Cast/ }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'At will, no spell slot' }));
+    expect(state().used).toEqual([0]);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Cast Mage Armor at will, no slot spent.',
+    );
+  });
 });
 
 describe('spell description on the sheet', () => {

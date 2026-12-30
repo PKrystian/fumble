@@ -187,15 +187,21 @@ describe('schedule values', () => {
       Date.parse('2026-12-04T10:00:00Z'),
     );
     const lines = ics.split('\r\n');
+    const utc = (time: string) =>
+      new Date(time).toISOString().replace(/[-:]|\.\d{3}/g, '');
     expect(lines[0]).toBe('BEGIN:VCALENDAR');
     expect(ics).toContain('DTSTAMP:20261204T100000Z');
-    expect(ics).toContain('DTSTART:20261210T223000\r\nDTEND:20261211T020000');
+    expect(ics).toContain(
+      `DTSTART:${utc('2026-12-10T22:30')}\r\nDTEND:${utc('2026-12-11T02:00')}`,
+    );
     expect(ics).toContain('SUMMARY:Thymera');
     expect(ics).toContain('LOCATION:Anna\\; flat\\, 2');
     expect(ics).toContain('DESCRIPTION:Thymera\\n\\nLine one\\nLine two');
     expect(ics).toContain('DTSTART;VALUE=DATE:20261210\r\nDTEND;VALUE=DATE:20261211');
     expect(ics).toContain('SUMMARY:Session');
-    expect(ics).toContain('DTSTART:20261211T180000\r\nDTEND:20261211T220000');
+    expect(ics).toContain(
+      `DTSTART:${utc('2026-12-11T18:00')}\r\nDTEND:${utc('2026-12-11T22:00')}`,
+    );
     expect(lines.every((line) => line.length <= 75)).toBe(true);
     expect(lines.some((line) => line.startsWith(' '))).toBe(true);
     expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
@@ -272,12 +278,19 @@ describe('schedule store', () => {
     const fields = meeting({ title: 'Session 1: The Mine', plan: 'Secret', recap: 'x' });
     expect(repeatedFields(fields, 0)).toBe(fields);
     expect(repeatedFields(fields, 2)).toMatchObject({
-      title: 'Session 3',
+      title: 'Session 3: The Mine',
       plan: '',
       recap: '',
     });
     expect(repeatedFields({ ...fields, title: 'Game night' }, 1).title).toBe(
       'Game night',
+    );
+    expect(repeatedFields({ ...fields, title: '13 warriors' }, 1).title).toBe(
+      '13 warriors',
+    );
+    expect(repeatedFields({ ...fields, title: '4' }, 1).title).toBe('5');
+    expect(repeatedFields({ ...fields, title: 'Sesja 3 Zamek' }, 1).title).toBe(
+      'Sesja 4 Zamek',
     );
   });
 

@@ -65,4 +65,49 @@ describe('Polish Fumble homebrew', () => {
     ).toEqual([]);
     expect(broken(({ pl }) => /\{@i\}|\{@b\}/.test(pl))).toEqual([]);
   });
+
+  it('translates the components of every spell', () => {
+    const { items } = JSON.parse(readFileSync(join(ROOT, 'spells.json'), 'utf8')) as {
+      items: { id: string; components: string; classes: string[] }[];
+    };
+    const overlay = JSON.parse(
+      readFileSync(join(ROOT, 'pl/spells.json'), 'utf8'),
+    ) as Record<string, { components?: string; classes?: string[] }>;
+    const letters = (text = '') => text.replace(/ \(.*/, '');
+    for (const { id, components, classes } of items) {
+      expect(overlay[id]?.classes, id).toHaveLength(classes.length);
+      expect(overlay[id]?.classes?.join(), id).not.toMatch(/Witch|Wizard|Warlock/);
+      const local = overlay[id]?.components;
+      expect(letters(local), id).toBe(letters(components).replace('V', 'W'));
+      expect(local?.includes('('), id).toBe(components.includes('('));
+      if (components.includes('(')) expect(local, id).not.toContain(components.slice(-20));
+    }
+  });
+
+  it('uses the terms of the rules', () => {
+    expect(
+      broken(({ pl }) =>
+        /Multiatak|oszczędzani\p{L}* (?:energii|mocy)|nieudanego zapisu|osiągnięcia zasięgu|dosięgnięcia \d|[Cc]elem jest (?:w ten sposób )?\{@condition|podopiecznych\./u.test(
+          pl,
+        ),
+      ),
+    ).toEqual([]);
+    expect(
+      broken(
+        ({ en, pl }) =>
+          /\bspeed\b/i.test(en) &&
+          !/Horseshoes/.test(en) &&
+          /(?<!\p{L})prędkoś/iu.test(pl),
+      ),
+    ).toEqual([]);
+    expect(
+      broken(
+        ({ id, en, pl }) =>
+          /\bstrain\b/i.test(en) &&
+          !/mutated strain/i.test(en) &&
+          !id.startsWith('apothecary') &&
+          /(?<!\p{L})(?:szczep|odkształc|napięci)/iu.test(pl),
+      ),
+    ).toEqual([]);
+  });
 });

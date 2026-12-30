@@ -16,6 +16,8 @@ import { useCharacterStore } from '@/features/character/store';
 import { defaultDraft } from '@/features/monsters/model';
 import { useMonsterBuilderStore } from '@/features/monsters/store';
 import { useHomebrewStore } from '@/features/homebrew/store';
+import { emptySheet } from '@/features/safety/model';
+import { useSafetyStore } from '@/features/safety/store';
 import { useDialogStore } from '@/features/ui/confirmStore';
 import { decodeShare, encodeShare } from './codec';
 import type { ShareEntry } from './entries';
@@ -387,5 +389,45 @@ describe('shared schedule page', () => {
   it('refuses an old campaign link without an id', async () => {
     mountPage(`/share#1.campaign.j${btoa('{"name":"Broken"}').replace(/=+$/, '')}`);
     expect(await screen.findByText(/link is broken/)).toBeVisible();
+  });
+});
+
+describe('repeated session zero answers', () => {
+  const open = async (name: string, notes: string) => {
+    const payload = await encodeShare('safety', { ...emptySheet(), name, notes });
+    mountPage(`/share#${payload}`);
+    fireEvent.click(await screen.findByRole('button', { name: /^Add/ }));
+  };
+  const notes = () => useSafetyStore.getState().responses.map((item) => item.notes);
+
+  beforeEach(() => useSafetyStore.getState().reset());
+
+  it('asks whether to replace the earlier answers', async () => {
+    await open('Ana', 'First');
+    await waitFor(() => expect(notes()).toEqual(['First']));
+    cleanup();
+    await open('Ana', 'Second');
+    await waitFor(() =>
+      expect(useDialogStore.getState().request?.message).toContain('Ana'),
+    );
+    await act(async () => useDialogStore.getState().respond(true));
+    await waitFor(() => expect(notes()).toEqual(['Second']));
+    cleanup();
+    await open('Ana', 'Third');
+    await waitFor(() => expect(useDialogStore.getState().request).not.toBeNull());
+    await act(async () => useDialogStore.getState().respond(false));
+    await waitFor(() => expect(notes()).toEqual(['Second', 'Third']));
+  });
+
+  it('names a player without a name', async () => {
+    await open('', 'Same');
+    await waitFor(() => expect(notes()).toEqual(['Same']));
+    cleanup();
+    await open('', 'Same');
+    await waitFor(() =>
+      expect(useDialogStore.getState().request?.message).toContain('unnamed player'),
+    );
+    await act(async () => useDialogStore.getState().respond(true));
+    await waitFor(() => expect(notes()).toEqual(['Same']));
   });
 });

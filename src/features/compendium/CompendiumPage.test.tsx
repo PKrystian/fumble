@@ -923,6 +923,31 @@ describe('CompendiumPage', () => {
     expect(screen.getByText('HB')).toBeInTheDocument();
   });
 
+  it('names the book of entries that share a name, but not twice for own content', () => {
+    mocks.result = {
+      status: 'ready',
+      items: [
+        { ...official, id: 'new', name: 'Elf', otherVersions: [] },
+        { ...official, id: 'old', name: 'Elf', source: 'PHB', otherVersions: [] },
+        {
+          ...official,
+          id: 'own',
+          name: 'Elf',
+          source: 'HB',
+          otherVersions: [],
+          _homebrew: true,
+        },
+        { ...official, id: 'orc', name: 'Orc', otherVersions: [] },
+      ] as never,
+    };
+    renderPage('/compendium/species');
+    const label = (link: HTMLElement) => link.textContent;
+    const elves = screen.getAllByRole('link', { name: /^Elf/ }).map(label);
+    expect(elves).toHaveLength(3);
+    expect(elves.filter((text) => /PHB'(?:14|24)/.test(text!))).toHaveLength(2);
+    expect(label(screen.getByRole('link', { name: /^Orc/ }))).not.toContain('PHB');
+  });
+
   it('renders a category without configured filters', () => {
     const filters = mocks.category.filters;
     Reflect.deleteProperty(mocks.category, 'filters');

@@ -2,10 +2,14 @@ import type {
   ClassSubclass,
   CompendiumCategoryId,
   CompendiumEntryBase,
+  SpellEntry,
 } from '@/data/compendium/types';
+import { classFilterLabel } from '@/features/compendium/classNames';
 import type { Locale } from '@/i18n/locales';
+import { SPELL_CLASSES } from './forms';
 import {
   type RawClassFile,
+  type RawSpell,
   normalizeAction,
   normalizeBackground,
   normalizeBoon,
@@ -44,11 +48,41 @@ export interface ImportedEntry {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyNormalizer = (raw: any, locale: Locale) => CompendiumEntryBase;
 
+function listedClasses(raw: unknown): string[] {
+  const classes = child(raw, 'classes');
+  return SPELL_CLASSES.filter((name) =>
+    [child(classes, 'fromClassList'), child(classes, 'fromClassListVariant')].some(
+      (list) =>
+        Array.isArray(list) &&
+        list.some((entry) => normalized(child(entry, 'name')) === normalized(name)),
+    ),
+  );
+}
+
+function child(value: unknown, key: string): unknown {
+  return value && typeof value === 'object'
+    ? (value as Record<string, unknown>)[key]
+    : undefined;
+}
+
+const normalized = (name: unknown) => String(name ?? '').toLowerCase();
+
+function importSpell(raw: RawSpell, locale: Locale): SpellEntry {
+  const spell = normalizeSpell(raw, locale);
+  const classes = listedClasses(raw);
+  if (!classes.length) return spell;
+  return {
+    ...spell,
+    classes: classes.map((name) => classFilterLabel(name, locale)),
+    ...(locale === 'en' ? {} : { _englishClasses: classes }),
+  };
+}
+
 const KEY_MAP: Record<
   string,
   { category: CompendiumCategoryId; normalize: AnyNormalizer }
 > = {
-  spell: { category: 'spells', normalize: (r, locale) => normalizeSpell(r, locale) },
+  spell: { category: 'spells', normalize: importSpell },
   condition: {
     category: 'conditions',
     normalize: (r) => normalizeCondition(r, 'condition'),
@@ -98,15 +132,21 @@ const KEY_MAP: Record<
     category: 'hazards',
     normalize: (r, locale) => normalizeHazard(r, 'Hazard', locale),
   },
-  reward: { category: 'boons', normalize: (r) => normalizeBoon(r) },
+  reward: { category: 'boons', normalize: (r, locale) => normalizeBoon(r, locale) },
   skill: { category: 'skills', normalize: (r, locale) => normalizeSkill(r, locale) },
   sense: { category: 'senses', normalize: (r) => normalizeSense(r) },
   language: {
     category: 'languages',
     normalize: (r, locale) => normalizeLanguage(r, locale),
   },
-  cult: { category: 'cultsboons', normalize: (r) => normalizeCultBoon(r, 'Cult') },
-  boon: { category: 'cultsboons', normalize: (r) => normalizeCultBoon(r, 'Boon') },
+  cult: {
+    category: 'cultsboons',
+    normalize: (r, locale) => normalizeCultBoon(r, 'Cult', locale),
+  },
+  boon: {
+    category: 'cultsboons',
+    normalize: (r, locale) => normalizeCultBoon(r, 'Boon', locale),
+  },
   facility: {
     category: 'facilities',
     normalize: (r, locale) => normalizeFacility(r, locale),
@@ -147,6 +187,7 @@ interface ParseResult {
   skipped: string[];
   unsupported: number;
   invalid: number;
+  rejected: string[];
   copied: number;
 }
 
@@ -160,6 +201,11 @@ export function parse5etoolsHomebrew(
   let unsupported = 0;
   let invalid = 0;
   let copied = 0;
+  const rejected: string[] = [];
+  const reject = (names: unknown[]) => {
+    invalid += names.length;
+    rejected.push(...names.filter((name): name is string => typeof name === 'string'));
+  };
 
   const usable = (raw: unknown): boolean => {
     if (
@@ -209,7 +255,11 @@ export function parse5etoolsHomebrew(
       }
     } catch {
       skipped.push('class');
-      invalid += classes.length + allSubclasses.length - standalone.length;
+      reject(
+        [...classes, ...allSubclasses.filter((entry) => !standalone.includes(entry))].map(
+          (entry) => entry.name,
+        ),
+      );
     }
   }
   if (standalone.length) {
@@ -221,10 +271,17 @@ export function parse5etoolsHomebrew(
           locale,
         ),
       );
-      invalid += standalone.length - subclasses.length;
+      const kept = new Set(subclasses.map(({ subclass }) => subclass.name));
+      const lost = standalone.length - subclasses.length;
+      reject(
+        standalone
+          .map((entry) => entry.name)
+          .sort((a, b) => Number(kept.has(a)) - Number(kept.has(b)))
+          .slice(0, lost),
+      );
     } catch {
       skipped.push('subclass');
-      invalid += standalone.length;
+      reject(standalone.map((entry) => entry.name));
     }
   }
 
@@ -248,10 +305,10 @@ export function parse5etoolsHomebrew(
           data: mapping.normalize(raw, locale),
         });
       } catch {
-        invalid += 1;
+        reject([(raw as { name: string }).name]);
       }
     }
   }
 
-  return { entries, subclasses, skipped, unsupported, invalid, copied };
+  return { entries, subclasses, skipped, unsupported, invalid, copied, rejected };
 }

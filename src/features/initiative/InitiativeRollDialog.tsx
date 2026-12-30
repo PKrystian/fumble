@@ -145,8 +145,9 @@ export function InitiativeRollDialog({
     setRolls((current) => ({ ...current, ...results }));
     setCount(rows.length);
   };
-  const others = combatants.filter((row) => !row.isPlayer);
-  const ordered = [...combatants].sort((a, b) => Number(a.isPlayer) - Number(b.isPlayer));
+  const rollable = combatants.filter((row) => !row.lair);
+  const others = rollable.filter((row) => !row.isPlayer);
+  const ordered = [...rollable].sort((a, b) => Number(a.isPlayer) - Number(b.isPlayer));
 
   return (
     <InitiativeDialog title={t('initiative.rollTitle')} onClose={onClose}>
@@ -160,8 +161,8 @@ export function InitiativeRollDialog({
           <Dices size={16} aria-hidden="true" />
           {t('initiative.rollOthers', { count: others.length })}
         </Button>
-        <Button disabled={blocked} onClick={() => roll(combatants)}>
-          {t('initiative.rollEveryone', { count: combatants.length })}
+        <Button disabled={blocked} onClick={() => roll(rollable)}>
+          {t('initiative.rollEveryone', { count: rollable.length })}
         </Button>
       </div>
       <p className="sr-only" role="status" aria-atomic="true">

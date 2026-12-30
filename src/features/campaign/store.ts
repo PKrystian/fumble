@@ -8,7 +8,7 @@ import {
   removeLocalStorage,
 } from '@/features/storage/safeStorage';
 import type { ContentFilter } from '@/features/compendium/contentFilter';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentModeStore, type ContentMode } from '@/features/ui/contentModeStore';
 import {
   BLOCKED_LIMIT,
   CAMPAIGNS_KEY,
@@ -37,9 +37,17 @@ interface CampaignState extends CampaignsData {
   adopt: (profile: CampaignProfile) => boolean;
 }
 
-function applyEdition(profile: CampaignProfile | null) {
-  if (profile && profile.edition !== 'all')
-    useContentModeStore.getState().setMode(profile.edition);
+function switchEdition(
+  before: CampaignProfile | null,
+  after: CampaignProfile | null,
+  priorMode: ContentMode | undefined,
+): ContentMode | undefined {
+  const { mode, setMode } = useContentModeStore.getState();
+  const held = before && before.edition !== 'all' && mode === before.edition;
+  const own = held && priorMode ? priorMode : mode;
+  const next = after && after.edition !== 'all' ? after.edition : null;
+  setMode(next ?? own);
+  return next ? own : undefined;
 }
 
 export const useCampaignStore = create<CampaignState>()(
@@ -56,10 +64,13 @@ export const useCampaignStore = create<CampaignState>()(
       save: (id, fields) => {
         if (!get().profiles.some((item) => item.id === id)) return;
         const profile = readProfile({ ...fields, updatedAt: Date.now() }, id)!;
+        const before = get().profiles.find((item) => item.id === id)!;
         set({
           profiles: get().profiles.map((item) => (item.id === id ? profile : item)),
+          ...(get().activeId === id
+            ? { priorMode: switchEdition(before, profile, get().priorMode) }
+            : {}),
         });
-        if (get().activeId === id) applyEdition(profile);
       },
       remove: (id) => {
         const index = get().profiles.findIndex((profile) => profile.id === id);
@@ -67,7 +78,9 @@ export const useCampaignStore = create<CampaignState>()(
         const profile = get().profiles[index]!;
         set({
           profiles: get().profiles.filter((item) => item.id !== id),
-          activeId: get().activeId === id ? null : get().activeId,
+          ...(get().activeId === id
+            ? { activeId: null, priorMode: switchEdition(profile, null, get().priorMode) }
+            : {}),
         });
         return { profile, index };
       },
@@ -78,9 +91,12 @@ export const useCampaignStore = create<CampaignState>()(
         set({ profiles });
       },
       activate: (id) => {
-        const profile = findProfile(get().profiles, id);
-        set({ activeId: profile ? profile.id : null });
-        applyEdition(profile);
+        const { profiles, activeId, priorMode } = get();
+        const profile = findProfile(profiles, id);
+        set({
+          activeId: profile ? profile.id : null,
+          priorMode: switchEdition(findProfile(profiles, activeId), profile, priorMode),
+        });
       },
       toggleBlocked: (entry) => {
         const { activeId, profiles } = get();
@@ -118,7 +134,11 @@ export const useCampaignStore = create<CampaignState>()(
       name: CAMPAIGNS_KEY,
       version: CAMPAIGNS_VERSION,
       storage: protectedStorage(CAMPAIGNS_VERSION),
-      partialize: ({ profiles, activeId }) => ({ profiles, activeId }),
+      partialize: ({ profiles, activeId, priorMode }) => ({
+        profiles,
+        activeId,
+        ...(priorMode ? { priorMode } : {}),
+      }),
       merge: (persisted, current) => ({
         ...current,
         ...(readable(CAMPAIGNS_KEY, persisted, readCampaigns) ?? emptyCampaigns()),

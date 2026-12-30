@@ -48,15 +48,34 @@ function featureLabel(parts: string[], sources: readonly number[]): string {
     : last;
 }
 
+const signed = (value: number) => (value < 0 ? `${value}` : `+${value}`);
+
+export function bonusLabel(tag: string, first: string): string | undefined {
+  if (tag === 'd20') {
+    const bonus = /^\+?(-?\d+)$/.exec(first);
+    return bonus ? signed(Number(bonus[1])) : undefined;
+  }
+  const check = /^\S+\s+\+?(-?\d+)$/.exec(first);
+  if (!check) return undefined;
+  const value = Number(check[1]);
+  if (tag === 'skillCheck' || tag === 'savingThrow') return signed(value);
+  return tag === 'ability'
+    ? `${value} (${signed(Math.floor((value - 10) / 2))})`
+    : undefined;
+}
+
 export function markupLabel(tag: string, content: string): string {
   const parts = content.split('|').map((part) => part.trim());
   const first = parts[0]!;
+  const bonus = bonusLabel(tag, first);
+  if (bonus) return parts[1] || bonus;
   if (FIRST_PART_TAGS.has(tag)) return first;
-  if (DICE_TAGS.has(tag)) return parts[1] || first;
+  if (DICE_TAGS.has(tag)) return parts[1] || first.replaceAll(';', '/');
   const sources = FEATURE_TAGS[tag];
   if (sources) return featureLabel(parts, sources);
   if (tag === 'quickref') return parts[4] || first;
   if (tag === 'book' || tag === 'adventure' || tag === 'card') return first;
+  if (tag === 'deity') return parts[3] || first;
   if (tag === 'unit') return [first, parts[first === '1' ? 1 : 2]].join(' ').trim();
   return parts[2] || first;
 }

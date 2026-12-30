@@ -10,7 +10,7 @@ import {
   UserRoundPlus,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
-import { entriesToPlainText, markupToPlainText } from '@/features/compendium/plainText';
+import { noteText, markupToPlainText } from '@/features/compendium/plainText';
 import {
   ABILITY_KEYS,
   abilityModifier,
@@ -178,6 +178,8 @@ function Review({
       ...(draft.schoolSpells ?? []),
       ...featSpells,
       ...resolved.speciesSpells,
+      ...resolved.classSpells,
+      ...resolved.gains.spells.flatMap((spell) => spell.spellId ?? []),
     ]),
   ].filter((id) => data.spells.some((spell) => spell.id === id));
   if (allSpells.length)
@@ -355,14 +357,11 @@ export function CreatorPage() {
       spellNames: new Map(data!.spells.map((spell) => [spell.id, spell])),
       languageNames: data!.languages,
       originFeatName: featPair?.local.name ?? '',
-      originFeatNotes: featPair ? entriesToPlainText(featPair.local.entries, locale) : '',
+      originFeatNotes: featPair ? noteText(featPair.local.entries, locale) : '',
       ...(backgroundFeatPair
         ? {
             backgroundFeatName: backgroundFeatPair.local.name,
-            backgroundFeatNotes: entriesToPlainText(
-              backgroundFeatPair.local.entries,
-              locale,
-            ),
+            backgroundFeatNotes: noteText(backgroundFeatPair.local.entries, locale),
           }
         : {}),
       names: {
@@ -373,13 +372,13 @@ export function CreatorPage() {
       featInfo: new Map(
         [...data!.feats.values()].map(({ id, local }) => [
           id,
-          { name: local.name, notes: entriesToPlainText(local.entries, locale) },
+          { name: local.name, notes: noteText(local.entries, locale) },
         ]),
       ),
       optionInfo: new Map(
         data!.options.map(({ id, local }) => [
           id,
-          { name: local.name, notes: entriesToPlainText(local.entries, locale) },
+          { name: local.name, notes: noteText(local.entries, locale) },
         ]),
       ),
       strikeInfo: new Map(
@@ -391,7 +390,7 @@ export function CreatorPage() {
           option.id,
           {
             name: markupToPlainText(option.name, locale),
-            notes: entriesToPlainText(option.entries, locale),
+            notes: noteText(option.entries, locale),
           },
         ]),
       ),
@@ -475,10 +474,11 @@ export function CreatorPage() {
           <h1 className="page-title">{t('creator.title')}</h1>
           <p className="page-description">{t('creator.description')}</p>
         </div>
-        <div className="flex flex-wrap gap-2 lg:shrink-0 lg:flex-nowrap">
+        <div className="header-actions lg:shrink-0 lg:flex-nowrap">
           {resolved?.clsPair ? (
             <ActionMenu
               label={t('creator.random')}
+              buttonClassName="w-full"
               align="start"
               items={[
                 {

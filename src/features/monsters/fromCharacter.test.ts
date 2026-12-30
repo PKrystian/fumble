@@ -4,7 +4,12 @@ import {
   type Character,
   type WeaponStats,
 } from '@/features/character/model';
-import { attackCount, averageDamage, characterStatblock } from './fromCharacter';
+import {
+  attackCount,
+  averageDamage,
+  characterStatblock,
+  spellDamage,
+} from './fromCharacter';
 import { hitPoints } from './model';
 
 const t = (key: string, values?: Record<string, string | number>) =>
@@ -195,5 +200,57 @@ describe('character to stat block', () => {
       'npcStatblock.spellLevel {"level":3,"slots":0,"list":"Fireball"}',
     ]);
     expect(draft.calc.saveDc).toBe(13);
+  });
+
+  it('shortens long traits and leaves out bare build choices', () => {
+    const feature = (name: string, notes: string) => ({
+      id: name,
+      name,
+      source: '',
+      notes,
+    });
+    const sentence = `${'Word '.repeat(60).trim()}. `;
+    const { traits } = characterStatblock(
+      hero({
+        features: [
+          feature('Short', 'You see in the dark.'),
+          feature('Long', sentence.repeat(3)),
+          feature('Wall', 'word '.repeat(200)),
+          feature('Subclass', ''),
+          feature('Ability Score Improvement', 'Strength +2'),
+          feature('Zwiększenie Wartości Cech', 'Siła +2'),
+        ],
+      }),
+      { species: '' },
+      t,
+    ).sections;
+    expect(traits.map((trait) => trait.name)).toEqual(['Short', 'Long', 'Wall']);
+    expect(traits[0]!.text).toBe('You see in the dark.');
+    expect(traits[1]!.text).toBe(sentence.trim());
+    expect(traits[2]!.text).toMatch(/word\.\.\.$/);
+    expect(traits[2]!.text.length).toBeLessThanOrEqual(403);
+  });
+
+  it('rates a caster by its strongest spell slots', () => {
+    const slot = (level: number, longRestMax: number, shortRestMax = 0) => ({
+      level,
+      longRestMax,
+      usedLongRest: 0,
+      shortRestMax,
+      usedShortRest: 0,
+    });
+    const caster = hero({
+      spellcastingAbility: 'int',
+      spellSlots: [slot(1, 4), slot(2, 3), slot(3, 2)],
+      spells: [{ id: '1', name: 'Fireball', level: 3, prepared: true, source: '' }],
+    });
+    expect(spellDamage(caster)).toBe(Math.floor((27 + 27 + 16) / 3));
+    expect(spellDamage({ ...caster, spellSlots: [slot(5, 0, 2)] })).toBe(29);
+    expect(spellDamage({ ...caster, spells: [] })).toBe(0);
+    expect(spellDamage({ ...caster, spellcastingAbility: null })).toBe(0);
+    expect(characterStatblock(caster, { species: '' }, t).calc).toMatchObject({
+      dpr: 23,
+      useSave: true,
+    });
   });
 });

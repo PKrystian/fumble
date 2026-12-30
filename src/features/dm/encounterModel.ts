@@ -8,6 +8,7 @@ import {
   type InitiativeMode,
 } from '@/features/initiative/model';
 import {
+  armorClass,
   fixedStat,
   isMonsterCombat,
   monsterCombat,
@@ -203,7 +204,7 @@ export function encounterCreature(item: CompendiumEntryBase): EncounterCreature 
   const cr = typeof monster.cr === 'string' ? monster.cr.trim() : '';
   const knownCr = Object.hasOwn(XP_BY_CR, cr);
   const original = typeof item.englishName === 'string' ? item.englishName : item.name;
-  const mode = monsterInitiativeMode(monster.traits);
+  const mode = monsterInitiativeMode(monster.traits, monster.initiative);
   const score = monsterInitiative(monster.initiative, monster.dex);
   const crDisplay =
     typeof item._filterData?.crDisplay === 'string'
@@ -224,7 +225,7 @@ export function encounterCreature(item: CompendiumEntryBase): EncounterCreature 
     cr: knownCr ? cr : '',
     xp: xp ? xpAmount(xp) : knownCr && cr !== '0' ? XP_BY_CR[cr]! : null,
     lairXp: lair ? xpAmount(lair) : null,
-    ac: boundedStat(fixedStat(monster.ac), 0, 1000),
+    ac: boundedStat(armorClass(monster.ac), 0, 1000),
     hp: boundedStat(fixedStat(monster.hp), 0, 1_000_000),
     initiative: boundedStat(score === null ? null : score + modeShift(mode), -1000, 1000),
     initiativeBonus: monsterInitiativeBonus(monster.initiative, monster.dex),

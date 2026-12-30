@@ -155,18 +155,18 @@
                   "rows": [
                     [
                       "ST = Stopień Trudności",
-                      "XP = punkty doświadczenia"
+                      "PD = punkty doświadczenia"
                     ],
                     [
-                      "gp = sztuka złota",
-                      "pp = sztuka platyny"
+                      "sz = sztuka złota",
+                      "sp = sztuka platyny"
                     ],
                     [
-                      "sp = sztuka srebra",
+                      "ss = sztuka srebra",
                       "ep = kawałek(i) elektronu"
                     ],
                     [
-                      "cp = sztuka miedzi",
+                      "sm = sztuka miedzi",
                       "-"
                     ]
                   ]
@@ -437,18 +437,18 @@
               "rows": [
                 [
                   "ST = Stopień Trudności",
-                  "XP = punkty doświadczenia"
+                  "PD = punkty doświadczenia"
                 ],
                 [
-                  "gp = sztuka złota",
-                  "pp = sztuka platyny"
+                  "sz = sztuka złota",
+                  "sp = sztuka platyny"
                 ],
                 [
-                  "sp = sztuka srebra",
+                  "ss = sztuka srebra",
                   "ep = kawałek(i) elektronu"
                 ],
                 [
-                  "cp = sztuka miedzi",
+                  "sm = sztuka miedzi",
                   "-"
                 ]
               ]
@@ -595,18 +595,18 @@
           "rows": [
             [
               "ST = Stopień Trudności",
-              "XP = punkty doświadczenia"
+              "PD = punkty doświadczenia"
             ],
             [
-              "gp = sztuka złota",
-              "pp = sztuka platyny"
+              "sz = sztuka złota",
+              "sp = sztuka platyny"
             ],
             [
-              "sp = sztuka srebra",
+              "ss = sztuka srebra",
               "ep = kawałek(i) elektronu"
             ],
             [
-              "cp = sztuka miedzi",
+              "sm = sztuka miedzi",
               "-"
             ]
           ]
@@ -1620,7 +1620,7 @@
                         "Przejście nagle wypełnia się potężnym hukiem, gdy z góry spada ogromna fala pędzącej wody!"
                       ]
                     },
-                    "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście o godz {@area 5|029} nie są już w niebezpieczeństwie, podobnie jak inne postacie, które pomyślnie wspinają się po ścianach jaskini.) Każde stworzenie w promieniu 10 stóp od nieczynnego przejścia w {@area 4|025} lub kroki prowadzące do {@area 3|021} może spróbować rzut obronny na Zręczność {@dc 10}, pozwalający uniknąć porwania. Stworzenie, któremu nie uda się zejść z drogi, może podjąć próbę: rzut obronny na Siłę {@dc 15}, aby się utrzymać. W przypadku nieudanego rzutu obronnego postać zostaje {@condition prone||powalona} i umyłem się do {@area 1|01b}, biorąc {@damage 1d6} po drodze zadając ogromne obrażenia.",
+                    "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście w {@area 5|029} są bezpieczne, podobnie jak postacie, którym udało się wspiąć na ściany jaskini.) Każde stworzenie w odległości do 10 stóp od nieużywanego przejścia w {@area 4|025} lub schodów prowadzących do {@area 3|021} może wykonać rzut obronny na Zręczność {@dc 10}, by nie dać się porwać. Stworzenie, które nie zdoła usunąć się z drogi, może wykonać rzut obronny na Siłę {@dc 15}, by się utrzymać. Przy nieudanym rzucie postać zostaje {@condition prone||powalona} i zmyta do {@area 1|01b}, a po drodze otrzymuje {@damage 1d6} obrażeń obuchowych.",
                     "Gobliny w środku {@area 7|034} mogą wywołać drugą powódź, otwierając drugi basen, ale nie robią tego, chyba że goblin na moście im to powie. Goblin na moście czeka, aż pierwsza powódź pozbędzie się wszystkich intruzów, po czym wzywa do wypuszczenia drugiego."
                   ]
                 }
@@ -1808,7 +1808,7 @@
               "page": 12,
               "id": "03f",
               "entries": [
-                "Zbadanie kryjówki Cragmaw i pokonanie Klargia i jego sojuszników stanowi kamień milowy w historii. Przyznaj każdej postaci 275 PD. Powinno to zapewnić wystarczającą liczbę punktów XP, aby postacie mogły osiągnąć drugi poziom.",
+                "Zbadanie kryjówki Cragmaw i pokonanie Klargia i jego sojuszników stanowi kamień milowy w historii. Przyznaj każdej postaci 275 PD. Powinno to zapewnić wystarczającą liczbę punktów PD, aby postacie mogły osiągnąć drugi poziom.",
                 "Zasady awansu postaci znajdują się na luźnych kartkach dołączonych do zestawu. Wręcz te arkusze graczom i pozwól im awansować swoje postacie na 2. poziom przed kontynuowaniem przygody. Upewnij się, że zapisali sumę PD na swoich kartach postaci.",
                 "W dalszej części przygody będziesz przyznawać PD w inny sposób. Postacie będą zdobywać punkty doświadczenia w oparciu o potwory i pułapki, które pokonają, BN, z którymi wchodzą w interakcję, oraz osiągnięte cele.",
                 "Jeśli poszukiwacze przygód wpadną na pokojowy sposób zneutralizowania zagrożenia stwarzanego przez potwora, przyznaj im punkty doświadczenia tak, jakby go pokonali."
@@ -2688,7 +2688,7 @@
                     "Przejście nagle wypełnia się potężnym hukiem, gdy z góry spada ogromna fala pędzącej wody!"
                   ]
                 },
-                "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście o godz {@area 5|029} nie są już w niebezpieczeństwie, podobnie jak inne postacie, które pomyślnie wspinają się po ścianach jaskini.) Każde stworzenie w promieniu 10 stóp od nieczynnego przejścia w {@area 4|025} lub kroki prowadzące do {@area 3|021} może spróbować rzut obronny na Zręczność {@dc 10}, pozwalający uniknąć porwania. Stworzenie, któremu nie uda się zejść z drogi, może podjąć próbę: rzut obronny na Siłę {@dc 15}, aby się utrzymać. W przypadku nieudanego rzutu obronnego postać zostaje {@condition prone||powalona} i umyłem się do {@area 1|01b}, biorąc {@damage 1d6} po drodze zadając ogromne obrażenia.",
+                "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście w {@area 5|029} są bezpieczne, podobnie jak postacie, którym udało się wspiąć na ściany jaskini.) Każde stworzenie w odległości do 10 stóp od nieużywanego przejścia w {@area 4|025} lub schodów prowadzących do {@area 3|021} może wykonać rzut obronny na Zręczność {@dc 10}, by nie dać się porwać. Stworzenie, które nie zdoła usunąć się z drogi, może wykonać rzut obronny na Siłę {@dc 15}, by się utrzymać. Przy nieudanym rzucie postać zostaje {@condition prone||powalona} i zmyta do {@area 1|01b}, a po drodze otrzymuje {@damage 1d6} obrażeń obuchowych.",
                 "Gobliny w środku {@area 7|034} mogą wywołać drugą powódź, otwierając drugi basen, ale nie robią tego, chyba że goblin na moście im to powie. Goblin na moście czeka, aż pierwsza powódź pozbędzie się wszystkich intruzów, po czym wzywa do wypuszczenia drugiego."
               ]
             }
@@ -2876,7 +2876,7 @@
           "page": 12,
           "id": "03f",
           "entries": [
-            "Zbadanie kryjówki Cragmaw i pokonanie Klargia i jego sojuszników stanowi kamień milowy w historii. Przyznaj każdej postaci 275 PD. Powinno to zapewnić wystarczającą liczbę punktów XP, aby postacie mogły osiągnąć drugi poziom.",
+            "Zbadanie kryjówki Cragmaw i pokonanie Klargia i jego sojuszników stanowi kamień milowy w historii. Przyznaj każdej postaci 275 PD. Powinno to zapewnić wystarczającą liczbę punktów PD, aby postacie mogły osiągnąć drugi poziom.",
             "Zasady awansu postaci znajdują się na luźnych kartkach dołączonych do zestawu. Wręcz te arkusze graczom i pozwól im awansować swoje postacie na 2. poziom przed kontynuowaniem przygody. Upewnij się, że zapisali sumę PD na swoich kartach postaci.",
             "W dalszej części przygody będziesz przyznawać PD w inny sposób. Postacie będą zdobywać punkty doświadczenia w oparciu o potwory i pułapki, które pokonają, BN, z którymi wchodzą w interakcję, oraz osiągnięte cele.",
             "Jeśli poszukiwacze przygód wpadną na pokojowy sposób zneutralizowania zagrożenia stwarzanego przez potwora, przyznaj im punkty doświadczenia tak, jakby go pokonali."
@@ -3377,7 +3377,7 @@
                 "Przejście nagle wypełnia się potężnym hukiem, gdy z góry spada ogromna fala pędzącej wody!"
               ]
             },
-            "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście o godz {@area 5|029} nie są już w niebezpieczeństwie, podobnie jak inne postacie, które pomyślnie wspinają się po ścianach jaskini.) Każde stworzenie w promieniu 10 stóp od nieczynnego przejścia w {@area 4|025} lub kroki prowadzące do {@area 3|021} może spróbować rzut obronny na Zręczność {@dc 10}, pozwalający uniknąć porwania. Stworzenie, któremu nie uda się zejść z drogi, może podjąć próbę: rzut obronny na Siłę {@dc 15}, aby się utrzymać. W przypadku nieudanego rzutu obronnego postać zostaje {@condition prone||powalona} i umyłem się do {@area 1|01b}, biorąc {@damage 1d6} po drodze zadając ogromne obrażenia.",
+            "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście w {@area 5|029} są bezpieczne, podobnie jak postacie, którym udało się wspiąć na ściany jaskini.) Każde stworzenie w odległości do 10 stóp od nieużywanego przejścia w {@area 4|025} lub schodów prowadzących do {@area 3|021} może wykonać rzut obronny na Zręczność {@dc 10}, by nie dać się porwać. Stworzenie, które nie zdoła usunąć się z drogi, może wykonać rzut obronny na Siłę {@dc 15}, by się utrzymać. Przy nieudanym rzucie postać zostaje {@condition prone||powalona} i zmyta do {@area 1|01b}, a po drodze otrzymuje {@damage 1d6} obrażeń obuchowych.",
             "Gobliny w środku {@area 7|034} mogą wywołać drugą powódź, otwierając drugi basen, ale nie robią tego, chyba że goblin na moście im to powie. Goblin na moście czeka, aż pierwsza powódź pozbędzie się wszystkich intruzów, po czym wzywa do wypuszczenia drugiego."
           ]
         }
@@ -3406,7 +3406,7 @@
             "Przejście nagle wypełnia się potężnym hukiem, gdy z góry spada ogromna fala pędzącej wody!"
           ]
         },
-        "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście o godz {@area 5|029} nie są już w niebezpieczeństwie, podobnie jak inne postacie, które pomyślnie wspinają się po ścianach jaskini.) Każde stworzenie w promieniu 10 stóp od nieczynnego przejścia w {@area 4|025} lub kroki prowadzące do {@area 3|021} może spróbować rzut obronny na Zręczność {@dc 10}, pozwalający uniknąć porwania. Stworzenie, któremu nie uda się zejść z drogi, może podjąć próbę: rzut obronny na Siłę {@dc 15}, aby się utrzymać. W przypadku nieudanego rzutu obronnego postać zostaje {@condition prone||powalona} i umyłem się do {@area 1|01b}, biorąc {@damage 1d6} po drodze zadając ogromne obrażenia.",
+        "Powódź zagraża wszystkim stworzeniom w tunelu. (Stworzenia na moście w {@area 5|029} są bezpieczne, podobnie jak postacie, którym udało się wspiąć na ściany jaskini.) Każde stworzenie w odległości do 10 stóp od nieużywanego przejścia w {@area 4|025} lub schodów prowadzących do {@area 3|021} może wykonać rzut obronny na Zręczność {@dc 10}, by nie dać się porwać. Stworzenie, które nie zdoła usunąć się z drogi, może wykonać rzut obronny na Siłę {@dc 15}, by się utrzymać. Przy nieudanym rzucie postać zostaje {@condition prone||powalona} i zmyta do {@area 1|01b}, a po drodze otrzymuje {@damage 1d6} obrażeń obuchowych.",
         "Gobliny w środku {@area 7|034} mogą wywołać drugą powódź, otwierając drugi basen, ale nie robią tego, chyba że goblin na moście im to powie. Goblin na moście czeka, aż pierwsza powódź pozbędzie się wszystkich intruzów, po czym wzywa do wypuszczenia drugiego."
       ]
     },
@@ -3702,7 +3702,7 @@
       "page": 12,
       "id": "03f",
       "entries": [
-        "Zbadanie kryjówki Cragmaw i pokonanie Klargia i jego sojuszników stanowi kamień milowy w historii. Przyznaj każdej postaci 275 PD. Powinno to zapewnić wystarczającą liczbę punktów XP, aby postacie mogły osiągnąć drugi poziom.",
+        "Zbadanie kryjówki Cragmaw i pokonanie Klargia i jego sojuszników stanowi kamień milowy w historii. Przyznaj każdej postaci 275 PD. Powinno to zapewnić wystarczającą liczbę punktów PD, aby postacie mogły osiągnąć drugi poziom.",
         "Zasady awansu postaci znajdują się na luźnych kartkach dołączonych do zestawu. Wręcz te arkusze graczom i pozwól im awansować swoje postacie na 2. poziom przed kontynuowaniem przygody. Upewnij się, że zapisali sumę PD na swoich kartach postaci.",
         "W dalszej części przygody będziesz przyznawać PD w inny sposób. Postacie będą zdobywać punkty doświadczenia w oparciu o potwory i pułapki, które pokonają, BN, z którymi wchodzą w interakcję, oraz osiągnięte cele.",
         "Jeśli poszukiwacze przygód wpadną na pokojowy sposób zneutralizowania zagrożenia stwarzanego przez potwora, przyznaj im punkty doświadczenia tak, jakby go pokonali."
@@ -4367,7 +4367,7 @@
                 "Nad drzwiami wejściowymi tej skromnej placówki handlowej wisi tablica w kształcie drewnianej tarczy z namalowanym niebieskim lwem."
               ]
             },
-            "Budynek ten jest własnością Lionshields, firmy handlowej z siedzibą w mieście Yartar, ponad sto mil na wschód. Wysyłają gotowe towary do Phandalin i innych małych osad w całym regionie, ale ta placówka została ciężko dotknięta bandytyzmem. Ostatnia karawana Lwiej Tarczy, która miała dotrzeć do Phandalin, nigdy nie dotarła. (Został zaatakowany, a jego ładunek przejęty przez gobliny Cragmaw.)",
+            "Budynek ten jest własnością Lionshields, firmy handlowej z siedzibą w mieście Yartar, ponad sto mil na wschód. Wysyłają gotowe towary do Phandalin i innych małych osad w regionie, ale placówce mocno dają się we znaki bandyci. Ostatnia karawana Lwiej Tarczy, która miała dotrzeć do Phandalin, nigdy nie dotarła. (Został zaatakowany, a jego ładunek przejęty przez gobliny Cragmaw.)",
             "Kapitanem placówki w Phandalin jest trzydziestopięcioletnia kobieta o ostrym języku, nazywająca się Linene Graywind. Wie, że bandyci napadli na karawany Lwiej Tarczy, ale nie wie, kto jest za to odpowiedzialny.",
             "Na zapleczu Linene przechowuje zapasy zbroi i broni, które są wystawione na sprzedaż zainteresowanym kupcom. (Ceny znajdziesz w instrukcji \"Ekwipunek przygód\".) Linene ma jednak pewne wątpliwości i nie sprzedaje broni nikomu, kto według niej może stanowić zagrożenie dla miasta. Wśród tych, z którymi nie chce robić interesów, są Redbrands. Ostrzega bohaterów, że bandyci sprawiają kłopoty i radzi im, aby unikali baru Śpiącego Olbrzyma.",
             {
@@ -4485,7 +4485,7 @@
               "type": "insetReadaloud",
               "id": "067",
               "entries": [
-                "Sala ratusza ma solidne kamienne ściany, dwuspadowy drewniany dach i dzwonnicę z tyłu. Na tablicy obok drzwi wejściowych wywieszono ogłoszenie napisane w języku Common. Brzmi ono: \"NAGRODA - Orki w pobliżu Wyvern Tor! Ci, którzy chcą stawić czoła zagrożeniu ze strony orków, powinni zapytać się wewnątrz\". Na ogłoszeniu widnieje pieczęć miasta i nieczytelny podpis."
+                "Sala ratusza ma solidne kamienne ściany, dwuspadowy drewniany dach i dzwonnicę z tyłu. Na tablicy obok drzwi wejściowych wywieszono ogłoszenie napisane w języku wspólnym. Brzmi ono: \"NAGRODA - Orki w pobliżu Wyvern Tor! Ci, którzy chcą stawić czoła zagrożeniu ze strony orków, powinni zapytać się wewnątrz\". Na ogłoszeniu widnieje pieczęć miasta i nieczytelny podpis."
               ]
             },
             "W Phandalin nie ma funkcjonującego rządu, ale mieszkańcy co roku wybierają kogoś na stanowisko burmistrza. Burmistrz miasta pełni funkcję sędziego w drobnych sporach i prowadzi wszelkie niezbędne rejestry. Obecnym zarządcą miasta jest ludzki bankier nazwiskiem Harbin Wester - gruby, pompatyczny stary głupiec. Całkowicie onieśmielony przez Redbrandów, twierdzi, że to \"tylko gildia najemników i naprawdę nie sprawia to większych kłopotów\".",
@@ -5442,7 +5442,7 @@
                 "Jeśli podczas walki odzyska przytomność, Droop ukrywa się i unika walki. Jest takim tchórzem, że jeśli rozkazano mu walczyć, robi to z utrudnieniem (jak wyjaśniono w instrukcji).",
                 "Droop zna ogólny układ kryjówki Redbrand, a także lokalizację jej sekretnych drzwi i pułapek. Nie myśli o udzielaniu informacji, ale jeśli zostanie o to poproszony, ujawnia tyle, ile pamięta, próbując przydać się drużynie. Niektóre szczegóły mogą być mylące lub pomieszane. W końcu jest goblinem.",
                 "Jeśli straszaki zostaną wysłane, Droop próbuje przypodobać się drużynie. Nie pamięta drogi do zamku Cragmaw, ale wie, że prowadzi ona na północ, w lesie. Wie również, że gobliny Cragmaw patrolują okolice Phandalina i sugeruje, że postacie mogą być w stanie schwytać patrol, aby dowiedzieć się więcej o zamku.",
-                "Postacie mogą chcieć zatrzymać Droopa przez jakiś czas. Zobacz pasek boczny \"BN Party Members\" (strona 11), aby uzyskać porady dotyczące uruchamiania Droopa jako członek drużyny."
+                "Postacie mogą chcieć zatrzymać Droopa przez jakiś czas. Rady, jak prowadzić Droopa w drużynie, znajdziesz w ramce \"BN jako członkowie drużyny\" (strona 11)."
               ]
             },
             {
@@ -5644,7 +5644,7 @@
               "page": 26,
               "id": "0b4",
               "entries": [
-                "Podziel 200 PD równo pomiędzy postacie, jeśli drużyna zabije Iarno Albreka. Podwój nagrodę XP, jeśli schwytają Iarno i dostarczą go {@creature Sildar Hallwinter|LMoP} w Phandalinie."
+                "Podziel 200 PD równo pomiędzy postacie, jeśli drużyna zabije Iarno Albreka. Podwój nagrodę PD, jeśli schwytają Iarno i dostarczą go {@creature Sildar Hallwinter|LMoP} w Phandalinie."
               ]
             }
           ]
@@ -5655,7 +5655,7 @@
           "page": 26,
           "id": "0b5",
           "entries": [
-            "Kolejny etap przygody kontynuowany jest w części 3, \"Sieć pająka\", w której bohaterowie podejmują szereg krótkich przygód, które rozwijają historię. W pewnym momencie części 2 postacie prawdopodobnie awansują na 3. poziom, więc upewnij się, że gracze monitorują swoje XP."
+            "Kolejny etap przygody kontynuowany jest w części 3, \"Sieć pająka\", w której bohaterowie podejmują szereg krótkich przygód, które rozwijają historię. W pewnym momencie części 2 postacie prawdopodobnie awansują na 3. poziom, więc upewnij się, że gracze monitorują swoje PD."
           ]
         }
       ]
@@ -6374,7 +6374,7 @@
             "Nad drzwiami wejściowymi tej skromnej placówki handlowej wisi tablica w kształcie drewnianej tarczy z namalowanym niebieskim lwem."
           ]
         },
-        "Budynek ten jest własnością Lionshields, firmy handlowej z siedzibą w mieście Yartar, ponad sto mil na wschód. Wysyłają gotowe towary do Phandalin i innych małych osad w całym regionie, ale ta placówka została ciężko dotknięta bandytyzmem. Ostatnia karawana Lwiej Tarczy, która miała dotrzeć do Phandalin, nigdy nie dotarła. (Został zaatakowany, a jego ładunek przejęty przez gobliny Cragmaw.)",
+        "Budynek ten jest własnością Lionshields, firmy handlowej z siedzibą w mieście Yartar, ponad sto mil na wschód. Wysyłają gotowe towary do Phandalin i innych małych osad w regionie, ale placówce mocno dają się we znaki bandyci. Ostatnia karawana Lwiej Tarczy, która miała dotrzeć do Phandalin, nigdy nie dotarła. (Został zaatakowany, a jego ładunek przejęty przez gobliny Cragmaw.)",
         "Kapitanem placówki w Phandalin jest trzydziestopięcioletnia kobieta o ostrym języku, nazywająca się Linene Graywind. Wie, że bandyci napadli na karawany Lwiej Tarczy, ale nie wie, kto jest za to odpowiedzialny.",
         "Na zapleczu Linene przechowuje zapasy zbroi i broni, które są wystawione na sprzedaż zainteresowanym kupcom. (Ceny znajdziesz w instrukcji \"Ekwipunek przygód\".) Linene ma jednak pewne wątpliwości i nie sprzedaje broni nikomu, kto według niej może stanowić zagrożenie dla miasta. Wśród tych, z którymi nie chce robić interesów, są Redbrands. Ostrzega bohaterów, że bandyci sprawiają kłopoty i radzi im, aby unikali baru Śpiącego Olbrzyma.",
         {
@@ -6556,7 +6556,7 @@
           "type": "insetReadaloud",
           "id": "067",
           "entries": [
-            "Sala ratusza ma solidne kamienne ściany, dwuspadowy drewniany dach i dzwonnicę z tyłu. Na tablicy obok drzwi wejściowych wywieszono ogłoszenie napisane w języku Common. Brzmi ono: \"NAGRODA - Orki w pobliżu Wyvern Tor! Ci, którzy chcą stawić czoła zagrożeniu ze strony orków, powinni zapytać się wewnątrz\". Na ogłoszeniu widnieje pieczęć miasta i nieczytelny podpis."
+            "Sala ratusza ma solidne kamienne ściany, dwuspadowy drewniany dach i dzwonnicę z tyłu. Na tablicy obok drzwi wejściowych wywieszono ogłoszenie napisane w języku wspólnym. Brzmi ono: \"NAGRODA - Orki w pobliżu Wyvern Tor! Ci, którzy chcą stawić czoła zagrożeniu ze strony orków, powinni zapytać się wewnątrz\". Na ogłoszeniu widnieje pieczęć miasta i nieczytelny podpis."
           ]
         },
         "W Phandalin nie ma funkcjonującego rządu, ale mieszkańcy co roku wybierają kogoś na stanowisko burmistrza. Burmistrz miasta pełni funkcję sędziego w drobnych sporach i prowadzi wszelkie niezbędne rejestry. Obecnym zarządcą miasta jest ludzki bankier nazwiskiem Harbin Wester - gruby, pompatyczny stary głupiec. Całkowicie onieśmielony przez Redbrandów, twierdzi, że to \"tylko gildia najemników i naprawdę nie sprawia to większych kłopotów\".",
@@ -7893,7 +7893,7 @@
             "Jeśli podczas walki odzyska przytomność, Droop ukrywa się i unika walki. Jest takim tchórzem, że jeśli rozkazano mu walczyć, robi to z utrudnieniem (jak wyjaśniono w instrukcji).",
             "Droop zna ogólny układ kryjówki Redbrand, a także lokalizację jej sekretnych drzwi i pułapek. Nie myśli o udzielaniu informacji, ale jeśli zostanie o to poproszony, ujawnia tyle, ile pamięta, próbując przydać się drużynie. Niektóre szczegóły mogą być mylące lub pomieszane. W końcu jest goblinem.",
             "Jeśli straszaki zostaną wysłane, Droop próbuje przypodobać się drużynie. Nie pamięta drogi do zamku Cragmaw, ale wie, że prowadzi ona na północ, w lesie. Wie również, że gobliny Cragmaw patrolują okolice Phandalina i sugeruje, że postacie mogą być w stanie schwytać patrol, aby dowiedzieć się więcej o zamku.",
-            "Postacie mogą chcieć zatrzymać Droopa przez jakiś czas. Zobacz pasek boczny \"BN Party Members\" (strona 11), aby uzyskać porady dotyczące uruchamiania Droopa jako członek drużyny."
+            "Postacie mogą chcieć zatrzymać Droopa przez jakiś czas. Rady, jak prowadzić Droopa w drużynie, znajdziesz w ramce \"BN jako członkowie drużyny\" (strona 11)."
           ]
         },
         {
@@ -7936,7 +7936,7 @@
         "Jeśli podczas walki odzyska przytomność, Droop ukrywa się i unika walki. Jest takim tchórzem, że jeśli rozkazano mu walczyć, robi to z utrudnieniem (jak wyjaśniono w instrukcji).",
         "Droop zna ogólny układ kryjówki Redbrand, a także lokalizację jej sekretnych drzwi i pułapek. Nie myśli o udzielaniu informacji, ale jeśli zostanie o to poproszony, ujawnia tyle, ile pamięta, próbując przydać się drużynie. Niektóre szczegóły mogą być mylące lub pomieszane. W końcu jest goblinem.",
         "Jeśli straszaki zostaną wysłane, Droop próbuje przypodobać się drużynie. Nie pamięta drogi do zamku Cragmaw, ale wie, że prowadzi ona na północ, w lesie. Wie również, że gobliny Cragmaw patrolują okolice Phandalina i sugeruje, że postacie mogą być w stanie schwytać patrol, aby dowiedzieć się więcej o zamku.",
-        "Postacie mogą chcieć zatrzymać Droopa przez jakiś czas. Zobacz pasek boczny \"BN Party Members\" (strona 11), aby uzyskać porady dotyczące uruchamiania Droopa jako członek drużyny."
+        "Postacie mogą chcieć zatrzymać Droopa przez jakiś czas. Rady, jak prowadzić Droopa w drużynie, znajdziesz w ramce \"BN jako członkowie drużyny\" (strona 11)."
       ]
     },
     "2:0a1": {
@@ -8181,7 +8181,7 @@
           "page": 26,
           "id": "0b4",
           "entries": [
-            "Podziel 200 PD równo pomiędzy postacie, jeśli drużyna zabije Iarno Albreka. Podwój nagrodę XP, jeśli schwytają Iarno i dostarczą go {@creature Sildar Hallwinter|LMoP} w Phandalinie."
+            "Podziel 200 PD równo pomiędzy postacie, jeśli drużyna zabije Iarno Albreka. Podwój nagrodę PD, jeśli schwytają Iarno i dostarczą go {@creature Sildar Hallwinter|LMoP} w Phandalinie."
           ]
         }
       ]
@@ -8247,7 +8247,7 @@
       "page": 26,
       "id": "0b4",
       "entries": [
-        "Podziel 200 PD równo pomiędzy postacie, jeśli drużyna zabije Iarno Albreka. Podwój nagrodę XP, jeśli schwytają Iarno i dostarczą go {@creature Sildar Hallwinter|LMoP} w Phandalinie."
+        "Podziel 200 PD równo pomiędzy postacie, jeśli drużyna zabije Iarno Albreka. Podwój nagrodę PD, jeśli schwytają Iarno i dostarczą go {@creature Sildar Hallwinter|LMoP} w Phandalinie."
       ]
     },
     "2:0b5": {
@@ -8256,7 +8256,7 @@
       "page": 26,
       "id": "0b5",
       "entries": [
-        "Kolejny etap przygody kontynuowany jest w części 3, „Sieć pająka”, w której bohaterowie podejmują szereg krótkich przygód, które rozwijają historię. W pewnym momencie części 2 postacie prawdopodobnie awansują na 3. poziom, więc upewnij się, że gracze monitorują swoje XP."
+        "Kolejny etap przygody kontynuowany jest w części 3, „Sieć pająka”, w której bohaterowie podejmują szereg krótkich przygód, które rozwijają historię. W pewnym momencie części 2 postacie prawdopodobnie awansują na 3. poziom, więc upewnij się, że gracze monitorują swoje PD."
       ]
     },
     "3:0b6": {
@@ -8283,8 +8283,8 @@
           "page": 27,
           "id": "0b7",
           "entries": [
-            "Phandalin leży w części północy znanej jako „Szlak Triboarów”, „Przesmyk Triboarów” lub „Przełęcz Cony”. Ten odcinek podnóża i burzliwych, słabo zalesionych równin rozciąga się pomiędzy Górami Mieczy na południu i Lasem Neverwinter na północy. Obszar ten zyskał swoją nazwę od starego szlaku, który biegnie z odległego miasta Triboar na wschód, wijąc się na zachód około stu mil przez opuszczoną wioskę Conyberry, a następnie biegnąc na północ od Phandalin w drodze do High Road wzdłuż wybrzeża.",
-            "Opisz lądowe podróże drużyny tak żywo, jak chcesz, ale utrzymaj historię w ruchu. „Przechodzisz kilka mil i nie spotykasz niczego interesującego” jest znacznie mniej sugestywne i zapadające w pamięć niż „Lekki deszcz nawilża falujące równiny, gdy podróżujesz na północ. Około południa robisz sobie przerwę na lunch pod samotnym drzewem. Tam łotrzyk znajduje mały kamień, który wygląda jak uśmiechnięta twarz, ale poza tym nie widzisz niczego niezwykłego”.",
+            "Phandalin leży w części Północy znanej jako \"Szlak Triboar\", \"Skrót Triboar\" lub \"Cony Gap\". Ten odcinek podnóża i burzliwych, słabo zalesionych równin rozciąga się pomiędzy Górami Mieczy na południu i Lasem Neverwinter na północy. Obszar ten zyskał swoją nazwę od starego szlaku, który biegnie z odległego miasta Triboar na wschód, wijąc się na zachód około stu mil przez opuszczoną wioskę Conyberry, a następnie biegnąc na północ od Phandalin w drodze do High Road wzdłuż wybrzeża.",
+            "Opisz lądowe podróże drużyny tak żywo, jak chcesz, ale utrzymaj historię w ruchu. „Przechodzisz kilka mil i nie spotykasz niczego interesującego” jest znacznie mniej sugestywne i zapadające w pamięć niż „Lekki deszcz nawilża falujące równiny, gdy podróżujesz na północ. Koło południa zatrzymujecie się na obiad pod samotnym drzewem. Tam łotrzyk znajduje mały kamień, który wygląda jak uśmiechnięta twarz, ale poza tym nie widzisz niczego niezwykłego”.",
             {
               "type": "entries",
               "name": "Korzystanie z mapy lądowej",
@@ -9237,7 +9237,7 @@
               "page": 32,
               "id": "0e1",
               "entries": [
-                "Jeśli bohaterowie pytają o Zamek Cragmaw, Reidoth chętnie udziela wskazówek. Jest członkiem Szmaragdowej Enklawy, szeroko rozpowszechnionej grupy miłośników przetrwania w dziczy, którzy zachowują naturalny porządek, jednocześnie wykorzeniając kłopotliwe zagrożenia. Enklawa działa na rzecz przywrócenia i zachowania naturalnego porządku, kontrolując siły żywiołów świata, zapobiegając wzajemnemu zniszczeniu cywilizacji i dzikiej przyrody oraz pomagając innym przetrwać niebezpieczeństwa dziczy. Gobliny stanowią zagrożenie dla delikatnej równowagi.",
+                "Jeśli bohaterowie pytają o Zamek Cragmaw, Reidoth chętnie udziela wskazówek. Jest członkiem Szmaragdowej Enklawy, szeroko rozpowszechnionej grupy miłośników przetrwania w dziczy, którzy zachowują naturalny porządek, jednocześnie wykorzeniając kłopotliwe zagrożenia. Enklawa przywraca i chroni porządek naturalny: trzyma w ryzach siły żywiołów świata, nie dopuszcza, by cywilizacja i dzicz zniszczyły się nawzajem, i pomaga innym przetrwać niebezpieczeństwa dziczy. Gobliny stanowią zagrożenie dla delikatnej równowagi.",
                 "Jeśli bohaterowie zapytają Reidotha o Jaskinię Fal Echo, ten nie zdradzi jej lokalizacji, ale zaoferuje poprowadzenie tam drużyny w zamian za przysługę: chce, aby przegonili smoka w {@area 7|0eb}. Jeśli im się to uda, Reidoth dotrzyma swojej części umowy, ale nie będzie towarzyszył drużynie w kopalni.",
                 "Jeśli bohaterowie z jakiegoś powodu go zaatakują, Reidoth przemienia się w szarą wiewiórkę i wybiega z domku przez szczelinę w ścianie. Znika w lesie, a następnie czeka, aż wrogie postacie odejdą. Jego post obserwacyjny nie zawiera niczego wartościowego."
               ]
@@ -10290,7 +10290,7 @@
                   "page": 36,
                   "id": "111",
                   "entries": [
-                    "Ściany zewnętrzne i nośne ściany wewnętrzne mają grubość 5 stóp, z zaprawą zaprawową o grubości 3 stóp umieszczoną pomiędzy warstwami twardych bloków kamiennych o grubości 1 stopy. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
+                    "Ściany zewnętrzne i nośne ściany wewnętrzne mają 5 stóp grubości: 3 stopy wypełnienia na zaprawie między warstwami twardych kamiennych bloków grubymi na 1 stopę. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
                   ]
                 },
                 "Szczeliny strzałkowe w ścianach zamku znajdują się 10 stóp nad zewnętrznym poziomem gruntu, 4 stopy nad poziomem wewnętrznej podłogi, 8 cali szerokości i 4 stopy wysokości. Stworzenie po jednej stronie szczeliny strzałkowej zyskuje {@quickref Cover||3||trzy czwarte osłony} przeciwko atakom z drugiej strony (patrz „Osłona” w instrukcji)."
@@ -10823,8 +10823,8 @@
       "page": 27,
       "id": "0b7",
       "entries": [
-        "Phandalin leży w części północy znanej jako „Szlak Triboarów”, „Przesmyk Triboarów” lub „Przełęcz Cony”. Ten odcinek podnóża i burzliwych, słabo zalesionych równin rozciąga się pomiędzy Górami Mieczy na południu i Lasem Neverwinter na północy. Obszar ten zyskał swoją nazwę od starego szlaku, który biegnie z odległego miasta Triboar na wschód, wijąc się na zachód około stu mil przez opuszczoną wioskę Conyberry, a następnie biegnąc na północ od Phandalin w drodze do High Road wzdłuż wybrzeża.",
-        "Opisz lądowe podróże drużyny tak żywo, jak chcesz, ale utrzymaj historię w ruchu. „Przechodzisz kilka mil i nie spotykasz niczego interesującego” jest znacznie mniej sugestywne i zapadające w pamięć niż „Lekki deszcz nawilża falujące równiny, gdy podróżujesz na północ. Około południa robisz sobie przerwę na lunch pod samotnym drzewem. Tam łotrzyk znajduje mały kamień, który wygląda jak uśmiechnięta twarz, ale poza tym nie widzisz niczego niezwykłego”.",
+        "Phandalin leży w części Północy znanej jako \"Szlak Triboar\", \"Skrót Triboar\" lub \"Cony Gap\". Ten odcinek podnóża i burzliwych, słabo zalesionych równin rozciąga się pomiędzy Górami Mieczy na południu i Lasem Neverwinter na północy. Obszar ten zyskał swoją nazwę od starego szlaku, który biegnie z odległego miasta Triboar na wschód, wijąc się na zachód około stu mil przez opuszczoną wioskę Conyberry, a następnie biegnąc na północ od Phandalin w drodze do High Road wzdłuż wybrzeża.",
+        "Opisz lądowe podróże drużyny tak żywo, jak chcesz, ale utrzymaj historię w ruchu. „Przechodzisz kilka mil i nie spotykasz niczego interesującego” jest znacznie mniej sugestywne i zapadające w pamięć niż „Lekki deszcz nawilża falujące równiny, gdy podróżujesz na północ. Koło południa zatrzymujecie się na obiad pod samotnym drzewem. Tam łotrzyk znajduje mały kamień, który wygląda jak uśmiechnięta twarz, ale poza tym nie widzisz niczego niezwykłego”.",
         {
           "type": "entries",
           "name": "Korzystanie z mapy lądowej",
@@ -12219,7 +12219,7 @@
           "page": 32,
           "id": "0e1",
           "entries": [
-            "Jeśli bohaterowie pytają o Zamek Cragmaw, Reidoth chętnie udziela wskazówek. Jest członkiem Szmaragdowej Enklawy, szeroko rozpowszechnionej grupy miłośników przetrwania w dziczy, którzy zachowują naturalny porządek, jednocześnie wykorzeniając kłopotliwe zagrożenia. Enklawa działa na rzecz przywrócenia i zachowania naturalnego porządku, kontrolując siły żywiołów świata, zapobiegając wzajemnemu zniszczeniu cywilizacji i dzikiej przyrody oraz pomagając innym przetrwać niebezpieczeństwa dziczy. Gobliny stanowią zagrożenie dla delikatnej równowagi.",
+            "Jeśli bohaterowie pytają o Zamek Cragmaw, Reidoth chętnie udziela wskazówek. Jest członkiem Szmaragdowej Enklawy, szeroko rozpowszechnionej grupy miłośników przetrwania w dziczy, którzy zachowują naturalny porządek, jednocześnie wykorzeniając kłopotliwe zagrożenia. Enklawa przywraca i chroni porządek naturalny: trzyma w ryzach siły żywiołów świata, nie dopuszcza, by cywilizacja i dzicz zniszczyły się nawzajem, i pomaga innym przetrwać niebezpieczeństwa dziczy. Gobliny stanowią zagrożenie dla delikatnej równowagi.",
             "Jeśli bohaterowie zapytają Reidotha o Jaskinię Fal Echo, ten nie zdradzi jej lokalizacji, ale zaoferuje poprowadzenie tam drużyny w zamian za przysługę: chce, aby przegonili smoka w {@area 7|0eb}. Jeśli im się to uda, Reidoth dotrzyma swojej części umowy, ale nie będzie towarzyszył drużynie w kopalni.",
             "Jeśli bohaterowie z jakiegoś powodu go zaatakują, Reidoth przemienia się w szarą wiewiórkę i wybiega z domku przez szczelinę w ścianie. Znika w lesie, a następnie czeka, aż wrogie postacie odejdą. Jego post obserwacyjny nie zawiera niczego wartościowego."
           ]
@@ -12241,7 +12241,7 @@
       "page": 32,
       "id": "0e1",
       "entries": [
-        "Jeśli bohaterowie pytają o Zamek Cragmaw, Reidoth chętnie udziela wskazówek. Jest członkiem Szmaragdowej Enklawy, szeroko rozpowszechnionej grupy miłośników przetrwania w dziczy, którzy zachowują naturalny porządek, jednocześnie wykorzeniając kłopotliwe zagrożenia. Enklawa działa na rzecz przywrócenia i zachowania naturalnego porządku, kontrolując siły żywiołów świata, zapobiegając wzajemnemu zniszczeniu cywilizacji i dzikiej przyrody oraz pomagając innym przetrwać niebezpieczeństwa dziczy. Gobliny stanowią zagrożenie dla delikatnej równowagi.",
+        "Jeśli bohaterowie pytają o Zamek Cragmaw, Reidoth chętnie udziela wskazówek. Jest członkiem Szmaragdowej Enklawy, szeroko rozpowszechnionej grupy miłośników przetrwania w dziczy, którzy zachowują naturalny porządek, jednocześnie wykorzeniając kłopotliwe zagrożenia. Enklawa przywraca i chroni porządek naturalny: trzyma w ryzach siły żywiołów świata, nie dopuszcza, by cywilizacja i dzicz zniszczyły się nawzajem, i pomaga innym przetrwać niebezpieczeństwa dziczy. Gobliny stanowią zagrożenie dla delikatnej równowagi.",
         "Jeśli bohaterowie zapytają Reidotha o Jaskinię Fal Echo, ten nie zdradzi jej lokalizacji, ale zaoferuje poprowadzenie tam drużyny w zamian za przysługę: chce, aby przegonili smoka w {@area 7|0eb}. Jeśli im się to uda, Reidoth dotrzyma swojej części umowy, ale nie będzie towarzyszył drużynie w kopalni.",
         "Jeśli bohaterowie z jakiegoś powodu go zaatakują, Reidoth przemienia się w szarą wiewiórkę i wybiega z domku przez szczelinę w ścianie. Znika w lesie, a następnie czeka, aż wrogie postacie odejdą. Jego post obserwacyjny nie zawiera niczego wartościowego."
       ]
@@ -13484,7 +13484,7 @@
               "page": 36,
               "id": "111",
               "entries": [
-                "Ściany zewnętrzne i nośne ściany wewnętrzne mają grubość 5 stóp, z zaprawą zaprawową o grubości 3 stóp umieszczoną pomiędzy warstwami twardych bloków kamiennych o grubości 1 stopy. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
+                "Ściany zewnętrzne i nośne ściany wewnętrzne mają 5 stóp grubości: 3 stopy wypełnienia na zaprawie między warstwami twardych kamiennych bloków grubymi na 1 stopę. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
               ]
             },
             "Szczeliny strzałkowe w ścianach zamku znajdują się 10 stóp nad zewnętrznym poziomem gruntu, 4 stopy nad poziomem wewnętrznej podłogi, 8 cali szerokości i 4 stopy wysokości. Stworzenie po jednej stronie szczeliny strzałkowej zyskuje {@quickref Cover||3||trzy czwarte osłony} przeciwko atakom z drugiej strony (patrz „Osłona” w instrukcji)."
@@ -13541,7 +13541,7 @@
           "page": 36,
           "id": "111",
           "entries": [
-            "Ściany zewnętrzne i nośne ściany wewnętrzne mają grubość 5 stóp, z zaprawą zaprawową o grubości 3 stóp umieszczoną pomiędzy warstwami twardych bloków kamiennych o grubości 1 stopy. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
+            "Ściany zewnętrzne i nośne ściany wewnętrzne mają 5 stóp grubości: 3 stopy wypełnienia na zaprawie między warstwami twardych kamiennych bloków grubymi na 1 stopę. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
           ]
         },
         "Szczeliny strzałkowe w ścianach zamku znajdują się 10 stóp nad zewnętrznym poziomem gruntu, 4 stopy nad poziomem wewnętrznej podłogi, 8 cali szerokości i 4 stopy wysokości. Stworzenie po jednej stronie szczeliny strzałkowej zyskuje {@quickref Cover||3||trzy czwarte osłony} przeciwko atakom z drugiej strony (patrz „Osłona” w instrukcji)."
@@ -13589,7 +13589,7 @@
       "page": 36,
       "id": "111",
       "entries": [
-        "Ściany zewnętrzne i nośne ściany wewnętrzne mają grubość 5 stóp, z zaprawą zaprawową o grubości 3 stóp umieszczoną pomiędzy warstwami twardych bloków kamiennych o grubości 1 stopy. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
+        "Ściany zewnętrzne i nośne ściany wewnętrzne mają 5 stóp grubości: 3 stopy wypełnienia na zaprawie między warstwami twardych kamiennych bloków grubymi na 1 stopę. Ściany wewnętrzne są wykonane z obrobionego kamienia o grubości 1 stopy."
       ]
     },
     "3:112": {
@@ -14366,7 +14366,7 @@
       "id": "14b",
       "entries": [
         "Piętnaście mil na wschód od Phandalin, w głębokich dolinach Gór Mieczowych, leży Jaskinia Wave Echo. Bogata kopalnia Paktu Phandelvera zaginęła pięćset lat temu podczas najazdów orków, które spustoszyły tę część północy.",
-        "Od tego czasu niezliczeni poszukiwacze i poszukiwacze przygód szukali zaginionej kopalni, ale żadnemu się to nie udało, dopóki miesiąc temu bracia Rockseeker nie znaleźli wejścia. Niestety, Poszukiwacze Skał nie zdawali sobie sprawy, że śledzą ich szpiedzy pracujący dla Neznara, Czarnego Pająka, i nieumyślnie poprowadzili drowa złoczyńcę do swojej nagrody. Nezznar i jego zwolennicy rozprawili się z dwoma Poszukiwaczami Skał, którzy strzegli ich znaleziska, a następnie zorganizowali zasadzkę na Gundrena. Dowiedziawszy się o powiązaniach poszukiwaczy przygód z Gundrenem lub o ich wyczynach w Phandalin i okolicach, Czarny Pająk wydał rozkazy, aby zająć się postaciami. W międzyczasie Nezznar rozpoczął eksplorację Jaskini Fal Echo.",
+        "Od tego czasu niezliczeni poszukiwacze i poszukiwacze przygód szukali zaginionej kopalni, ale żadnemu się to nie udało, dopóki miesiąc temu bracia Rockseeker nie znaleźli wejścia. Niestety, Poszukiwacze Skał nie zdawali sobie sprawy, że śledzą ich szpiedzy pracujący dla Neznara, Czarnego Pająka, i nieumyślnie poprowadzili drowa złoczyńcę do swojej nagrody. Nezznar i jego zwolennicy rozprawili się z dwoma Poszukiwaczami Skał, którzy strzegli ich znaleziska, a następnie zorganizowali zasadzkę na Gundrena. Gdy Czarny Pająk dowiedział się, że poszukiwacze przygód są związani z Gundrenem albo czego dokonali w Phandalin i okolicy, rozkazał się nimi zająć. W międzyczasie Nezznar rozpoczął eksplorację Jaskini Fal Echo.",
         "Drow szuka Kuźni Zaklęć, gdzie ludzcy magowie ze starego Phandalina zaklinali krasnoludzką broń i gadżety gnomów. Jednakże eksplorację Nezznara utrudniają nieumarli i niebezpieczne potwory czające się w Jaskini Fal Echa, co zmusza go do zachowania dużej ostrożności.",
         "Poszukiwacze przygód mają teraz szansę pomóc Gundrenowi, pomścić jego krewnych i położyć kres nikczemnym planom Czarnego Pająka. I oczywiście skarb potężnej magii, o którym krążą plotki, że jest ukryty w kopalniach, jest bogatą nagrodą.",
         {
@@ -14384,7 +14384,7 @@
           "page": 42,
           "id": "14d",
           "entries": [
-            "W tej części przygody XP jest przyznawane za pokonanie potworów, tak jak w częściach 2 i 3. Jednakże, nagrody XP za potwory nie są podane w opisie spotkania. Zamiast tego ilość XP, jaką wart jest potwór, jest zapisywana w naszym bloku statystyk. Nagrodę obliczasz, sumując wartość każdego potwora pokonanego przez postacie. Dodatkowe nagrody XP i ich przyczyny opisano w tekście, pod nagłówkiem „Przyznawanie punktów doświadczenia”."
+            "W tej części przygody PD jest przyznawane za pokonanie potworów, tak jak w częściach 2 i 3. Jednakże, nagrody PD za potwory nie są podane w opisie spotkania. Zamiast tego ilość PD, jaką wart jest potwór, jest zapisywana w naszym bloku statystyk. Nagrodę obliczasz, sumując wartość każdego potwora pokonanego przez postacie. Dodatkowe nagrody PD i ich przyczyny opisano w tekście, pod nagłówkiem „Przyznawanie punktów doświadczenia”."
           ]
         },
         {
@@ -15951,7 +15951,7 @@
             },
             "Potwór strzegący tego pokoju to: {@creature spectator}. Jeden z ludzkich czarodziejów, którzy pracowali w Kuźni Zaklęć, przywołał stworzenie, aby strzegło stworzonych i przechowywanych tutaj magicznych przedmiotów. Kiedy kopalnia została splądrowana, orki zakłóciły delikatną magię w okolicy, wytrącając widza z rzeczywistości. Popadł w szał i wierzy, że kopalnia jest nadal w użyciu, ignorując wszelkie dowody, które temu zaprzeczają.",
             "Zjawa ({@area 14|179}) chce odpędzić lub zabić widza, ale jak dotąd stworzenie z łatwością radzi sobie z atakami zombie i ghuli Mormeska, nie widząc nic dziwnego w nieumarłych wędrujących po kopalni. Jeśli drużyna spróbuje usunąć cokolwiek z tego obszaru, widz atakuje. Jeśli widz {@condition blinded} w jakiś sposób znika z powrotem na swój rodzimy plan, przekonany, że nie może już wykonywać zadania, do którego został wezwany.",
-            "Przy udanym teście Charyzmy ({@skill Deception}) {@dc 15}, postać może oszukać widza, aby pomyślał, że jeden lub więcej członków drużyny to czarodzieje lub górnicy pracujący dla właścicieli Wave Echo Cave, wysłani w celu rozwiązania umowy o pracę widza. Jeśli oszustwo się powiedzie, widz wierzy, że jest zwolniony ze swoich obowiązków, po czym znika i wraca na swój macierzysty plan.",
+            "Postać, której uda się test Charyzmy ({@skill Deception||Oszustwo}) {@dc 15||st15}, może wmówić spektatorowi, że część drużyny to czarodzieje lub górnicy pracujący dla właścicieli Jaskini Echa Fal i że przysłano ich, by zakończyć jego służbę. Jeśli oszustwo się powiedzie, widz wierzy, że jest zwolniony ze swoich obowiązków, po czym znika i wraca na swój macierzysty plan.",
             {
               "type": "entries",
               "name": "Kociołek Zielonego Płomienia",
@@ -16159,7 +16159,7 @@
                 "Ściany tego pokoju, w którym znajduje się również łóżko i piecyk, zdobią zakurzone draperie. Bardzo zaniedbany krasnolud leży związany i {@condition unconscious} na zimnej kamiennej podłodze."
               ]
             },
-            "Pokój ten należał wcześniej do kapłana odpowiedzialnego za świątynię Dumathoina ({@area 19|18b}), ale Nezznar przeznaczył go na celę. Postać leżąca na podłodze to {@creature Nundro Rockseeker|LMoP|Nundro}, krasnolud {@creature commoner} i najmłodszy z trzech braci Rockseeker. Nezznar oszczędził go, bo sądził, że krasnolud może wiedzieć o kopalni więcej, niż przyznał. Drow surowo przesłuchuje Nundro raz lub dwa razy dziennie, odkąd go schwytał.",
+            "To pomieszczenie należało kiedyś do kapłana, który opiekował się świątynią Dumathoina ({@area 19|18b}), ale Nezznar zamienił je w celę. Postać leżąca na podłodze to {@creature Nundro Rockseeker|LMoP|Nundro}, krasnolud {@creature commoner} i najmłodszy z trzech braci Rockseeker. Nezznar oszczędził go, bo sądził, że krasnolud może wiedzieć o kopalni więcej, niż przyznał. Drow surowo przesłuchuje Nundro raz lub dwa razy dziennie, odkąd go schwytał.",
             {
               "type": "entries",
               "name": "Rozwój",
@@ -16209,7 +16209,7 @@
       "page": 42,
       "id": "14d",
       "entries": [
-        "W tej części przygody XP jest przyznawane za pokonanie potworów, tak jak w częściach 2 i 3. Jednakże, nagrody XP za potwory nie są podane w opisie spotkania. Zamiast tego ilość XP, jaką wart jest potwór, jest zapisywana w naszym bloku statystyk. Nagrodę obliczasz, sumując wartość każdego potwora pokonanego przez postacie. Dodatkowe nagrody XP i ich przyczyny opisano w tekście, pod nagłówkiem „Przyznawanie punktów doświadczenia”."
+        "W tej części przygody PD jest przyznawane za pokonanie potworów, tak jak w częściach 2 i 3. Jednakże, nagrody PD za potwory nie są podane w opisie spotkania. Zamiast tego ilość PD, jaką wart jest potwór, jest zapisywana w naszym bloku statystyk. Nagrodę obliczasz, sumując wartość każdego potwora pokonanego przez postacie. Dodatkowe nagrody PD i ich przyczyny opisano w tekście, pod nagłówkiem „Przyznawanie punktów doświadczenia”."
       ]
     },
     "4:14e": {
@@ -17924,7 +17924,7 @@
         },
         "Potwór strzegący tego pokoju to: {@creature spectator}. Jeden z ludzkich czarodziejów, którzy pracowali w Kuźni Zaklęć, przywołał stworzenie, aby strzegło stworzonych i przechowywanych tutaj magicznych przedmiotów. Kiedy kopalnia została splądrowana, orki zakłóciły delikatną magię w okolicy, wytrącając widza z rzeczywistości. Popadł w szał i wierzy, że kopalnia jest nadal w użyciu, ignorując wszelkie dowody, które temu zaprzeczają.",
         "Zjawa ({@area 14|179}) chce odpędzić lub zabić widza, ale jak dotąd stworzenie z łatwością radzi sobie z atakami zombie i ghuli Mormeska, nie widząc nic dziwnego w nieumarłych wędrujących po kopalni. Jeśli drużyna spróbuje usunąć cokolwiek z tego obszaru, widz atakuje. Jeśli widz {@condition blinded} w jakiś sposób znika z powrotem na swój rodzimy plan, przekonany, że nie może już wykonywać zadania, do którego został wezwany.",
-        "Przy udanym teście Charyzmy ({@skill Deception}) {@dc 15}, postać może oszukać widza, aby pomyślał, że jeden lub więcej członków drużyny to czarodzieje lub górnicy pracujący dla właścicieli Wave Echo Cave, wysłani w celu rozwiązania umowy o pracę widza. Jeśli oszustwo się powiedzie, widz wierzy, że jest zwolniony ze swoich obowiązków, po czym znika i wraca na swój macierzysty plan.",
+        "Postać, której uda się test Charyzmy ({@skill Deception||Oszustwo}) {@dc 15||st15}, może wmówić spektatorowi, że część drużyny to czarodzieje lub górnicy pracujący dla właścicieli Jaskini Echa Fal i że przysłano ich, by zakończyć jego służbę. Jeśli oszustwo się powiedzie, widz wierzy, że jest zwolniony ze swoich obowiązków, po czym znika i wraca na swój macierzysty plan.",
         {
           "type": "entries",
           "name": "Kociołek Zielonego Płomienia",
@@ -18243,7 +18243,7 @@
             "Ściany tego pokoju, w którym znajduje się również łóżko i piecyk, zdobią zakurzone draperie. Bardzo zaniedbany krasnolud leży związany i {@condition unconscious} na zimnej kamiennej podłodze."
           ]
         },
-        "Pokój ten należał wcześniej do kapłana odpowiedzialnego za świątynię Dumathoina ({@area 19|18b}), ale Nezznar przeznaczył go na celę. Postać leżąca na podłodze to {@creature Nundro Rockseeker|LMoP|Nundro}, krasnolud {@creature commoner} i najmłodszy z trzech braci Rockseeker. Nezznar oszczędził go, bo sądził, że krasnolud może wiedzieć o kopalni więcej, niż przyznał. Drow surowo przesłuchuje Nundro raz lub dwa razy dziennie, odkąd go schwytał.",
+        "To pomieszczenie należało kiedyś do kapłana, który opiekował się świątynią Dumathoina ({@area 19|18b}), ale Nezznar zamienił je w celę. Postać leżąca na podłodze to {@creature Nundro Rockseeker|LMoP|Nundro}, krasnolud {@creature commoner} i najmłodszy z trzech braci Rockseeker. Nezznar oszczędził go, bo sądził, że krasnolud może wiedzieć o kopalni więcej, niż przyznał. Drow surowo przesłuchuje Nundro raz lub dwa razy dziennie, odkąd go schwytał.",
         {
           "type": "entries",
           "name": "Rozwój",
@@ -18326,8 +18326,8 @@
               "items": [
                 "{@item +1 Armor}",
                 "{@item +1 Weapon}",
-                "{@item Boots of Striding and Springing}",
-                "{@item Gauntlets of Ogre Power}",
+                "{@item Boots of Striding and Springing||Buty Kroczenia i Skakania}",
+                "{@item Gauntlets of Ogre Power||Rękawice Mocy Ogra}",
                 "{@item Potion of Flying}",
                 "{@item Potion of Healing}",
                 "{@item Potion of Invisibility}",
@@ -18367,8 +18367,8 @@
           "items": [
             "{@item +1 Armor}",
             "{@item +1 Weapon}",
-            "{@item Boots of Striding and Springing}",
-            "{@item Gauntlets of Ogre Power}",
+            "{@item Boots of Striding and Springing||Buty Kroczenia i Skakania}",
+            "{@item Gauntlets of Ogre Power||Rękawice Mocy Ogra}",
             "{@item Potion of Flying}",
             "{@item Potion of Healing}",
             "{@item Potion of Invisibility}",

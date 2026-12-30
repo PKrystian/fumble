@@ -1,3 +1,4 @@
+import { placeSpellcasting } from '@/data/compendium/spellPlaces';
 import { ruleSubtitle } from './ruleSubtitle';
 import { diceText, proseDice } from '@/features/dice/diceText';
 import { BONUS_KEYS, formatModifier, parseArmorType } from '@/features/character/model';
@@ -8,7 +9,7 @@ import { useStackedTable } from '@/features/ui/useStackedTable';
 import { FitTable } from '@/features/ui/FitTable';
 import { Button, SearchField, Select, ToggleChip } from '@/features/ui/primitives';
 import { normalizeSearchText } from '@/data/compendium/searchText';
-import { codeLabel, dataValueLabel } from './catalogFacets';
+import { codeLabel, dataValueLabel, featCategoryLabel } from './catalogFacets';
 import type {
   ActionEntry,
   BackgroundEntry,
@@ -43,6 +44,7 @@ import type {
   StatBlockSection,
   TableEntry,
   VehicleEntry,
+  ItemVariantBaseItem,
 } from '@/data/compendium/types';
 import itemPropertiesData from '@/data/generated/item-properties.json';
 import itemPropertyOverlay from '@/data/generated/pl/item-properties.json';
@@ -65,7 +67,6 @@ import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
 import {
   interpolateVariantEntries,
   variantBaseItems,
-  variantInheritedString,
   variantInheritedStrings,
   variantInherits,
 } from '@/data/compendium/itemVariants';
@@ -77,12 +78,21 @@ import { HomebrewArtwork } from '@/features/homebrew/HomebrewImage';
 import { useLightbox } from '@/features/ui/lightboxStore';
 import { Link } from '@/i18n/path';
 import type { Locale } from '@/i18n/locales';
+import { formatAttunement } from '@/data/transform/format';
 import { useLocale, useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { useUrlSearchState } from '@/features/ui/useUrlSearchState';
 import { OriginalName } from '@/features/ui/OriginalName';
-import { agreeRarity, agreeSize, sizedType } from './creatureMeta';
+import {
+  agreeRarity,
+  initiativeText,
+  monsterAlignment,
+  monsterKind,
+  sizedType,
+} from './creatureMeta';
 import { EntryRenderer } from './EntryRenderer';
+import { linkedOptions, listedOptions } from './classOptions';
+import { LinkedOptions } from './OptionRecords';
 import { localizeFormula } from './formula';
 import { nameEnd, parseMarkup } from './markup';
 import { ReferenceLink } from './ReferenceLink';
@@ -754,13 +764,20 @@ function referenceParts(value: string): { name: string; source?: string } {
   };
 }
 
+function newestBaseItems(items: ItemVariantBaseItem[]): ItemVariantBaseItem[] {
+  const newest = new Map<string, ItemVariantBaseItem>();
+  for (const item of items) {
+    const key = item.name.toLowerCase();
+    const known = newest.get(key);
+    if (!known || sourceRank(item.source) > sourceRank(known.source))
+      newest.set(key, item);
+  }
+  return [...newest.values()];
+}
+
 function ItemVariantData({ variant }: { variant: JsonObject }) {
-  const { t, locale } = useT();
-  const baseItems = variantBaseItems(variant);
-  const affix = (field: 'namePrefix' | 'nameSuffix') =>
-    locale === 'en' ? (variantInheritedString(variant, field) ?? '') : '';
-  const namePrefix = affix('namePrefix');
-  const nameSuffix = affix('nameSuffix');
+  const { t } = useT();
+  const baseItems = newestBaseItems(variantBaseItems(variant));
   const lootTables = variantInheritedStrings(variant, 'lootTables');
   const classFeatures = variantInheritedStrings(variant, 'classFeatures');
 
@@ -777,14 +794,12 @@ function ItemVariantData({ variant }: { variant: JsonObject }) {
           <ul className="ml-5 list-disc space-y-1 text-ink-200">
             {baseItems.map((baseItem) => (
               <li key={`${baseItem.name}|${baseItem.source}`}>
-                {namePrefix}
                 <ReferenceLink
                   category="items"
                   slug={slugify(baseItem.name)}
                   label={baseItem.name}
                   source={baseItem.source}
                 />
-                {nameSuffix}
               </li>
             ))}
           </ul>
@@ -831,6 +846,18 @@ function hasItemVariantData(variant: JsonObject): boolean {
   );
 }
 
+const FEATURE_FORMULAS: Readonly<Record<string, string>> = {
+  trait: 'trait',
+  hp: 'ownHp',
+  'trait*3': 'tripleTrait',
+  'hpActual * 0.33': 'thirdHp',
+  'Math.floor((expectedCr <= 10) ? hp * 0.25 : 0)': 'quarterHp',
+  '((expectedCr >= 0 && expectedCr <= 4) ? 10*trait : ((expectedCr >= 5 && expectedCr <= 10) ? 20*trait : ((expectedCr >= 11) ? 30*trait : 0)))':
+    'perUse',
+  '((expectedCr >= 0 && expectedCr <= 4) ? 7 : ((expectedCr >= 5 && expectedCr <= 10) ? 14 : ((expectedCr >= 11 && expectedCr <= 16) ? 21 : ((expectedCr >= 17) ? 28 : 0))))':
+    'byCr',
+};
+
 export function SourceDataDetail({ entry }: { entry: SourceDataEntry }) {
   const { t } = useT();
   const data = Object.fromEntries(
@@ -846,9 +873,15 @@ export function SourceDataDetail({ entry }: { entry: SourceDataEntry }) {
           'hasFluff',
           'hasFluffImages',
           'reprintedAs',
+          'hasNumberParam',
         ].includes(key),
     ),
   ) as JsonObject;
+  if (entry.collection === 'monsterfeatures')
+    for (const field of ['hp', 'dpr']) {
+      const label = FEATURE_FORMULAS[String(data[field])];
+      if (label) data[field] = t(`compendium.sourceData.formulas.${label}`);
+    }
   const sourceData = entry._filterData?.data as Record<string, JsonValue> | undefined;
   for (const field of ['type', 'order', 'level', 'patternType']) {
     if (sourceData?.[field] !== undefined) data[field] = sourceData[field];
@@ -978,7 +1011,10 @@ export function SpeciesDetail({
       <MetadataList>
         <MetaRow
           label={t('compendium.detail.size')}
-          value={localizeCompendiumValue(species.size, locale, 'objectSize')}
+          value={
+            species.sizeText ||
+            localizeCompendiumValue(species.size, locale, 'objectSize')
+          }
         />
         <MetaRow
           label={t('compendium.detail.speed')}
@@ -999,12 +1035,7 @@ export function FeatDetail({ feat, subtitle }: { feat: FeatEntry; subtitle?: str
       <DetailHeader
         title={feat.name}
         original={feat.englishName}
-        subtitle={
-          subtitle ??
-          t('compendium.detail.featCategory', {
-            category: codeLabel(feat.category, locale),
-          })
-        }
+        subtitle={subtitle ?? featCategoryLabel(feat.category, t, locale)}
       />
       <MetadataList>
         {feat.prerequisite && (
@@ -1031,6 +1062,12 @@ export function BackgroundDetail({ background }: { background: BackgroundEntry }
         subtitle={t('compendium.detail.background')}
       />
       <MetadataList>
+        {background.prerequisite && (
+          <MetaRow
+            label={t('compendium.detail.prerequisite')}
+            value={<ClassReferenceText text={background.prerequisite} />}
+          />
+        )}
         <MetaRow
           label={t('compendium.detail.abilityScores')}
           value={background.abilityScores}
@@ -1126,9 +1163,12 @@ export function DeityDetail({ deity }: { deity: DeityEntry }) {
       <DetailHeader
         title={deity.name}
         original={deity.englishName}
-        subtitle={
-          localizeCompendiumValue(deity.pantheon, locale, 'pantheon') ?? deity.pantheon
-        }
+        subtitle={[
+          deity.title,
+          localizeCompendiumValue(deity.pantheon, locale, 'pantheon') ?? deity.pantheon,
+        ]
+          .filter(Boolean)
+          .join(' - ')}
       />
       <MetadataList>
         <MetaRow
@@ -1144,6 +1184,11 @@ export function DeityDetail({ deity }: { deity: DeityEntry }) {
             localizeCompendiumValue(deity.domains, locale, 'domains') ?? deity.domains
           }
         />
+        <MetaRow label={t('compendium.detail.province')} value={deity.province} />
+        <MetaRow label={t('compendium.detail.deityGroup')} value={deity.category} />
+        <MetaRow label={t('compendium.detail.plane')} value={deity.plane} />
+        <MetaRow label={t('compendium.detail.worshipers')} value={deity.worshipers} />
+        <MetaRow label={t('compendium.detail.altNames')} value={deity.altNames} />
         <MetaRow label={t('compendium.detail.symbol')} value={deity.symbol} />
       </MetadataList>
       <div className="flex flex-col gap-3">
@@ -1154,7 +1199,7 @@ export function DeityDetail({ deity }: { deity: DeityEntry }) {
 }
 
 export function HazardDetail({ hazard }: { hazard: HazardEntry }) {
-  const { locale } = useT();
+  const { t, locale } = useT();
   return (
     <article className="flex flex-col gap-5">
       <DetailHeader
@@ -1165,6 +1210,11 @@ export function HazardDetail({ hazard }: { hazard: HazardEntry }) {
           hazard.hazardType
         }
       />
+      {hazard.rating && (
+        <MetadataList>
+          <MetaRow label={t('compendium.detail.threat')} value={hazard.rating} />
+        </MetadataList>
+      )}
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={hazard.entries} />
       </div>
@@ -1173,7 +1223,7 @@ export function HazardDetail({ hazard }: { hazard: HazardEntry }) {
 }
 
 export function BoonDetail({ boon }: { boon: BoonEntry }) {
-  const { locale } = useT();
+  const { t, locale } = useT();
   return (
     <article className="flex flex-col gap-5">
       <DetailHeader
@@ -1183,6 +1233,11 @@ export function BoonDetail({ boon }: { boon: BoonEntry }) {
           localizeCompendiumValue(boon.boonType, locale, 'boonType') ?? boon.boonType
         }
       />
+      {boon.rarity && (
+        <MetadataList>
+          <MetaRow label={t('compendium.detail.rarity')} value={boon.rarity} />
+        </MetadataList>
+      )}
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={boon.entries} />
       </div>
@@ -1236,6 +1291,44 @@ function itemChargesText(item: ItemEntry, t: Translate): string {
         reset,
       })
     : t('compendium.detail.chargesReturn', { count: charges.max, reset });
+}
+
+function itemTravelRows(item: ItemEntry, t: Translate): Array<[string, string]> {
+  const { mount, ship } = item;
+  const rows: Array<[string, string | undefined]> = [];
+  if (mount)
+    rows.push(
+      ['speed', t('compendium.detail.travel.feet', { value: mount.speed })],
+      [
+        'carryingCapacity',
+        t('compendium.detail.travel.pounds', { value: mount.capacity }),
+      ],
+    );
+  if (ship) {
+    const { ac, hp, threshold, speed, crew, crewMax, passengers, cargo } = ship;
+    rows.push(
+      ['speed', speed == null ? '' : t('compendium.detail.travel.mph', { value: speed })],
+      [
+        'crew',
+        crew == null
+          ? ''
+          : crewMax == null
+            ? String(crew)
+            : t('compendium.detail.travel.crewRange', { min: crew, max: crewMax }),
+      ],
+      ['passengers', passengers == null ? '' : String(passengers)],
+      [
+        'cargo',
+        cargo == null ? '' : t('compendium.detail.travel.tons', { value: cargo }),
+      ],
+      ['armorClass', ac == null ? '' : String(ac)],
+      ['hitPoints', hp == null ? '' : String(hp)],
+      ['threshold', threshold == null ? '' : String(threshold)],
+    );
+  }
+  return rows.flatMap(([key, value]) =>
+    value ? [[t(`compendium.detail.travel.labels.${key}`), value]] : [],
+  );
 }
 
 export function ItemDetail({
@@ -1311,7 +1404,15 @@ export function ItemDetail({
         {item.attunement && (
           <MetaRow
             label={t('compendium.detail.attunement')}
-            value={<ClassReferenceText text={item.attunement} />}
+            value={
+              <ClassReferenceText
+                text={
+                  item.attunement === formatAttunement(true)
+                    ? formatAttunement(true, locale)
+                    : item.attunement
+                }
+              />
+            }
           />
         )}
         <MetaRow label={t('compendium.detail.weight')} value={item.weight} />
@@ -1321,6 +1422,15 @@ export function ItemDetail({
           label={t('compendium.detail.charges')}
           value={itemChargesText(item, t)}
         />
+        <MetaRow
+          label={t('compendium.detail.shots')}
+          value={
+            item.shots ? t('compendium.detail.shotsValue', { count: item.shots }) : ''
+          }
+        />
+        {itemTravelRows(item, t).map(([label, value]) => (
+          <MetaRow key={label} label={label} value={value} />
+        ))}
       </MetadataList>
       {entries.length > 0 && (
         <div className="flex flex-col gap-3">
@@ -1907,6 +2017,8 @@ export function ClassDetail({
     const rank = (feature: MergedFeature) => (feature.subclass ? 1 : feature.sub ? 2 : 0);
     return rank(a) - rank(b);
   });
+  const linked = linkedOptions(merged);
+  const listed = listedOptions(merged);
 
   return (
     <article className="flex flex-col gap-6">
@@ -2110,11 +2222,20 @@ export function ClassDetail({
                 <>
                   <SubclassImage subclass={feature.subclass} />
                   {feature.subclass.lore && (
-                    <EntryRenderer entries={feature.subclass.lore} />
+                    <EntryRenderer entries={feature.subclass.lore} headingLevel={4} />
                   )}
                 </>
               )}
-              {feature.entries.length > 0 && <EntryRenderer entries={feature.entries} />}
+              {feature.entries.length > 0 && (
+                <EntryRenderer entries={feature.entries} headingLevel={4} />
+              )}
+              {linked[index] && (
+                <LinkedOptions
+                  query={linked[index]}
+                  classSource={cls.source}
+                  listed={listed}
+                />
+              )}
             </PrivateArtwork.Provider>
           </div>
         ))}
@@ -2128,11 +2249,47 @@ function abilityMod(score: number): string {
   return mod >= 0 ? `+${mod}` : `${mod}`;
 }
 
+const ABILITY_LABELS = [
+  ['str', 'compendium.detail.abbrStr'],
+  ['dex', 'compendium.detail.abbrDex'],
+  ['con', 'compendium.detail.abbrCon'],
+  ['int', 'compendium.detail.abbrInt'],
+  ['wis', 'compendium.detail.abbrWis'],
+  ['cha', 'compendium.detail.abbrCha'],
+] as const;
+
+function AbilityGrid({
+  scores,
+}: {
+  scores: Partial<Record<(typeof ABILITY_LABELS)[number][0], number>>;
+}) {
+  const { t } = useT();
+  const abilities = ABILITY_LABELS.flatMap(([key, label]) => {
+    const score = scores[key];
+    return score == null ? [] : [{ key, label: t(label), score }];
+  });
+  if (!abilities.length) return null;
+  return (
+    <dl className="grid grid-cols-6 gap-2 border-y border-ink-700 py-3 text-center">
+      {abilities.map(({ key, label, score }) => (
+        <div key={key}>
+          <dt className="text-xs font-semibold text-ink-400">{label}</dt>
+          <dd className="text-ink-50">
+            {score} <span className="text-ink-300">({abilityMod(score)})</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function SectionGroup({
   title,
+  intro,
   sections,
 }: {
   title?: string;
+  intro?: string | undefined;
   sections: StatBlockSection[];
 }) {
   const { locale } = useT();
@@ -2143,6 +2300,9 @@ function SectionGroup({
         <h2 className="border-b border-ember-500/40 pb-1 text-ember-400 section-title">
           {title}
         </h2>
+      )}
+      {intro && (
+        <p className="text-sm italic text-ink-300">{parseMarkup(intro, locale)}</p>
       )}
       {sections.map((section, index) => (
         <div key={`${section.name}-${index}`} className="text-ink-200">
@@ -2159,12 +2319,10 @@ function SectionGroup({
   );
 }
 
-export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
+export function MonsterDetail({ monster: source }: { monster: MonsterEntry }) {
+  const monster = placeSpellcasting(source);
   const { t, locale } = useT();
-  const localizedCreatureType =
-    localizeCompendiumValue(monster.creatureType, locale, 'creatureType') ??
-    monster.creatureType;
-  const localizedSize = localizeCompendiumValue(monster.size, locale, 'objectSize');
+  const kind = monsterKind(monster, locale);
   const abilities = [
     [t('compendium.detail.abbrStr'), monster.str],
     [t('compendium.detail.abbrDex'), monster.dex],
@@ -2191,21 +2349,14 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
           <DetailBadges />
         </div>
         <p className="text-sm italic text-ink-300">
-          {localizedSize && (
-            <RulesLink rule="size">
-              {agreeSize(localizedSize, localizedCreatureType)}
-            </RulesLink>
-          )}
-          {localizedSize && localizedCreatureType && ' '}
-          {localizedCreatureType && (
-            <RulesLink rule="creature-type">{localizedCreatureType}</RulesLink>
-          )}
+          {kind.size && <RulesLink rule="size">{kind.size}</RulesLink>}
+          {kind.size && kind.type && ' '}
+          {kind.type && <RulesLink rule="creature-type">{kind.type}</RulesLink>}
           {monster.alignment && (
             <>
               ,{' '}
               <RulesLink rule="alignment">
-                {localizeCompendiumValue(monster.alignment, locale, 'alignment') ??
-                  monster.alignment}
+                {monsterAlignment(monster, t, locale)}
               </RulesLink>
             </>
           )}
@@ -2218,7 +2369,7 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
           <MetaRow label={t('compendium.detail.ac')} value={monster.ac} />
           <RollableRow
             label={t('compendium.detail.initiative')}
-            value={monster.initiative}
+            value={initiativeText(monster.initiative, locale)}
           />
           <MetaRow
             label={t('compendium.detail.hp')}
@@ -2341,43 +2492,36 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
               </Link>
             </p>
           )}
+          <MetaRow label={t('compendium.detail.gear')} value={monster.gear} />
         </MetadataList>
       </div>
 
       <SectionGroup sections={monster.traits} />
       <SectionGroup sections={monster.spellcasting} />
-      <SectionGroup title={t('compendium.detail.actions')} sections={monster.actions} />
+      <SectionGroup
+        title={t('compendium.detail.actions')}
+        intro={monster.actionIntro}
+        sections={monster.actions}
+      />
       <SectionGroup
         title={t('compendium.detail.bonusActions')}
         sections={monster.bonusActions}
       />
       <SectionGroup
         title={t('compendium.detail.reactions')}
+        intro={monster.reactionIntro}
         sections={monster.reactions}
       />
-      {monster.legendaryActions.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="border-b border-ember-500/40 pb-1 text-ember-400 section-title">
-            {t('compendium.detail.legendaryActions')}
-          </h2>
-          {monster.legendaryIntro && (
-            <p className="text-sm italic text-ink-300">
-              {parseMarkup(monster.legendaryIntro, locale)}
-            </p>
-          )}
-          {monster.legendaryActions.map((section, index) => (
-            <div key={`${section.name}-${index}`} className="text-ink-200">
-              {section.name && (
-                <span className="font-semibold text-ink-50">
-                  {parseMarkup(section.name, locale)}
-                  {nameEnd(section.name)}{' '}
-                </span>
-              )}
-              <EntryRenderer entries={section.entries} />
-            </div>
-          ))}
-        </section>
-      )}
+      <SectionGroup
+        title={t('compendium.detail.legendaryActions')}
+        intro={monster.legendaryIntro}
+        sections={monster.legendaryActions}
+      />
+      <SectionGroup
+        title={t('compendium.detail.mythicActions')}
+        intro={monster.mythicIntro}
+        sections={monster.mythicActions ?? []}
+      />
       {monster.lairActions.length > 0 && (
         <section className="flex flex-col gap-2">
           <h2 className="border-b border-ember-500/40 pb-1 text-ember-400 section-title">
@@ -2394,6 +2538,10 @@ export function MonsterDetail({ monster }: { monster: MonsterEntry }) {
           <EntryRenderer entries={monster.regionalEffects} />
         </section>
       )}
+      <SectionGroup
+        title={t('compendium.detail.variants')}
+        sections={monster.variants ?? []}
+      />
     </article>
   );
 }
@@ -2493,8 +2641,10 @@ export function LanguageDetail({ language }: { language: LanguageEntry }) {
             ) ?? language.typicalSpeakers
           }
         />
+        <MetaRow label={t('compendium.detail.origin')} value={language.origin} />
+        <MetaRow label={t('compendium.detail.dialects')} value={language.dialects} />
       </MetadataList>
-      {language.entries.length === 0 && (
+      {language.entries.length === 0 && !language.origin && (
         <p className="text-sm text-ink-400">{t('compendium.catalog.noDescription')}</p>
       )}
       {language.entries.length > 0 && (
@@ -2585,10 +2735,13 @@ export function RecipeDetail({ recipe }: { recipe: RecipeEntry }) {
             localizeCompendiumValue(recipe.serves, locale, 'serves') ?? recipe.serves
           }
         />
+        <MetaRow label={t('compendium.detail.makes')} value={recipe.makes} />
         <MetaRow
           label={t('compendium.detail.diet')}
           value={localizeCompendiumValue(recipe.diet, locale, 'diet') ?? recipe.diet}
         />
+        <MetaRow label={t('compendium.detail.dishTypes')} value={recipe.dishTypes} />
+        <MetaRow label={t('compendium.detail.allergens')} value={recipe.allergens} />
       </MetadataList>
       <div className="flex flex-col gap-3">
         <EntryRenderer entries={recipe.entries} />
@@ -2599,15 +2752,6 @@ export function RecipeDetail({ recipe }: { recipe: RecipeEntry }) {
 
 export function ObjectDetail({ object }: { object: ObjectEntry }) {
   const { t, locale } = useT();
-  const abilities = [
-    [t('compendium.detail.abbrStr'), object.str],
-    [t('compendium.detail.abbrDex'), object.dex],
-    [t('compendium.detail.abbrCon'), object.con],
-    [t('compendium.detail.abbrInt'), object.int],
-    [t('compendium.detail.abbrWis'), object.wis],
-    [t('compendium.detail.abbrCha'), object.cha],
-  ] as const;
-
   return (
     <article className="flex flex-col gap-4">
       <DetailHeader
@@ -2622,27 +2766,54 @@ export function ObjectDetail({ object }: { object: ObjectEntry }) {
         <MetadataList>
           <MetaRow label={t('compendium.detail.ac')} value={object.ac} />
           <MetaRow label={t('compendium.detail.hp')} value={object.hp} />
+          <MetaRow
+            label={t('compendium.detail.speed')}
+            value={localizeCompendiumValue(object.speed, locale, 'speed') ?? object.speed}
+          />
         </MetadataList>
-        <dl className="grid grid-cols-6 gap-2 border-y border-ink-700 py-3 text-center">
-          {abilities.map(([label, score]) => (
-            <div key={label}>
-              <dt className="text-xs font-semibold text-ink-400">{label}</dt>
-              <dd className="text-ink-50">
-                {score} <span className="text-ink-300">({abilityMod(score)})</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <AbilityGrid scores={object} />
         <MetadataList>
+          <MetaRow
+            label={t('compendium.detail.vulnerabilities')}
+            value={
+              localizeCompendiumValue(
+                object.vulnerabilities,
+                locale,
+                'vulnerabilities',
+              ) ?? object.vulnerabilities
+            }
+          />
+          <MetaRow
+            label={t('compendium.detail.resistances')}
+            value={
+              localizeCompendiumValue(object.resistances, locale, 'resistances') ??
+              object.resistances
+            }
+          />
           <MetaRow
             label={t('compendium.detail.immunities')}
             value={
               localizeCompendiumValue(object.immune, locale, 'immune') ?? object.immune
             }
           />
+          <MetaRow
+            label={t('compendium.detail.conditionImmunities')}
+            value={
+              localizeCompendiumValue(
+                object.conditionImmunities,
+                locale,
+                'conditionImmunities',
+              ) ?? object.conditionImmunities
+            }
+          />
           <MetaRow label={t('compendium.detail.senses')} value={object.senses} />
         </MetadataList>
       </div>
+      {object.entries && (
+        <div className="flex flex-col gap-3">
+          <EntryRenderer entries={object.entries} />
+        </div>
+      )}
       <SectionGroup title={t('compendium.detail.actions')} sections={object.actions} />
     </article>
   );
@@ -2679,13 +2850,32 @@ export function VehicleDetail({ vehicle }: { vehicle: VehicleEntry }) {
             localizeCompendiumValue(vehicle.immune, locale, 'immune') ?? vehicle.immune
           }
         />
+        <MetaRow
+          label={t('compendium.detail.conditionImmunities')}
+          value={
+            localizeCompendiumValue(
+              vehicle.conditionImmunities,
+              locale,
+              'conditionImmunities',
+            ) ?? vehicle.conditionImmunities
+          }
+        />
+        <MetaRow label={t('compendium.detail.weight')} value={vehicle.weight} />
         <MetaRow label={t('compendium.detail.cost')} value={vehicle.cost} />
+        <AbilityGrid scores={vehicle} />
       </div>
       {vehicle.entries.length > 0 && (
         <div className="flex flex-col gap-3">
           <EntryRenderer entries={vehicle.entries} />
         </div>
       )}
+      {(vehicle.groups ?? []).map(({ kind, sections }) => (
+        <SectionGroup
+          key={kind}
+          title={t(`compendium.detail.vehicleGroups.${kind}`)}
+          sections={sections}
+        />
+      ))}
       <SectionGroup title={t('compendium.detail.weapons')} sections={vehicle.weapons} />
     </article>
   );

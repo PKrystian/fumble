@@ -1,7 +1,12 @@
+import { sourceLabel } from '@/features/compendium/sourceLabel';
 import { type CSSProperties, type Ref, useCallback, useMemo } from 'react';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
 import type { MonsterEntry } from '@/data/compendium/types';
-import { agreeSize } from '@/features/compendium/creatureMeta';
+import {
+  initiativeText,
+  monsterAlignment,
+  monsterKind,
+} from '@/features/compendium/creatureMeta';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { localizeFormula } from '@/features/compendium/formula';
 import { parseMarkup } from '@/features/compendium/markup';
@@ -59,13 +64,12 @@ function Card({
   const { t, locale } = useT();
   const value = (text: string, field: string) =>
     localizeCompendiumValue(text, locale, field)!;
-  const type = value(monster.creatureType, 'creatureType');
-  const size = localizeCompendiumValue(monster.size, locale, 'objectSize');
-  const kind = [size && agreeSize(size, type), type].filter(Boolean).join(' ');
-  const alignment = monster.alignment && value(monster.alignment, 'alignment');
+  const { size, type } = monsterKind(monster, locale);
+  const kind = [size, type].filter(Boolean).join(' ');
+  const alignment = monsterAlignment(monster, t, locale);
   const stats = [
     [t('compendium.detail.ac'), monster.ac],
-    [t('compendium.detail.initiative'), monster.initiative],
+    [t('compendium.detail.initiative'), initiativeText(monster.initiative, locale)],
     [t('compendium.detail.hp'), localizeFormula(monster.hp, locale)],
     [t('compendium.detail.speed'), value(monster.speed, 'speed')],
     [t('compendium.detail.cr'), value(monster.crDisplay || monster.cr, 'crDisplay')],
@@ -119,7 +123,7 @@ function Card({
       </div>
       <footer className="hb-card-footer">
         <span>{type}</span>
-        <span>{monster.source}</span>
+        <span>{sourceLabel(monster.source, t)}</span>
       </footer>
     </article>
   );

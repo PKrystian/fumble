@@ -3,7 +3,7 @@
     "category": "builder",
     "sourceRepo": "https://github.com/5etools-mirror-3/5etools-src",
     "sourceCommit": "ebd1827660ee61d1a59227d5979a137494dce1c8",
-    "generatedAt": "2026-12-22T16:59:19.248Z"
+    "generatedAt": "2026-12-30T16:49:45.890Z"
   },
   "classes": {
     "artificer": {
@@ -7714,6 +7714,15 @@
         "M"
       ]
     },
+    "human-innistrad-gavony": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
     "human-innistrad-kessig": {
       "skills": null,
       "originFeat": false,
@@ -7866,6 +7875,31 @@
       "originFeat": false,
       "lineages": [],
       "spells": [],
+      "sizes": [
+        "M"
+      ]
+    },
+    "tiefling-asmodeus": {
+      "skills": null,
+      "originFeat": false,
+      "lineages": [],
+      "spells": [
+        "thaumaturgy"
+      ],
+      "levelSpells": {
+        "3": [
+          "hellish-rebuke"
+        ],
+        "5": [
+          "darkness"
+        ]
+      },
+      "ability": [
+        "cha"
+      ],
+      "languages": [
+        "infernal"
+      ],
       "sizes": [
         "M"
       ]

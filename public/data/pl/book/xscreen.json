@@ -136,23 +136,23 @@
               "rows": [
                 [
                   "{@damage 1d10}",
-                  "Spalony węglem, uderzony spadającym regałem, ukłuty zatrutą igłą"
+                  "Poparzenie węglami, uderzenie spadającym regałem, ukłucie zatrutą igłą"
                 ],
                 [
                   "{@damage 2d10}",
-                  "Urażony piorunem, wpadając do paleniska"
+                  "Trafienie piorunem, wpadnięcie w palenisko"
                 ],
                 [
                   "{@damage 4d10}",
-                  "Uderzenie spadającym gruzem w zapadającym się tunelu, upadek do kadzi z kwasem"
+                  "Uderzenie spadającym gruzem w zawalającym się tunelu, wpadnięcie do kadzi kwasu"
                 ],
                 [
                   "{@damage 10d10}",
-                  "Zmiażdżony przez ubijające się ściany, uderzony wirującymi stalowymi ostrzami, brodzący w lawie"
+                  "Zmiażdżenie przez zamykające się ściany, uderzenie wirującymi stalowymi ostrzami, brodzenie w lawie"
                 ],
                 [
                   "{@damage 18d10}",
-                  "Zanurzony w lawie, uderzony przez rozbijającą się latającą fortecę"
+                  "Zanurzenie w lawie, uderzenie przez rozbijającą się latającą fortecę"
                 ],
                 [
                   "{@damage 24d10}",
@@ -389,7 +389,7 @@
               "type": "entries",
               "name": "Rzuty przeciw śmierci",
               "entries": [
-                "Kiedy zaczynasz swoją turę z 0 PW, rzuć {@dice 1d20} i odniesiesz sukces na 10+.",
+                "Gdy zaczynasz turę z 0 PW, rzuć {@dice 1d20}. Wynik 10+ to sukces.",
                 {
                   "type": "list",
                   "style": "list-hang",
@@ -398,7 +398,7 @@
                       "type": "item",
                       "name": "Trzeci sukces",
                       "entries": [
-                        "Stajesz się {@variantrule Stable|XPHB}."
+                        "Stajesz się {@variantrule Stable|XPHB|Stabilny}."
                       ]
                     },
                     {
@@ -424,7 +424,7 @@
                     }
                   ]
                 },
-                "Jeśli otrzymasz obrażenia przy 0 PW, liczy się to jako nieudane {@variantrule Death Saving Throw|XPHB|rzut przeciw śmierci} lub dwie awarie, jeśli uszkodzenie wynika z {@variantrule Critical Hit|XPHB|trafienia krytycznego}."
+                "Jeśli otrzymasz obrażenia przy 0 PW, liczy się to jako nieudany {@variantrule Death Saving Throw|XPHB|rzut przed śmiercią}, a jako dwie porażki, jeśli obrażenia pochodzą z {@variantrule Critical Hit|XPHB|trafienia krytycznego}."
               ],
               "data": {
                 "variantRuleInclude": {

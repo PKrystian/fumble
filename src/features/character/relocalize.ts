@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { loadLocalizedItems } from '@/data/compendium/overlay';
 import type {
+  BoonEntry,
+  CharOptionEntry,
   ClassEntry,
   CompendiumEntryBase,
   FeatEntry,
   ItemEntry,
+  MonsterEntry,
   OptionalFeatureEntry,
   SpeciesEntry,
 } from '@/data/compendium/types';
@@ -12,8 +15,8 @@ import type { Entry } from '@/data/compendium/entry';
 import { getCategory } from '@/features/compendium/categories';
 import { entriesToPlainText } from '@/features/compendium/plainText';
 import { STRIKE_FEATURES, strikeOptions } from '@/features/creator/choices';
-import { ORDER_IDS } from '@/features/creator/grants';
-import { LINEAGE_KEYS } from '@/features/creator/lineages';
+import { ORDER_IDS, ORDER_NAMES } from '@/features/creator/grants';
+import { LINEAGE_KEYS, lineageNotes, optionNotes } from '@/features/creator/lineages';
 import { SUPPORTED_LOCALES, type Locale } from '@/i18n/locales';
 import { useLocale } from '@/i18n/pathUtils';
 import { loadDictionary, translate } from '@/i18n/translate';
@@ -36,17 +39,26 @@ const CATEGORIES = [
   'classes',
   'species',
   'backgrounds',
+  'boons',
+  'charoptions',
+  'bestiary',
 ] as const;
 type CatalogCategory = (typeof CATEGORIES)[number];
+const SHEET_CATEGORIES = CATEGORIES.filter((id) => id !== 'bestiary');
 
 export interface LocaleCatalog {
   locale: Locale;
   entries: Record<CatalogCategory, Map<string, CompendiumEntryBase>>;
 }
 
-export async function loadLocaleCatalog(locale: Locale): Promise<LocaleCatalog> {
+export async function loadLocaleCatalog(
+  locale: Locale,
+  wanted: readonly CatalogCategory[] = SHEET_CATEGORIES,
+): Promise<LocaleCatalog> {
   const lists = await Promise.all(
-    CATEGORIES.map((id) => loadLocalizedItems(id, getCategory(id)!.load, locale)),
+    CATEGORIES.map((id) =>
+      wanted.includes(id) ? loadLocalizedItems(id, getCategory(id)!.load, locale) : [],
+    ),
   );
   await loadDictionary(locale);
   return {
@@ -142,13 +154,45 @@ function strikeNotes(from: LocaleCatalog, to: LocaleCatalog): Map<string, string
       const next = options(to);
       options(from).forEach((option, index) => {
         notes.set(option.name, next[index]!.name);
-        notes.set(
-          entriesToPlainText(option.entries, from.locale),
-          entriesToPlainText(next[index]!.entries, to.locale),
-        );
+        for (const tables of [false, true])
+          notes.set(
+            entriesToPlainText(option.entries, from.locale, tables),
+            entriesToPlainText(next[index]!.entries, to.locale, tables),
+          );
       });
     }
   return notes;
+}
+
+function optionTexts(from: LocaleCatalog, to: LocaleCatalog): Map<string, string> {
+  const texts = new Map<string, string>();
+  const english = from.locale === 'en' ? from : to;
+  const add = (read: (catalog: LocaleCatalog) => string) => {
+    const old = read(from);
+    const next = read(to);
+    if (old && next) texts.set(old, next);
+  };
+  for (const [id, entry] of english.entries.classes)
+    for (const name of Object.values(ORDER_NAMES))
+      add((catalog) =>
+        optionNotes(
+          (entry as ClassEntry).features,
+          (catalog.entries.classes.get(id) as ClassEntry | undefined)?.features,
+          name,
+          catalog.locale,
+        ),
+      );
+  for (const [id, entry] of english.entries.species)
+    for (const name of Object.keys(LINEAGE_KEYS))
+      add((catalog) =>
+        lineageNotes(
+          (entry as SpeciesEntry).entries,
+          (catalog.entries.species.get(id) as SpeciesEntry | undefined)?.entries,
+          name,
+          catalog.locale,
+        ),
+      );
+  return texts;
 }
 
 function translator(names: ReadonlyMap<string, string>): Translate {
@@ -201,7 +245,7 @@ function localizedVariant(
   return { id, before: row(base, from, oldName), after: row(twin, to, nextName) };
 }
 
-function relocalizeItem(
+export function relocalizeItem(
   item: InventoryItem,
   from: LocaleCatalog,
   to: LocaleCatalog,
@@ -238,10 +282,12 @@ function relocalizeNotes(
   to: Locale,
 ): string {
   if (!notes || !old || !next) return notes;
-  const before = entriesToPlainText(old.entries, from);
-  return before && notes.startsWith(before)
-    ? entriesToPlainText(next.entries, to) + notes.slice(before.length)
-    : notes;
+  for (const tables of [true, false]) {
+    const before = entriesToPlainText(old.entries, from, tables);
+    if (before && notes.startsWith(before))
+      return entriesToPlainText(next.entries, to, tables) + notes.slice(before.length);
+  }
+  return notes;
 }
 
 export function relocalizeCharacter(
@@ -251,6 +297,7 @@ export function relocalizeCharacter(
 ): Partial<Character> {
   const text = translator(nameTable(from, to));
   const strikes = strikeNotes(from, to);
+  const options = optionTexts(from, to);
   const pair = <T>(category: CatalogCategory, id: string | undefined) =>
     [
       id ? from.entries[category].get(id) : undefined,
@@ -260,7 +307,11 @@ export function relocalizeCharacter(
     if (item.auto) return item;
     const [old, next] = item.optionalFeatureId
       ? pair<OptionalFeatureEntry>('optionalfeatures', item.optionalFeatureId)
-      : pair<FeatEntry>('feats', item.featId);
+      : item.boonId
+        ? pair<BoonEntry>('boons', item.boonId)
+        : item.optionId
+          ? pair<CharOptionEntry>('charoptions', item.optionId)
+          : pair<FeatEntry>('feats', item.featId);
     const strike = strikes.get(item.name);
     const { grants } = item;
     return {
@@ -269,6 +320,7 @@ export function relocalizeCharacter(
       source: text(item.source),
       notes:
         strikes.get(item.notes) ??
+        options.get(item.notes) ??
         (grants?.tools || grants?.weaponNames
           ? text(item.notes)
           : relocalizeNotes(item.notes, old, next, from.locale, to.locale)),
@@ -300,6 +352,19 @@ export function relocalizeCharacter(
     inventory: character.inventory.map((item) => relocalizeItem(item, from, to)),
     features: character.features.map(feature),
     spells: character.spells.map(spell),
+    companions: character.companions.map((companion) => {
+      const [old, next] = pair<CompendiumEntryBase>('bestiary', companion.monsterId);
+      return old && next && companion.name === old.name
+        ? {
+            ...companion,
+            name: next.name,
+            speed:
+              companion.speed === (old as MonsterEntry).speed
+                ? (next as MonsterEntry).speed
+                : companion.speed,
+          }
+        : companion;
+    }),
     resources: character.resources.map((resource) =>
       resource.key ? { ...resource, name: text(resource.name) } : resource,
     ),
@@ -314,7 +379,10 @@ function hasLinkedRows(character: Character): boolean {
   return (
     character.inventory.some((item) => item.itemId) ||
     character.spells.some((item) => item.spellId && !item.auto) ||
-    character.features.some((item) => item.featId && !item.auto)
+    character.features.some(
+      (item) => (item.featId || item.boonId || item.optionId) && !item.auto,
+    ) ||
+    character.companions.some((companion) => companion.monsterId)
   );
 }
 
@@ -323,6 +391,47 @@ export function hasForeignContent(character: Character, locale: Locale): boolean
     character.contentLocale !== locale &&
     (character.contentLocale !== undefined || hasLinkedRows(character))
   );
+}
+
+function loadBoth(from: Locale, to: Locale, characters: readonly Character[]) {
+  const wanted = characters.some((character) =>
+    character.companions.some((companion) => companion.monsterId),
+  )
+    ? CATEGORIES
+    : SHEET_CATEGORIES;
+  return Promise.all([loadLocaleCatalog(from, wanted), loadLocaleCatalog(to, wanted)]);
+}
+
+export function useRelocalizedParty(
+  characters: readonly Character[],
+  update: (id: string, patch: Partial<Character>) => void,
+): void {
+  const locale = useLocale();
+  const latest = useRef(characters);
+  useEffect(() => {
+    latest.current = characters;
+  });
+  const stale = characters
+    .filter((character) => hasForeignContent(character, locale))
+    .map((character) => character.id)
+    .join(' ');
+  useEffect(() => {
+    if (!stale) return;
+    let active = true;
+    const ids = new Set(stale.split(' '));
+    const own = () => latest.current.filter((character) => ids.has(character.id));
+    const previous = SUPPORTED_LOCALES.find(({ code }) => code !== locale)!.code;
+    void loadBoth(previous, locale, own())
+      .then(([from, to]) => {
+        if (!active) return;
+        for (const character of own())
+          update(character.id, relocalizeCharacter(character, from, to));
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [stale, locale, update]);
 }
 
 export function useRelocalizedContent(
@@ -340,7 +449,7 @@ export function useRelocalizedContent(
     if (!stale) return;
     let active = true;
     const previous = SUPPORTED_LOCALES.find(({ code }) => code !== locale)!.code;
-    void Promise.all([loadLocaleCatalog(previous), loadLocaleCatalog(locale)])
+    void loadBoth(previous, locale, latest.current ? [latest.current] : [])
       .then(([from, to]) => {
         if (active && latest.current?.id === id)
           update(relocalizeCharacter(latest.current!, from, to));

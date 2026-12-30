@@ -6,7 +6,8 @@ import { isDmCharacter } from '@/features/character/model';
 import { useCharacterList, useCharacterStore } from '@/features/character/store';
 import { Button, ToggleChip } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { profileName } from '@/features/campaign/labels';
+import { useContentFilter } from '@/features/campaign/store';
 import { Link } from '@/i18n/path';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
@@ -43,7 +44,7 @@ export function LootGeneratorPage() {
     if (localStorage.getItem(LOOT_KEY) === null && own)
       useLootStore.getState().updateSettings({ source: 'saved' });
   }, []);
-  const edition = useContentModeStore((state) => state.mode);
+  const { mode: edition, profile } = useContentFilter();
   const [retryKey, setRetryKey] = useState(0);
   const { status, items } = useCategoryItems(
     getCategory('items'),
@@ -138,8 +139,8 @@ export function LootGeneratorPage() {
     includeUnknown: settings.mode === 'wildcard' && settings.includeUnknown,
   });
   const context = contextFor('major');
-  const mainPool = lootCandidates(catalog.valid, context);
-  const minorPool = lootCandidates(catalog.valid, contextFor('minor'));
+  const mainPool = lootCandidates(catalog.valid, context, profile);
+  const minorPool = lootCandidates(catalog.valid, contextFor('minor'), profile);
   const ready =
     status === 'ready' && !blocked && (settings.mode !== 'party' || partyValid);
   const result = data.history.find((result) => result.id === data.selectedId);
@@ -149,7 +150,7 @@ export function LootGeneratorPage() {
   );
   const generate = (reward: LootReward) => {
     try {
-      const result = generateLoot(catalog.valid, contextFor(reward));
+      const result = generateLoot(catalog.valid, contextFor(reward), profile);
       addResult(result);
       feedback(
         t('dm.loot.resultGenerated', {
@@ -191,6 +192,7 @@ export function LootGeneratorPage() {
         <div className={panelClass('space-y-4 p-4')}>
           <p className="text-sm text-ink-400">
             {t('dm.loot.edition', { edition: t(`dm.loot.editions.${edition}`) })}
+            {profile && ` ${t('dm.loot.campaign', { name: profileName(profile, t) })}`}
           </p>
           {settings.mode === 'party' ? (
             <>
@@ -360,12 +362,12 @@ export function LootGeneratorPage() {
           canReroll={
             status === 'ready' &&
             !blocked &&
-            lootCandidates(catalog.valid, result.context).candidates.length > 0
+            lootCandidates(catalog.valid, result.context, profile).candidates.length > 0
           }
           reroll={() => {
             try {
               updateResult(result.id, {
-                items: rollLootItems(catalog.valid, result.context),
+                items: rollLootItems(catalog.valid, result.context, profile),
               });
               feedback(t('dm.loot.itemsRerolled'));
             } catch {

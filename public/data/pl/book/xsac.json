@@ -52,10 +52,10 @@
                   "entries": [
                     {
                       "type": "entries",
-                      "name": "Po co w ogóle korzystać z porad Mędrca, skoro MG może po prostu wydać orzeczenie?",
+                      "name": "Po co w ogóle są Sage Advice, skoro prowadzący może po prostu rozstrzygnąć sprawę?",
                       "entries": [
                         "Zasady stanowią dużą część tego, co sprawia, że D&D jest grą, a nie po prostu improwizowaną opowieścią. Zasady gry mają pomóc w zorganizowaniu, a nawet zainspirowaniu akcji kampanii D&D.Zasady są narzędziem, a my chcemy, żeby nasze narzędzia były jak najbardziej skuteczne. Bez względu na to, jak dobre mogą być te narzędzia, potrzebują grupy graczy, którzy wprowadzą je w życie, oraz MG, który poprowadzi ich użycie.",
-                        "MG jest kluczem.W kampanii D&D może wydarzyć się wiele nieoczekiwanych rzeczy i żaden zestaw zasad nie jest w stanie w rozsądny sposób uwzględnić wszystkich sytuacji awaryjnych. Gdyby zasady tego próbowały, gra stałaby się nieporęczna. Alternatywą byłoby poważne ograniczenie przez zasady możliwości postaci, co byłoby sprzeczne z otwartością D&D.Kierunek, jaki obraliśmy w piątej edycji, polegał na stworzeniu podstaw zasad, na których MG mógłby się opierać, i celebrujemy MG jako pomost pomiędzy sprawami, do których odnoszą się zasady, a sprawami, których nie dotyczą.",
+                        "Kluczem jest MG. W kampanii D&D może wydarzyć się wiele niespodziewanych rzeczy i żaden zbiór zasad nie zdoła przewidzieć ich wszystkich. Gdyby zasady próbowały, gra stałaby się nieporęczna. Mogłyby też mocno ograniczyć to, co wolno postaciom, ale byłoby to sprzeczne z otwartością D&D. W piątej edycji postanowiliśmy położyć fundament zasad, na którym MG może budować, i widzimy w nim pomost między tym, co zasady opisują, a tym, czego nie opisują.",
                         "Podczas typowej sesji D&D MG podejmuje wiele decyzji dotyczących zasad - niektóre są ledwo zauważalne, a inne całkiem oczywiste. Gracze również interpretują zasady, a cała grupa czuwa nad przebiegiem gry. Są jednak chwile, gdy zamysł projektowy reguły nie jest jasny lub gdy jedna reguła wydaje się sprzeczna z drugą.",
                         "Radzenie sobie w takich sytuacjach z pomocą przychodzi Sage Advice. Nie zastępuje ono decyzji MG.Podobnie jak zasady, to FAQ ma na celu dać MG, a także graczom narzędzia do dostrajania gry zgodnie z ich upodobaniami.",
                         "Często podchodzimy do kwestii zasad z jednej do trzech różnych perspektyw."
@@ -75,7 +75,7 @@
                       "type": "entries",
                       "name": "RAI",
                       "entries": [
-                        "Niektórzy z was są szczególnie zainteresowani poznaniem intencji reguły.I tu właśnie pojawia się RAI: \"zasady zgodnie z przeznaczeniem\".W tym podejściu chodzi o to, co projektanci mieli na myśli, kiedy coś pisali.W idealnym świecie RAW i RAI idealnie do siebie pasują, ale czasami słowa na stronie nie oddają intencji projektantów.A może słowa te odnoszą skutek w przypadku jednej grupy graczy, ale nie w przypadku innej.",
+                        "Niektórych z was szczególnie ciekawi zamysł reguły. Tu wkracza RAI: \"rules as intended\", czyli zasady zgodnie z intencją. W tym podejściu chodzi o to, co projektanci mieli na myśli, gdy coś pisali. W idealnym świecie RAW i RAI zgadzają się w pełni, ale czasem słowa na stronie nie oddają intencji projektantów. Albo trafiają do jednej grupy graczy, a do innej nie.",
                         "Kiedy piszemy o interpretacji reguły RAI, odsłaniamy kurtynę i informujemy, co zespół D&D miał na myśli, pisząc tę regułę."
                       ],
                       "id": "009"
@@ -430,7 +430,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Smok używa przeciwko mnie broni oddechowej. Udaje mi się zapisać i mam Odporność na obrażenia. Czy ponoszę tylko jedną czwartą szkód?",
+                      "name": "Smok używa przeciwko mnie zionięcia. Udaje mi się zapisać i mam Odporność na obrażenia. Czy ponoszę tylko jedną czwartą szkód?",
                       "entries": [
                         "Tak, ponieważ {@variantrule Resistance|XPHB|Odporność} stosuje się po wszystkich innych ogólnych modyfikacjach obrażeń. Jeśli uda ci się zapisać i nadal otrzymasz obrażenia, obrażenia te zostaną zmniejszone o połowę, jeśli masz odpowiedni {@variantrule Resistance|XPHB}."
                       ],
@@ -448,7 +448,7 @@
                       "type": "entries",
                       "name": "Czy Mistrz niebędący Mistrzem Bitwy może próbować kogoś rozbroić?",
                       "entries": [
-                        "Manewr {@optfeature Disarming Attack|XPHB} jest przeznaczony dla {@class Fighter|XPHB|Mistrz walki, wojownik|Battle Master|XPHB}, ale każda postać może spróbować rozbroić wroga. Taka próba będzie zaliczana do improwizacji, nieokreślonej w zasadach i będzie zależna od decyzji twojego MG."
+                        "Manewr {@optfeature Disarming Attack|XPHB} jest przeznaczony dla {@class Fighter|XPHB|Mistrz walki, wojownik|Battle Master|XPHB}, ale każda postać może spróbować rozbroić wroga. Taką próbę traktuje się jako improwizowanie działania, którego nie opisują zasady, i rozstrzyga o niej MG."
                       ],
                       "id": "039"
                     },
@@ -812,7 +812,7 @@
                       "type": "entries",
                       "name": "Czy Przyspieszone Zaklęcie pozwala Zaklinaczowi na rzucenie dwóch zaklęć w rundzie poziomu 1+?",
                       "entries": [
-                        "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book chapter 7 in the Player's Handbook|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
+                        "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book rozdział 7 w Podręczniku Gracza|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
                       ],
                       "id": "06a"
                     },
@@ -1315,7 +1315,7 @@
                     },
                     {
                       "type": "entries",
-                      "name": "Czy osoby rzucające zaklęcia muszą uczyć się rytualnej wersji zaklęcia innej niż wersja normalna, czy są to te same opcje?",
+                      "name": "Czy rzucający zaklęcia muszą osobno uczyć się rytualnej wersji zaklęcia, czy jest ona tym samym co zwykła?",
                       "entries": [
                         "Jeśli zaklęcie ma znacznik {@variantrule Ritual|XPHB|rytuału} i masz je przygotowane, możesz je rzucić jako {@variantrule Ritual|XPHB|rytuał} .Nie musisz przygotowywać go dwa razy ani uczyć się innej wersji."
                       ],
@@ -1750,7 +1750,7 @@
                       "type": "entries",
                       "name": "Jeśli istota pod wpływem Przemiany otrzyma wystarczającą ilość obrażeń od ognia, aby powrócić do swojej prawdziwej formy, a forma ta ma obrażenia Odporności na Ogień, czy prawdziwa forma otrzyma pełne pozostałe obrażenia, czy tylko połowę z powodu Odporności?",
                       "entries": [
-                        "Kiedy stworzenie powróci do swojej prawdziwej formy, wszelkie pozostałe obrażenia podlegają obrażeniom tej formy {@variantrule Resistance|XPHB|Odporności}, jeśli takie istnieją."
+                        "Gdy stworzenie wraca do prawdziwej postaci, do pozostałych obrażeń stosuje się jej {@variantrule Resistance|XPHB|odporności}, jeśli je ma."
                       ],
                       "id": "0e0"
                     },
@@ -1856,10 +1856,10 @@
                   "entries": [
                     {
                       "type": "entries",
-                      "name": "Jakich akcji mogą użyć potwory, aby wykonać atak okazyjny? Czy dozwolone są akcje Multiataku i broni oddechowej?",
+                      "name": "Jakich akcji mogą użyć potwory, aby wykonać atak okazyjny? Czy dozwolone są akcje Multiataku i zionięcia?",
                       "entries": [
                         "Wykonując {@action Opportunity Attack|XPHB}, potwór może wykonać dowolny pojedynczy atak wręcz wymieniony w jego bloku statystyk. Potwór ma również możliwość stworzenia {@variantrule Unarmed Strike|XPHB|atak bez broni} jako {@action Opportunity Attack|XPHB}, zgodnie z normalnymi zasadami {@variantrule Unarmed Strike|XPHB}.",
-                        "Akcja taka jak efekt broni oddechowej, która nie zawiera rzutu ataku wręcz, nie może zostać wybrana dla {@action Opportunity Attack|XPHB} .Dodatkowo potwór nie może użyć swojego Multiataku podczas wykonywania {@action Opportunity Attack|XPHB}, ponieważ użycie Multiataku wyraźnie określa wykonanie akcji {@action Attack|XPHB}, a {@action Opportunity Attack|XPHB} wykonuje {@variantrule Reaction|XPHB|reakcję}."
+                        "Akcja taka jak efekt zionięcia, które nie zawiera rzutu ataku wręcz, nie może zostać wybrana dla {@action Opportunity Attack|XPHB} .Dodatkowo potwór nie może użyć swojego Multiataku podczas wykonywania {@action Opportunity Attack|XPHB}, ponieważ użycie Multiataku wyraźnie określa wykonanie akcji {@action Attack|XPHB}, a {@action Opportunity Attack|XPHB} wykonuje {@variantrule Reaction|XPHB|reakcję}."
                       ],
                       "id": "0ee"
                     },
@@ -2079,10 +2079,10 @@
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Po co w ogóle korzystać z porad Mędrca, skoro MG może po prostu wydać orzeczenie?",
+                  "name": "Po co w ogóle są Sage Advice, skoro prowadzący może po prostu rozstrzygnąć sprawę?",
                   "entries": [
                     "Zasady stanowią dużą część tego, co sprawia, że D&D jest grą, a nie po prostu improwizowaną opowieścią. Zasady gry mają pomóc w zorganizowaniu, a nawet zainspirowaniu akcji kampanii D&D.Zasady są narzędziem, a my chcemy, żeby nasze narzędzia były jak najbardziej skuteczne. Bez względu na to, jak dobre mogą być te narzędzia, potrzebują grupy graczy, którzy wprowadzą je w życie, oraz MG, który poprowadzi ich użycie.",
-                    "MG jest kluczem.W kampanii D&D może wydarzyć się wiele nieoczekiwanych rzeczy i żaden zestaw zasad nie jest w stanie w rozsądny sposób uwzględnić wszystkich sytuacji awaryjnych. Gdyby zasady tego próbowały, gra stałaby się nieporęczna. Alternatywą byłoby poważne ograniczenie przez zasady możliwości postaci, co byłoby sprzeczne z otwartością D&D.Kierunek, jaki obraliśmy w piątej edycji, polegał na stworzeniu podstaw zasad, na których MG mógłby się opierać, i celebrujemy MG jako pomost pomiędzy sprawami, do których odnoszą się zasady, a sprawami, których nie dotyczą.",
+                    "Kluczem jest MG. W kampanii D&D może wydarzyć się wiele niespodziewanych rzeczy i żaden zbiór zasad nie zdoła przewidzieć ich wszystkich. Gdyby zasady próbowały, gra stałaby się nieporęczna. Mogłyby też mocno ograniczyć to, co wolno postaciom, ale byłoby to sprzeczne z otwartością D&D. W piątej edycji postanowiliśmy położyć fundament zasad, na którym MG może budować, i widzimy w nim pomost między tym, co zasady opisują, a tym, czego nie opisują.",
                     "Podczas typowej sesji D&D MG podejmuje wiele decyzji dotyczących zasad - niektóre są ledwo zauważalne, a inne całkiem oczywiste. Gracze również interpretują zasady, a cała grupa czuwa nad przebiegiem gry. Są jednak chwile, gdy zamysł projektowy reguły nie jest jasny lub gdy jedna reguła wydaje się sprzeczna z drugą.",
                     "Radzenie sobie w takich sytuacjach z pomocą przychodzi Sage Advice. Nie zastępuje ono decyzji MG.Podobnie jak zasady, to FAQ ma na celu dać MG, a także graczom narzędzia do dostrajania gry zgodnie z ich upodobaniami.",
                     "Często podchodzimy do kwestii zasad z jednej do trzech różnych perspektyw."
@@ -2102,7 +2102,7 @@
                   "type": "entries",
                   "name": "RAI",
                   "entries": [
-                    "Niektórzy z was są szczególnie zainteresowani poznaniem intencji reguły.I tu właśnie pojawia się RAI: \"zasady zgodnie z przeznaczeniem\".W tym podejściu chodzi o to, co projektanci mieli na myśli, kiedy coś pisali.W idealnym świecie RAW i RAI idealnie do siebie pasują, ale czasami słowa na stronie nie oddają intencji projektantów.A może słowa te odnoszą skutek w przypadku jednej grupy graczy, ale nie w przypadku innej.",
+                    "Niektórych z was szczególnie ciekawi zamysł reguły. Tu wkracza RAI: \"rules as intended\", czyli zasady zgodnie z intencją. W tym podejściu chodzi o to, co projektanci mieli na myśli, gdy coś pisali. W idealnym świecie RAW i RAI zgadzają się w pełni, ale czasem słowa na stronie nie oddają intencji projektantów. Albo trafiają do jednej grupy graczy, a do innej nie.",
                     "Kiedy piszemy o interpretacji reguły RAI, odsłaniamy kurtynę i informujemy, co zespół D&D miał na myśli, pisząc tę regułę."
                   ],
                   "id": "009"
@@ -2142,10 +2142,10 @@
           "entries": [
             {
               "type": "entries",
-              "name": "Po co w ogóle korzystać z porad Mędrca, skoro MG może po prostu wydać orzeczenie?",
+              "name": "Po co w ogóle są Sage Advice, skoro prowadzący może po prostu rozstrzygnąć sprawę?",
               "entries": [
                 "Zasady stanowią dużą część tego, co sprawia, że D&D jest grą, a nie po prostu improwizowaną opowieścią. Zasady gry mają pomóc w zorganizowaniu, a nawet zainspirowaniu akcji kampanii D&D.Zasady są narzędziem, a my chcemy, żeby nasze narzędzia były jak najbardziej skuteczne. Bez względu na to, jak dobre mogą być te narzędzia, potrzebują grupy graczy, którzy wprowadzą je w życie, oraz MG, który poprowadzi ich użycie.",
-                "MG jest kluczem.W kampanii D&D może wydarzyć się wiele nieoczekiwanych rzeczy i żaden zestaw zasad nie jest w stanie w rozsądny sposób uwzględnić wszystkich sytuacji awaryjnych. Gdyby zasady tego próbowały, gra stałaby się nieporęczna. Alternatywą byłoby poważne ograniczenie przez zasady możliwości postaci, co byłoby sprzeczne z otwartością D&D.Kierunek, jaki obraliśmy w piątej edycji, polegał na stworzeniu podstaw zasad, na których MG mógłby się opierać, i celebrujemy MG jako pomost pomiędzy sprawami, do których odnoszą się zasady, a sprawami, których nie dotyczą.",
+                "Kluczem jest MG. W kampanii D&D może wydarzyć się wiele niespodziewanych rzeczy i żaden zbiór zasad nie zdoła przewidzieć ich wszystkich. Gdyby zasady próbowały, gra stałaby się nieporęczna. Mogłyby też mocno ograniczyć to, co wolno postaciom, ale byłoby to sprzeczne z otwartością D&D. W piątej edycji postanowiliśmy położyć fundament zasad, na którym MG może budować, i widzimy w nim pomost między tym, co zasady opisują, a tym, czego nie opisują.",
                 "Podczas typowej sesji D&D MG podejmuje wiele decyzji dotyczących zasad - niektóre są ledwo zauważalne, a inne całkiem oczywiste. Gracze również interpretują zasady, a cała grupa czuwa nad przebiegiem gry. Są jednak chwile, gdy zamysł projektowy reguły nie jest jasny lub gdy jedna reguła wydaje się sprzeczna z drugą.",
                 "Radzenie sobie w takich sytuacjach z pomocą przychodzi Sage Advice. Nie zastępuje ono decyzji MG.Podobnie jak zasady, to FAQ ma na celu dać MG, a także graczom narzędzia do dostrajania gry zgodnie z ich upodobaniami.",
                 "Często podchodzimy do kwestii zasad z jednej do trzech różnych perspektyw."
@@ -2165,7 +2165,7 @@
               "type": "entries",
               "name": "RAI",
               "entries": [
-                "Niektórzy z was są szczególnie zainteresowani poznaniem intencji reguły.I tu właśnie pojawia się RAI: \"zasady zgodnie z przeznaczeniem\".W tym podejściu chodzi o to, co projektanci mieli na myśli, kiedy coś pisali.W idealnym świecie RAW i RAI idealnie do siebie pasują, ale czasami słowa na stronie nie oddają intencji projektantów.A może słowa te odnoszą skutek w przypadku jednej grupy graczy, ale nie w przypadku innej.",
+                "Niektórych z was szczególnie ciekawi zamysł reguły. Tu wkracza RAI: \"rules as intended\", czyli zasady zgodnie z intencją. W tym podejściu chodzi o to, co projektanci mieli na myśli, gdy coś pisali. W idealnym świecie RAW i RAI zgadzają się w pełni, ale czasem słowa na stronie nie oddają intencji projektantów. Albo trafiają do jednej grupy graczy, a do innej nie.",
                 "Kiedy piszemy o interpretacji reguły RAI, odsłaniamy kurtynę i informujemy, co zespół D&D miał na myśli, pisząc tę regułę."
               ],
               "id": "009"
@@ -2187,10 +2187,10 @@
     },
     "0:007": {
       "type": "entries",
-      "name": "Po co w ogóle korzystać z porad Mędrca, skoro MG może po prostu wydać orzeczenie?",
+      "name": "Po co w ogóle są Sage Advice, skoro prowadzący może po prostu rozstrzygnąć sprawę?",
       "entries": [
         "Zasady stanowią dużą część tego, co sprawia, że D&D jest grą, a nie po prostu improwizowaną opowieścią. Zasady gry mają pomóc w zorganizowaniu, a nawet zainspirowaniu akcji kampanii D&D.Zasady są narzędziem, a my chcemy, żeby nasze narzędzia były jak najbardziej skuteczne. Bez względu na to, jak dobre mogą być te narzędzia, potrzebują grupy graczy, którzy wprowadzą je w życie, oraz MG, który poprowadzi ich użycie.",
-        "MG jest kluczem.W kampanii D&D może wydarzyć się wiele nieoczekiwanych rzeczy i żaden zestaw zasad nie jest w stanie w rozsądny sposób uwzględnić wszystkich sytuacji awaryjnych. Gdyby zasady tego próbowały, gra stałaby się nieporęczna. Alternatywą byłoby poważne ograniczenie przez zasady możliwości postaci, co byłoby sprzeczne z otwartością D&D.Kierunek, jaki obraliśmy w piątej edycji, polegał na stworzeniu podstaw zasad, na których MG mógłby się opierać, i celebrujemy MG jako pomost pomiędzy sprawami, do których odnoszą się zasady, a sprawami, których nie dotyczą.",
+        "Kluczem jest MG. W kampanii D&D może wydarzyć się wiele niespodziewanych rzeczy i żaden zbiór zasad nie zdoła przewidzieć ich wszystkich. Gdyby zasady próbowały, gra stałaby się nieporęczna. Mogłyby też mocno ograniczyć to, co wolno postaciom, ale byłoby to sprzeczne z otwartością D&D. W piątej edycji postanowiliśmy położyć fundament zasad, na którym MG może budować, i widzimy w nim pomost między tym, co zasady opisują, a tym, czego nie opisują.",
         "Podczas typowej sesji D&D MG podejmuje wiele decyzji dotyczących zasad - niektóre są ledwo zauważalne, a inne całkiem oczywiste. Gracze również interpretują zasady, a cała grupa czuwa nad przebiegiem gry. Są jednak chwile, gdy zamysł projektowy reguły nie jest jasny lub gdy jedna reguła wydaje się sprzeczna z drugą.",
         "Radzenie sobie w takich sytuacjach z pomocą przychodzi Sage Advice. Nie zastępuje ono decyzji MG.Podobnie jak zasady, to FAQ ma na celu dać MG, a także graczom narzędzia do dostrajania gry zgodnie z ich upodobaniami.",
         "Często podchodzimy do kwestii zasad z jednej do trzech różnych perspektyw."
@@ -2210,7 +2210,7 @@
       "type": "entries",
       "name": "RAI",
       "entries": [
-        "Niektórzy z was są szczególnie zainteresowani poznaniem intencji reguły.I tu właśnie pojawia się RAI: \"zasady zgodnie z przeznaczeniem\".W tym podejściu chodzi o to, co projektanci mieli na myśli, kiedy coś pisali.W idealnym świecie RAW i RAI idealnie do siebie pasują, ale czasami słowa na stronie nie oddają intencji projektantów.A może słowa te odnoszą skutek w przypadku jednej grupy graczy, ale nie w przypadku innej.",
+        "Niektórych z was szczególnie ciekawi zamysł reguły. Tu wkracza RAI: \"rules as intended\", czyli zasady zgodnie z intencją. W tym podejściu chodzi o to, co projektanci mieli na myśli, gdy coś pisali. W idealnym świecie RAW i RAI zgadzają się w pełni, ale czasem słowa na stronie nie oddają intencji projektantów. Albo trafiają do jednej grupy graczy, a do innej nie.",
         "Kiedy piszemy o interpretacji reguły RAI, odsłaniamy kurtynę i informujemy, co zespół D&D miał na myśli, pisząc tę regułę."
       ],
       "id": "009"
@@ -2652,7 +2652,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Smok używa przeciwko mnie broni oddechowej. Udaje mi się zapisać i mam Odporność na obrażenia. Czy ponoszę tylko jedną czwartą szkód?",
+                  "name": "Smok używa przeciwko mnie zionięcia. Udaje mi się zapisać i mam Odporność na obrażenia. Czy ponoszę tylko jedną czwartą szkód?",
                   "entries": [
                     "Tak, ponieważ {@variantrule Resistance|XPHB|Odporność} stosuje się po wszystkich innych ogólnych modyfikacjach obrażeń. Jeśli uda ci się zapisać i nadal otrzymasz obrażenia, obrażenia te zostaną zmniejszone o połowę, jeśli masz odpowiedni {@variantrule Resistance|XPHB}."
                   ],
@@ -2670,7 +2670,7 @@
                   "type": "entries",
                   "name": "Czy Mistrz niebędący Mistrzem Bitwy może próbować kogoś rozbroić?",
                   "entries": [
-                    "Manewr {@optfeature Disarming Attack|XPHB} jest przeznaczony dla {@class Fighter|XPHB|Mistrz walki, wojownik|Battle Master|XPHB}, ale każda postać może spróbować rozbroić wroga. Taka próba będzie zaliczana do improwizacji, nieokreślonej w zasadach i będzie zależna od decyzji twojego MG."
+                    "Manewr {@optfeature Disarming Attack|XPHB} jest przeznaczony dla {@class Fighter|XPHB|Mistrz walki, wojownik|Battle Master|XPHB}, ale każda postać może spróbować rozbroić wroga. Taką próbę traktuje się jako improwizowanie działania, którego nie opisują zasady, i rozstrzyga o niej MG."
                   ],
                   "id": "039"
                 },
@@ -2879,7 +2879,7 @@
     },
     "0:037": {
       "type": "entries",
-      "name": "Smok używa przeciwko mnie broni oddechowej. Udaje mi się zapisać i mam Odporność na obrażenia. Czy ponoszę tylko jedną czwartą szkód?",
+      "name": "Smok używa przeciwko mnie zionięcia. Udaje mi się zapisać i mam Odporność na obrażenia. Czy ponoszę tylko jedną czwartą szkód?",
       "entries": [
         "Tak, ponieważ {@variantrule Resistance|XPHB|Odporność} stosuje się po wszystkich innych ogólnych modyfikacjach obrażeń. Jeśli uda ci się zapisać i nadal otrzymasz obrażenia, obrażenia te zostaną zmniejszone o połowę, jeśli masz odpowiedni {@variantrule Resistance|XPHB}."
       ],
@@ -2897,7 +2897,7 @@
       "type": "entries",
       "name": "Czy Mistrz niebędący Mistrzem Bitwy może próbować kogoś rozbroić?",
       "entries": [
-        "Manewr {@optfeature Disarming Attack|XPHB} jest przeznaczony dla {@class Fighter|XPHB|Mistrz walki, wojownik|Battle Master|XPHB}, ale każda postać może spróbować rozbroić wroga. Taka próba będzie zaliczana do improwizacji, nieokreślonej w zasadach i będzie zależna od decyzji twojego MG."
+        "Manewr {@optfeature Disarming Attack|XPHB} jest przeznaczony dla {@class Fighter|XPHB|Mistrz walki, wojownik|Battle Master|XPHB}, ale każda postać może spróbować rozbroić wroga. Taką próbę traktuje się jako improwizowanie działania, którego nie opisują zasady, i rozstrzyga o niej MG."
       ],
       "id": "039"
     },
@@ -3301,7 +3301,7 @@
                   "type": "entries",
                   "name": "Czy Przyspieszone Zaklęcie pozwala Zaklinaczowi na rzucenie dwóch zaklęć w rundzie poziomu 1+?",
                   "entries": [
-                    "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book chapter 7 in the Player's Handbook|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
+                    "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book rozdział 7 w Podręczniku Gracza|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
                   ],
                   "id": "06a"
                 },
@@ -3874,7 +3874,7 @@
               "type": "entries",
               "name": "Czy Przyspieszone Zaklęcie pozwala Zaklinaczowi na rzucenie dwóch zaklęć w rundzie poziomu 1+?",
               "entries": [
-                "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book chapter 7 in the Player's Handbook|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
+                "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book rozdział 7 w Podręczniku Gracza|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
               ],
               "id": "06a"
             },
@@ -3928,7 +3928,7 @@
       "type": "entries",
       "name": "Czy Przyspieszone Zaklęcie pozwala Zaklinaczowi na rzucenie dwóch zaklęć w rundzie poziomu 1+?",
       "entries": [
-        "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book chapter 7 in the Player's Handbook|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
+        "Nie, {@class Sorcerer|XPHB} musi przestrzegać zasady rzucania jednego zaklęcia z miejscem na zaklęcie na turę. Zobacz {@book rozdział 7 w Podręczniku Gracza|XPHB|7|Jedno Zaklęcie z Miejsca Zaklęcia na Turę}."
       ],
       "id": "06a"
     },
@@ -4844,7 +4844,7 @@
                 },
                 {
                   "type": "entries",
-                  "name": "Czy osoby rzucające zaklęcia muszą uczyć się rytualnej wersji zaklęcia innej niż wersja normalna, czy są to te same opcje?",
+                  "name": "Czy rzucający zaklęcia muszą osobno uczyć się rytualnej wersji zaklęcia, czy jest ona tym samym co zwykła?",
                   "entries": [
                     "Jeśli zaklęcie ma znacznik {@variantrule Ritual|XPHB|rytuału} i masz je przygotowane, możesz je rzucić jako {@variantrule Ritual|XPHB|rytuał} .Nie musisz przygotowywać go dwa razy ani uczyć się innej wersji."
                   ],
@@ -5279,7 +5279,7 @@
                   "type": "entries",
                   "name": "Jeśli istota pod wpływem Przemiany otrzyma wystarczającą ilość obrażeń od ognia, aby powrócić do swojej prawdziwej formy, a forma ta ma obrażenia Odporności na Ogień, czy prawdziwa forma otrzyma pełne pozostałe obrażenia, czy tylko połowę z powodu Odporności?",
                   "entries": [
-                    "Kiedy stworzenie powróci do swojej prawdziwej formy, wszelkie pozostałe obrażenia podlegają obrażeniom tej formy {@variantrule Resistance|XPHB|Odporności}, jeśli takie istnieją."
+                    "Gdy stworzenie wraca do prawdziwej postaci, do pozostałych obrażeń stosuje się jej {@variantrule Resistance|XPHB|odporności}, jeśli je ma."
                   ],
                   "id": "0e0"
                 },
@@ -5406,7 +5406,7 @@
             },
             {
               "type": "entries",
-              "name": "Czy osoby rzucające zaklęcia muszą uczyć się rytualnej wersji zaklęcia innej niż wersja normalna, czy są to te same opcje?",
+              "name": "Czy rzucający zaklęcia muszą osobno uczyć się rytualnej wersji zaklęcia, czy jest ona tym samym co zwykła?",
               "entries": [
                 "Jeśli zaklęcie ma znacznik {@variantrule Ritual|XPHB|rytuału} i masz je przygotowane, możesz je rzucić jako {@variantrule Ritual|XPHB|rytuał} .Nie musisz przygotowywać go dwa razy ani uczyć się innej wersji."
               ],
@@ -5453,7 +5453,7 @@
     },
     "0:0a9": {
       "type": "entries",
-      "name": "Czy osoby rzucające zaklęcia muszą uczyć się rytualnej wersji zaklęcia innej niż wersja normalna, czy są to te same opcje?",
+      "name": "Czy rzucający zaklęcia muszą osobno uczyć się rytualnej wersji zaklęcia, czy jest ona tym samym co zwykła?",
       "entries": [
         "Jeśli zaklęcie ma znacznik {@variantrule Ritual|XPHB|rytuału} i masz je przygotowane, możesz je rzucić jako {@variantrule Ritual|XPHB|rytuał} .Nie musisz przygotowywać go dwa razy ani uczyć się innej wersji."
       ],
@@ -6017,7 +6017,7 @@
               "type": "entries",
               "name": "Jeśli istota pod wpływem Przemiany otrzyma wystarczającą ilość obrażeń od ognia, aby powrócić do swojej prawdziwej formy, a forma ta ma obrażenia Odporności na Ogień, czy prawdziwa forma otrzyma pełne pozostałe obrażenia, czy tylko połowę z powodu Odporności?",
               "entries": [
-                "Kiedy stworzenie powróci do swojej prawdziwej formy, wszelkie pozostałe obrażenia podlegają obrażeniom tej formy {@variantrule Resistance|XPHB|Odporności}, jeśli takie istnieją."
+                "Gdy stworzenie wraca do prawdziwej postaci, do pozostałych obrażeń stosuje się jej {@variantrule Resistance|XPHB|odporności}, jeśli je ma."
               ],
               "id": "0e0"
             },
@@ -6315,7 +6315,7 @@
       "type": "entries",
       "name": "Jeśli istota pod wpływem Przemiany otrzyma wystarczającą ilość obrażeń od ognia, aby powrócić do swojej prawdziwej formy, a forma ta ma obrażenia Odporności na Ogień, czy prawdziwa forma otrzyma pełne pozostałe obrażenia, czy tylko połowę z powodu Odporności?",
       "entries": [
-        "Kiedy stworzenie powróci do swojej prawdziwej formy, wszelkie pozostałe obrażenia podlegają obrażeniom tej formy {@variantrule Resistance|XPHB|Odporności}, jeśli takie istnieją."
+        "Gdy stworzenie wraca do prawdziwej postaci, do pozostałych obrażeń stosuje się jej {@variantrule Resistance|XPHB|odporności}, jeśli je ma."
       ],
       "id": "0e0"
     },
@@ -6412,10 +6412,10 @@
               "entries": [
                 {
                   "type": "entries",
-                  "name": "Jakich akcji mogą użyć potwory, aby wykonać atak okazyjny? Czy dozwolone są akcje Multiataku i broni oddechowej?",
+                  "name": "Jakich akcji mogą użyć potwory, aby wykonać atak okazyjny? Czy dozwolone są akcje Multiataku i zionięcia?",
                   "entries": [
                     "Wykonując {@action Opportunity Attack|XPHB}, potwór może wykonać dowolny pojedynczy atak wręcz wymieniony w jego bloku statystyk. Potwór ma również możliwość stworzenia {@variantrule Unarmed Strike|XPHB|atak bez broni} jako {@action Opportunity Attack|XPHB}, zgodnie z normalnymi zasadami {@variantrule Unarmed Strike|XPHB}.",
-                    "Akcja taka jak efekt broni oddechowej, która nie zawiera rzutu ataku wręcz, nie może zostać wybrana dla {@action Opportunity Attack|XPHB} .Dodatkowo potwór nie może użyć swojego Multiataku podczas wykonywania {@action Opportunity Attack|XPHB}, ponieważ użycie Multiataku wyraźnie określa wykonanie akcji {@action Attack|XPHB}, a {@action Opportunity Attack|XPHB} wykonuje {@variantrule Reaction|XPHB|reakcję}."
+                    "Akcja taka jak efekt zionięcia, które nie zawiera rzutu ataku wręcz, nie może zostać wybrana dla {@action Opportunity Attack|XPHB} .Dodatkowo potwór nie może użyć swojego Multiataku podczas wykonywania {@action Opportunity Attack|XPHB}, ponieważ użycie Multiataku wyraźnie określa wykonanie akcji {@action Attack|XPHB}, a {@action Opportunity Attack|XPHB} wykonuje {@variantrule Reaction|XPHB|reakcję}."
                   ],
                   "id": "0ee"
                 },
@@ -6486,10 +6486,10 @@
     },
     "0:0ee": {
       "type": "entries",
-      "name": "Jakich akcji mogą użyć potwory, aby wykonać atak okazyjny? Czy dozwolone są akcje Multiataku i broni oddechowej?",
+      "name": "Jakich akcji mogą użyć potwory, aby wykonać atak okazyjny? Czy dozwolone są akcje Multiataku i zionięcia?",
       "entries": [
         "Wykonując {@action Opportunity Attack|XPHB}, potwór może wykonać dowolny pojedynczy atak wręcz wymieniony w jego bloku statystyk. Potwór ma również możliwość stworzenia {@variantrule Unarmed Strike|XPHB|atak bez broni} jako {@action Opportunity Attack|XPHB}, zgodnie z normalnymi zasadami {@variantrule Unarmed Strike|XPHB}.",
-        "Akcja taka jak efekt broni oddechowej, która nie zawiera rzutu ataku wręcz, nie może zostać wybrana dla {@action Opportunity Attack|XPHB} .Dodatkowo potwór nie może użyć swojego Multiataku podczas wykonywania {@action Opportunity Attack|XPHB}, ponieważ użycie Multiataku wyraźnie określa wykonanie akcji {@action Attack|XPHB}, a {@action Opportunity Attack|XPHB} wykonuje {@variantrule Reaction|XPHB|reakcję}."
+        "Akcja taka jak efekt zionięcia, które nie zawiera rzutu ataku wręcz, nie może zostać wybrana dla {@action Opportunity Attack|XPHB} .Dodatkowo potwór nie może użyć swojego Multiataku podczas wykonywania {@action Opportunity Attack|XPHB}, ponieważ użycie Multiataku wyraźnie określa wykonanie akcji {@action Attack|XPHB}, a {@action Opportunity Attack|XPHB} wykonuje {@variantrule Reaction|XPHB|reakcję}."
       ],
       "id": "0ee"
     },

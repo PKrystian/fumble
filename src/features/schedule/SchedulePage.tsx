@@ -80,8 +80,8 @@ export function SchedulePage() {
           ? t('schedule.addedPartly', { count: added.length, limit: MEETING_LIMIT })
           : t('schedule.added', { count: added.length }),
       );
-      setMonth(fields.date.slice(0, 7));
     }
+    setMonth(fields.date.slice(0, 7));
     setDialog(null);
   };
   const remove = (meeting: Meeting) => {
@@ -145,7 +145,11 @@ export function SchedulePage() {
                   [
                     dateText(next.date, locale, true),
                     next.time,
-                    next.hours ? t('discord.messages.hours', { hours: next.hours }) : '',
+                    next.hours
+                      ? t('discord.messages.hours', {
+                          hours: next.hours.toLocaleString(locale),
+                        })
+                      : '',
                     next.place,
                   ]
                     .filter(Boolean)
@@ -159,7 +163,7 @@ export function SchedulePage() {
         )}
       </section>
 
-      <div className="flex flex-wrap items-end gap-2">
+      <div className="header-actions sm:items-end">
         <label className="block min-w-0 space-y-1">
           <span className="field-label">{t('schedule.campaign')}</span>
           <Select value={active} onChange={(event) => setCampaign(event.target.value)}>

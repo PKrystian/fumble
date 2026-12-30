@@ -1,7 +1,19 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BookOpen, FlaskConical, LayoutGrid, Search, Shield, X } from 'lucide-react';
+import {
+  BookOpen,
+  FlaskConical,
+  LayoutGrid,
+  Search,
+  Shield,
+  UserRound,
+  X,
+} from 'lucide-react';
+import { useCharacterList } from '@/features/character/store';
 import { useHomebrewStore } from '@/features/homebrew/store';
+import { useNpcsStore } from '@/features/npcs/store';
+import { useSessionStore } from '@/features/session-log/store';
+import { useSpellbookStore } from '@/features/spellbook/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { OriginalName } from '@/features/ui/OriginalName';
 import { useContentFilter } from '@/features/campaign/store';
@@ -9,6 +21,7 @@ import { useLocale, useNavigate } from '@/i18n/pathUtils';
 import { useT } from '@/i18n/useT';
 import { Button, IconButton, SearchField } from '@/features/ui/primitives';
 import { useDialogFocus } from '@/features/ui/useDialogFocus';
+import { buildOwnResults } from './ownResults';
 import { useSearchStore } from './searchStore';
 import {
   buildHomebrewResults,
@@ -31,6 +44,9 @@ function KindIcon({ kind }: { kind: SearchResult['kind'] }) {
       <LayoutGrid size={14} className="shrink-0 text-arcane-300" aria-hidden="true" />
     );
   }
+  if (kind === 'own') {
+    return <UserRound size={14} className="shrink-0 text-ember-400" aria-hidden="true" />;
+  }
   if (kind === 'library') {
     return <BookOpen size={14} className="shrink-0 text-arcane-300" aria-hidden="true" />;
   }
@@ -47,6 +63,10 @@ export function SearchPalette() {
   const navigate = useNavigate();
   const { t } = useT();
   const homebrew = useHomebrewStore((s) => s.entries);
+  const characters = useCharacterList();
+  const npcs = useNpcsStore((s) => s.npcs);
+  const books = useSpellbookStore((s) => s.data.books);
+  const sessions = useSessionStore((s) => s.sessions);
   const contentMode = useContentFilter();
   const fumbleVisible = useFumbleVisible();
 
@@ -90,12 +110,23 @@ export function SearchPalette() {
   const pool = useMemo(() => {
     const local = [
       ...buildToolResults(locale),
+      ...buildOwnResults({ characters, npcs, books, sessions }, locale),
       ...buildHomebrewResults(homebrew, locale),
     ];
     return index
       ? [...local, ...buildPool(index, contentMode, locale, fumbleVisible)]
       : local;
-  }, [homebrew, index, contentMode, locale, fumbleVisible]);
+  }, [
+    homebrew,
+    characters,
+    npcs,
+    books,
+    sessions,
+    index,
+    contentMode,
+    locale,
+    fumbleVisible,
+  ]);
 
   const results = useMemo(() => searchResults(pool, query), [pool, query]);
 
@@ -103,7 +134,7 @@ export function SearchPalette() {
     setActive(0);
   }, [query]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'ArrowDown') {

@@ -17,6 +17,7 @@ import {
   spellcastingSubclasses,
   spellForEdition,
   subclassValue,
+  type CastingProfile,
 } from './casting';
 
 const read = <T>(name: string) =>
@@ -154,7 +155,7 @@ describe('spellcasting profiles', () => {
     });
     expect(castingProfile(cls('rogue-phb'), trickster, 3, 3, '2014')).toMatchObject({
       kind: 'known',
-      cantrips: 3,
+      cantrips: 2,
       limit: 3,
       slots: [2, 0, 0, 0, 0, 0, 0, 0, 0],
     });
@@ -183,6 +184,15 @@ describe('spellcasting profiles', () => {
     const evoker = sub('wizard', 'Evoker', 'XPHB')!;
     expect(findBookSubclass(cls('wizard'), subclassValue(evoker))).toBe(evoker);
     expect(findBookSubclass(undefined, 'x')).toBeUndefined();
+    const localized = {
+      ...cls('wizard'),
+      subclasses: cls('wizard').subclasses.map((entry) => ({
+        ...entry,
+        name: `PL ${entry.name}`,
+      })),
+    };
+    expect(findBookSubclass(cls('wizard'), 'PL Evoker|XPHB', localized)).toBe(evoker);
+    expect(findBookSubclass(cls('wizard'), 'Nope|XPHB', localized)).toBeUndefined();
   });
 });
 
@@ -207,23 +217,51 @@ describe('spell lists', () => {
   });
 
   it('matches class and subclass spell lists', () => {
-    expect(onSpellList(byId('fireball'), 'Wizard', 'Wizard', undefined)).toBe(true);
-    expect(onSpellList(byId('fireball'), 'Cleric', 'Cleric', undefined)).toBe(false);
-    expect(onSpellList(byId('fireball'), 'Witch', 'Witch', undefined, ['fireball'])).toBe(
+    const lists = (
+      listClass: string,
+      changes: Partial<Pick<CastingProfile, 'spellList' | 'secretLists'>> = {},
+    ) => ({ listClass, spellList: null, secretLists: [], ...changes });
+    const own = lists('Witch', { spellList: ['fireball'] });
+    expect(onSpellList(byId('fireball'), lists('Wizard'), 'Wizard', undefined)).toBe(
       true,
     );
-    expect(
-      onSpellList(byId('fireball-phb'), 'Witch', 'Witch', undefined, ['fireball']),
-    ).toBe(true);
-    expect(onSpellList(byId('light'), 'Witch', 'Witch', undefined, ['fireball'])).toBe(
+    expect(onSpellList(byId('fireball'), lists('Cleric'), 'Cleric', undefined)).toBe(
       false,
     );
-    expect(onSpellList(byId('fireball'), 'Cleric', 'Cleric', 'Light Domain')).toBe(true);
-    expect(onSpellList(byId('fireball'), 'Cleric', 'Cleric', 'Zeal Domain')).toBe(true);
+    expect(onSpellList(byId('fireball'), own, 'Witch', undefined)).toBe(true);
+    expect(onSpellList(byId('fireball-phb'), own, 'Witch', undefined)).toBe(true);
+    expect(onSpellList(byId('light'), own, 'Witch', undefined)).toBe(false);
     const bare: SpellEntry = { ...byId('fireball') };
     delete bare.classes;
     delete bare.subclasses;
-    expect(onSpellList(bare, 'Wizard', 'Wizard', 'Evoker')).toBe(false);
+    expect(onSpellList(bare, lists('Wizard'), 'Wizard', 'Evoker')).toBe(false);
+  });
+
+  it('widens the list only for subclasses that add spells to choose from', () => {
+    const subclassList = (id: string, className: string, subclass: string) =>
+      onSpellList(
+        byId(id),
+        { listClass: className, spellList: null, secretLists: [] },
+        className,
+        subclass,
+      );
+    expect(subclassList('fireball', 'Cleric', 'Light Domain')).toBe(false);
+    expect(subclassList('fireball', 'Cleric', 'Zeal Domain')).toBe(false);
+    expect(subclassList('fireball-phb', 'Warlock', 'The Fiend')).toBe(true);
+    expect(subclassList('cure-wounds', 'Sorcerer', 'Divine Soul')).toBe(true);
+    expect(subclassList('cure-wounds', 'Sorcerer', 'Draconic Sorcery')).toBe(false);
+  });
+
+  it('opens other lists to a bard with Magical Secrets', () => {
+    const bard = (level: number, edition: '2014' | '2024') =>
+      castingProfile(cls('bard'), undefined, level, 3, edition)!;
+    const has = (id: string, level: number, edition: '2014' | '2024' = '2024') =>
+      onSpellList(byId(id), bard(level, edition), 'Bard', undefined);
+    expect(has('fireball', 9)).toBe(false);
+    expect(has('fireball', 10)).toBe(true);
+    expect(has('fire-bolt', 10)).toBe(false);
+    expect(has('find-steed', 10)).toBe(false);
+    expect(has('find-steed-phb', 10, '2014')).toBe(true);
   });
 
   it('grants class and subclass spells for the edition', () => {

@@ -110,14 +110,16 @@ describe('creator choices', () => {
     );
     act(() => store().setSubclass('College of Lore|XPHB'));
     mount();
-    const lore = await screen.findByRole('group', { name: /^College of Lore: prof/ });
+    const lore = await screen.findByRole('group', {
+      name: /^College of Lore: skill prof/,
+    });
     expect(within(lore).queryByRole('checkbox', { name: 'Athletics' })).toBeNull();
     for (const name of ['Arcana', 'History', 'Nature'])
       fireEvent.click(within(lore).getByRole('checkbox', { name }));
     expect(store().draft.gainPicks).toEqual({
       'subclass:0:training': ['skill:arcana', 'skill:history', 'skill:nature'],
     });
-    const expert = screen.getByRole('group', { name: /^Skill Expert: prof/ });
+    const expert = screen.getByRole('group', { name: /^Skill Expert: skill prof/ });
     expect(within(expert).queryByRole('checkbox', { name: 'Arcana' })).toBeNull();
     fireEvent.click(within(expert).getByRole('checkbox', { name: 'Religion' }));
     fireEvent.click(
@@ -228,6 +230,8 @@ describe('creator choices', () => {
     );
     expect(rituals.getByRole('checkbox', { name: /^Detect Magic/ })).toBeInTheDocument();
     expect(rituals.queryByRole('checkbox', { name: /^Magic Missile/ })).toBeNull();
+    const cantrips = within(screen.getByRole('group', { name: /^Any class cantrip/ }));
+    expect(cantrips.getByRole('checkbox', { name: /^Fire Bolt/ })).toBeInTheDocument();
     step('Class features');
     checkIn(/^Eldritch Invocations/, 'Pact of the Tome');
     expect(store().draft.invocations).toEqual(['agonizing-blast', 'eldritch-mind']);
@@ -265,7 +269,7 @@ describe('creator choices', () => {
     act(() => store().edit({ step: 'features' }));
     mount();
     expect(
-      await screen.findByText('Choose a class to see its skills and equipment.'),
+      await screen.findByText('Choose a class to see what it lets you choose.'),
     ).toBeInTheDocument();
   });
 
@@ -529,5 +533,43 @@ describe('creator choices', () => {
     fireEvent.click(within(group).getByRole('checkbox', { name: /^Shatter/ }));
     expect(store().draft.schoolSpells).toHaveLength(2);
     expect(screen.getAllByRole('checkbox', { name: /^Shatter/ })).toHaveLength(1);
+  });
+
+  it('describes invocations and takes a repeatable one again', async () => {
+    act(() => store().edit({ step: 'features', classId: 'warlock', level: 5 }));
+    mount();
+    const group = within(
+      await screen.findByRole('group', { name: /^Eldritch Invocations/ }),
+    );
+    expect(group.queryByRole('checkbox', { name: /^Agonizing Blast \(2\)/ })).toBeNull();
+    checkIn(/^Eldritch Invocations/, 'Agonizing Blast');
+    fireEvent.click(group.getByRole('checkbox', { name: /^Agonizing Blast \(2\)/ }));
+    expect(store().draft.invocations).toEqual(['agonizing-blast', 'agonizing-blast#2']);
+    const about = group.getByText(': Agonizing Blast').closest('details')!;
+    about.open = true;
+    fireEvent(about, new Event('toggle'));
+    expect(about).toHaveTextContent(/add your Charisma modifier/);
+  });
+
+  it('asks what an invocation gives', async () => {
+    act(() =>
+      store().edit({
+        step: 'features',
+        classId: 'warlock',
+        level: 2,
+        invocations: ['lessons-of-the-first-ones', 'armor-of-shadows'],
+      }),
+    );
+    mount();
+    const feats = await screen.findByRole('group', {
+      name: /^Lessons of the First Ones/,
+    });
+    fireEvent.click(within(feats).getByRole('checkbox', { name: /^Skilled/ }));
+    const skills = await screen.findByRole('group', { name: /^Skilled/ });
+    fireEvent.click(within(skills).getByRole('checkbox', { name: /^Arcana/ }));
+    expect(Object.values(store().draft.gainPicks!)).toEqual([
+      ['skilled'],
+      ['skill:arcana'],
+    ]);
   });
 });

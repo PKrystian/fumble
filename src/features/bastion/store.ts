@@ -20,6 +20,7 @@ import {
   type BastionFacility,
   type BastionSettings,
   type FacilityKind,
+  DEFENDER_LIMIT,
 } from './model';
 
 function readBastions() {
@@ -205,8 +206,10 @@ export const useBastionStore = create<BastionState>((set, get) => {
           : bastion.draft.orders.filter((order) => open.has(order.facility));
         const rolled = maintain ? rollEvent(bastion, number, rng) : null;
         const next = rolled?.bastion ?? bastion;
+        const recruited = orders.reduce((sum, order) => sum + (order.defenders ?? 0), 0);
         return {
           ...next,
+          defenders: Math.min(DEFENDER_LIMIT, next.defenders + recruited),
           draft: { maintain, orders: [] },
           turns: [
             { number, maintain, orders, events: rolled ? [rolled.event] : [] },

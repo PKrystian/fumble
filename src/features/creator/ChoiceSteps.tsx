@@ -1,6 +1,6 @@
 import type { ItemEntry } from '@/data/compendium/types';
 import type { EquipmentChoice } from '@/data/transform/builder';
-import { entriesToPlainText, markupToPlainText } from '@/features/compendium/plainText';
+import { markupToPlainText } from '@/features/compendium/plainText';
 import { SKILLS, type AbilityKey } from '@/features/character/model';
 import { useState } from 'react';
 import { sourceEdition, sourceName } from '@/data/compendium/sources';
@@ -25,7 +25,7 @@ import {
   masteryWeapons,
   armorTraining,
   meetsPrerequisites,
-  optionList,
+  optionPicks,
   SPELL_ABILITIES,
   speciesGrant,
   speciesSpellOptions,
@@ -45,6 +45,7 @@ import {
   type CreatorDraft,
   type ToolSlot,
 } from './model';
+import { describedOption } from './describedOption';
 import { CheckGroup, EntryDetail, MoreToggle, StepSection } from './parts';
 import type { Resolved } from './resolve';
 import { useCreatorStore } from './store';
@@ -481,24 +482,8 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
   const styles = [...data.feats.values()]
     .filter((pair) => rules.styles.some((style) => style === pair.en.category))
     .sort((a, b) => collator.compare(a.local.name, b.local.name));
-  const options = (type: string, chosen: string[]) => {
-    const allowed = new Set(
-      optionList(
-        data.options.map((pair) => pair.en),
-        type,
-        draft.level,
-        data.builder,
-        chosen,
-      ).map((entry) => entry.id),
-    );
-    return data.options
-      .filter((pair) => allowed.has(pair.id))
-      .map(({ id, local }) => ({
-        id,
-        name: local.name,
-        meta: entriesToPlainText(local.entries, locale).slice(0, 140),
-      }));
-  };
+  const options = (type: string, chosen: string[]) =>
+    optionPicks(data.options, type, draft.level, data.builder, chosen);
   const invocations = draft.invocations ?? [];
   const metamagic = draft.metamagic ?? [];
   return (
@@ -506,7 +491,7 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
       title={t('creator.steps.features')}
       description={t('creator.features.description')}
     >
-      {!cls && <p className="text-sm text-ink-400">{t('creator.equipment.noClass')}</p>}
+      {!cls && <p className="text-sm text-ink-400">{t('creator.features.noClass')}</p>}
       {cls && nothing && (
         <p className="text-sm text-ink-300">{t('creator.features.none')}</p>
       )}
@@ -572,11 +557,9 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
       {strikes.length > 0 && (
         <CheckGroup
           legend={strikeName ?? ''}
-          options={strikes.map((option) => ({
-            id: option.id,
-            name: markupToPlainText(option.name, locale),
-            meta: entriesToPlainText(option.entries, locale),
-          }))}
+          options={strikes.map((option) =>
+            describedOption({ ...option, name: markupToPlainText(option.name, locale) }),
+          )}
           value={draft.strike ? [draft.strike] : []}
           max={1}
           onChange={(value) => store().edit({ strike: value[0] ?? '' })}
@@ -594,7 +577,7 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
       {rules.invocations > 0 && (
         <CheckGroup
           legend={t('creator.features.invocations')}
-          options={options('Eldritch Invocation', invocations)}
+          options={options('Eldritch Invocation', invocations).map(describedOption)}
           value={invocations}
           max={rules.invocations}
           onChange={(value) => {
@@ -613,7 +596,7 @@ export function FeaturesStep({ data, draft, resolved }: StepProps) {
       {rules.metamagic > 0 && (
         <CheckGroup
           legend={t('creator.features.metamagic')}
-          options={options('Metamagic', metamagic)}
+          options={options('Metamagic', metamagic).map(describedOption)}
           value={metamagic}
           max={rules.metamagic}
           onChange={(value) => store().edit({ metamagic: value })}

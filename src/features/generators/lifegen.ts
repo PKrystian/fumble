@@ -129,6 +129,7 @@ export interface LifeLine {
   value?: string;
   number?: number;
   half?: 0 | 1;
+  rolls?: number[];
   children?: LifeLine[];
 }
 
@@ -147,15 +148,21 @@ const MIXED_PARENTS: Partial<Record<LifeRace, string>> = {
   tiefling: 'tiefling-parents',
 };
 
-function line(tables: LifeTables, label: string, key: string, rng: Rng, modifier = 0) {
-  const table = tables[key]!;
-  const row = rollOn(table, rng, modifier);
-  const halves = table.rows[row]!.text[0]!.includes('(50%)');
+const DICE_TAG = /\{@dice ([^}|]+)[^}]*\}/g;
+
+function lineAt(tables: LifeTables, label: string, key: string, row: number, rng: Rng) {
+  const text = tables[key]!.rows[row]!.text[0]!;
+  const rolls = [...text.matchAll(DICE_TAG)].map((match) => rollDice(match[1]!, rng));
   return {
     label,
     ref: [key, row],
-    ...(halves ? { half: rng() < 0.5 ? 0 : 1 } : {}),
+    ...(text.includes('(50%)') ? { half: rng() < 0.5 ? 0 : 1 } : {}),
+    ...(rolls.length ? { rolls } : {}),
   } as LifeLine & { ref: [string, number] };
+}
+
+function line(tables: LifeTables, label: string, key: string, rng: Rng, modifier = 0) {
+  return lineAt(tables, label, key, rollOn(tables[key]!, rng, modifier), rng);
 }
 
 function withCause(
@@ -169,12 +176,21 @@ function withCause(
     : entry;
 }
 
-function person(tables: LifeTables, rng: Rng, relationship: boolean): LifeLine[] {
-  const occupation = line(tables, 'occupation', 'occupation', rng);
+const ADVENTURER = 1;
+
+function person(
+  tables: LifeTables,
+  rng: Rng,
+  relationship: boolean,
+  adventurer = false,
+): LifeLine[] {
+  const occupation = adventurer
+    ? lineAt(tables, 'occupation', 'occupation', ADVENTURER, rng)
+    : line(tables, 'occupation', 'occupation', rng);
   const status = line(tables, 'status', 'status', rng);
   const lines: LifeLine[] = [
     line(tables, 'race', 'race', rng),
-    occupation.ref[1] === 1
+    occupation.ref[1] === ADVENTURER
       ? { ...occupation, children: [line(tables, 'class', 'class', rng)] }
       : occupation,
     line(tables, 'alignment', 'alignment', rng),
@@ -194,19 +210,27 @@ const EVENT_TABLES: Record<number, string> = {
   12: 'weird-stuff',
 };
 
+const FORTUNE = 9;
+
 function lifeEvent(tables: LifeTables, rng: Rng): LifeLine {
   const event = line(tables, 'event', 'life-events', rng);
   const index = event.ref[1];
   const table = EVENT_TABLES[index];
   if (table) {
     const detail = line(tables, 'detail', table, rng);
+    if (table === 'arcane-matters' && detail.ref[1] === FORTUNE) {
+      const portents = [0, 1].map(() => line(tables, 'event', 'life-events', rng));
+      return { ...event, children: [{ ...detail, children: portents }] };
+    }
     const dead = table === 'tragedies' && (detail.ref[1] === 0 || detail.ref[1] === 10);
     return { ...event, children: [withCause(tables, detail, dead, rng)] };
   }
   if (index === 3 || index === 4 || index === 6)
     return {
       ...event,
-      children: [{ label: 'person', children: person(tables, rng, index === 6) }],
+      children: [
+        { label: 'person', children: person(tables, rng, index === 6, index !== 6) },
+      ],
     };
   if (index === 10)
     return {
@@ -322,11 +346,60 @@ export function generateLife(
 }
 
 const TABLE_HINT =
-  /\s*(?:(?:Roll on|Rzuć na|Use the supplemental tables|Użyj tabel dodatkowych) ?[^.]*\.(?=\s|$)|\((?:roll on|rzuć na) [^)]*\))/g;
+  /\s*(?:(?:Roll (?:twice )?on|Rzuć (?:dwa razy )?na|Use the supplemental tables|Użyj tabel dodatkowych) ?[^.]*\.(?=\s|$)|\((?:roll on|rzuć na) [^)]*\))/g;
+const ODD_OR_EVEN =
+  /(?:Roll a|Rzuć) \{@dice d6\}\. (?:An odd number (?:indicates|means)|Wynik nieparzysty oznacza, że) (.+?), (?:(?:and|while) an even number (?:indicates|means)|a parzysty, że) (.+?)\./;
+const NUMBERED =
+  /(?:Roll a|Rzuć) \{@dice d6\},? (?:to determine|aby ustalić,) ([^:]+): (1[, ][^.]+)\./;
+const MURDER =
+  /\s*(?:If the result is murder, roll a|Jeśli wypadnie morderstwo, rzuć) \{@dice d12\}\. (?:On a 1,|Przy wyniku 1) ([^.]+\.)/;
+const MURDERED = 1;
+
+const PLURALS: Record<string, [string, string]> = {
+  lat: ['rok', 'lata'],
+  tygodni: ['tydzień', 'tygodnie'],
+  miesięcy: ['miesiąc', 'miesiące'],
+  palców: ['palca', 'palców'],
+};
+
+function countForms(text: string): string {
+  return text
+    .replace(/(?<![\d+])1 (year|week|month|finger|toe)s\b/g, '1 $1')
+    .replace(
+      /(\d+) (lat|tygodni|miesięcy|palców)(?!\p{L})/gu,
+      (match, count: string, noun: string) => {
+        const [one, few] = PLURALS[noun]!;
+        if (count === '1') return `1 ${one}`;
+        return /(?:^|[^1])[2-4]$/.test(count) ? `${count} ${few}` : match;
+      },
+    );
+}
+
+function capitalized(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function settleRolls(text: string, rolls: number[], entry: LifeLine): string {
+  const roll = rolls[0]!;
+  const settled = text
+    .replace(ODD_OR_EVEN, (_, odd: string, even: string) =>
+      capitalized(`${roll % 2 ? odd : even}.`),
+    )
+    .replace(NUMBERED, (_, question: string, list: string) => {
+      const choice = list.split(/[;,] ?(?=\d)/)[roll - 1]!.replace(/^\d,? /, '');
+      return capitalized(`${question}: ${choice}.`);
+    })
+    .replace(MURDER, (_, guilt: string) =>
+      roll === 1 && entry.children?.[0]?.ref?.[1] === MURDERED
+        ? ` ${capitalized(guilt)}`
+        : '',
+    );
+  let index = 0;
+  return countForms(settled.replace(DICE_TAG, () => String(rolls[index++] ?? '')));
+}
 
 function chosenHalf(text: string, half: 0 | 1): string {
-  const chosen = text.split(/ (?:or|lub) /)[half]!.replace(' (50%)', '');
-  return chosen.charAt(0).toUpperCase() + chosen.slice(1);
+  return capitalized(text.split(/ (?:or|lub) /)[half]!.replace(' (50%)', ''));
 }
 
 export function lineText(tables: LifeTables, entry: LifeLine): string {
@@ -335,7 +408,8 @@ export function lineText(tables: LifeTables, entry: LifeLine): string {
   if (entry.half !== undefined && text.includes('(50%)'))
     return chosenHalf(text, entry.half);
   if (entry.ref[0] === 'family-lifestyle') return text.replace(/\s*\([+-]\d+\)$/, '');
-  return entry.children?.length ? text.replace(TABLE_HINT, '').trim() : text;
+  const settled = entry.rolls?.length ? settleRolls(text, entry.rolls, entry) : text;
+  return settled.replace(TABLE_HINT, '').replace('Instead, the DM', 'The DM').trim();
 }
 
 export function lifeSummary(tables: LifeTables, result: LifeResult) {
@@ -394,6 +468,15 @@ function isLifeLine(value: unknown, depth = 0): value is LifeLine {
   if (value.value !== undefined && typeof value.value !== 'string') return false;
   if (value.number !== undefined && !Number.isInteger(value.number)) return false;
   if (value.half !== undefined && value.half !== 0 && value.half !== 1) return false;
+  if (
+    value.rolls !== undefined &&
+    !(
+      Array.isArray(value.rolls) &&
+      value.rolls.length <= 5 &&
+      value.rolls.every((roll) => Number.isInteger(roll))
+    )
+  )
+    return false;
   return (
     value.children === undefined ||
     (depth < 4 &&

@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
+import { NumberField } from '@/features/character/fields';
 import { SelectField, TextField } from '@/features/dpr/Fields';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { inputClass, panelClass } from '@/features/ui/styles';
@@ -12,6 +13,7 @@ import {
   type EventKind,
   fromAbsolute,
   monthLength,
+  MAX_YEAR,
   NOTE_LIMIT,
   shiftView,
   TITLE_LIMIT,
@@ -23,20 +25,26 @@ import { useCalendarStore } from './store';
 import { WeatherSummary } from './WeatherSummary';
 
 function EventForm({
+  def,
   day,
   editing,
   onDone,
+  onMove,
   notify,
 }: {
+  def: CalendarDef;
   day: number;
   editing: CalendarEvent | null;
   onDone: () => void;
+  onMove: (day: number) => void;
   notify: (text: string, tone: 'success' | 'error') => void;
 }) {
   const { t } = useT();
   const [title, setTitle] = useState(editing?.title ?? '');
   const [kind, setKind] = useState<EventKind>(editing?.kind ?? 'event');
   const [note, setNote] = useState(editing?.note ?? '');
+  const [date, setDate] = useState(() => fromAbsolute(def, day));
+  const length = Math.max(1, monthLength(def, date.year, date.month));
   const store = useCalendarStore.getState;
 
   return (
@@ -45,8 +53,11 @@ function EventForm({
       onSubmit={(event) => {
         event.preventDefault();
         const value = { title: title.trim(), kind, note: note.trim() };
-        if (editing) store().updateEvent(editing.id, value);
-        else if (!store().addEvent({ ...value, day })) {
+        if (editing) {
+          const target = toAbsolute(def, date.year, date.month, date.day);
+          store().updateEvent(editing.id, { ...value, day: target });
+          if (target !== day) onMove(target);
+        } else if (!store().addEvent({ ...value, day })) {
           notify(t('calendar.events.limit'), 'error');
           return;
         }
@@ -75,6 +86,37 @@ function EventForm({
           ))}
         </SelectField>
       </div>
+      {editing && (
+        <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(8rem,100%),1fr))]">
+          <NumberField
+            label={t('calendar.today.dayOfMonth')}
+            value={Math.min(date.day, length)}
+            min={1}
+            max={length}
+            onChange={(value) => setDate({ ...date, day: value })}
+          />
+          <SelectField
+            label={t('calendar.today.month')}
+            value={String(date.month)}
+            onChange={(value) => setDate({ ...date, month: Number(value) })}
+          >
+            {def.months.map((item, index) =>
+              monthLength(def, date.year, index) > 0 ? (
+                <option key={index} value={index}>
+                  {item.name}
+                </option>
+              ) : null,
+            )}
+          </SelectField>
+          <NumberField
+            label={t('calendar.today.year')}
+            value={date.year}
+            min={1}
+            max={MAX_YEAR}
+            onChange={(value) => setDate({ ...date, year: value })}
+          />
+        </div>
+      )}
       <label className="flex flex-col gap-1 text-sm">
         <span className="field-label">{t('calendar.events.note')}</span>
         <textarea
@@ -105,6 +147,7 @@ export function MonthView({
   onView,
   selected,
   onSelect,
+  onMove,
   notify,
 }: {
   def: CalendarDef;
@@ -112,6 +155,7 @@ export function MonthView({
   onView: (view: View) => void;
   selected: number;
   onSelect: (day: number) => void;
+  onMove: (day: number) => void;
   notify: (text: string, tone: 'success' | 'error') => void;
 }) {
   const { t, locale } = useT();
@@ -277,9 +321,11 @@ export function MonthView({
         )}
         <EventForm
           key={editing?.id ?? `new-${selected}`}
-          day={selected}
+          def={def}
+          day={editing?.day ?? selected}
           editing={editing}
           onDone={() => setEditing(null)}
+          onMove={onMove}
           notify={notify}
         />
       </div>

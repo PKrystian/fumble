@@ -9,6 +9,8 @@ import {
   isSafetyBackup,
   isSafetyData,
   isSafetySheet,
+  repeatedResponse,
+  type ResponseSheet,
   RESPONSE_LIMIT,
   SAFETY_KEY,
   SAFETY_VERSION,
@@ -180,6 +182,14 @@ describe('session zero model', () => {
     const bare = summaryText({ ...defaultExpectations(), tools: [] }, combine([]), t);
     expect(bare).toContain('sessionZero.summary.tools: sessionZero.summary.none');
     expect(bare).not.toContain('houseRules');
+    const noted = summaryText(defaultExpectations(), combine([]), t, [
+      { ...sheet({ name: 'Ana', notes: ' No spiders ' }), id: 'a', receivedAt: 1 },
+      { ...sheet({ notes: 'Slow pace' }), id: 'b', receivedAt: 1 },
+      { ...sheet({ name: 'Bo' }), id: 'c', receivedAt: 1 },
+    ]);
+    expect(noted).toContain('sessionZero.summary.playerNotes{"name":"Ana"}: No spiders');
+    expect(noted).toMatch(/sessionZero\.group\.player.*: Slow pace/);
+    expect(noted).not.toContain('Bo');
   });
 });
 
@@ -230,6 +240,25 @@ describe('session zero store', () => {
     expect(state().responses).toEqual([]);
     for (let index = 0; index < RESPONSE_LIMIT; index += 1) state().addResponse(sheet());
     expect(state().addResponse(sheet())).toBe(false);
+  });
+
+  it('finds and replaces an earlier answer of the same player', () => {
+    state().addResponse(sheet({ name: 'Ana', notes: 'Old' }));
+    state().addResponse(sheet({ notes: 'Nameless' }));
+    const [ana, nameless] = state().responses as [ResponseSheet, ResponseSheet];
+    expect(repeatedResponse(state().responses, sheet({ name: ' ANA ' }))).toBe(ana);
+    expect(repeatedResponse(state().responses, sheet({ name: 'Bo' }))).toBeUndefined();
+    expect(repeatedResponse(state().responses, sheet({ notes: 'Nameless' }))).toBe(
+      nameless,
+    );
+    expect(
+      repeatedResponse(state().responses, sheet({ notes: 'Other' })),
+    ).toBeUndefined();
+    expect(state().addResponse(sheet({ name: 'Ana', notes: 'New' }), ana.id)).toBe(true);
+    expect(state().responses).toHaveLength(2);
+    expect(state().responses.map((item) => item.notes)).toEqual(
+      expect.arrayContaining(['New', 'Nameless']),
+    );
   });
 
   it('restores stored data and follows other tabs', async () => {

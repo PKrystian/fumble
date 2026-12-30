@@ -45,7 +45,7 @@
     ],
     "actions": [
       {
-        "name": "Wielokrotny Atak",
+        "name": "Wieloatak",
         "entries": [
           "Łowca wykonuje liczbę ataków równą połowie poziomu zaklęcia, zaokrąglając w dół."
         ]
@@ -94,9 +94,9 @@
     ],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, chronopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 15}):",
+          "Oprócz innych mocy w tym bloku statystyk, chronopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 15}):",
           "Do woli: {@psionic illuminator|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic penetrating sight|TalPsi}, {@psionic read object|TalPsi}, {@psionic read thoughts|TalPsi}",
           "1/dzień każdy: {@psionic memory gap|TalPsi}, {@psionic restore the past|TalPsi}, {@psionic reveal the path|TalPsi}"
@@ -120,7 +120,7 @@
       {
         "name": "Śmierć świadka (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened||przestraszonym} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest to {@condition frightened}."
+          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened||przestraszonym} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest {@condition frightened}."
         ]
       }
     ],
@@ -173,9 +173,9 @@
     ],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, chronopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 17}):",
+          "Oprócz innych mocy w tym bloku statystyk, chronopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 17}):",
           "Do woli: {@psionic illuminator|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic penetrating sight|TalPsi}, {@psionic read object|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic stasis field|TalPsi}",
           "1/dzień każdy: {@psionic memory gap|TalPsi}, {@psionic rejuvenate|TalPsi}, {@psionic restore the past|TalPsi}, {@psionic reveal the path|TalPsi}"
@@ -199,7 +199,7 @@
       {
         "name": "Śmierć świadka (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened||przestraszonym} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest to {@condition frightened}."
+          "Chronopata wybiera maksymalnie trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i na 1 minutę staje się {@condition frightened||przestraszonym} chronopaty. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia i nie jest {@condition frightened}."
         ]
       },
       {
@@ -214,14 +214,14 @@
                 "type": "item",
                 "name": "Przyśpieszyć",
                 "entries": [
-                  "Do początku następnej tury celu, jego prędkość jest podwojona, ma premię +2 do KP i ma przewagę w rzutach obronnych na Zręczność. Cel zyskuje dodatkową akcję, której może użyć wyłącznie do wykonania akcji ataku (tylko jeden atak bronią), akcji rzucenia zaklęcia (tylko sztuczkę), akcji {@action Manifest a Power|TalPsi} (tylko moc 1. kręgu) lub akcji doskoku, wycofania się, ukrycia lub użycia przedmiotu."
+                  "Do początku następnej tury celu, jego szybkość jest podwojona, ma premię +2 do KP i ma przewagę w rzutach obronnych na Zręczność. Cel zyskuje dodatkową akcję, której może użyć wyłącznie do wykonania akcji ataku (tylko jeden atak bronią), akcji rzucenia zaklęcia (tylko sztuczkę), akcji {@action Manifest a Power|TalPsi} (tylko moc 1. kręgu) lub akcji doskoku, wycofania się, ukrycia lub użycia przedmiotu."
                 ]
               },
               {
                 "type": "item",
-                "name": "Zmniejszać prędkość",
+                "name": "Spowolnienie",
                 "entries": [
-                  "Cel musi zdać rzut obronny na Mądrość {@dc 17}, w przeciwnym razie do początku swojej następnej tury otrzyma następujące efekty: jego prędkość spada o połowę, ma karę -2 do KP, ma utrudnienie w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
+                  "Cel musi zdać rzut obronny na Mądrość {@dc 17}, w przeciwnym razie do początku swojej następnej tury otrzyma następujące efekty: jego szybkość spada o połowę, ma karę -2 do KP, ma utrudnienie w rzutach obronnych na Zręczność i nie może używać reakcji. Dodatkowo, istota może wykonać akcję lub akcję dodatkową w swojej bieżącej turze, ale nie obie, i nie może wykonać więcej niż jednego ataku, niezależnie od cech lub magicznych przedmiotów."
                 ]
               }
             ]
@@ -271,9 +271,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, chronopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 13}):",
+          "Oprócz innych mocy w tym bloku statystyk, chronopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 13}):",
           "Do woli: {@psionic illuminator|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic read object|TalPsi}",
           "1/dzień każdy: {@psionic memory gap|TalPsi}, {@psionic restore the past|TalPsi}"
@@ -343,9 +343,9 @@
     ],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, indywidualista może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 15}):",
+          "Oprócz innych mocy w tym bloku statystyk, indywidualista może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 15}):",
           "Do woli: {@psionic rewrite|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic guise|TalPsi}, {@psionic veritas|TalPsi}",
           "1/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic reminisce|TalPsi}"
@@ -368,7 +368,7 @@
       {
         "name": "Ikona Strachu (1/dzień; Moc 3. kręgu; Koncentracja)",
         "entries": [
-          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 15} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
+          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 15} lub być {@condition frightened||Przestraszonym} przez 1 minutę (udany rzut obronny na koniec tury kończy efekt)."
         ]
       },
       {
@@ -426,9 +426,9 @@
     ],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, indywidualista może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 17}):",
+          "Oprócz innych mocy w tym bloku statystyk, indywidualista może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 17}):",
           "Do woli: {@psionic rewrite|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic adapt|TalPsi}, {@psionic extinguish|TalPsi}, {@psionic distant voice|TalPsi}, {@psionic guise|TalPsi}, {@psionic veritas|TalPsi}",
           "1/dzień każdy: {@psionic broadcast|TalPsi}, {@psionic fold space|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic reminisce|TalPsi}"
@@ -457,7 +457,7 @@
       {
         "name": "Ikona Strachu (1/dzień; Moc 3. kręgu; Koncentracja)",
         "entries": [
-          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 17} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
+          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 17} lub być {@condition frightened||Przestraszonym} przez 1 minutę (udany rzut obronny na koniec tury kończy efekt)."
         ]
       }
     ],
@@ -496,9 +496,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, indywidualista może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 13}):",
+          "Oprócz innych mocy w tym bloku statystyk, indywidualista może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 13}):",
           "Do woli: {@psionic rewrite|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic sixth sense|TalPsi}",
           "1/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic read thoughts|TalPsi}"
@@ -521,7 +521,7 @@
       {
         "name": "Ikona Strachu (1/dzień; Moc 3. kręgu; Koncentracja)",
         "entries": [
-          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 13} lub być {@condition frightened} celu przez 1 minutę (końce rzutu obronnego na koniec tury)."
+          "Indywidualista wybiera jedno stworzenie, które widzi w promieniu 120 stóp od siebie. Każde wybrane przez indywidualistę stworzenie w promieniu 30 stóp od celu musi zdać rzut obronny na Mądrość {@dc 13} lub być {@condition frightened||Przestraszonym} przez 1 minutę (udany rzut obronny na koniec tury kończy efekt)."
         ]
       }
     ],
@@ -560,9 +560,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy opisanych w tym bloku statystyk, metamorfa może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 15}):",
+          "Oprócz innych mocy opisanych w tym bloku statystyk, metamorfa może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 15}):",
           "Do woli: {@psionic minor acceleration|TalPsi}, {@psionic sharpened senses|TalPsi}",
           "3/dzień każdy: {@psionic cure ailment|TalPsi}, {@psionic penetrating sight|TalPsi}, {@psionic psionic resilience|TalPsi}, {@psionic sixth sense|TalPsi}",
           "1/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic embrace the deep|TalPsi}, {@psionic the real|TalPsi}"
@@ -571,7 +571,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Metamorfa wykonuje dwa ataki Psionicznym Pociskiem."
         ]
@@ -579,7 +579,7 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +5 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) obrażenia kłute."
+          "{@atk mw,rw} +5 do trafienia, zasięg 5 stóp lub 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) obrażenia kłute."
         ]
       },
       {
@@ -591,12 +591,12 @@
       {
         "name": "Promienne spojrzenie (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 15}, zadając 27 ({@damage 5d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
+          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 15}, zadając 27 ({@damage 5d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (udany rzut obronny na koniec tury kończy efekt):",
           {
             "type": "list",
             "items": [
-              "Celem jest {@condition poisoned}.",
-              "Prędkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
+              "Cel jest {@condition poisoned}.",
+              "Szybkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
               "Rzuty ataku na cel wykonywane są z przewagą."
             ]
           }
@@ -650,9 +650,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy opisanych w tym bloku statystyk, metamorfa może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 17}):",
+          "Oprócz innych mocy opisanych w tym bloku statystyk, metamorfa może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 17}):",
           "Do woli: {@psionic minor acceleration|TalPsi}, {@psionic sharpened senses|TalPsi}",
           "3/dzień każdy: {@psionic cure ailment|TalPsi}, {@psionic penetrating sight|TalPsi}, {@psionic psionic resilience|TalPsi}, {@psionic read object|TalPsi}, {@psionic sixth sense|TalPsi}",
           "1/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic embrace the deep|TalPsi}, {@psionic paragon|TalPsi}, {@psionic the real|TalPsi}"
@@ -661,7 +661,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Metamorfa wykonuje dwa ataki Psionicznym Pociskiem."
         ]
@@ -669,7 +669,7 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +7 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) obrażeń kłutych."
+          "{@atk mw,rw} +7 do trafienia, zasięg 5 stóp lub 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) obrażeń kłutych."
         ]
       },
       {
@@ -681,12 +681,12 @@
       {
         "name": "Promienne spojrzenie (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 17}, zadając 38 ({@damage 7d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
+          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 17}, zadając 38 ({@damage 7d10}) obrażeń od mocy przy nieudanym rzucie lub połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (udany rzut obronny na koniec tury kończy efekt):",
           {
             "type": "list",
             "items": [
-              "Celem jest {@condition poisoned}.",
-              "Prędkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
+              "Cel jest {@condition poisoned}.",
+              "Szybkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
               "Rzuty ataku na cel wykonywane są z przewagą."
             ]
           }
@@ -755,9 +755,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy opisanych w tym bloku statystyk, metamorfa może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 13}):",
+          "Oprócz innych mocy opisanych w tym bloku statystyk, metamorfa może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 13}):",
           "Do woli: {@psionic minor acceleration|TalPsi}, {@psionic sharpened senses|TalPsi}",
           "3/dzień każdy: {@psionic penetrating sight|TalPsi}, {@psionic sixth sense|TalPsi}",
           "1/dzień każdy: {@psionic cure ailment|TalPsi}, {@psionic embrace the deep|TalPsi}"
@@ -766,7 +766,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Metamorfa wykonuje dwa ataki Psionicznym Pociskiem."
         ]
@@ -774,7 +774,7 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +3 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) obrażenia kłute."
+          "{@atk mw,rw} +3 do trafienia, zasięg 5 stóp lub 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) obrażenia kłute."
         ]
       },
       {
@@ -786,12 +786,12 @@
       {
         "name": "Promienne spojrzenie (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 13}, zadając 16 ({@damage 3d10}) obrażeń od mocy przy nieudanym rzucie lub o połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (obrona kończy się na koniec tury):",
+          "Metamorfa uwalnia obrzydliwy promień mocy w stronę istoty, którą widzą w promieniu 120 stóp od siebie. Cel musi wykonać rzut obronny na Kondycję {@dc 13}, zadając 16 ({@damage 3d10}) obrażeń od mocy przy nieudanym rzucie lub o połowę mniej przy udanym rzucie. W przypadku nieudanego rzutu obronnego, cel podlega także wybranemu przez metamorfę jednemu z poniższych efektów przez 1 minutę (udany rzut obronny na koniec tury kończy efekt):",
           {
             "type": "list",
             "items": [
-              "Celem jest {@condition poisoned}.",
-              "Prędkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
+              "Cel jest {@condition poisoned}.",
+              "Szybkość celu jest zmniejszona o połowę i nie może on przyjmować reakcji.",
               "Rzuty ataku na cel wykonywane są z przewagą."
             ]
           }
@@ -839,9 +839,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, pirokinetyka może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 15}):",
+          "Oprócz innych mocy w tym bloku statystyk, pirokinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 15}):",
           "Do woli: {@psionic flame's master|TalPsi}, {@psionic illuminator|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic heat shell|TalPsi}, {@psionic penetrating sight|TalPsi}, {@psionic read object|TalPsi}",
           "1/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic restore the past|TalPsi}"
@@ -850,21 +850,21 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
-          "Pirokinetyka wykonuje trzy ataki Płomienia."
+          "Pirokinetyk wykonuje trzy ataki Płomieniem."
         ]
       },
       {
-        "name": "Włącz płomień",
+        "name": "Płomień",
         "entries": [
-          "{@atk mp,rp} +7 do trafienia, dosięgnięcia 5 stóp lub zasięgu 60 stóp, jeden cel. {@h}7 ({@damage 1d6 + 4}) powoduje obrażenia od ognia, a każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nie jest noszony ani noszony."
+          "{@atk mp,rp} +7 do trafienia, zasięg 5 stóp lub 60 stóp, jeden cel. {@h}7 ({@damage 1d6 + 4}) obrażeń od ognia, a każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nikt go nie nosi ani nie trzyma."
         ]
       },
       {
-        "name": "Nasycenie Płomienia (3/dzień; Moc 3. Zakonu; Koncentracja)",
+        "name": "Nasycenie Płomienia (3/dzień; moc 3. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyka dotyka chętnego stworzenia i przez 10 minut ataki bronią i ataki bez broni tego stworzenia zadają dodatkowe obrażenia od ognia {@damage 1d6}."
+          "Pirokinetyk dotyka chętnego stworzenia i przez 10 minut ataki bronią i ataki bez broni tego stworzenia zadają dodatkowe obrażenia od ognia {@damage 1d6}."
         ]
       },
       {
@@ -894,10 +894,10 @@
           {
             "type": "list",
             "items": [
-              "Mają prędkość lotu 60 stóp.",
+              "Mają szybkość lotu 60 stóp.",
               "Mają niewrażliwość na obrażenia od zimna i ognia.",
-              "Ilekroć stworzenie w promieniu 5 stóp od pirokinetyki dotknie ich po raz pierwszy w turze lub uderzy je atakiem wręcz, to stworzenie otrzymuje 3 ({@damage 1d6}) obrażenia od ognia.",
-              "Ataki mocy, ataki bronią i ataki bez broni pirokinetyki zadają dodatkowe 3 ({@damage 1d6}) obrażenia od ognia."
+              "Ilekroć stworzenie w promieniu 5 stóp od pirokinetyka dotknie ich po raz pierwszy w turze lub uderzy je atakiem wręcz, to stworzenie otrzymuje 3 ({@damage 1d6}) obrażenia od ognia.",
+              "Ataki mocy, ataki bronią i ataki bez broni pirokinetyka zadają dodatkowe 3 ({@damage 1d6}) obrażenia od ognia."
             ]
           }
         ]
@@ -931,9 +931,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, pirokinetyka może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 17}):",
+          "Oprócz innych mocy w tym bloku statystyk, pirokinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 17}):",
           "Do woli: {@psionic flame's master|TalPsi}, {@psionic illuminator|TalPsi}",
           "3/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic extinguish|TalPsi}, {@psionic heat shell|TalPsi}, {@psionic penetrating sight|TalPsi}, {@psionic read object|TalPsi}",
           "1/dzień każdy: {@psionic broadcast|TalPsi}, {@psionic fold space|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic restore the past|TalPsi}"
@@ -942,21 +942,21 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
-          "Pirokinetyka wykonuje cztery ataki Płomienia."
+          "Pirokinetyk wykonuje cztery ataki Płomieniem."
         ]
       },
       {
-        "name": "Włącz płomień",
+        "name": "Płomień",
         "entries": [
-          "{@atk mp,rp} +9 do trafienia, dosięgnięcia 5 stóp lub zasięgu 60 stóp, jeden cel. {@h}9 ({@damage 1d8 + 5}) powoduje obrażenia od ognia, a każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nie jest noszony ani noszony."
+          "{@atk mp,rp} +9 do trafienia, zasięg 5 stóp lub 60 stóp, jeden cel. {@h}9 ({@damage 1d8 + 5}) obrażeń od ognia, a każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nikt go nie nosi ani nie trzyma."
         ]
       },
       {
-        "name": "Nasycenie Płomienia (3/dzień; Moc 3. Zakonu; Koncentracja)",
+        "name": "Nasycenie Płomienia (3/dzień; moc 3. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyka dotyka chętnego stworzenia i przez 10 minut ataki bronią i ataki bez broni tego stworzenia zadają dodatkowe obrażenia od ognia {@damage 1d6}."
+          "Pirokinetyk dotyka chętnego stworzenia i przez 10 minut ataki bronią i ataki bez broni tego stworzenia zadają dodatkowe obrażenia od ognia {@damage 1d6}."
         ]
       },
       {
@@ -982,7 +982,7 @@
       {
         "name": "Tygiel (1/dzień; moc 6. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyk zapala obszar o powierzchni 50 stóp kwadratowych, wysoki na 10 stóp i wyśrodkowany w punkcie na ziemi w odległości 150 stóp od nich, widocznym dla ludzi i który pali się przez 1 minutę. Każde stworzenie, które rozpoczyna swoją turę na tym obszarze, musi wykonać rzut obronny na Zręczność {@dc 17}, otrzymując 38 ({@damage 7d10}) obrażeń od ognia w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu. Na początku każdej tury pirokinetyki mogą spowodować, że ogień rozprzestrzeni się na odległość 5 stóp ze wszystkich stron (nie jest wymagane żadne działanie), rozszerzając obszar na dowolną powierzchnię z wyjątkiem niepalnej cieczy.",
+          "Pirokinetyk zapala obszar o powierzchni 50 stóp kwadratowych, wysoki na 10 stóp i wyśrodkowany w punkcie na ziemi w odległości 150 stóp od nich, widocznym dla ludzi i który pali się przez 1 minutę. Każde stworzenie, które rozpoczyna swoją turę na tym obszarze, musi wykonać rzut obronny na Zręczność {@dc 17}, otrzymując 38 ({@damage 7d10}) obrażeń od ognia w przypadku nieudanego rzutu lub połowę mniej w przypadku udanego rzutu. Na początku każdej tury pirokinetyka mogą spowodować, że ogień rozprzestrzeni się na odległość 5 stóp ze wszystkich stron (nie jest wymagane żadne działanie), rozszerzając obszar na dowolną powierzchnię z wyjątkiem niepalnej cieczy.",
           "Ogień uszkadza obiekty w okolicy i zapala łatwopalne przedmioty, które nie są noszone ani noszone."
         ]
       },
@@ -993,10 +993,10 @@
           {
             "type": "list",
             "items": [
-              "Mają prędkość lotu 60 stóp.",
+              "Mają szybkość lotu 60 stóp.",
               "Mają niewrażliwość na obrażenia od zimna i ognia.",
-              "Ilekroć stworzenie w promieniu 5 stóp od pirokinetyki dotknie ich po raz pierwszy w turze lub uderzy je atakiem wręcz, to stworzenie otrzymuje 3 ({@damage 1d6}) obrażenia od ognia.",
-              "Ataki mocy, ataki bronią i ataki bez broni pirokinetyki zadają dodatkowe 3 ({@damage 1d6}) obrażenia od ognia."
+              "Ilekroć stworzenie w promieniu 5 stóp od pirokinetyka dotknie ich po raz pierwszy w turze lub uderzy je atakiem wręcz, to stworzenie otrzymuje 3 ({@damage 1d6}) obrażenia od ognia.",
+              "Ataki mocy, ataki bronią i ataki bez broni pirokinetyka zadają dodatkowe 3 ({@damage 1d6}) obrażenia od ognia."
             ]
           }
         ]
@@ -1030,9 +1030,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, pirokinetyka może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 13}):",
+          "Oprócz innych mocy w tym bloku statystyk, pirokinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 13}):",
           "Do woli: {@psionic flame's master|TalPsi}, {@psionic illuminator|TalPsi}",
           "3/dzień każdy: {@psionic penetrating sight|TalPsi}, {@psionic read object|TalPsi}",
           "1/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic read thoughts|TalPsi}"
@@ -1041,22 +1041,22 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
-          "Pirokinetyka wykonuje trzy ataki Płomienia.",
+          "Pirokinetyk wykonuje trzy ataki Płomieniem.",
           "Płomień"
         ]
       },
       {
         "name": "NA",
         "entries": [
-          "{@atk mp,rp} +5 do trafienia, dosięgnięcia 5 stóp lub zasięgu 60 stóp, jeden cel. {@h}6 ({@damage 1d6 + 3}) powoduje obrażenia od ognia, a każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nie jest noszony ani noszony."
+          "{@atk mp,rp} +5 do trafienia, zasięg 5 stóp lub 60 stóp, jeden cel. {@h}6 ({@damage 1d6 + 3}) obrażeń od ognia, a każdy łatwopalny przedmiot trafiony płomieniem zapala się, jeśli nikt go nie nosi ani nie trzyma."
         ]
       },
       {
-        "name": "Nasycenie Płomienia (3/dzień; Moc 3. Zakonu; Koncentracja)",
+        "name": "Nasycenie Płomienia (3/dzień; moc 3. kręgu; koncentracja)",
         "entries": [
-          "Pirokinetyka dotyka chętnego stworzenia i przez 10 minut ataki bronią i ataki bez broni tego stworzenia zadają dodatkowe obrażenia od ognia {@damage 1d6}."
+          "Pirokinetyk dotyka chętnego stworzenia i przez 10 minut ataki bronią i ataki bez broni tego stworzenia zadają dodatkowe obrażenia od ognia {@damage 1d6}."
         ]
       },
       {
@@ -1073,7 +1073,7 @@
         ]
       },
       {
-        "name": "Pożoga (3/dzień; moc 3. Zakonu)",
+        "name": "Pożoga (3/dzień; moc 3. kręgu)",
         "entries": [
           "Pirokinetyk tworzy impuls ognia w linii o długości 30 stóp i szerokości 5 stóp. Każde stworzenie w linii musi wykonać rzut obronny na Zręczność {@dc 13}, zadając 14 ({@damage 4d6}) obrażeń od ognia przy nieudanym rzucie lub połowę mniej przy udanym rzucie."
         ]
@@ -1114,9 +1114,9 @@
     ],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, rezopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 15}):",
+          "Oprócz innych mocy w tym bloku statystyk, rezopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 15}):",
           "Do woli: {@psionic apparition|TalPsi}, {@psionic rewrite|TalPsi}",
           "3/dzień każdy: {@psionic adapt|TalPsi}, {@psionic extinguish|TalPsi}, {@psionic guise|TalPsi}, {@psionic restructure|TalPsi}",
           "1/dzień każdy: {@psionic fold space|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic reminisce|TalPsi}"
@@ -1125,7 +1125,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Rezopata wykonuje dwa ataki Psionicznym Pociskiem."
         ]
@@ -1133,7 +1133,7 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +5 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) obrażenia kłute."
+          "{@atk mw,rw} +5 do trafienia, zasięg 5 stóp lub 20/60 stóp, jeden cel. {@h}4 ({@damage 1d4 + 2}) obrażenia kłute."
         ]
       },
       {
@@ -1145,13 +1145,13 @@
       {
         "name": "Gdzie indziej (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Rezopata wybiera cztery stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które rezopata może zobaczyć, a jego prędkość wynosi 0 aż do rozpoczęcia następnej tury rezopaty."
+          "Rezopata wybiera cztery stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które rezopata może zobaczyć, a jego szybkość wynosi 0 aż do rozpoczęcia następnej tury rezopaty."
         ]
       },
       {
         "name": "Chwilowy brak rozsądku (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 120 stóp od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
+          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 120 stóp od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 15}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją szybkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestaje się poruszać i zostaje {@condition prone||Powalone}. Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na tę moc."
         ]
       }
     ],
@@ -1197,9 +1197,9 @@
     ],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, rezopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 17}):",
+          "Oprócz innych mocy w tym bloku statystyk, rezopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 17}):",
           "Do woli: {@psionic apparition|TalPsi}, {@psionic rewrite|TalPsi}",
           "3/dzień każdy: {@psionic adapt|TalPsi}, {@psionic extinguish|TalPsi}, {@psionic guise|TalPsi}, {@psionic restructure|TalPsi}, {@psionic stasis field|TalPsi}",
           "1/dzień każdy: {@psionic fold space|TalPsi}, {@psionic memory gap|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic reminisce|TalPsi}"
@@ -1208,7 +1208,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Rezopata wykonuje dwa ataki Psionicznym Pociskiem."
         ]
@@ -1216,7 +1216,7 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +7 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) obrażeń kłutych."
+          "{@atk mw,rw} +7 do trafienia, zasięg 5 stóp lub 20/60 stóp, jeden cel. {@h}5 ({@damage 1d4 + 3}) obrażeń kłutych."
         ]
       },
       {
@@ -1228,13 +1228,13 @@
       {
         "name": "Gdzie indziej (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Rezopata wybiera pięć stworzeń, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które rezopata może zobaczyć, a jego prędkość wynosi 0 aż do rozpoczęcia następnej tury rezopaty."
+          "Rezopata wybiera pięć stworzeń, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które rezopata może zobaczyć, a jego szybkość wynosi 0 aż do rozpoczęcia następnej tury rezopaty."
         ]
       },
       {
         "name": "Chwilowy brak rozsądku (3/dzień; moc 4. kręgu)",
         "entries": [
-          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 120 stóp od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją prędkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestanie się poruszać i upadnie {@condition prone}. Stworzenia, które nie mogą być {@condition charmed}, są niewrażliwe na tę moc."
+          "Rezopata wybiera jedno stworzenie lub obiekt, które widzi w promieniu 120 stóp od siebie. Każde stworzenie wybrane przez rezopatę w promieniu 30 stóp od celu musi wykonać rzut obronny na Mądrość {@dc 17}. W przypadku nieudanego rzutu obronnego istota upuszcza wszystko, co trzyma i wykorzystuje swoją reakcję, jeśli jest dostępna, aby zwiększyć swoją szybkość w kierunku celu najbardziej bezpośrednią drogą. Jeśli stworzenie zbliży się na mniej niż 5 stóp od celu, przestaje się poruszać i zostaje {@condition prone||Powalone}. Stworzenia, które nie mogą być {@condition charmed||Oczarowanym}, są niewrażliwe na tę moc."
         ]
       },
       {
@@ -1286,9 +1286,9 @@
     ],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, rezopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (oszczędzanie energii {@dc 13}):",
+          "Oprócz innych mocy w tym bloku statystyk, rezopata może manifestować następujące moce, używając Inteligencji jako zdolności manifestacji (rzut obronny przeciw mocom {@dc 13}):",
           "Do woli: {@psionic apparition|TalPsi}, {@psionic rewrite|TalPsi}",
           "3/dzień każdy: {@psionic adapt|TalPsi}, {@psionic extinguish|TalPsi}",
           "1/dzień każdy: {@psionic read thoughts|TalPsi}, {@psionic reminisce|TalPsi}"
@@ -1297,7 +1297,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Rezopata wykonuje dwa ataki Psionicznym Pociskiem."
         ]
@@ -1305,7 +1305,7 @@
       {
         "name": "Sztylet",
         "entries": [
-          "{@atk mw,rw} +3 do trafienia, osiągnięcia zasięgu 5 stóp lub zasięgu 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) obrażenia kłute."
+          "{@atk mw,rw} +3 do trafienia, zasięg 5 stóp lub 20/60 stóp, jeden cel. {@h}3 ({@damage 1d4 + 1}) obrażenia kłute."
         ]
       },
       {
@@ -1317,7 +1317,7 @@
       {
         "name": "Gdzie indziej (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Rezopata wybiera trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Inteligencję {@dc 13}. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które rezopata może zobaczyć, a jego prędkość wynosi 0 aż do rozpoczęcia następnej tury rezopaty. Akcje Dodatkowe"
+          "Rezopata wybiera trzy stworzenia, które widzi w promieniu 30 stóp od siebie, a każde z nich musi wykonać rzut obronny na Inteligencję {@dc 13}. W przypadku nieudanego rzutu obronnego cel zostaje teleportowany na odległość do 30 stóp do niezajętego miejsca, które rezopata może zobaczyć, a jego szybkość wynosi 0 aż do rozpoczęcia następnej tury rezopaty. Akcje Dodatkowe"
         ]
       },
       {
@@ -1355,9 +1355,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, telekinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 15}):",
+          "Oprócz innych mocy w tym bloku statystyk, telekinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 15}):",
           "Do woli: {@psionic invisible force|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic fulcrum|TalPsi}, {@psionic make friends|TalPsi}, {@psionic penetrating sight|TalPsi}",
           "1/dzień każdy: {@psionic chariot of thought|TalPsi}, {@psionic distant voice|TalPsi}, {@psionic read thoughts|TalPsi}"
@@ -1366,7 +1366,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Telekinetyk dwukrotnie używa Wstrząsającego Uderzenia."
         ]
@@ -1374,13 +1374,13 @@
       {
         "name": "Wstrząsające Uderzenie (Moc 1. kręgu)",
         "entries": [
-          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 15}, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i upadnie {@condition prone}."
+          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 15}, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i zostanie {@condition prone||Powalona}."
         ]
       },
       {
         "name": "Miażdżenie Kinetyczne (3/dzień; Moc 4. kręgu)",
         "entries": [
-          "Telekinetyk celuje w istotę, którą widzą w promieniu 60 stóp od niej, która musi wykonać rzut obronny na Siłę {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 27 ({@damage 6d8}) obrażeń od mocy, a jego prędkość wynosi 0 aż do rozpoczęcia następnej tury telekinetyka. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego prędkość nie ulega zmniejszeniu."
+          "Telekinetyk celuje w istotę, którą widzą w promieniu 60 stóp od niej, która musi wykonać rzut obronny na Siłę {@dc 15}. W przypadku nieudanego rzutu obronnego cel otrzymuje 27 ({@damage 6d8}) obrażeń od mocy, a jego szybkość wynosi 0 aż do rozpoczęcia następnej tury telekinetyka. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego szybkość nie ulega zmniejszeniu."
         ]
       },
       {
@@ -1392,7 +1392,7 @@
       {
         "name": "Masowe dławienie (1/dzień; moc 6. kręgu; koncentracja)",
         "entries": [
-          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi zdać rzut obronny na Zręczność {@dc 15} lub stać się {@condition restrained||unieruchomionym} na 1 minutę (końce rzutu obronnego na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
+          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi zdać rzut obronny na Zręczność {@dc 15} lub stać się {@condition restrained||unieruchomionym} na 1 minutę (udany rzut obronny na koniec tury kończy efekt). Stworzenie {@condition restrained||Unieruchomione} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
         ]
       }
     ],
@@ -1431,9 +1431,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, telekinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 17}):",
+          "Oprócz innych mocy w tym bloku statystyk, telekinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 17}):",
           "Do woli: {@psionic invisible force|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic extinguish|TalPsi}, {@psionic fulcrum|TalPsi}, {@psionic make friends|TalPsi}, {@psionic penetrating sight|TalPsi}",
           "1/dzień każdy: {@psionic broadcast|TalPsi}, {@psionic chariot of thought|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic fold space|TalPsi}"
@@ -1442,7 +1442,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Telekinetyk dwukrotnie używa Wstrząsającego Uderzenia."
         ]
@@ -1450,13 +1450,13 @@
       {
         "name": "Wstrząsające Uderzenie (Moc 1. kręgu)",
         "entries": [
-          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 17}, w przeciwnym razie otrzyma 10 ({@damage 4d4}) obrażeń od mocy i upadnie {@condition prone}."
+          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 17}, w przeciwnym razie otrzyma 10 ({@damage 4d4}) obrażeń od mocy i zostanie {@condition prone||Powalona}."
         ]
       },
       {
         "name": "Miażdżenie Kinetyczne (3/dzień; moc 5. kręgu)",
         "entries": [
-          "Telekinetyk celuje w istotę, którą widzą w promieniu 60 stóp od niej, która musi wykonać rzut obronny na Siłę {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń od mocy, a jego prędkość wynosi 0 aż do rozpoczęcia następnej tury telekinetyka. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego prędkość nie ulega zmniejszeniu."
+          "Telekinetyk celuje w istotę, którą widzą w promieniu 60 stóp od niej, która musi wykonać rzut obronny na Siłę {@dc 17}. W przypadku nieudanego rzutu obronnego cel otrzymuje 36 ({@damage 8d8}) obrażeń od mocy, a jego szybkość wynosi 0 aż do rozpoczęcia następnej tury telekinetyka. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego szybkość nie ulega zmniejszeniu."
         ]
       },
       {
@@ -1468,13 +1468,13 @@
       {
         "name": "Fala Wstrząsowa (1/dzień; moc 6. kręgu)",
         "entries": [
-          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi wykonać rzut obronny na Siłę {@dc 17} lub zostać wyrzucone na odległość do 90 stóp w pionie i na odległość do 30 stóp od telekinetyka. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 10 stóp i lądujące {@condition prone}."
+          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi wykonać rzut obronny na Siłę {@dc 17} lub zostać wyrzucone na odległość do 90 stóp w pionie i na odległość do 30 stóp od telekinetyka. Każde stworzenie zostaje następnie uderzone w ziemię, otrzymując {@damage 1d6} obrażenia obuchowe przy upadku z wysokości 10 stóp i ląduje {@condition prone||Powalone}."
         ]
       },
       {
         "name": "Masowe dławienie (1/dzień; moc 6. kręgu; koncentracja)",
         "entries": [
-          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi zdać rzut obronny na Zręczność {@dc 17} lub stać się {@condition restrained||unieruchomionym} na 1 minutę (końce rzutu obronnego na koniec tury). Stworzenie {@condition restrained} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
+          "Każde stworzenie wybrane przez telekinetyka w promieniu 30 stóp od nich musi zdać rzut obronny na Zręczność {@dc 17} lub stać się {@condition restrained||unieruchomionym} na 1 minutę (udany rzut obronny na koniec tury kończy efekt). Stworzenie {@condition restrained||Unieruchomione} w ten sposób otrzymuje 22 ({@damage 5d8}) obrażenia od mocy na początku każdej swojej tury."
         ]
       }
     ],
@@ -1513,9 +1513,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy w tym bloku statystyk, telekinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 13}):",
+          "Oprócz innych mocy w tym bloku statystyk, telekinetyk może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 13}):",
           "Do woli: {@psionic invisible force|TalPsi}, {@psionic shared thoughts|TalPsi}",
           "3/dzień każdy: {@psionic extinguish|TalPsi}, {@psionic penetrating sight|TalPsi}",
           "1/dzień każdy: {@psionic chariot of thought|TalPsi}, {@psionic read thoughts|TalPsi}"
@@ -1524,7 +1524,7 @@
     ],
     "actions": [
       {
-        "name": "Multiatak",
+        "name": "Wieloatak",
         "entries": [
           "Telekinetyk dwukrotnie używa Wstrząsającego Uderzenia."
         ]
@@ -1532,13 +1532,13 @@
       {
         "name": "Wstrząsające Uderzenie (Moc 1. kręgu)",
         "entries": [
-          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 13}, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i upadnie {@condition prone}."
+          "Jedna istota w promieniu 30 stóp od telekinetyka musi wykonać rzut obronny na Siłę {@dc 13}, w przeciwnym razie otrzyma 7 ({@damage 3d4}) obrażeń od mocy i zostanie {@condition prone||Powalona}."
         ]
       },
       {
-        "name": "Miażdżenie Kinetyczne (3/dzień; Moc 3. Zakonu)",
+        "name": "Miażdżenie Kinetyczne (3/dzień; moc 3. kręgu)",
         "entries": [
-          "Telekinetyk celuje w istotę, którą widzą w promieniu 60 stóp od niej, która musi wykonać rzut obronny na Siłę {@dc 13}. W przypadku nieudanego rzutu obronnego cel otrzymuje 18 ({@damage 4d8}) obrażeń od mocy, a jego prędkość wynosi 0 aż do rozpoczęcia następnej tury telekinetyka. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego prędkość nie ulega zmniejszeniu."
+          "Telekinetyk celuje w istotę, którą widzą w promieniu 60 stóp od niej, która musi wykonać rzut obronny na Siłę {@dc 13}. W przypadku nieudanego rzutu obronnego cel otrzymuje 18 ({@damage 4d8}) obrażeń od mocy, a jego szybkość wynosi 0 aż do rozpoczęcia następnej tury telekinetyka. W przypadku powodzenia cel otrzymuje o połowę mniejsze obrażenia, a jego szybkość nie ulega zmniejszeniu."
         ]
       },
       {
@@ -1583,9 +1583,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy opisanych w tym bloku statystyk, telepata może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 15}):",
+          "Oprócz innych mocy opisanych w tym bloku statystyk, telepata może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 15}):",
           "Do woli: {@psionic influence|TalPsi}, {@psionic rewrite|TalPsi}",
           "3/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic make friends|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic veritas|TalPsi}",
           "1/dzień każdy: {@psionic broadcast|TalPsi}, {@psionic read object|TalPsi}, {@psionic reveal the path|TalPsi}"
@@ -1608,16 +1608,16 @@
       {
         "name": "Złamanie (1/dzień; moc 5. kręgu)",
         "entries": [
-          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 90 stóp od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 27 ({@damage 6d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (obrona kończy się na końcu tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
-          "Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
+          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 90 stóp od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 15}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 27 ({@damage 6d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (udany rzut obronny na koniec tury kończy efekt). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
+          "Po złamaniu szybkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
         ]
       },
       {
         "name": "Arlekin (1/dzień; moc 4. kręgu; koncentracja)",
         "entries": [
-          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 120 stóp od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 15} lub zostać {@condition charmed} przez telepatę przez 1 godzinę. Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia.",
+          "Telepata wybiera jedną humanoidalną istotę, którą widzi w promieniu 120 stóp od siebie i która musi wykonać udany rzut obronny na Mądrość {@dc 15} lub zostać {@condition charmed||Oczarowanym} przez telepatę przez 1 godzinę. Podczas gdy cel jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia.",
           "Mogą używać tego połączenia telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
-          "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
+          "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed||Oczarowanym}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
           "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
         ]
       }
@@ -1658,9 +1658,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy opisanych w tym bloku statystyk, telepata może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 17}):",
+          "Oprócz innych mocy opisanych w tym bloku statystyk, telepata może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 17}):",
           "Do woli: {@psionic influence|TalPsi}, {@psionic rewrite|TalPsi}",
           "3/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic make friends|TalPsi}, {@psionic read thoughts|TalPsi}, {@psionic reminisce|TalPsi}, {@psionic veritas|TalPsi}",
           "1/dzień każdy: {@psionic broadcast|TalPsi}, {@psionic fold space|TalPsi}, {@psionic read object|TalPsi}, {@psionic reveal the path|TalPsi}"
@@ -1683,15 +1683,15 @@
       {
         "name": "Złamanie (3/dzień; moc 6. kręgu)",
         "entries": [
-          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 90 stóp od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (obrona kończy się na koniec tury). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
-          "Po złamaniu prędkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
+          "Każda istota w kuli o promieniu 20 stóp, której środek znajduje się w odległości 90 stóp od telepaty, musi wykonać rzut obronny na Inteligencję {@dc 17}. W przypadku nieudanego rzutu obronnego, istota otrzymuje 36 ({@damage 8d8}) obrażeń psychicznych i zostaje złamana na 1 minutę (udany rzut obronny na koniec tury kończy efekt). W przypadku powodzenia, stworzenie otrzymuje o połowę mniejsze obrażenia i nie ulega złamaniu.",
+          "Po złamaniu szybkość stworzenia zmniejsza się o połowę; mają utrudnienie w testach cechy, rzutach ataku i rzutach obronnych; i rzuty ataku przeciwko nim mają przewagę."
         ]
       },
       {
         "name": "Arlekin (3/dzień; moc 4. kręgu; koncentracja)",
         "entries": [
-          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 120 stóp od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 17} lub zostać {@condition charmed} przez telepatę przez 1 godzinę. Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia. Mogą używać tego połączenia telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
-          "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
+          "Telepata wybiera jedną humanoidalną istotę, którą widzi w promieniu 120 stóp od siebie i która musi wykonać udany rzut obronny na Mądrość {@dc 17} lub zostać {@condition charmed||Oczarowanym} przez telepatę przez 1 godzinę. Podczas gdy cel jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia. Mogą używać tego połączenia telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
+          "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed||Oczarowanym}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
           "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
         ]
       },
@@ -1738,9 +1738,9 @@
     "traits": [],
     "spellcasting": [
       {
-        "name": "Uprawnienie",
+        "name": "Moce",
         "entries": [
-          "Oprócz innych mocy opisanych w tym bloku statystyk, telepata może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (oszczędzanie energii {@dc 13}):",
+          "Oprócz innych mocy opisanych w tym bloku statystyk, telepata może manifestować następujące moce, wykorzystując Inteligencję jako zdolność manifestacji (rzut obronny przeciw mocom {@dc 13}):",
           "Do woli: {@psionic influence|TalPsi}, {@psionic rewrite|TalPsi}",
           "3/dzień każdy: {@psionic distant voice|TalPsi}, {@psionic read thoughts|TalPsi}",
           "1/dzień każdy: {@psionic broadcast|TalPsi}, {@psionic read object|TalPsi}"
@@ -1763,9 +1763,9 @@
       {
         "name": "Arlekin (1/dzień; moc 4. kręgu; koncentracja)",
         "entries": [
-          "Telepata wybiera jedną humanoidalną istotę, którego widzi w promieniu 120 stóp od niego, który musi wykonać udany rzut obronny na Mądrość {@dc 13} lub zostać {@condition charmed} przez telepatę przez 1 godzinę.",
-          "Podczas gdy celem jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia. Telepata może używać tego łącza telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
-          "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
+          "Telepata wybiera jedną humanoidalną istotę, którą widzi w promieniu 120 stóp od siebie i która musi wykonać udany rzut obronny na Mądrość {@dc 13} lub zostać {@condition charmed||Oczarowanym} przez telepatę przez 1 godzinę.",
+          "Podczas gdy cel jest w ten sposób {@condition charmed}, telepata ma z nimi połączenie telepatyczne, o ile obaj znajdują się na tym samym planie istnienia. Telepata może używać tego łącza telepatycznego do wydawania celowi poleceń (nie wymaga to żadnego działania), których cel stara się przestrzegać. Jeśli cel wykona rozkaz i nie otrzyma dalszych wskazówek od telepaty, broni się i zachowuje najlepiej jak potrafi.",
+          "Telepata może użyć akcji, aby przejąć całkowitą i precyzyjną kontrolę nad celem {@condition charmed||Oczarowanym}. Do końca następnej tury telepaty cel wykonuje tylko te akcje, które telepata wybierze i nie robi nic więcej. W tym czasie telepata może również spowodować, że cel użyje reakcji, ale wymaga to, aby telepata również użył swojej reakcji.",
           "Za każdym razem, gdy cel otrzymuje obrażenia, wykonuje nowy rzut obronny na Mądrość. Jeśli rzut obronny się powiedzie, stan {@condition charmed} kończy się."
         ]
       }

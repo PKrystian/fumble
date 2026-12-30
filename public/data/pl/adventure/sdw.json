@@ -43,12 +43,12 @@
                     "KM = punkty wytrzymałości",
                     "KP = klasa pancerza",
                     "ST = Stopień Trudności",
-                    "XP = punkty doświadczenia",
-                    "pp = sztuka platyny",
-                    "gp = sztuka złota",
+                    "PD = punkty doświadczenia",
+                    "sp = sztuka platyny",
+                    "sz = sztuka złota",
                     "ep = kawałek(i) elektronu",
-                    "sp = sztuka srebra",
-                    "cp = sztuka miedzi",
+                    "ss = sztuka srebra",
+                    "sm = sztuka miedzi",
                     "BN = postać niezależna",
                     "LG = dobro zgodne z prawem",
                     "CG = chaotyczne dobro",
@@ -305,12 +305,12 @@
                 "KM = punkty wytrzymałości",
                 "KP = klasa pancerza",
                 "ST = Stopień Trudności",
-                "XP = punkty doświadczenia",
-                "pp = sztuka platyny",
-                "gp = sztuka złota",
+                "PD = punkty doświadczenia",
+                "sp = sztuka platyny",
+                "sz = sztuka złota",
                 "ep = kawałek(i) elektronu",
-                "sp = sztuka srebra",
-                "cp = sztuka miedzi",
+                "ss = sztuka srebra",
+                "sm = sztuka miedzi",
                 "BN = postać niezależna",
                 "LG = dobro zgodne z prawem",
                 "CG = chaotyczne dobro",
@@ -340,12 +340,12 @@
             "KM = punkty wytrzymałości",
             "KP = klasa pancerza",
             "ST = Stopień Trudności",
-            "XP = punkty doświadczenia",
-            "pp = sztuka platyny",
-            "gp = sztuka złota",
+            "PD = punkty doświadczenia",
+            "sp = sztuka platyny",
+            "sz = sztuka złota",
             "ep = kawałek(i) elektronu",
-            "sp = sztuka srebra",
-            "cp = sztuka miedzi",
+            "ss = sztuka srebra",
+            "sm = sztuka miedzi",
             "BN = postać niezależna",
             "LG = dobro zgodne z prawem",
             "CG = chaotyczne dobro",
@@ -1063,7 +1063,7 @@
                     ],
                     [
                       "4-10",
-                      "Losowy bibelot z {@book chapter 5|PHB|5|Błyskotki} z {@book Podręcznika Gracza|PHB}",
+                      "Losowy bibelot z {@book rozdziału 5|PHB|5|Błyskotki} z {@book Podręcznika Gracza|PHB}",
                       "10 sz"
                     ],
                     [
@@ -1621,7 +1621,7 @@
                 ],
                 [
                   "4-10",
-                  "Losowy bibelot z {@book chapter 5|PHB|5|Błyskotki} z {@book Podręcznika Gracza|PHB}",
+                  "Losowy bibelot z {@book rozdziału 5|PHB|5|Błyskotki} z {@book Podręcznika Gracza|PHB}",
                   "10 sz"
                 ],
                 [
@@ -1918,7 +1918,7 @@
             ],
             [
               "4-10",
-              "Losowy bibelot z {@book chapter 5|PHB|5|Błyskotki} z {@book Podręcznika Gracza|PHB}",
+              "Losowy bibelot z {@book rozdziału 5|PHB|5|Błyskotki} z {@book Podręcznika Gracza|PHB}",
               "10 sz"
             ],
             [
@@ -3294,7 +3294,7 @@
                       "name": "Pułapka schodowa",
                       "id": "048",
                       "entries": [
-                        "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku Draconic, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
+                        "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku smoczym, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
                       ]
                     }
                   ]
@@ -3313,14 +3313,14 @@
                       ]
                     },
                     "Pąkle na oknie to tak naprawdę zamaskowany {@creature alkilith|MTF}, którego funkcja fałszywego wyglądu sprawia, że wygląda jak pąkle, a nie grzyb (patrz {@adventure dodatek A|SDW|8}). {@creature Lhammaruntosz|SDW} przebywa w obecności alkilitu od tak dawna, że jej szaleństwo nie słabnie, jeśli opuści obecność stworzenia. Kiedy wygląda przez okno alkilitu, doświadcza halucynacji umierających przyjaciół, triumfujących wrogów i innych niewypowiedzianych okropności.",
-                    "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej ocenę wyzwania do 16 (15 000 PD):",
+                    "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej skalę wyzwania do 16 (15 000 PD):",
                     {
                       "type": "entries",
                       "name": "Wrodzone rzucanie zaklęć",
                       "id": "04b",
                       "entries": [
                         "{@creature Lhammaruntosz|SDW} Cecha rzucania zaklęć to Charyzma (rzut obronny przeciw zaklęciom {@dc 17}). Potrafi rzucać następujące zaklęcia, które nie wymagają żadnych elementów materialnych:",
-                        "1/dzień każdy: {@spell create food and water}, {@spell detect thoughts}, {@spell fog cloud}, {@spell speak with animals}"
+                        "1/dzień każdy: {@spell create food and water||Stwórz Jedzenie i Wodę}, {@spell detect thoughts||Wykryj Myśli}, {@spell fog cloud||Chmura Mgły}, {@spell speak with animals||Rozmowa ze Zwierzętami}"
                       ]
                     },
                     {
@@ -3341,7 +3341,7 @@
                           "type": "list",
                           "style": "list-hang-notitle",
                           "items": [
-                            "Sztuczki (do woli): {@spell light}, {@spell mage hand}, {@spell mending}",
+                            "Sztuczki (do woli): {@spell light||Światło}, {@spell mage hand||Dłoń Maga}, {@spell mending||Naprawa}",
                             "Poziom 1 (4 miejsca): {@spell charm person}, {@spell detect magic}, {@spell expeditious retreat}, {@spell sleep}",
                             "2. poziom (3 miejsca): {@spell darkness}, {@spell invisibility}, {@spell suggestion}",
                             "Poziom 3 (3 miejsca): {@spell dispel magic}, {@spell protection from energy}",
@@ -4448,7 +4448,7 @@
                   "name": "Pułapka schodowa",
                   "id": "048",
                   "entries": [
-                    "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku Draconic, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
+                    "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku smoczym, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
                   ]
                 }
               ]
@@ -4467,14 +4467,14 @@
                   ]
                 },
                 "Pąkle na oknie to tak naprawdę zamaskowany {@creature alkilith|MTF}, którego funkcja fałszywego wyglądu sprawia, że wygląda jak pąkle, a nie grzyb (patrz {@adventure dodatek A|SDW|8}). {@creature Lhammaruntosz|SDW} przebywa w obecności alkilitu od tak dawna, że jej szaleństwo nie słabnie, jeśli opuści obecność stworzenia. Kiedy wygląda przez okno alkilitu, doświadcza halucynacji umierających przyjaciół, triumfujących wrogów i innych niewypowiedzianych okropności.",
-                "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej ocenę wyzwania do 16 (15 000 PD):",
+                "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej skalę wyzwania do 16 (15 000 PD):",
                 {
                   "type": "entries",
                   "name": "Wrodzone rzucanie zaklęć",
                   "id": "04b",
                   "entries": [
                     "{@creature Lhammaruntosz|SDW} Cecha rzucania zaklęć to Charyzma (rzut obronny przeciw zaklęciom {@dc 17}). Potrafi rzucać następujące zaklęcia, które nie wymagają żadnych elementów materialnych:",
-                    "1/dzień każdy: {@spell create food and water}, {@spell detect thoughts}, {@spell fog cloud}, {@spell speak with animals}"
+                    "1/dzień każdy: {@spell create food and water||Stwórz Jedzenie i Wodę}, {@spell detect thoughts||Wykryj Myśli}, {@spell fog cloud||Chmura Mgły}, {@spell speak with animals||Rozmowa ze Zwierzętami}"
                   ]
                 },
                 {
@@ -4495,7 +4495,7 @@
                       "type": "list",
                       "style": "list-hang-notitle",
                       "items": [
-                        "Sztuczki (do woli): {@spell light}, {@spell mage hand}, {@spell mending}",
+                        "Sztuczki (do woli): {@spell light||Światło}, {@spell mage hand||Dłoń Maga}, {@spell mending||Naprawa}",
                         "Poziom 1 (4 miejsca): {@spell charm person}, {@spell detect magic}, {@spell expeditious retreat}, {@spell sleep}",
                         "2. poziom (3 miejsca): {@spell darkness}, {@spell invisibility}, {@spell suggestion}",
                         "Poziom 3 (3 miejsca): {@spell dispel magic}, {@spell protection from energy}",
@@ -5590,7 +5590,7 @@
               "name": "Pułapka schodowa",
               "id": "048",
               "entries": [
-                "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku Draconic, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
+                "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku smoczym, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
               ]
             }
           ]
@@ -5609,14 +5609,14 @@
               ]
             },
             "Pąkle na oknie to tak naprawdę zamaskowany {@creature alkilith|MTF}, którego funkcja fałszywego wyglądu sprawia, że wygląda jak pąkle, a nie grzyb (patrz {@adventure dodatek A|SDW|8}). {@creature Lhammaruntosz|SDW} przebywa w obecności alkilitu od tak dawna, że jej szaleństwo nie słabnie, jeśli opuści obecność stworzenia. Kiedy wygląda przez okno alkilitu, doświadcza halucynacji umierających przyjaciół, triumfujących wrogów i innych niewypowiedzianych okropności.",
-            "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej ocenę wyzwania do 16 (15 000 PD):",
+            "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej skalę wyzwania do 16 (15 000 PD):",
             {
               "type": "entries",
               "name": "Wrodzone rzucanie zaklęć",
               "id": "04b",
               "entries": [
                 "{@creature Lhammaruntosz|SDW} Cecha rzucania zaklęć to Charyzma (rzut obronny przeciw zaklęciom {@dc 17}). Potrafi rzucać następujące zaklęcia, które nie wymagają żadnych elementów materialnych:",
-                "1/dzień każdy: {@spell create food and water}, {@spell detect thoughts}, {@spell fog cloud}, {@spell speak with animals}"
+                "1/dzień każdy: {@spell create food and water||Stwórz Jedzenie i Wodę}, {@spell detect thoughts||Wykryj Myśli}, {@spell fog cloud||Chmura Mgły}, {@spell speak with animals||Rozmowa ze Zwierzętami}"
               ]
             },
             {
@@ -5637,7 +5637,7 @@
                   "type": "list",
                   "style": "list-hang-notitle",
                   "items": [
-                    "Sztuczki (do woli): {@spell light}, {@spell mage hand}, {@spell mending}",
+                    "Sztuczki (do woli): {@spell light||Światło}, {@spell mage hand||Dłoń Maga}, {@spell mending||Naprawa}",
                     "Poziom 1 (4 miejsca): {@spell charm person}, {@spell detect magic}, {@spell expeditious retreat}, {@spell sleep}",
                     "2. poziom (3 miejsca): {@spell darkness}, {@spell invisibility}, {@spell suggestion}",
                     "Poziom 3 (3 miejsca): {@spell dispel magic}, {@spell protection from energy}",
@@ -6611,7 +6611,7 @@
           "name": "Pułapka schodowa",
           "id": "048",
           "entries": [
-            "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku Draconic, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
+            "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku smoczym, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
           ]
         }
       ]
@@ -6621,7 +6621,7 @@
       "name": "Pułapka schodowa",
       "id": "048",
       "entries": [
-        "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku Draconic, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
+        "{@spell detect magic} zaklęcie ujawnia, że schody emanują aurą magii zaklinającej. Stworzenie niebędące metalicznym smokiem, które dotknie schodów, musi wykonać udany rzut obronny na Charyzmę {@dc 15} albo zyskuje stan {@condition charmed} na 1 godzinę. Chwila {@condition charmed} w ten sposób istota odczuwa przemożną potrzebę utopienia się i robi wszystko, co w jej mocy, aby to zrobić. Istota, której uda się wykonać rzut obronny lub wypowie na głos przydomek \"Matka Wyrm\" w języku smoczym, będąc w tej komnacie, jest niewrażliwa na działanie schodów przez 24 godziny."
       ]
     },
     "2:049": {
@@ -6638,14 +6638,14 @@
           ]
         },
         "Pąkle na oknie to tak naprawdę zamaskowany {@creature alkilith|MTF}, którego funkcja fałszywego wyglądu sprawia, że wygląda jak pąkle, a nie grzyb (patrz {@adventure dodatek A|SDW|8}). {@creature Lhammaruntosz|SDW} przebywa w obecności alkilitu od tak dawna, że jej szaleństwo nie słabnie, jeśli opuści obecność stworzenia. Kiedy wygląda przez okno alkilitu, doświadcza halucynacji umierających przyjaciół, triumfujących wrogów i innych niewypowiedzianych okropności.",
-        "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej ocenę wyzwania do 16 (15 000 PD):",
+        "{@creature Lhammaruntosz|SDW} jest {@creature adult bronze dragon}, z następującymi dodatkowymi funkcjami, które zwiększają jej skalę wyzwania do 16 (15 000 PD):",
         {
           "type": "entries",
           "name": "Wrodzone rzucanie zaklęć",
           "id": "04b",
           "entries": [
             "{@creature Lhammaruntosz|SDW} Cecha rzucania zaklęć to Charyzma (rzut obronny przeciw zaklęciom {@dc 17}). Potrafi rzucać następujące zaklęcia, które nie wymagają żadnych elementów materialnych:",
-            "1/dzień każdy: {@spell create food and water}, {@spell detect thoughts}, {@spell fog cloud}, {@spell speak with animals}"
+            "1/dzień każdy: {@spell create food and water||Stwórz Jedzenie i Wodę}, {@spell detect thoughts||Wykryj Myśli}, {@spell fog cloud||Chmura Mgły}, {@spell speak with animals||Rozmowa ze Zwierzętami}"
           ]
         },
         {
@@ -6666,7 +6666,7 @@
               "type": "list",
               "style": "list-hang-notitle",
               "items": [
-                "Sztuczki (do woli): {@spell light}, {@spell mage hand}, {@spell mending}",
+                "Sztuczki (do woli): {@spell light||Światło}, {@spell mage hand||Dłoń Maga}, {@spell mending||Naprawa}",
                 "Poziom 1 (4 miejsca): {@spell charm person}, {@spell detect magic}, {@spell expeditious retreat}, {@spell sleep}",
                 "2. poziom (3 miejsca): {@spell darkness}, {@spell invisibility}, {@spell suggestion}",
                 "Poziom 3 (3 miejsca): {@spell dispel magic}, {@spell protection from energy}",
@@ -6687,7 +6687,7 @@
       "id": "04b",
       "entries": [
         "{@creature Lhammaruntosz|SDW} Cecha rzucania zaklęć to Charyzma (rzut obronny przeciw zaklęciom {@dc 17}). Potrafi rzucać następujące zaklęcia, które nie wymagają żadnych elementów materialnych:",
-        "1/dzień każdy: {@spell create food and water}, {@spell detect thoughts}, {@spell fog cloud}, {@spell speak with animals}"
+        "1/dzień każdy: {@spell create food and water||Stwórz Jedzenie i Wodę}, {@spell detect thoughts||Wykryj Myśli}, {@spell fog cloud||Chmura Mgły}, {@spell speak with animals||Rozmowa ze Zwierzętami}"
       ]
     },
     "2:04c": {
@@ -6708,7 +6708,7 @@
           "type": "list",
           "style": "list-hang-notitle",
           "items": [
-            "Sztuczki (do woli): {@spell light}, {@spell mage hand}, {@spell mending}",
+            "Sztuczki (do woli): {@spell light||Światło}, {@spell mage hand||Dłoń Maga}, {@spell mending||Naprawa}",
             "Poziom 1 (4 miejsca): {@spell charm person}, {@spell detect magic}, {@spell expeditious retreat}, {@spell sleep}",
             "2. poziom (3 miejsca): {@spell darkness}, {@spell invisibility}, {@spell suggestion}",
             "Poziom 3 (3 miejsca): {@spell dispel magic}, {@spell protection from energy}",
@@ -6799,7 +6799,7 @@
           "entries": [
             "{@creature Claugiyliamatar|SKT}, nazywany Starym Gnawbone, od prawie dwóch stuleci gnieździ się w jaskini w Lesie Kryptgarden. Długotrwała obecność smoka sprawia, że jaskinia jest miejscem pierwotnej magii, która powoduje rozkwit natury. Niebezpieczna fauna i flora strzeże skarbu Claugiyliamatar, którego jest kilka {@item Crystal Ball||kryształowe kule} i posągi potężnych humanoidalnych istot.",
             "Klika złych ludzkich druidów czci Claugiyliamatar, nazywając siebie Gnawbones. Mieszkają w legowisku, opiekując się strażnikami jaskini i robiąc wszystko, czego żąda smok. Druidzi byli ostatnio zdenerwowani ze względu na coraz częstsze ataki nieumarłych i rosnącą frustrację Claugiyliamatar.",
-            "Każdego dnia więcej nieumarłych sług Ularana Mortusa podróżuje przez Kryptgarden Forest i atakuje legowisko Claugiyliamatar. Choć smok i jej strażnicy z łatwością pokonują nieumarłych, Claugiyliamatar nie jest w stanie odkryć źródła ataków. Celem Ularana Mortusa jest osłabienie stanu psychicznego smoka niepokojem i frustracją, aby Chardansearavitriol, Ebondeath, mógł opętać ciało Claugiyliamatar. Nekromanta wyznaczył jednego ze swoich poruczników, nieumarłego czarownika o imieniu Viantha Cruelhex, jako odpowiedzialnego za organizację tych ataków."
+            "Każdego dnia więcej nieumarłych sług Ularana Mortusa podróżuje przez Kryptgarden Forest i atakuje legowisko Claugiyliamatar. Choć smok i jej strażnicy z łatwością pokonują nieumarłych, Claugiyliamatar nie jest w stanie odkryć źródła ataków. Celem Ularana Mortusa jest osłabienie stanu psychicznego smoka niepokojem i frustracją, aby Chardansearavitriol, Ebondeath, mógł opętać ciało Claugiyliamatar. Organizację tych ataków nekromanta powierzył swojej poruczniczce, nieumarłej czarownicy imieniem Viantha Cruelhex."
           ]
         },
         {
@@ -6857,7 +6857,7 @@
                       "name": "Posągi",
                       "id": "05b",
                       "entries": [
-                        "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerunie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
+                        "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerûnie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
                       ]
                     },
                     {
@@ -12530,7 +12530,7 @@
                           "name": "Argina Therrow",
                           "id": "063",
                           "entries": [
-                            "Przywódczyni Gnawbones to wysoka, szczupła kobieta po sześćdziesiątce, która na cześć Claugiyliamatar pokrywa się zieloną farbą do ciała. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
+                            "Gnawbones przewodzi wysoka, chuda kobieta pod siedemdziesiątkę, która ku czci Claugiyliamatar maluje ciało na zielono. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
                           ]
                         },
                         {
@@ -12546,7 +12546,7 @@
                           "name": "Saija Hurwi",
                           "id": "065",
                           "entries": [
-                            "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerunu."
+                            "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerûnu."
                           ]
                         },
                         {
@@ -12653,7 +12653,7 @@
                       "id": "06c",
                       "entries": [
                         "Cztery posągi w tym legowisku przedstawiają następujące postacie (patrz pasek boczny \"{@area Lair Features|057|x}\"):",
-                        "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarną Kostką i Arcymagiem Waterdeep.",
+                        "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarnym Kijem i Arcymagiem Waterdeep.",
                         "{@b Lady Aribeth de Tylmaranda} to półelf ubrany w zbroję płytową z symbolem Tyra (wyważone łuski spoczywające na młocie bojowym). Była bohaterskim paladynem, który zaatakował Neverwinter, gdy przywódcy miasta niesprawiedliwie dokonali egzekucji na jej kochanku.",
                         "{@b Danica Bonaduce} to szczupły, umięśniony człowiek ubrany w proste ubranie. Ma uniesione pięści w pozycji bojowej bez broni. Była bohaterskim mnichem i panią obecnie zrujnowanej katedry Spirit Soaring w Górach Płatków Śniegu.",
                         "{@b Laerala Silverhanda} to człowiek z długimi włosami splecionymi w wymyślne warkocze, ubrany we wspaniałe powiewne szaty. Jest Otwartym Władcą Waterdeep i jedną z Siedmiu Sióstr wybranych przez Mystrę."
@@ -12782,7 +12782,7 @@
                       ]
                     },
                     "Magiczne połączenie Claugiyliamatar z jej legowiskiem pozwala jej kontrolować mech w tym pokoju, aby śledzić jej różnych humanoidalnych szpiegów na Wybrzeżu Mieczy. Ma osobną mapę Waterdeep, na której toczy się większość jej machinacji. Postać, która była w Waterdeep lub której udało się test Inteligencji ({@skill History}) {@dc 12} wie, że mapa północna przedstawia miasto.",
-                    "Postać, która rozumie Draconic, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
+                    "Postać, która rozumie smoczy, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
                     {
                       "type": "entries",
                       "name": "Ukryta wiadomość",
@@ -12980,7 +12980,7 @@
       "entries": [
         "{@creature Claugiyliamatar|SKT}, nazywany Starym Gnawbone, od prawie dwóch stuleci gnieździ się w jaskini w Lesie Kryptgarden. Długotrwała obecność smoka sprawia, że jaskinia jest miejscem pierwotnej magii, która powoduje rozkwit natury. Niebezpieczna fauna i flora strzeże skarbu Claugiyliamatar, którego jest kilka {@item Crystal Ball||kryształowe kule} i posągi potężnych humanoidalnych istot.",
         "Klika złych ludzkich druidów czci Claugiyliamatar, nazywając siebie Gnawbones. Mieszkają w legowisku, opiekując się strażnikami jaskini i robiąc wszystko, czego żąda smok. Druidzi byli ostatnio zdenerwowani ze względu na coraz częstsze ataki nieumarłych i rosnącą frustrację Claugiyliamatar.",
-        "Każdego dnia więcej nieumarłych sług Ularana Mortusa podróżuje przez Kryptgarden Forest i atakuje legowisko Claugiyliamatar. Choć smok i jej strażnicy z łatwością pokonują nieumarłych, Claugiyliamatar nie jest w stanie odkryć źródła ataków. Celem Ularana Mortusa jest osłabienie stanu psychicznego smoka niepokojem i frustracją, aby Chardansearavitriol, Ebondeath, mógł opętać ciało Claugiyliamatar. Nekromanta wyznaczył jednego ze swoich poruczników, nieumarłego czarownika o imieniu Viantha Cruelhex, jako odpowiedzialnego za organizację tych ataków."
+        "Każdego dnia więcej nieumarłych sług Ularana Mortusa podróżuje przez Kryptgarden Forest i atakuje legowisko Claugiyliamatar. Choć smok i jej strażnicy z łatwością pokonują nieumarłych, Claugiyliamatar nie jest w stanie odkryć źródła ataków. Celem Ularana Mortusa jest osłabienie stanu psychicznego smoka niepokojem i frustracją, aby Chardansearavitriol, Ebondeath, mógł opętać ciało Claugiyliamatar. Organizację tych ataków nekromanta powierzył swojej poruczniczce, nieumarłej czarownicy imieniem Viantha Cruelhex."
       ]
     },
     "3:054": {
@@ -13038,7 +13038,7 @@
                   "name": "Posągi",
                   "id": "05b",
                   "entries": [
-                    "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerunie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
+                    "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerûnie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
                   ]
                 },
                 {
@@ -13112,7 +13112,7 @@
               "name": "Posągi",
               "id": "05b",
               "entries": [
-                "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerunie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
+                "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerûnie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
               ]
             },
             {
@@ -13164,7 +13164,7 @@
       "name": "Posągi",
       "id": "05b",
       "entries": [
-        "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerunie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
+        "Claugiyliamatar zebrała posągi potężnych humanoidek z miejsc w całym Faerûnie i umieściła je w swoim legowisku. Każdy posąg ma 10 stóp wysokości i waży 1000 funtów. Postać zna postać przedstawioną na posągu udanym testem Inteligencji ({@skill History}) {@dc 15}."
       ]
     },
     "3:05c": {
@@ -18831,7 +18831,7 @@
                       "name": "Argina Therrow",
                       "id": "063",
                       "entries": [
-                        "Przywódczyni Gnawbones to wysoka, szczupła kobieta po sześćdziesiątce, która na cześć Claugiyliamatar pokrywa się zieloną farbą do ciała. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
+                        "Gnawbones przewodzi wysoka, chuda kobieta pod siedemdziesiątkę, która ku czci Claugiyliamatar maluje ciało na zielono. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
                       ]
                     },
                     {
@@ -18847,7 +18847,7 @@
                       "name": "Saija Hurwi",
                       "id": "065",
                       "entries": [
-                        "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerunu."
+                        "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerûnu."
                       ]
                     },
                     {
@@ -18954,7 +18954,7 @@
                   "id": "06c",
                   "entries": [
                     "Cztery posągi w tym legowisku przedstawiają następujące postacie (patrz pasek boczny \"{@area Lair Features|057|x}\"):",
-                    "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarną Kostką i Arcymagiem Waterdeep.",
+                    "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarnym Kijem i Arcymagiem Waterdeep.",
                     "{@b Lady Aribeth de Tylmaranda} to półelf ubrany w zbroję płytową z symbolem Tyra (wyważone łuski spoczywające na młocie bojowym). Była bohaterskim paladynem, który zaatakował Neverwinter, gdy przywódcy miasta niesprawiedliwie dokonali egzekucji na jej kochanku.",
                     "{@b Danica Bonaduce} to szczupły, umięśniony człowiek ubrany w proste ubranie. Ma uniesione pięści w pozycji bojowej bez broni. Była bohaterskim mnichem i panią obecnie zrujnowanej katedry Spirit Soaring w Górach Płatków Śniegu.",
                     "{@b Laerala Silverhanda} to człowiek z długimi włosami splecionymi w wymyślne warkocze, ubrany we wspaniałe powiewne szaty. Jest Otwartym Władcą Waterdeep i jedną z Siedmiu Sióstr wybranych przez Mystrę."
@@ -19083,7 +19083,7 @@
                   ]
                 },
                 "Magiczne połączenie Claugiyliamatar z jej legowiskiem pozwala jej kontrolować mech w tym pokoju, aby śledzić jej różnych humanoidalnych szpiegów na Wybrzeżu Mieczy. Ma osobną mapę Waterdeep, na której toczy się większość jej machinacji. Postać, która była w Waterdeep lub której udało się test Inteligencji ({@skill History}) {@dc 12} wie, że mapa północna przedstawia miasto.",
-                "Postać, która rozumie Draconic, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
+                "Postać, która rozumie smoczy, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
                 {
                   "type": "entries",
                   "name": "Ukryta wiadomość",
@@ -24903,7 +24903,7 @@
                   "name": "Argina Therrow",
                   "id": "063",
                   "entries": [
-                    "Przywódczyni Gnawbones to wysoka, szczupła kobieta po sześćdziesiątce, która na cześć Claugiyliamatar pokrywa się zieloną farbą do ciała. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
+                    "Gnawbones przewodzi wysoka, chuda kobieta pod siedemdziesiątkę, która ku czci Claugiyliamatar maluje ciało na zielono. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
                   ]
                 },
                 {
@@ -24919,7 +24919,7 @@
                   "name": "Saija Hurwi",
                   "id": "065",
                   "entries": [
-                    "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerunu."
+                    "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerûnu."
                   ]
                 },
                 {
@@ -25026,7 +25026,7 @@
               "id": "06c",
               "entries": [
                 "Cztery posągi w tym legowisku przedstawiają następujące postacie (patrz pasek boczny \"{@area Lair Features|057|x}\"):",
-                "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarną Kostką i Arcymagiem Waterdeep.",
+                "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarnym Kijem i Arcymagiem Waterdeep.",
                 "{@b Lady Aribeth de Tylmaranda} to półelf ubrany w zbroję płytową z symbolem Tyra (wyważone łuski spoczywające na młocie bojowym). Była bohaterskim paladynem, który zaatakował Neverwinter, gdy przywódcy miasta niesprawiedliwie dokonali egzekucji na jej kochanku.",
                 "{@b Danica Bonaduce} to szczupły, umięśniony człowiek ubrany w proste ubranie. Ma uniesione pięści w pozycji bojowej bez broni. Była bohaterskim mnichem i panią obecnie zrujnowanej katedry Spirit Soaring w Górach Płatków Śniegu.",
                 "{@b Laerala Silverhanda} to człowiek z długimi włosami splecionymi w wymyślne warkocze, ubrany we wspaniałe powiewne szaty. Jest Otwartym Władcą Waterdeep i jedną z Siedmiu Sióstr wybranych przez Mystrę."
@@ -25155,7 +25155,7 @@
               ]
             },
             "Magiczne połączenie Claugiyliamatar z jej legowiskiem pozwala jej kontrolować mech w tym pokoju, aby śledzić jej różnych humanoidalnych szpiegów na Wybrzeżu Mieczy. Ma osobną mapę Waterdeep, na której toczy się większość jej machinacji. Postać, która była w Waterdeep lub której udało się test Inteligencji ({@skill History}) {@dc 12} wie, że mapa północna przedstawia miasto.",
-            "Postać, która rozumie Draconic, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
+            "Postać, która rozumie smoczy, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
             {
               "type": "entries",
               "name": "Ukryta wiadomość",
@@ -25268,7 +25268,7 @@
               "name": "Argina Therrow",
               "id": "063",
               "entries": [
-                "Przywódczyni Gnawbones to wysoka, szczupła kobieta po sześćdziesiątce, która na cześć Claugiyliamatar pokrywa się zieloną farbą do ciała. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
+                "Gnawbones przewodzi wysoka, chuda kobieta pod siedemdziesiątkę, która ku czci Claugiyliamatar maluje ciało na zielono. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
               ]
             },
             {
@@ -25284,7 +25284,7 @@
               "name": "Saija Hurwi",
               "id": "065",
               "entries": [
-                "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerunu."
+                "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerûnu."
               ]
             },
             {
@@ -25304,7 +25304,7 @@
       "name": "Argina Therrow",
       "id": "063",
       "entries": [
-        "Przywódczyni Gnawbones to wysoka, szczupła kobieta po sześćdziesiątce, która na cześć Claugiyliamatar pokrywa się zieloną farbą do ciała. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
+        "Gnawbones przewodzi wysoka, chuda kobieta pod siedemdziesiątkę, która ku czci Claugiyliamatar maluje ciało na zielono. Smok pożerał bandytów atakujących Arginę, gdy była młodą dziewczyną. Argina postrzega Claugiyliamatar jako wybawiciela tych, którzy oddają się smokowi i jest fanatyczna w swojej lojalności."
       ]
     },
     "3:064": {
@@ -25320,7 +25320,7 @@
       "name": "Saija Hurwi",
       "id": "065",
       "entries": [
-        "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerunu."
+        "Sajia dołączyła do Gnawbones po usłyszeniu opowieści o umiejętnościach Claugiyliamatara w magii natury. Osiemnastoletnia kobieta woli towarzystwo zwierząt od ludzi i często mówi o swoim pragnieniu pomocy zwierzętom w podboju Faerûnu."
       ]
     },
     "3:066": {
@@ -25439,7 +25439,7 @@
           "id": "06c",
           "entries": [
             "Cztery posągi w tym legowisku przedstawiają następujące postacie (patrz pasek boczny \"{@area Lair Features|057|x}\"):",
-            "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarną Kostką i Arcymagiem Waterdeep.",
+            "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarnym Kijem i Arcymagiem Waterdeep.",
             "{@b Lady Aribeth de Tylmaranda} to półelf ubrany w zbroję płytową z symbolem Tyra (wyważone łuski spoczywające na młocie bojowym). Była bohaterskim paladynem, który zaatakował Neverwinter, gdy przywódcy miasta niesprawiedliwie dokonali egzekucji na jej kochanku.",
             "{@b Danica Bonaduce} to szczupły, umięśniony człowiek ubrany w proste ubranie. Ma uniesione pięści w pozycji bojowej bez broni. Była bohaterskim mnichem i panią obecnie zrujnowanej katedry Spirit Soaring w Górach Płatków Śniegu.",
             "{@b Laerala Silverhanda} to człowiek z długimi włosami splecionymi w wymyślne warkocze, ubrany we wspaniałe powiewne szaty. Jest Otwartym Władcą Waterdeep i jedną z Siedmiu Sióstr wybranych przez Mystrę."
@@ -25453,7 +25453,7 @@
       "id": "06c",
       "entries": [
         "Cztery posągi w tym legowisku przedstawiają następujące postacie (patrz pasek boczny \"{@area Lair Features|057|x}\"):",
-        "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarną Kostką i Arcymagiem Waterdeep.",
+        "{@b Vajra Safahr} to człowiek przedstawiony z krótkimi włosami, pięknym, ale praktycznym ubraniem i cienką laską z głową wilka, pokrytą runami, która jest wyższa od niej. Jest obecną Czarnym Kijem i Arcymagiem Waterdeep.",
         "{@b Lady Aribeth de Tylmaranda} to półelf ubrany w zbroję płytową z symbolem Tyra (wyważone łuski spoczywające na młocie bojowym). Była bohaterskim paladynem, który zaatakował Neverwinter, gdy przywódcy miasta niesprawiedliwie dokonali egzekucji na jej kochanku.",
         "{@b Danica Bonaduce} to szczupły, umięśniony człowiek ubrany w proste ubranie. Ma uniesione pięści w pozycji bojowej bez broni. Była bohaterskim mnichem i panią obecnie zrujnowanej katedry Spirit Soaring w Górach Płatków Śniegu.",
         "{@b Laerala Silverhanda} to człowiek z długimi włosami splecionymi w wymyślne warkocze, ubrany we wspaniałe powiewne szaty. Jest Otwartym Władcą Waterdeep i jedną z Siedmiu Sióstr wybranych przez Mystrę."
@@ -25626,7 +25626,7 @@
           ]
         },
         "Magiczne połączenie Claugiyliamatar z jej legowiskiem pozwala jej kontrolować mech w tym pokoju, aby śledzić jej różnych humanoidalnych szpiegów na Wybrzeżu Mieczy. Ma osobną mapę Waterdeep, na której toczy się większość jej machinacji. Postać, która była w Waterdeep lub której udało się test Inteligencji ({@skill History}) {@dc 12} wie, że mapa północna przedstawia miasto.",
-        "Postać, która rozumie Draconic, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
+        "Postać, która rozumie smoczy, wie, że każda runa to pojedyncza litera smoczego alfabetu. Każda przedstawiona runa różni się od pozostałych i reprezentuje innego agenta pracującego dla smoka. W pobliżu Leilona nie ma run. Oprócz Waterdeep Claugiyliamatar ma agentów w miastach Luskan, Baldur's Gate, Neverwinter i Elturel.",
         {
           "type": "entries",
           "name": "Ukryta wiadomość",
@@ -25969,7 +25969,7 @@
                 "Opancerzony pancernik wykonany z metalu i kości spoczywa na skalistym zboczu w zatoce. Płomienie tryskają z pieca zamontowanego na głównym maszcie, a jego postrzępione żagle są uszyte ze zużytej skóry. Barbarzyńskie półorki patrolują jego pokłady i są w pogotowiu, gotowe do użycia jego śmiercionośnej machiny oblężniczej. Do łuku przywiązany jest szkielet olbrzyma ściskającego halabardę. Ponad tuzin zombie wbija się w kołki wbite w skały wokół statku."
               ]
             },
-            "Zwiad pancernika lub dostanie się na pokład niezauważonym to pierwsze wyzwania stojące przed drużyną. Postacie próbujące zakraść się do statku muszą pomyślnie przejść grupowy test Zręczności ({@skill Stealth}) {@dc 15}, z przewagą, jeśli spróbują tego zadania w nocy. W przypadku niepowodzenia kultyści na pokładzie zauważają ich i otwierają ogień z machin oblężniczych zamontowanych na ich statku (patrz {@adventure areas D3|SDW|4|D3. Główny pokład}-{@adventure D5|SDW|4|D5. Pokład dziobowy} i {@adventure D7|SDW|4|D7. Pokład kupy}). Postacie znajdują się w odległości 200 stóp od statku, jeśli zostaną zauważone w dzień, lub 100 stóp, jeśli zostaną zauważone w nocy.",
+            "Zwiad pancernika lub dostanie się na pokład niezauważonym to pierwsze wyzwania stojące przed drużyną. Postacie próbujące zakraść się do statku muszą pomyślnie przejść grupowy test Zręczności ({@skill Stealth}) {@dc 15}, z przewagą, jeśli spróbują tego zadania w nocy. W przypadku niepowodzenia kultyści na pokładzie zauważają ich i otwierają ogień z machin oblężniczych zamontowanych na ich statku (patrz {@adventure obszary D3|SDW|4|D3. Główny pokład}-{@adventure D5|SDW|4|D5. Pokład dziobowy} i {@adventure D7|SDW|4|D7. Pokład kupy}). Postacie znajdują się w odległości 200 stóp od statku, jeśli zostaną zauważone w dzień, lub 100 stóp, jeśli zostaną zauważone w nocy.",
             {
               "type": "entries",
               "name": "Postawione zombie",
@@ -26000,8 +26000,8 @@
               "name": "Dusza Rycerza Śmierci",
               "id": "094",
               "entries": [
-                "Dusza rycerza śmierci Emberlost jest związana z kościami pancernika. Jako świadoma, nieumarła istota, Emberlost może widzieć i rozmawiać przez szkieletowy galion ({@adventure area D2|SDW|4|D2. Szkieletowa figurantka}), swoje własne zwłoki pod pokładem ({@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}) lub kulę piekielnego ognia zamontowaną na głównym maszcie ({@adventure area D4|SDW|4|D4. Kula Piekielnego Ognia}). Rycerz śmierci ma modyfikator Mądrości ({@skill Perception}) wynoszący +3 i pasywną Mądrość ({@skill Perception}) wynoszącą 13.",
-                "Rycerz Śmierci służy tylko stworzeniom, którym chce być posłuszny. Fheralai Stormsworn uspokoił go, wykorzystując porwanego barda do śpiewania mu pieśni z jego ojczyzny. Jeśli bard przestanie śpiewać wbrew woli Emberlosta lub zostanie usunięty ze statku, drednaught ze złością zeskoczy ze skał i wycofuje się do morza. Według twojego uznania nawiedzoną duszę rycerza śmierci można pozyskać w inny sposób (więcej informacji na temat tego przeklętego stworzenia można znaleźć w {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}).",
+                "Dusza rycerza śmierci Emberlost jest związana z kościami pancernika. Jako świadoma, nieumarła istota, Emberlost może widzieć i rozmawiać przez szkieletowy galion ({@adventure obszar D2|SDW|4|D2. Szkieletowa figurantka}), swoje własne zwłoki pod pokładem ({@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci}) lub kulę piekielnego ognia zamontowaną na głównym maszcie ({@adventure obszar D4|SDW|4|D4. Kula Piekielnego Ognia}). Rycerz śmierci ma modyfikator Mądrości ({@skill Perception}) wynoszący +3 i pasywną Mądrość ({@skill Perception}) wynoszącą 13.",
+                "Rycerz Śmierci służy tylko stworzeniom, którym chce być posłuszny. Fheralai Stormsworn uspokoił go, wykorzystując porwanego barda do śpiewania mu pieśni z jego ojczyzny. Jeśli bard przestanie śpiewać wbrew woli Emberlosta lub zostanie usunięty ze statku, drednaught ze złością zeskoczy ze skał i wycofuje się do morza. Według twojego uznania nawiedzoną duszę rycerza śmierci można pozyskać w inny sposób (więcej informacji na temat tego przeklętego stworzenia można znaleźć w {@adventure obszarze D17|SDW|4|D17. Dusza Rycerza Śmierci}).",
                 {
                   "type": "inset",
                   "name": "Cechy Dreadnaughta",
@@ -27536,7 +27536,7 @@
                   "id": "09d",
                   "entries": [
                     "Na głównym pokładzie znajdują się schody schodzące do wnętrzności statku, balista zamontowana na obrotowej platformie (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) oraz właz otwierający się do zapasów statku. Właz może otworzyć jedynie stworzenie, którego łączny wynik Siły wynosi 18 lub więcej.",
-                    "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure areas D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
+                    "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure obszary D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
                   ]
                 },
                 {
@@ -27569,7 +27569,7 @@
                   "id": "0a1",
                   "entries": [
                     "Dwa mangonele skierowane tyłem do kierunku jazdy (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) są zamontowane na pokładzie rufowym i chronione przez dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}). Ponieważ broń ta może strzelać tylko w tył statku, kotwicy nie mogą jej używać do celowania w inne pokłady. Jeśli na dole wybuchnie walka, anachoreci poruszają się pieszo, aby stoczyć walkę wręcz lub rzucić {@spell Lightning Bolt||pioruny} w stronę intruzów.",
-                    "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure area D13|SDW|4|D13. Magazine. }"
+                    "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure obszar D13|SDW|4|D13. Magazine. }"
                   ]
                 },
                 {
@@ -27626,7 +27626,7 @@
                       "name": "Kadra",
                       "id": "0a8",
                       "entries": [
-                        "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci})."
+                        "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci})."
                       ]
                     }
                   ]
@@ -27652,7 +27652,7 @@
                   "name": "D13. Magazyn",
                   "id": "0ab",
                   "entries": [
-                    "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure area D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
+                    "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure obszar D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
                   ]
                 },
                 {
@@ -27719,7 +27719,7 @@
                   "name": "D19. Cela więzienna",
                   "id": "0b3",
                   "entries": [
-                    "Kiedy bard Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
+                    "Kiedy bard Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
                   ]
                 },
                 {
@@ -27798,7 +27798,7 @@
             "Opancerzony pancernik wykonany z metalu i kości spoczywa na skalistym zboczu w zatoce. Płomienie tryskają z pieca zamontowanego na głównym maszcie, a jego postrzępione żagle są uszyte ze zużytej skóry. Barbarzyńskie półorki patrolują jego pokłady i są w pogotowiu, gotowe do użycia jego śmiercionośnej machiny oblężniczej. Do łuku przywiązany jest szkielet olbrzyma ściskającego halabardę. Ponad tuzin zombie wbija się w kołki wbite w skały wokół statku."
           ]
         },
-        "Zwiad pancernika lub dostanie się na pokład niezauważonym to pierwsze wyzwania stojące przed drużyną. Postacie próbujące zakraść się do statku muszą pomyślnie przejść grupowy test Zręczności ({@skill Stealth}) {@dc 15}, z przewagą, jeśli spróbują tego zadania w nocy. W przypadku niepowodzenia kultyści na pokładzie zauważają ich i otwierają ogień z machin oblężniczych zamontowanych na ich statku (patrz {@adventure areas D3|SDW|4|D3. Główny pokład}-{@adventure D5|SDW|4|D5. Pokład dziobowy} i {@adventure D7|SDW|4|D7. Pokład kupy}). Postacie znajdują się w odległości 200 stóp od statku, jeśli zostaną zauważone w dzień, lub 100 stóp, jeśli zostaną zauważone w nocy.",
+        "Zwiad pancernika lub dostanie się na pokład niezauważonym to pierwsze wyzwania stojące przed drużyną. Postacie próbujące zakraść się do statku muszą pomyślnie przejść grupowy test Zręczności ({@skill Stealth}) {@dc 15}, z przewagą, jeśli spróbują tego zadania w nocy. W przypadku niepowodzenia kultyści na pokładzie zauważają ich i otwierają ogień z machin oblężniczych zamontowanych na ich statku (patrz {@adventure obszary D3|SDW|4|D3. Główny pokład}-{@adventure D5|SDW|4|D5. Pokład dziobowy} i {@adventure D7|SDW|4|D7. Pokład kupy}). Postacie znajdują się w odległości 200 stóp od statku, jeśli zostaną zauważone w dzień, lub 100 stóp, jeśli zostaną zauważone w nocy.",
         {
           "type": "entries",
           "name": "Postawione zombie",
@@ -27829,8 +27829,8 @@
           "name": "Dusza Rycerza Śmierci",
           "id": "094",
           "entries": [
-            "Dusza rycerza śmierci Emberlost jest związana z kościami pancernika. Jako świadoma, nieumarła istota, Emberlost może widzieć i rozmawiać przez szkieletowy galion ({@adventure area D2|SDW|4|D2. Szkieletowa figurantka}), swoje własne zwłoki pod pokładem ({@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}) lub kulę piekielnego ognia zamontowaną na głównym maszcie ({@adventure area D4|SDW|4|D4. Kula Piekielnego Ognia}). Rycerz śmierci ma modyfikator Mądrości ({@skill Perception}) wynoszący +3 i pasywną Mądrość ({@skill Perception}) wynoszącą 13.",
-            "Rycerz Śmierci służy tylko stworzeniom, którym chce być posłuszny. Fheralai Stormsworn uspokoił go, wykorzystując porwanego barda do śpiewania mu pieśni z jego ojczyzny. Jeśli bard przestanie śpiewać wbrew woli Emberlosta lub zostanie usunięty ze statku, drednaught ze złością zeskoczy ze skał i wycofuje się do morza. Według twojego uznania nawiedzoną duszę rycerza śmierci można pozyskać w inny sposób (więcej informacji na temat tego przeklętego stworzenia można znaleźć w {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}).",
+            "Dusza rycerza śmierci Emberlost jest związana z kościami pancernika. Jako świadoma, nieumarła istota, Emberlost może widzieć i rozmawiać przez szkieletowy galion ({@adventure obszar D2|SDW|4|D2. Szkieletowa figurantka}), swoje własne zwłoki pod pokładem ({@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci}) lub kulę piekielnego ognia zamontowaną na głównym maszcie ({@adventure obszar D4|SDW|4|D4. Kula Piekielnego Ognia}). Rycerz śmierci ma modyfikator Mądrości ({@skill Perception}) wynoszący +3 i pasywną Mądrość ({@skill Perception}) wynoszącą 13.",
+            "Rycerz Śmierci służy tylko stworzeniom, którym chce być posłuszny. Fheralai Stormsworn uspokoił go, wykorzystując porwanego barda do śpiewania mu pieśni z jego ojczyzny. Jeśli bard przestanie śpiewać wbrew woli Emberlosta lub zostanie usunięty ze statku, drednaught ze złością zeskoczy ze skał i wycofuje się do morza. Według twojego uznania nawiedzoną duszę rycerza śmierci można pozyskać w inny sposób (więcej informacji na temat tego przeklętego stworzenia można znaleźć w {@adventure obszarze D17|SDW|4|D17. Dusza Rycerza Śmierci}).",
             {
               "type": "inset",
               "name": "Cechy Dreadnaughta",
@@ -29365,7 +29365,7 @@
               "id": "09d",
               "entries": [
                 "Na głównym pokładzie znajdują się schody schodzące do wnętrzności statku, balista zamontowana na obrotowej platformie (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) oraz właz otwierający się do zapasów statku. Właz może otworzyć jedynie stworzenie, którego łączny wynik Siły wynosi 18 lub więcej.",
-                "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure areas D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
+                "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure obszary D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
               ]
             },
             {
@@ -29398,7 +29398,7 @@
               "id": "0a1",
               "entries": [
                 "Dwa mangonele skierowane tyłem do kierunku jazdy (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) są zamontowane na pokładzie rufowym i chronione przez dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}). Ponieważ broń ta może strzelać tylko w tył statku, kotwicy nie mogą jej używać do celowania w inne pokłady. Jeśli na dole wybuchnie walka, anachoreci poruszają się pieszo, aby stoczyć walkę wręcz lub rzucić {@spell Lightning Bolt||pioruny} w stronę intruzów.",
-                "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure area D13|SDW|4|D13. Magazine. }"
+                "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure obszar D13|SDW|4|D13. Magazine. }"
               ]
             },
             {
@@ -29455,7 +29455,7 @@
                   "name": "Kadra",
                   "id": "0a8",
                   "entries": [
-                    "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci})."
+                    "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci})."
                   ]
                 }
               ]
@@ -29481,7 +29481,7 @@
               "name": "D13. Magazyn",
               "id": "0ab",
               "entries": [
-                "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure area D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
+                "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure obszar D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
               ]
             },
             {
@@ -29548,7 +29548,7 @@
               "name": "D19. Cela więzienna",
               "id": "0b3",
               "entries": [
-                "Kiedy bard Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
+                "Kiedy bard Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
               ]
             },
             {
@@ -29609,8 +29609,8 @@
       "name": "Dusza Rycerza Śmierci",
       "id": "094",
       "entries": [
-        "Dusza rycerza śmierci Emberlost jest związana z kościami pancernika. Jako świadoma, nieumarła istota, Emberlost może widzieć i rozmawiać przez szkieletowy galion ({@adventure area D2|SDW|4|D2. Szkieletowa figurantka}), swoje własne zwłoki pod pokładem ({@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}) lub kulę piekielnego ognia zamontowaną na głównym maszcie ({@adventure area D4|SDW|4|D4. Kula Piekielnego Ognia}). Rycerz śmierci ma modyfikator Mądrości ({@skill Perception}) wynoszący +3 i pasywną Mądrość ({@skill Perception}) wynoszącą 13.",
-        "Rycerz Śmierci służy tylko stworzeniom, którym chce być posłuszny. Fheralai Stormsworn uspokoił go, wykorzystując porwanego barda do śpiewania mu pieśni z jego ojczyzny. Jeśli bard przestanie śpiewać wbrew woli Emberlosta lub zostanie usunięty ze statku, drednaught ze złością zeskoczy ze skał i wycofuje się do morza. Według twojego uznania nawiedzoną duszę rycerza śmierci można pozyskać w inny sposób (więcej informacji na temat tego przeklętego stworzenia można znaleźć w {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}).",
+        "Dusza rycerza śmierci Emberlost jest związana z kościami pancernika. Jako świadoma, nieumarła istota, Emberlost może widzieć i rozmawiać przez szkieletowy galion ({@adventure obszar D2|SDW|4|D2. Szkieletowa figurantka}), swoje własne zwłoki pod pokładem ({@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci}) lub kulę piekielnego ognia zamontowaną na głównym maszcie ({@adventure obszar D4|SDW|4|D4. Kula Piekielnego Ognia}). Rycerz śmierci ma modyfikator Mądrości ({@skill Perception}) wynoszący +3 i pasywną Mądrość ({@skill Perception}) wynoszącą 13.",
+        "Rycerz Śmierci służy tylko stworzeniom, którym chce być posłuszny. Fheralai Stormsworn uspokoił go, wykorzystując porwanego barda do śpiewania mu pieśni z jego ojczyzny. Jeśli bard przestanie śpiewać wbrew woli Emberlosta lub zostanie usunięty ze statku, drednaught ze złością zeskoczy ze skał i wycofuje się do morza. Według twojego uznania nawiedzoną duszę rycerza śmierci można pozyskać w inny sposób (więcej informacji na temat tego przeklętego stworzenia można znaleźć w {@adventure obszarze D17|SDW|4|D17. Dusza Rycerza Śmierci}).",
         {
           "type": "inset",
           "name": "Cechy Dreadnaughta",
@@ -31169,7 +31169,7 @@
           "id": "09d",
           "entries": [
             "Na głównym pokładzie znajdują się schody schodzące do wnętrzności statku, balista zamontowana na obrotowej platformie (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) oraz właz otwierający się do zapasów statku. Właz może otworzyć jedynie stworzenie, którego łączny wynik Siły wynosi 18 lub więcej.",
-            "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure areas D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
+            "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure obszary D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
           ]
         },
         {
@@ -31202,7 +31202,7 @@
           "id": "0a1",
           "entries": [
             "Dwa mangonele skierowane tyłem do kierunku jazdy (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) są zamontowane na pokładzie rufowym i chronione przez dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}). Ponieważ broń ta może strzelać tylko w tył statku, kotwicy nie mogą jej używać do celowania w inne pokłady. Jeśli na dole wybuchnie walka, anachoreci poruszają się pieszo, aby stoczyć walkę wręcz lub rzucić {@spell Lightning Bolt||pioruny} w stronę intruzów.",
-            "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure area D13|SDW|4|D13. Magazine. }"
+            "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure obszar D13|SDW|4|D13. Magazine. }"
           ]
         },
         {
@@ -31259,7 +31259,7 @@
               "name": "Kadra",
               "id": "0a8",
               "entries": [
-                "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci})."
+                "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci})."
               ]
             }
           ]
@@ -31285,7 +31285,7 @@
           "name": "D13. Magazyn",
           "id": "0ab",
           "entries": [
-            "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure area D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
+            "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure obszar D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
           ]
         },
         {
@@ -31352,7 +31352,7 @@
           "name": "D19. Cela więzienna",
           "id": "0b3",
           "entries": [
-            "Kiedy bard Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
+            "Kiedy bard Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
           ]
         },
         {
@@ -31421,7 +31421,7 @@
       "id": "09d",
       "entries": [
         "Na głównym pokładzie znajdują się schody schodzące do wnętrzności statku, balista zamontowana na obrotowej platformie (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) oraz właz otwierający się do zapasów statku. Właz może otworzyć jedynie stworzenie, którego łączny wynik Siły wynosi 18 lub więcej.",
-        "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure areas D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
+        "Dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}) stacjonują przy baliście, a dodatkowy {@creature Anchorite of Talos|DIP|pustelnik} znajduje się na pokładzie na każde dwie postacie w drużynie, łącznie z pomocnikami. Jeśli dojdzie tu do walki, kotwice na dziobie i nadbudówce ({@adventure obszary D5|SDW|4|D5. Pokład dziobowy} i {@adventure D6|SDW|4|D6. Nadbudówka}) reagują natychmiast."
       ]
     },
     "4:09e": {
@@ -31454,7 +31454,7 @@
       "id": "0a1",
       "entries": [
         "Dwa mangonele skierowane tyłem do kierunku jazdy (patrz \"{@book Siege Equipment|DMG|8|Sprzęt oblężniczy}\" w rozdziale 8 {@book Przewodnika Mistrza Podziemi|DMG}) są zamontowane na pokładzie rufowym i chronione przez dwa {@creature Anchorite of Talos|DIP|anchoryci Talosa} (patrz {@adventure dodatek A|SDW|8}). Ponieważ broń ta może strzelać tylko w tył statku, kotwicy nie mogą jej używać do celowania w inne pokłady. Jeśli na dole wybuchnie walka, anachoreci poruszają się pieszo, aby stoczyć walkę wręcz lub rzucić {@spell Lightning Bolt||pioruny} w stronę intruzów.",
-        "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure area D13|SDW|4|D13. Magazine. }"
+        "Właz otwiera się w głęboki na 20 stóp szyb prowadzący do magazynu statku. Podczas walk morskich za pomocą łyżki i wciągarki wyciąga się kamienie z magazynka w celu załadowania mangoneli. Postać może zejść po łańcuchu, aby uzyskać dostęp do magazynu pod adresem {@adventure obszar D13|SDW|4|D13. Magazine. }"
       ]
     },
     "4:0a2": {
@@ -31528,7 +31528,7 @@
           "name": "Kadra",
           "id": "0a8",
           "entries": [
-            "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci})."
+            "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci})."
           ]
         }
       ]
@@ -31538,7 +31538,7 @@
       "name": "Kadra",
       "id": "0a8",
       "entries": [
-        "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci})."
+        "Raz dziennie, gdy pancernik musi się ruszyć, rycerz śmierci może ożywić załogę wioślarską składającą się z pięćdziesięciu {@creature Skeleton||szkielety} ze zgromadzonych tutaj kości. Dzieje się tak na koniec zadania, jeśli gracze przestaną śpiewać Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci})."
       ]
     },
     "4:0a9": {
@@ -31570,7 +31570,7 @@
       "name": "D13. Magazyn",
       "id": "0ab",
       "entries": [
-        "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure area D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
+        "W tej komorze znajdują się żelazne kule, bełty balisty i kamienie służące do machiny oblężniczej statku. Stąd wysoki na 20 stóp szyb wznosi się na pokład rufowy ({@adventure obszar D7|SDW|4|D7. Pokład kupy}), gdzie z wciągarki zwisa łyżka i łańcuch. Postać może wspiąć się po łańcuchu, aby wspiąć się na pokład rufowy."
       ]
     },
     "4:0ac": {
@@ -31653,7 +31653,7 @@
       "name": "D19. Cela więzienna",
       "id": "0b3",
       "entries": [
-        "Kiedy bard Tarbin Tul (patrz {@adventure area D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
+        "Kiedy bard Tarbin Tul (patrz {@adventure obszar D17|SDW|4|D17. Dusza Rycerza Śmierci}) staje się zbyt wyczerpany, aby wystąpić, anachoreci zamykają go w tej zimnej celi, aby mógł zregenerować siły. Drzwi są magicznie zamknięte zaklęciem {@spell arcane lock} i można je otworzyć jedynie poprzez rzucenie {@spell knock} lub {@spell dispel magic}. Otwarcie drzwi ostrzega duszę rycerza śmierci o obecności intruzów wewnątrz statku."
       ]
     },
     "4:0b4": {
@@ -32448,7 +32448,7 @@
                   "name": "I8. Drugie piętro Wieży Strażniczej Północnej",
                   "id": "0d6",
                   "entries": [
-                    "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book chapter 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
+                    "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book rozdział 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
                   ]
                 },
                 {
@@ -33341,7 +33341,7 @@
               "name": "I8. Drugie piętro Wieży Strażniczej Północnej",
               "id": "0d6",
               "entries": [
-                "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book chapter 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
+                "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book rozdział 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
               ]
             },
             {
@@ -33505,7 +33505,7 @@
           "name": "I8. Drugie piętro Wieży Strażniczej Północnej",
           "id": "0d6",
           "entries": [
-            "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book chapter 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
+            "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book rozdział 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
           ]
         },
         {
@@ -33727,7 +33727,7 @@
       "name": "I8. Drugie piętro Wieży Strażniczej Północnej",
       "id": "0d6",
       "entries": [
-        "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book chapter 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
+        "Drugie piętro północnej wieży strażniczej ma sufit o wysokości 10 stóp. Obszar ten jest zaopatrzony w towary handlowe (patrz {@book rozdział 5|PHB|5|Towary Handlowe} w {@book Podręczniku Gracza|PHB}) o łącznej wartości 300 sz, które zostały skradzione z przyczep kempingowych na drodze."
       ]
     },
     "5:0d7": {
@@ -36767,7 +36767,7 @@
       "id": "0f0",
       "entries": [
         "Przygoda może zakończyć się na kilka sposobów. Idealnie byłoby, gdyby kończył się poszukiwaczami przygód będącymi świadkami opętania ciała Claugiyliamatara przez ducha Chardansearavitriola i ukończenia całej Tablicy Zadań. Do tego czasu postacie powinny mieć 11 poziom. Daj graczom szansę na zakończenie luźnych spraw, zanim ogłosisz koniec przygody. Na przykład postacie mogą potrzebować powrotu do Leilon, aby odebrać wyjątkową nagrodę lub powiadomić radę miejską o posiadaniu Claugiyliamatar. Historia nie musi się na tym kończyć. Jeśli zagrasz w {@adventure Divine Contention|DC}, kolejną przygodę z serii Beyond Dragon of Icespire Peak, bohaterowie stoczą ostateczne starcie z kultami Myrkula i Talosa, które zadecyduje o ostatecznym losie Leilona.",
-        "Jeśli stanie się najgorsze i bohaterowie zginą, ich przygoda również dobiegnie końca. Możesz pozwolić graczom na dobieranie nowych postaci i kontynuowanie rozgrywki tam, gdzie poprzednie zostały przerwane, lub możesz także rozpocząć przygodę od nowa z nowymi postaciami, modyfikując zadania według własnego uznania, aby zaskoczyć graczy, którzy w przeciwnym razie mogliby je znać.",
+        "Jeśli stanie się najgorsze i bohaterowie zginą, ich przygoda również dobiegnie końca. Możesz pozwolić graczom stworzyć nowe postacie i podjąć wątek tam, gdzie skończyły poprzednie. Możesz też zacząć przygodę od nowa z nowymi postaciami i pozmieniać zadania, by zaskoczyć graczy, którzy już je znają.",
         "Możesz rozszerzyć przygodę, wymyślając nowe zadania i nowe lokalizacje. Kilka innych przygód D&D, {@adventure Out of the Abyss|OotA}, {@adventure Książęta Apokalipsy|PotA}, {@adventure Rise of Tiamat|RoT} i {@adventure Waterdeep: Dungeon of the Mad Mage|WDMM}, rozgrywa się w Zapomnianych Krainach i obejmuje wyzwania dla postaci z poziomu 11. i wyższych."
       ]
     },
@@ -36809,9 +36809,9 @@
         {
           "type": "list",
           "items": [
-            "{@b Ekspert}, zwinny i niezwykle pomocny specjalista od wszystkich branż",
-            "{@b Czarownik}, użytkownik magii, który może rzucać zaklęcia, aby skrzywdzić wrogów lub leczyć ciebie i twoich przyjaciół",
-            "{@b Wojownik}, towarzysz walki, który specjalizuje się w atakach na wrogów lub obronie ciebie i twoich sojuszników"
+            "{@b Ekspert}, zwinny i niezwykle pomocny majster do wszystkiego",
+            "{@b Rzucający Zaklęcia}, użytkownik magii, który potrafi rzucać zaklęcia raniące twoich wrogów lub leczące ciebie i twoich przyjaciół",
+            "{@b Wojownik}, bojowy towarzysz specjalizujący się w atakowaniu twoich wrogów lub obronie ciebie i twoich sojuszników"
           ]
         },
         "Możesz powiedzieć graczom, jakiego typu pomocnika mają używać, lub pozwolić graczom wybrać. To ty i gracze decydujecie, kto kontroluje pomocnika w grze.",
@@ -36845,8 +36845,8 @@
                       "id": "13f",
                       "entries": [
                         "{@i Ludzki czarodziej}",
-                        "Donnabella to młoda użytkowniczka magii, która nosi maskę jednorożca z papieru-mache, ponieważ dzięki temu czuje się bardziej magiczna.",
-                        "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                        "Donnabella to młoda adeptka magii, która nosi maskę jednorożca z papier-mâché, bo czuje się w niej bardziej magiczna.",
+                        "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
                       ]
                     },
                     {
@@ -36854,7 +36854,7 @@
                       "name": "Osobowość",
                       "id": "140",
                       "entries": [
-                        "„Wolę rozmawiać z książką niż z większością ludzi”."
+                        "\"Wolę rozmawiać z książką niż z większością ludzi.\""
                       ]
                     },
                     {
@@ -36862,7 +36862,7 @@
                       "name": "Ideał",
                       "id": "141",
                       "entries": [
-                        "„Wszyscy mamy w sobie odrobinę magii. Sztuka polega na tym, aby ją odnaleźć i wydobyć”."
+                        "\"Każdy ma w sobie odrobinę magii. Sztuka polega na tym, by ją znaleźć i wydobyć.\""
                       ]
                     },
                     {
@@ -36870,7 +36870,7 @@
                       "name": "Więź",
                       "id": "142",
                       "entries": [
-                        "„Chcę pewnego dnia dołączyć do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmą jednorożce!”"
+                        "\"Chcę kiedyś dostać się do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmują jednorożce!\""
                       ]
                     },
                     {
@@ -36909,8 +36909,8 @@
                       "id": "146",
                       "entries": [
                         "{@i Ekspert ludzki}",
-                        "Najcenniejszą rzeczą Galandro są skrzypce, które nieustannie nastraja i gra.",
-                        "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+                        "Najcenniejszym skarbem Galandra są skrzypce, które bez przerwy stroi i na których brzdąka.",
+                        "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
                       ]
                     },
                     {
@@ -36918,7 +36918,7 @@
                       "name": "Osobowość",
                       "id": "147",
                       "entries": [
-                        "„Lubię dobrą zniewagę, nawet tę skierowaną przeciwko mnie”."
+                        "\"Uwielbiam dobrą obelgę, nawet jeśli jest skierowana do mnie.\""
                       ]
                     },
                     {
@@ -36926,7 +36926,7 @@
                       "name": "Ideał",
                       "id": "148",
                       "entries": [
-                        "„Lubię widzieć uśmiech na twarzach ludzi, kiedy występuję. Liczy się tylko to i ich uwielbienie”."
+                        "\"Lubię patrzeć na uśmiechy ludzi, gdy występuję. To i ich uwielbienie to wszystko, co się liczy.\""
                       ]
                     },
                     {
@@ -36934,7 +36934,7 @@
                       "name": "Więź",
                       "id": "149",
                       "entries": [
-                        "„Moje skrzypce dostałem w prezencie od dobrego przyjaciela. Cenię je ponad wszystko.”"
+                        "\"Skrzypce podarował mi dobry przyjaciel. Cenię je ponad wszystko inne.\""
                       ]
                     },
                     {
@@ -36942,7 +36942,7 @@
                       "name": "Wada",
                       "id": "14a",
                       "entries": [
-                        "„Zrobię wszystko, żeby zdobyć sławę i rozgłos”."
+                        "\"Zrobię wszystko, by zdobyć sławę i rozgłos.\""
                       ]
                     }
                   ]
@@ -36973,8 +36973,8 @@
                       "id": "14d",
                       "entries": [
                         "{@i Księżycowy Elf Wojownik}",
-                        "Inverna ma bliznę na policzku w miejscu, w którym została ugryziona oszczepem orka. Z natury jest ostrożna i podejrzliwa w stosunku do obcych.",
-                        "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                        "Inverna ma na policzku bliznę po draśnięciu orkowym oszczepem. Z natury jest ostrożna i nieufna wobec obcych.",
+                        "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
                       ]
                     },
                     {
@@ -36982,7 +36982,7 @@
                       "name": "Osobowość",
                       "id": "14e",
                       "entries": [
-                        "„Bardzo ostrożnie dobieram słowa. Mówi się, że sarkazm jest moją najostrzejszą bronią”."
+                        "\"Bardzo starannie dobieram słowa. Podobno sarkazm to moja najostrzejsza broń.\""
                       ]
                     },
                     {
@@ -36990,7 +36990,7 @@
                       "name": "Ideał",
                       "id": "14f",
                       "entries": [
-                        "„Wszyscy ludzie zasługują na godne traktowanie, niezależnie od zajmowanej pozycji. Oczywiście orki nie są ludźmi.”"
+                        "\"Wszyscy ludzie zasługują na godne traktowanie, bez względu na pozycję. Orkowie to oczywiście nie ludzie.\""
                       ]
                     },
                     {
@@ -36998,7 +36998,7 @@
                       "name": "Więź",
                       "id": "150",
                       "entries": [
-                        "„Orki są zarazą na ziemi. Dla dobra naturalnego i cywilizowanego świata zabijam ich od razu.”"
+                        "\"Orkowie to zaraza tej ziemi. Dla dobra przyrody i cywilizacji zabijam ich, gdy tylko ich zobaczę.\""
                       ]
                     },
                     {
@@ -37006,7 +37006,7 @@
                       "name": "Wada",
                       "id": "151",
                       "entries": [
-                        "„Nie potrafię przyznać się do błędu”."
+                        "\"Nie potrafię się przyznać, że nie mam racji.\""
                       ]
                     }
                   ]
@@ -37036,9 +37036,9 @@
                       "name": "Nib Addlespur",
                       "id": "154",
                       "entries": [
-                        "{@i Lekkostopy niziołek rzucający zaklęcia}",
-                        "Nib jest pogodną hazardzistką, która trzyma w kieszeni kamizelki talię kart Three-Dragon Ante. Ma także szczygła o imieniu Lil.",
-                        "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                        "{@i Lekkostopa Niziołka Rzucająca Zaklęcia}",
+                        "Nib to beztroska hazardzistka, która w kieszonce kamizelki trzyma talię kart do Trzech Smoków. Ma też szczygła imieniem Lil.",
+                        "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
                       ]
                     },
                     {
@@ -37046,7 +37046,7 @@
                       "name": "Osobowość",
                       "id": "155",
                       "entries": [
-                        "„Nie mogę się oprzeć pewnemu zakładowi ani przyjacielskiemu zakładowi”."
+                        "\"Nie umiem oprzeć się pewniakowi ani przyjacielskiemu zakładowi.\""
                       ]
                     },
                     {
@@ -37054,7 +37054,7 @@
                       "name": "Ideał",
                       "id": "156",
                       "entries": [
-                        "„Im bardziej skomplikowany schemat, tym lepiej”."
+                        "\"Im bardziej skomplikowana intryga, tym lepiej.\""
                       ]
                     },
                     {
@@ -37062,7 +37062,7 @@
                       "name": "Więź",
                       "id": "157",
                       "entries": [
-                        "„Kocham ptaki i zrobię wszystko, co w mojej mocy, aby się nimi opiekować”."
+                        "\"Kocham ptaki i zrobię, co w mojej mocy, by się nimi opiekować.\""
                       ]
                     },
                     {
@@ -37070,7 +37070,7 @@
                       "name": "Wada",
                       "id": "158",
                       "entries": [
-                        "„Przeraża mnie głęboka woda. Wolałbym zostać połknięty przez smoka, niż wsiąść do łodzi lub popływać”."
+                        "\"Głęboka woda mnie przeraża. Wolę dać się połknąć smokowi, niż wsiąść do łodzi albo iść popływać.\""
                       ]
                     }
                   ]
@@ -37101,8 +37101,8 @@
                       "id": "15b",
                       "entries": [
                         "{@i Ekspert ludzki}",
-                        "Pete lubi piwo i zwykle lepiej funkcjonuje, gdy jest pijany. W najlepszym wydaniu jest majsterkowiczem i wymyśla najróżniejsze szalone sposoby na załatwienie spraw.",
-                        "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+                        "Pete lubi piwo i zwykle lepiej działa na lekkim rauszu. W najlepszej formie jest niezłą złotą rączką i wpada na najdziwniejsze sposoby, by coś załatwić.",
+                        "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
                       ]
                     },
                     {
@@ -37110,7 +37110,7 @@
                       "name": "Osobowość",
                       "id": "15c",
                       "entries": [
-                        "„Moi przyjaciele wiedzą, że mogą na mnie polegać bez względu na wszystko”."
+                        "\"Przyjaciele wiedzą, że mogą na mnie polegać, choćby nie wiem co.\""
                       ]
                     },
                     {
@@ -37118,7 +37118,7 @@
                       "name": "Ideał",
                       "id": "15d",
                       "entries": [
-                        "„Lubię wymyślać nowe sposoby działania. Jakiego problemu nie da się rozwiązać przy odrobinie pomysłowości?”"
+                        "\"Lubię wymyślać nowe sposoby robienia różnych rzeczy. Jakiego problemu nie rozwiąże odrobina pomysłowości?\""
                       ]
                     },
                     {
@@ -37126,7 +37126,7 @@
                       "name": "Więź",
                       "id": "15e",
                       "entries": [
-                        "„Pełna butelka wina jest warta dziesięć kieszeni pełnych złota”."
+                        "\"Pełny bukłak wina jest wart dziesięciu kieszeni złota.\""
                       ]
                     },
                     {
@@ -37134,7 +37134,7 @@
                       "name": "Wada",
                       "id": "15f",
                       "entries": [
-                        "„Całe to picie szkodzi mojej pamięci. Poważnie, nie pamiętam swojego nazwiska”."
+                        "\"Całe to picie szkodzi mi na pamięć. Serio, nie pamiętam własnego nazwiska.\""
                       ]
                     }
                   ]
@@ -37164,8 +37164,8 @@
                       "name": "Quinn Hightopple",
                       "id": "162",
                       "entries": [
-                        "{@i Niziołek Lekkostopy Wojownik}",
-                        "Quinn to wesoły mały złomiarz, który lubi bić ludzi w pachwinę.",
+                        "{@i Lekkostopy Niziołek Wojownik}",
+                        "Quinn to wesoły mały zabijaka, który lubi walić ludzi w krocze.",
                         "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który go reprezentuje."
                       ]
                     },
@@ -37174,7 +37174,7 @@
                       "name": "Osobowość",
                       "id": "163",
                       "entries": [
-                        "- Ładne masz zęby. Szkoda, jeśli przydarzyło im się coś złego."
+                        "\"Ładne masz ząbki. Szkoda by było, gdyby stało im się coś złego.\""
                       ]
                     },
                     {
@@ -37182,7 +37182,7 @@
                       "name": "Ideał",
                       "id": "164",
                       "entries": [
-                        "„Żadne wyzwanie nie jest zbyt duże, aby je pokonać. Jak zawsze mówi Papa Bartho, im są większe, tym mocniej upadają”."
+                        "\"Nie ma wyzwania nie do pokonania. Jak mawia tata Bartho: im więksi, tym głośniej padają.\""
                       ]
                     },
                     {
@@ -37190,7 +37190,7 @@
                       "name": "Więź",
                       "id": "165",
                       "entries": [
-                        "„Nie ma nic ważniejszego niż przyjaźń. Dlatego nigdy nie opuszczę przyjaciela”."
+                        "\"Nic nie jest ważniejsze od przyjaźni. Dlatego nigdy nie zostawię przyjaciela w potrzebie.\""
                       ]
                     },
                     {
@@ -37198,7 +37198,7 @@
                       "name": "Wada",
                       "id": "166",
                       "entries": [
-                        "„Nie mogę się oprzeć uderzeniu wysokiego faceta w pachwinę. Nazywam to Halfling Hello”."
+                        "\"Nie mogę się powstrzymać przed waleniem wysokich w krocze. Nazywam to Niziołczym Powitaniem.\""
                       ]
                     }
                   ]
@@ -37229,8 +37229,8 @@
                       "id": "169",
                       "entries": [
                         "{@i Krasnoludzki wojownik z tarczą}",
-                        "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu i wita każdy dzień ciepłym uśmiechem i odnowionym poczuciem optymizmu.",
-                        "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                        "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu. Każdy dzień wita ciepłym uśmiechem i nową porcją optymizmu.",
+                        "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
                       ]
                     },
                     {
@@ -37246,7 +37246,7 @@
                       "name": "Ideał",
                       "id": "16b",
                       "entries": [
-                        "„Wszyscy powinniśmy dążyć do doskonalenia siebie. Zawsze jest miejsce na poprawę”."
+                        "\"Wszyscy powinniśmy dążyć do tego, by stawać się lepsi. Zawsze jest coś do poprawienia.\""
                       ]
                     },
                     {
@@ -37254,7 +37254,7 @@
                       "name": "Więź",
                       "id": "16c",
                       "entries": [
-                        "„Walczę za tych, którzy nie mogą walczyć o siebie”"
+                        "\"Walczę za tych, którzy sami nie mogą walczyć.\""
                       ]
                     },
                     {
@@ -37302,7 +37302,7 @@
                       "name": "Osobowość",
                       "id": "171",
                       "entries": [
-                        "„Raz oszukałem śmierć. Mogę to zrobić ponownie”."
+                        "\"Raz już oszukałem śmierć. Mogę to zrobić znowu.\""
                       ]
                     },
                     {
@@ -37310,7 +37310,7 @@
                       "name": "Ideał",
                       "id": "172",
                       "entries": [
-                        "„Wielkie piękno może ukryć wielką brzydotę. Jest też odwrotnie”."
+                        "\"Wielkie piękno może skrywać wielką brzydotę. Odwrotnie też bywa.\""
                       ]
                     },
                     {
@@ -37318,7 +37318,7 @@
                       "name": "Więź",
                       "id": "173",
                       "entries": [
-                        "„Całe życie szukałem odpowiedzi na proste pytanie: czy jestem bogiem?”"
+                        "\"Całe życie szukam odpowiedzi na proste pytanie: czy jestem bogiem?\""
                       ]
                     },
                     {
@@ -37326,7 +37326,7 @@
                       "name": "Wada",
                       "id": "174",
                       "entries": [
-                        "„Nie lubię tajemnic. Ich rozwikłanie nie daje mi spać w nocy”."
+                        "\"Nie lubię tajemnic. Ich rozwikływanie nie daje mi spać po nocach.\""
                       ]
                     }
                   ]
@@ -37357,7 +37357,7 @@
                       "id": "177",
                       "entries": [
                         "{@i Ekspert ludzki}",
-                        "Talon uwielbia złoto i przygody i marzy o byciu sławnym poszukiwaczem złota.",
+                        "Talon kocha złoto i przygody i marzy o sławie poszukiwacza złota.",
                         "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który ich reprezentuje."
                       ]
                     },
@@ -37366,7 +37366,7 @@
                       "name": "Osobowość",
                       "id": "178",
                       "entries": [
-                        "„Tak, jem jak świnia i mam złe maniery, ale to są moje jedyne wady, przysięgam. Poza tym jestem prawie idealny”."
+                        "\"Tak, jem jak świnia i mam złe maniery, ale to moje jedyne wady, przysięgam. Poza tym jestem niemal ideałem.\""
                       ]
                     },
                     {
@@ -37374,7 +37374,7 @@
                       "name": "Ideał",
                       "id": "179",
                       "entries": [
-                        "„Niscy są wywyższeni, a wysocy i potężni są poniżani. Zmiana jest naturą rzeczy”."
+                        "\"Niscy zostają wyniesieni, a wielcy i możni strąceni. Zmiana leży w naturze rzeczy.\""
                       ]
                     },
                     {
@@ -37382,7 +37382,7 @@
                       "name": "Więź",
                       "id": "17a",
                       "entries": [
-                        "„Lubię złoto. Podoba mi się jego kolor, faktura i majestatyczny blask”."
+                        "\"Lubię złoto. Lubię jego barwę, fakturę i majestatyczny blask.\""
                       ]
                     },
                     {
@@ -37390,7 +37390,7 @@
                       "name": "Wada",
                       "id": "17b",
                       "entries": [
-                        "„To nie jest kradzież, jeśli potrzebuję tego bardziej niż ktoś inny”."
+                        "\"To nie kradzież, jeśli potrzebuję tego bardziej niż ktoś inny.\""
                       ]
                     }
                   ]
@@ -37404,7 +37404,7 @@
           "name": "Bloki statystyk pomocników",
           "id": "17c",
           "entries": [
-            "Poniższe bloki statystyk działają z dowolną rasą postaci. Jeśli ty i MG zgodzicie się, możecie ulepszyć swojego pomocnika odpowiednimi cechami rasowymi przedstawionymi w {@book chapter 2|PHB|2|Cechy Rasowe} w {@book Podręczniku Gracza|PHB}.",
+            "Poniższe bloki statystyk działają z dowolną rasą postaci. Jeśli ty i MG zgodzicie się, możecie ulepszyć swojego pomocnika odpowiednimi cechami rasowymi przedstawionymi w {@book rozdziale 2|PHB|2|Cechy Rasowe} w {@book Podręczniku Gracza|PHB}.",
             {
               "type": "list",
               "items": [
@@ -37422,7 +37422,7 @@
           "name": "Biegłości",
           "id": "180",
           "entries": [
-            "Pomocnik jest biegły w posługiwaniu się dowolną zbroją, bronią i narzędziami zawartymi w jego bloku statystyk. Ponadto {@b eksperci} biegle posługują się prostą bronią, rapierami, krótkimi mieczami i lekką zbroją; {@b czarodzieje} biegle posługuje się prostą bronią i lekką zbroją; i {@b wojownicy} są biegli w posługiwaniu się bronią prostą i wojskową, tarczami i wszelkimi zbrojami."
+            "Pomocnik jest biegły w każdej zbroi, broni i narzędziach zawartych w jego bloku statystyk. Ponadto {@b eksperci} są biegli z bronią prostą, rapierami, krótkimi mieczami i lekkimi zbrojami; {@b rzucający zaklęcia} są biegli z bronią prostą i lekkimi zbrojami; a {@b wojownicy} są biegli z bronią prostą i wojenną, tarczami i wszelkimi zbrojami."
           ]
         },
         {
@@ -37431,7 +37431,7 @@
           "id": "181",
           "entries": [
             "W tej przygodzie pomocnik zaczyna jako postać na 9. poziomie. Kiedy bohaterowie i pomocnik wspólnie przeżywają przygodę, pomocnik zdobywa punkty doświadczenia i osiąga nowe poziomy w taki sam sposób, jak postać gracza, stosując zasady zawarte w {@book Podręczniku Gracza|PHB}.",
-            "Kiedy pomocnik zdobędzie poziom, spójrz na poniższą tabelę pomocnika i sprawdź wiersz nowego poziomu, który pokazuje nowy maksymalny punkt wytrzymałości pomocnika i jego nowe funkcje.",
+            "Gdy pomocnik zdobywa poziom, spójrz na poniższą tabelę pomocnika i sprawdź wiersz nowego poziomu, który pokazuje nowe maksimum punktów wytrzymałości i cechy pomocnika.",
             {
               "type": "entries",
               "name": "Eksperci poza 9. poziomem",
@@ -37503,7 +37503,7 @@
                         "type": "entries",
                         "name": "Wzmocnione zaklęcia",
                         "entries": [
-                          "Wybierz jeden {@book school of magic|PHB|10|Szkoły Magii}. Za każdym razem, gdy rzucający zaklęcie rzuca zaklęcie tej szkoły, zużywając miejsce zaklęcia, może dodać swój modyfikator cechy rzucania zaklęć do rzutu obrażeń lub rzutu leczenia zaklęcia, jeśli taki istnieje. Rzucanie zaklęć. Osoba rzucająca zaklęcie uczy się kolejnej sztuczki: {@spell spare the dying} (uzdrowiciel) lub {@spell shocking grasp} (mag). Rzucający zyskuje także jedno miejsce zaklęcia 5. poziomu i uczy się jednego nowego zaklęcia 5. poziomu: {@spell mass cure wounds} (uzdrawiacz) lub {@spell hold monster} (mag)."
+                          "Wybierz jeden {@book szkołę magii|PHB|10|Szkoły Magii}. Za każdym razem, gdy rzucający zaklęcie rzuca zaklęcie tej szkoły, zużywając miejsce zaklęcia, może dodać swój modyfikator cechy rzucania zaklęć do rzutu obrażeń lub rzutu leczenia zaklęcia, jeśli taki istnieje. Rzucanie zaklęć. Osoba rzucająca zaklęcie uczy się kolejnej sztuczki: {@spell spare the dying} (uzdrowiciel) lub {@spell shocking grasp} (mag). Rzucający zyskuje także jedno miejsce zaklęcia 5. poziomu i uczy się jednego nowego zaklęcia 5. poziomu: {@spell mass cure wounds} (uzdrawiacz) lub {@spell hold monster} (mag)."
                         ],
                         "id": "0f4"
                       }
@@ -37603,8 +37603,8 @@
                   "id": "13f",
                   "entries": [
                     "{@i Ludzki czarodziej}",
-                    "Donnabella to młoda użytkowniczka magii, która nosi maskę jednorożca z papieru-mache, ponieważ dzięki temu czuje się bardziej magiczna.",
-                    "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                    "Donnabella to młoda adeptka magii, która nosi maskę jednorożca z papier-mâché, bo czuje się w niej bardziej magiczna.",
+                    "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
                   ]
                 },
                 {
@@ -37612,7 +37612,7 @@
                   "name": "Osobowość",
                   "id": "140",
                   "entries": [
-                    "„Wolę rozmawiać z książką niż z większością ludzi”."
+                    "\"Wolę rozmawiać z książką niż z większością ludzi.\""
                   ]
                 },
                 {
@@ -37620,7 +37620,7 @@
                   "name": "Ideał",
                   "id": "141",
                   "entries": [
-                    "„Wszyscy mamy w sobie odrobinę magii. Sztuka polega na tym, aby ją odnaleźć i wydobyć”."
+                    "\"Każdy ma w sobie odrobinę magii. Sztuka polega na tym, by ją znaleźć i wydobyć.\""
                   ]
                 },
                 {
@@ -37628,7 +37628,7 @@
                   "name": "Więź",
                   "id": "142",
                   "entries": [
-                    "„Chcę pewnego dnia dołączyć do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmą jednorożce!”"
+                    "\"Chcę kiedyś dostać się do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmują jednorożce!\""
                   ]
                 },
                 {
@@ -37667,8 +37667,8 @@
                   "id": "146",
                   "entries": [
                     "{@i Ekspert ludzki}",
-                    "Najcenniejszą rzeczą Galandro są skrzypce, które nieustannie nastraja i gra.",
-                    "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+                    "Najcenniejszym skarbem Galandra są skrzypce, które bez przerwy stroi i na których brzdąka.",
+                    "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
                   ]
                 },
                 {
@@ -37676,7 +37676,7 @@
                   "name": "Osobowość",
                   "id": "147",
                   "entries": [
-                    "„Lubię dobrą zniewagę, nawet tę skierowaną przeciwko mnie”."
+                    "\"Uwielbiam dobrą obelgę, nawet jeśli jest skierowana do mnie.\""
                   ]
                 },
                 {
@@ -37684,7 +37684,7 @@
                   "name": "Ideał",
                   "id": "148",
                   "entries": [
-                    "„Lubię widzieć uśmiech na twarzach ludzi, kiedy występuję. Liczy się tylko to i ich uwielbienie”."
+                    "\"Lubię patrzeć na uśmiechy ludzi, gdy występuję. To i ich uwielbienie to wszystko, co się liczy.\""
                   ]
                 },
                 {
@@ -37692,7 +37692,7 @@
                   "name": "Więź",
                   "id": "149",
                   "entries": [
-                    "„Moje skrzypce dostałem w prezencie od dobrego przyjaciela. Cenię je ponad wszystko.”"
+                    "\"Skrzypce podarował mi dobry przyjaciel. Cenię je ponad wszystko inne.\""
                   ]
                 },
                 {
@@ -37700,7 +37700,7 @@
                   "name": "Wada",
                   "id": "14a",
                   "entries": [
-                    "„Zrobię wszystko, żeby zdobyć sławę i rozgłos”."
+                    "\"Zrobię wszystko, by zdobyć sławę i rozgłos.\""
                   ]
                 }
               ]
@@ -37731,8 +37731,8 @@
                   "id": "14d",
                   "entries": [
                     "{@i Księżycowy Elf Wojownik}",
-                    "Inverna ma bliznę na policzku w miejscu, w którym została ugryziona oszczepem orka. Z natury jest ostrożna i podejrzliwa w stosunku do obcych.",
-                    "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                    "Inverna ma na policzku bliznę po draśnięciu orkowym oszczepem. Z natury jest ostrożna i nieufna wobec obcych.",
+                    "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
                   ]
                 },
                 {
@@ -37740,7 +37740,7 @@
                   "name": "Osobowość",
                   "id": "14e",
                   "entries": [
-                    "„Bardzo ostrożnie dobieram słowa. Mówi się, że sarkazm jest moją najostrzejszą bronią”."
+                    "\"Bardzo starannie dobieram słowa. Podobno sarkazm to moja najostrzejsza broń.\""
                   ]
                 },
                 {
@@ -37748,7 +37748,7 @@
                   "name": "Ideał",
                   "id": "14f",
                   "entries": [
-                    "„Wszyscy ludzie zasługują na godne traktowanie, niezależnie od zajmowanej pozycji. Oczywiście orki nie są ludźmi.”"
+                    "\"Wszyscy ludzie zasługują na godne traktowanie, bez względu na pozycję. Orkowie to oczywiście nie ludzie.\""
                   ]
                 },
                 {
@@ -37756,7 +37756,7 @@
                   "name": "Więź",
                   "id": "150",
                   "entries": [
-                    "„Orki są zarazą na ziemi. Dla dobra naturalnego i cywilizowanego świata zabijam ich od razu.”"
+                    "\"Orkowie to zaraza tej ziemi. Dla dobra przyrody i cywilizacji zabijam ich, gdy tylko ich zobaczę.\""
                   ]
                 },
                 {
@@ -37764,7 +37764,7 @@
                   "name": "Wada",
                   "id": "151",
                   "entries": [
-                    "„Nie potrafię przyznać się do błędu”."
+                    "\"Nie potrafię się przyznać, że nie mam racji.\""
                   ]
                 }
               ]
@@ -37794,9 +37794,9 @@
                   "name": "Nib Addlespur",
                   "id": "154",
                   "entries": [
-                    "{@i Lekkostopy niziołek rzucający zaklęcia}",
-                    "Nib jest pogodną hazardzistką, która trzyma w kieszeni kamizelki talię kart Three-Dragon Ante. Ma także szczygła o imieniu Lil.",
-                    "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                    "{@i Lekkostopa Niziołka Rzucająca Zaklęcia}",
+                    "Nib to beztroska hazardzistka, która w kieszonce kamizelki trzyma talię kart do Trzech Smoków. Ma też szczygła imieniem Lil.",
+                    "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
                   ]
                 },
                 {
@@ -37804,7 +37804,7 @@
                   "name": "Osobowość",
                   "id": "155",
                   "entries": [
-                    "„Nie mogę się oprzeć pewnemu zakładowi ani przyjacielskiemu zakładowi”."
+                    "\"Nie umiem oprzeć się pewniakowi ani przyjacielskiemu zakładowi.\""
                   ]
                 },
                 {
@@ -37812,7 +37812,7 @@
                   "name": "Ideał",
                   "id": "156",
                   "entries": [
-                    "„Im bardziej skomplikowany schemat, tym lepiej”."
+                    "\"Im bardziej skomplikowana intryga, tym lepiej.\""
                   ]
                 },
                 {
@@ -37820,7 +37820,7 @@
                   "name": "Więź",
                   "id": "157",
                   "entries": [
-                    "„Kocham ptaki i zrobię wszystko, co w mojej mocy, aby się nimi opiekować”."
+                    "\"Kocham ptaki i zrobię, co w mojej mocy, by się nimi opiekować.\""
                   ]
                 },
                 {
@@ -37828,7 +37828,7 @@
                   "name": "Wada",
                   "id": "158",
                   "entries": [
-                    "„Przeraża mnie głęboka woda. Wolałbym zostać połknięty przez smoka, niż wsiąść do łodzi lub popływać”."
+                    "\"Głęboka woda mnie przeraża. Wolę dać się połknąć smokowi, niż wsiąść do łodzi albo iść popływać.\""
                   ]
                 }
               ]
@@ -37859,8 +37859,8 @@
                   "id": "15b",
                   "entries": [
                     "{@i Ekspert ludzki}",
-                    "Pete lubi piwo i zwykle lepiej funkcjonuje, gdy jest pijany. W najlepszym wydaniu jest majsterkowiczem i wymyśla najróżniejsze szalone sposoby na załatwienie spraw.",
-                    "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+                    "Pete lubi piwo i zwykle lepiej działa na lekkim rauszu. W najlepszej formie jest niezłą złotą rączką i wpada na najdziwniejsze sposoby, by coś załatwić.",
+                    "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
                   ]
                 },
                 {
@@ -37868,7 +37868,7 @@
                   "name": "Osobowość",
                   "id": "15c",
                   "entries": [
-                    "„Moi przyjaciele wiedzą, że mogą na mnie polegać bez względu na wszystko”."
+                    "\"Przyjaciele wiedzą, że mogą na mnie polegać, choćby nie wiem co.\""
                   ]
                 },
                 {
@@ -37876,7 +37876,7 @@
                   "name": "Ideał",
                   "id": "15d",
                   "entries": [
-                    "„Lubię wymyślać nowe sposoby działania. Jakiego problemu nie da się rozwiązać przy odrobinie pomysłowości?”"
+                    "\"Lubię wymyślać nowe sposoby robienia różnych rzeczy. Jakiego problemu nie rozwiąże odrobina pomysłowości?\""
                   ]
                 },
                 {
@@ -37884,7 +37884,7 @@
                   "name": "Więź",
                   "id": "15e",
                   "entries": [
-                    "„Pełna butelka wina jest warta dziesięć kieszeni pełnych złota”."
+                    "\"Pełny bukłak wina jest wart dziesięciu kieszeni złota.\""
                   ]
                 },
                 {
@@ -37892,7 +37892,7 @@
                   "name": "Wada",
                   "id": "15f",
                   "entries": [
-                    "„Całe to picie szkodzi mojej pamięci. Poważnie, nie pamiętam swojego nazwiska”."
+                    "\"Całe to picie szkodzi mi na pamięć. Serio, nie pamiętam własnego nazwiska.\""
                   ]
                 }
               ]
@@ -37922,8 +37922,8 @@
                   "name": "Quinn Hightopple",
                   "id": "162",
                   "entries": [
-                    "{@i Niziołek Lekkostopy Wojownik}",
-                    "Quinn to wesoły mały złomiarz, który lubi bić ludzi w pachwinę.",
+                    "{@i Lekkostopy Niziołek Wojownik}",
+                    "Quinn to wesoły mały zabijaka, który lubi walić ludzi w krocze.",
                     "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który go reprezentuje."
                   ]
                 },
@@ -37932,7 +37932,7 @@
                   "name": "Osobowość",
                   "id": "163",
                   "entries": [
-                    "- Ładne masz zęby. Szkoda, jeśli przydarzyło im się coś złego."
+                    "\"Ładne masz ząbki. Szkoda by było, gdyby stało im się coś złego.\""
                   ]
                 },
                 {
@@ -37940,7 +37940,7 @@
                   "name": "Ideał",
                   "id": "164",
                   "entries": [
-                    "„Żadne wyzwanie nie jest zbyt duże, aby je pokonać. Jak zawsze mówi Papa Bartho, im są większe, tym mocniej upadają”."
+                    "\"Nie ma wyzwania nie do pokonania. Jak mawia tata Bartho: im więksi, tym głośniej padają.\""
                   ]
                 },
                 {
@@ -37948,7 +37948,7 @@
                   "name": "Więź",
                   "id": "165",
                   "entries": [
-                    "„Nie ma nic ważniejszego niż przyjaźń. Dlatego nigdy nie opuszczę przyjaciela”."
+                    "\"Nic nie jest ważniejsze od przyjaźni. Dlatego nigdy nie zostawię przyjaciela w potrzebie.\""
                   ]
                 },
                 {
@@ -37956,7 +37956,7 @@
                   "name": "Wada",
                   "id": "166",
                   "entries": [
-                    "„Nie mogę się oprzeć uderzeniu wysokiego faceta w pachwinę. Nazywam to Halfling Hello”."
+                    "\"Nie mogę się powstrzymać przed waleniem wysokich w krocze. Nazywam to Niziołczym Powitaniem.\""
                   ]
                 }
               ]
@@ -37987,8 +37987,8 @@
                   "id": "169",
                   "entries": [
                     "{@i Krasnoludzki wojownik z tarczą}",
-                    "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu i wita każdy dzień ciepłym uśmiechem i odnowionym poczuciem optymizmu.",
-                    "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                    "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu. Każdy dzień wita ciepłym uśmiechem i nową porcją optymizmu.",
+                    "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
                   ]
                 },
                 {
@@ -38004,7 +38004,7 @@
                   "name": "Ideał",
                   "id": "16b",
                   "entries": [
-                    "„Wszyscy powinniśmy dążyć do doskonalenia siebie. Zawsze jest miejsce na poprawę”."
+                    "\"Wszyscy powinniśmy dążyć do tego, by stawać się lepsi. Zawsze jest coś do poprawienia.\""
                   ]
                 },
                 {
@@ -38012,7 +38012,7 @@
                   "name": "Więź",
                   "id": "16c",
                   "entries": [
-                    "„Walczę za tych, którzy nie mogą walczyć o siebie”"
+                    "\"Walczę za tych, którzy sami nie mogą walczyć.\""
                   ]
                 },
                 {
@@ -38060,7 +38060,7 @@
                   "name": "Osobowość",
                   "id": "171",
                   "entries": [
-                    "„Raz oszukałem śmierć. Mogę to zrobić ponownie”."
+                    "\"Raz już oszukałem śmierć. Mogę to zrobić znowu.\""
                   ]
                 },
                 {
@@ -38068,7 +38068,7 @@
                   "name": "Ideał",
                   "id": "172",
                   "entries": [
-                    "„Wielkie piękno może ukryć wielką brzydotę. Jest też odwrotnie”."
+                    "\"Wielkie piękno może skrywać wielką brzydotę. Odwrotnie też bywa.\""
                   ]
                 },
                 {
@@ -38076,7 +38076,7 @@
                   "name": "Więź",
                   "id": "173",
                   "entries": [
-                    "„Całe życie szukałem odpowiedzi na proste pytanie: czy jestem bogiem?”"
+                    "\"Całe życie szukam odpowiedzi na proste pytanie: czy jestem bogiem?\""
                   ]
                 },
                 {
@@ -38084,7 +38084,7 @@
                   "name": "Wada",
                   "id": "174",
                   "entries": [
-                    "„Nie lubię tajemnic. Ich rozwikłanie nie daje mi spać w nocy”."
+                    "\"Nie lubię tajemnic. Ich rozwikływanie nie daje mi spać po nocach.\""
                   ]
                 }
               ]
@@ -38115,7 +38115,7 @@
                   "id": "177",
                   "entries": [
                     "{@i Ekspert ludzki}",
-                    "Talon uwielbia złoto i przygody i marzy o byciu sławnym poszukiwaczem złota.",
+                    "Talon kocha złoto i przygody i marzy o sławie poszukiwacza złota.",
                     "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który ich reprezentuje."
                   ]
                 },
@@ -38124,7 +38124,7 @@
                   "name": "Osobowość",
                   "id": "178",
                   "entries": [
-                    "„Tak, jem jak świnia i mam złe maniery, ale to są moje jedyne wady, przysięgam. Poza tym jestem prawie idealny”."
+                    "\"Tak, jem jak świnia i mam złe maniery, ale to moje jedyne wady, przysięgam. Poza tym jestem niemal ideałem.\""
                   ]
                 },
                 {
@@ -38132,7 +38132,7 @@
                   "name": "Ideał",
                   "id": "179",
                   "entries": [
-                    "„Niscy są wywyższeni, a wysocy i potężni są poniżani. Zmiana jest naturą rzeczy”."
+                    "\"Niscy zostają wyniesieni, a wielcy i możni strąceni. Zmiana leży w naturze rzeczy.\""
                   ]
                 },
                 {
@@ -38140,7 +38140,7 @@
                   "name": "Więź",
                   "id": "17a",
                   "entries": [
-                    "„Lubię złoto. Podoba mi się jego kolor, faktura i majestatyczny blask”."
+                    "\"Lubię złoto. Lubię jego barwę, fakturę i majestatyczny blask.\""
                   ]
                 },
                 {
@@ -38148,7 +38148,7 @@
                   "name": "Wada",
                   "id": "17b",
                   "entries": [
-                    "„To nie jest kradzież, jeśli potrzebuję tego bardziej niż ktoś inny”."
+                    "\"To nie kradzież, jeśli potrzebuję tego bardziej niż ktoś inny.\""
                   ]
                 }
               ]
@@ -38181,8 +38181,8 @@
               "id": "13f",
               "entries": [
                 "{@i Ludzki czarodziej}",
-                "Donnabella to młoda użytkowniczka magii, która nosi maskę jednorożca z papieru-mache, ponieważ dzięki temu czuje się bardziej magiczna.",
-                "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                "Donnabella to młoda adeptka magii, która nosi maskę jednorożca z papier-mâché, bo czuje się w niej bardziej magiczna.",
+                "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
               ]
             },
             {
@@ -38190,7 +38190,7 @@
               "name": "Osobowość",
               "id": "140",
               "entries": [
-                "„Wolę rozmawiać z książką niż z większością ludzi”."
+                "\"Wolę rozmawiać z książką niż z większością ludzi.\""
               ]
             },
             {
@@ -38198,7 +38198,7 @@
               "name": "Ideał",
               "id": "141",
               "entries": [
-                "„Wszyscy mamy w sobie odrobinę magii. Sztuka polega na tym, aby ją odnaleźć i wydobyć”."
+                "\"Każdy ma w sobie odrobinę magii. Sztuka polega na tym, by ją znaleźć i wydobyć.\""
               ]
             },
             {
@@ -38206,7 +38206,7 @@
               "name": "Więź",
               "id": "142",
               "entries": [
-                "„Chcę pewnego dnia dołączyć do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmą jednorożce!”"
+                "\"Chcę kiedyś dostać się do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmują jednorożce!\""
               ]
             },
             {
@@ -38231,8 +38231,8 @@
           "id": "13f",
           "entries": [
             "{@i Ludzki czarodziej}",
-            "Donnabella to młoda użytkowniczka magii, która nosi maskę jednorożca z papieru-mache, ponieważ dzięki temu czuje się bardziej magiczna.",
-            "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+            "Donnabella to młoda adeptka magii, która nosi maskę jednorożca z papier-mâché, bo czuje się w niej bardziej magiczna.",
+            "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
           ]
         },
         {
@@ -38240,7 +38240,7 @@
           "name": "Osobowość",
           "id": "140",
           "entries": [
-            "„Wolę rozmawiać z książką niż z większością ludzi”."
+            "\"Wolę rozmawiać z książką niż z większością ludzi.\""
           ]
         },
         {
@@ -38248,7 +38248,7 @@
           "name": "Ideał",
           "id": "141",
           "entries": [
-            "„Wszyscy mamy w sobie odrobinę magii. Sztuka polega na tym, aby ją odnaleźć i wydobyć”."
+            "\"Każdy ma w sobie odrobinę magii. Sztuka polega na tym, by ją znaleźć i wydobyć.\""
           ]
         },
         {
@@ -38256,7 +38256,7 @@
           "name": "Więź",
           "id": "142",
           "entries": [
-            "„Chcę pewnego dnia dołączyć do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmą jednorożce!”"
+            "\"Chcę kiedyś dostać się do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmują jednorożce!\""
           ]
         },
         {
@@ -38275,8 +38275,8 @@
       "id": "13f",
       "entries": [
         "{@i Ludzki czarodziej}",
-        "Donnabella to młoda użytkowniczka magii, która nosi maskę jednorożca z papieru-mache, ponieważ dzięki temu czuje się bardziej magiczna.",
-        "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+        "Donnabella to młoda adeptka magii, która nosi maskę jednorożca z papier-mâché, bo czuje się w niej bardziej magiczna.",
+        "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
       ]
     },
     "9:140": {
@@ -38284,7 +38284,7 @@
       "name": "Osobowość",
       "id": "140",
       "entries": [
-        "„Wolę rozmawiać z książką niż z większością ludzi”."
+        "\"Wolę rozmawiać z książką niż z większością ludzi.\""
       ]
     },
     "9:141": {
@@ -38292,7 +38292,7 @@
       "name": "Ideał",
       "id": "141",
       "entries": [
-        "„Wszyscy mamy w sobie odrobinę magii. Sztuka polega na tym, aby ją odnaleźć i wydobyć”."
+        "\"Każdy ma w sobie odrobinę magii. Sztuka polega na tym, by ją znaleźć i wydobyć.\""
       ]
     },
     "9:142": {
@@ -38300,7 +38300,7 @@
       "name": "Więź",
       "id": "142",
       "entries": [
-        "„Chcę pewnego dnia dołączyć do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmą jednorożce!”"
+        "\"Chcę kiedyś dostać się do prestiżowej akademii czarodziejów. Mam tylko nadzieję, że przyjmują jednorożce!\""
       ]
     },
     "9:143": {
@@ -38335,8 +38335,8 @@
               "id": "146",
               "entries": [
                 "{@i Ekspert ludzki}",
-                "Najcenniejszą rzeczą Galandro są skrzypce, które nieustannie nastraja i gra.",
-                "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+                "Najcenniejszym skarbem Galandra są skrzypce, które bez przerwy stroi i na których brzdąka.",
+                "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
               ]
             },
             {
@@ -38344,7 +38344,7 @@
               "name": "Osobowość",
               "id": "147",
               "entries": [
-                "„Lubię dobrą zniewagę, nawet tę skierowaną przeciwko mnie”."
+                "\"Uwielbiam dobrą obelgę, nawet jeśli jest skierowana do mnie.\""
               ]
             },
             {
@@ -38352,7 +38352,7 @@
               "name": "Ideał",
               "id": "148",
               "entries": [
-                "„Lubię widzieć uśmiech na twarzach ludzi, kiedy występuję. Liczy się tylko to i ich uwielbienie”."
+                "\"Lubię patrzeć na uśmiechy ludzi, gdy występuję. To i ich uwielbienie to wszystko, co się liczy.\""
               ]
             },
             {
@@ -38360,7 +38360,7 @@
               "name": "Więź",
               "id": "149",
               "entries": [
-                "„Moje skrzypce dostałem w prezencie od dobrego przyjaciela. Cenię je ponad wszystko.”"
+                "\"Skrzypce podarował mi dobry przyjaciel. Cenię je ponad wszystko inne.\""
               ]
             },
             {
@@ -38368,7 +38368,7 @@
               "name": "Wada",
               "id": "14a",
               "entries": [
-                "„Zrobię wszystko, żeby zdobyć sławę i rozgłos”."
+                "\"Zrobię wszystko, by zdobyć sławę i rozgłos.\""
               ]
             }
           ]
@@ -38385,8 +38385,8 @@
           "id": "146",
           "entries": [
             "{@i Ekspert ludzki}",
-            "Najcenniejszą rzeczą Galandro są skrzypce, które nieustannie nastraja i gra.",
-            "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+            "Najcenniejszym skarbem Galandra są skrzypce, które bez przerwy stroi i na których brzdąka.",
+            "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
           ]
         },
         {
@@ -38394,7 +38394,7 @@
           "name": "Osobowość",
           "id": "147",
           "entries": [
-            "„Lubię dobrą zniewagę, nawet tę skierowaną przeciwko mnie”."
+            "\"Uwielbiam dobrą obelgę, nawet jeśli jest skierowana do mnie.\""
           ]
         },
         {
@@ -38402,7 +38402,7 @@
           "name": "Ideał",
           "id": "148",
           "entries": [
-            "„Lubię widzieć uśmiech na twarzach ludzi, kiedy występuję. Liczy się tylko to i ich uwielbienie”."
+            "\"Lubię patrzeć na uśmiechy ludzi, gdy występuję. To i ich uwielbienie to wszystko, co się liczy.\""
           ]
         },
         {
@@ -38410,7 +38410,7 @@
           "name": "Więź",
           "id": "149",
           "entries": [
-            "„Moje skrzypce dostałem w prezencie od dobrego przyjaciela. Cenię je ponad wszystko.”"
+            "\"Skrzypce podarował mi dobry przyjaciel. Cenię je ponad wszystko inne.\""
           ]
         },
         {
@@ -38418,7 +38418,7 @@
           "name": "Wada",
           "id": "14a",
           "entries": [
-            "„Zrobię wszystko, żeby zdobyć sławę i rozgłos”."
+            "\"Zrobię wszystko, by zdobyć sławę i rozgłos.\""
           ]
         }
       ]
@@ -38429,8 +38429,8 @@
       "id": "146",
       "entries": [
         "{@i Ekspert ludzki}",
-        "Najcenniejszą rzeczą Galandro są skrzypce, które nieustannie nastraja i gra.",
-        "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+        "Najcenniejszym skarbem Galandra są skrzypce, które bez przerwy stroi i na których brzdąka.",
+        "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
       ]
     },
     "9:147": {
@@ -38438,7 +38438,7 @@
       "name": "Osobowość",
       "id": "147",
       "entries": [
-        "„Lubię dobrą zniewagę, nawet tę skierowaną przeciwko mnie”."
+        "\"Uwielbiam dobrą obelgę, nawet jeśli jest skierowana do mnie.\""
       ]
     },
     "9:148": {
@@ -38446,7 +38446,7 @@
       "name": "Ideał",
       "id": "148",
       "entries": [
-        "„Lubię widzieć uśmiech na twarzach ludzi, kiedy występuję. Liczy się tylko to i ich uwielbienie”."
+        "\"Lubię patrzeć na uśmiechy ludzi, gdy występuję. To i ich uwielbienie to wszystko, co się liczy.\""
       ]
     },
     "9:149": {
@@ -38454,7 +38454,7 @@
       "name": "Więź",
       "id": "149",
       "entries": [
-        "„Moje skrzypce dostałem w prezencie od dobrego przyjaciela. Cenię je ponad wszystko.”"
+        "\"Skrzypce podarował mi dobry przyjaciel. Cenię je ponad wszystko inne.\""
       ]
     },
     "9:14a": {
@@ -38462,7 +38462,7 @@
       "name": "Wada",
       "id": "14a",
       "entries": [
-        "„Zrobię wszystko, żeby zdobyć sławę i rozgłos”."
+        "\"Zrobię wszystko, by zdobyć sławę i rozgłos.\""
       ]
     },
     "9:14b": {
@@ -38489,8 +38489,8 @@
               "id": "14d",
               "entries": [
                 "{@i Księżycowy Elf Wojownik}",
-                "Inverna ma bliznę na policzku w miejscu, w którym została ugryziona oszczepem orka. Z natury jest ostrożna i podejrzliwa w stosunku do obcych.",
-                "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                "Inverna ma na policzku bliznę po draśnięciu orkowym oszczepem. Z natury jest ostrożna i nieufna wobec obcych.",
+                "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
               ]
             },
             {
@@ -38498,7 +38498,7 @@
               "name": "Osobowość",
               "id": "14e",
               "entries": [
-                "„Bardzo ostrożnie dobieram słowa. Mówi się, że sarkazm jest moją najostrzejszą bronią”."
+                "\"Bardzo starannie dobieram słowa. Podobno sarkazm to moja najostrzejsza broń.\""
               ]
             },
             {
@@ -38506,7 +38506,7 @@
               "name": "Ideał",
               "id": "14f",
               "entries": [
-                "„Wszyscy ludzie zasługują na godne traktowanie, niezależnie od zajmowanej pozycji. Oczywiście orki nie są ludźmi.”"
+                "\"Wszyscy ludzie zasługują na godne traktowanie, bez względu na pozycję. Orkowie to oczywiście nie ludzie.\""
               ]
             },
             {
@@ -38514,7 +38514,7 @@
               "name": "Więź",
               "id": "150",
               "entries": [
-                "„Orki są zarazą na ziemi. Dla dobra naturalnego i cywilizowanego świata zabijam ich od razu.”"
+                "\"Orkowie to zaraza tej ziemi. Dla dobra przyrody i cywilizacji zabijam ich, gdy tylko ich zobaczę.\""
               ]
             },
             {
@@ -38522,7 +38522,7 @@
               "name": "Wada",
               "id": "151",
               "entries": [
-                "„Nie potrafię przyznać się do błędu”."
+                "\"Nie potrafię się przyznać, że nie mam racji.\""
               ]
             }
           ]
@@ -38539,8 +38539,8 @@
           "id": "14d",
           "entries": [
             "{@i Księżycowy Elf Wojownik}",
-            "Inverna ma bliznę na policzku w miejscu, w którym została ugryziona oszczepem orka. Z natury jest ostrożna i podejrzliwa w stosunku do obcych.",
-            "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+            "Inverna ma na policzku bliznę po draśnięciu orkowym oszczepem. Z natury jest ostrożna i nieufna wobec obcych.",
+            "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
           ]
         },
         {
@@ -38548,7 +38548,7 @@
           "name": "Osobowość",
           "id": "14e",
           "entries": [
-            "„Bardzo ostrożnie dobieram słowa. Mówi się, że sarkazm jest moją najostrzejszą bronią”."
+            "\"Bardzo starannie dobieram słowa. Podobno sarkazm to moja najostrzejsza broń.\""
           ]
         },
         {
@@ -38556,7 +38556,7 @@
           "name": "Ideał",
           "id": "14f",
           "entries": [
-            "„Wszyscy ludzie zasługują na godne traktowanie, niezależnie od zajmowanej pozycji. Oczywiście orki nie są ludźmi.”"
+            "\"Wszyscy ludzie zasługują na godne traktowanie, bez względu na pozycję. Orkowie to oczywiście nie ludzie.\""
           ]
         },
         {
@@ -38564,7 +38564,7 @@
           "name": "Więź",
           "id": "150",
           "entries": [
-            "„Orki są zarazą na ziemi. Dla dobra naturalnego i cywilizowanego świata zabijam ich od razu.”"
+            "\"Orkowie to zaraza tej ziemi. Dla dobra przyrody i cywilizacji zabijam ich, gdy tylko ich zobaczę.\""
           ]
         },
         {
@@ -38572,7 +38572,7 @@
           "name": "Wada",
           "id": "151",
           "entries": [
-            "„Nie potrafię przyznać się do błędu”."
+            "\"Nie potrafię się przyznać, że nie mam racji.\""
           ]
         }
       ]
@@ -38583,8 +38583,8 @@
       "id": "14d",
       "entries": [
         "{@i Księżycowy Elf Wojownik}",
-        "Inverna ma bliznę na policzku w miejscu, w którym została ugryziona oszczepem orka. Z natury jest ostrożna i podejrzliwa w stosunku do obcych.",
-        "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+        "Inverna ma na policzku bliznę po draśnięciu orkowym oszczepem. Z natury jest ostrożna i nieufna wobec obcych.",
+        "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
       ]
     },
     "9:14e": {
@@ -38592,7 +38592,7 @@
       "name": "Osobowość",
       "id": "14e",
       "entries": [
-        "„Bardzo ostrożnie dobieram słowa. Mówi się, że sarkazm jest moją najostrzejszą bronią”."
+        "\"Bardzo starannie dobieram słowa. Podobno sarkazm to moja najostrzejsza broń.\""
       ]
     },
     "9:14f": {
@@ -38600,7 +38600,7 @@
       "name": "Ideał",
       "id": "14f",
       "entries": [
-        "„Wszyscy ludzie zasługują na godne traktowanie, niezależnie od zajmowanej pozycji. Oczywiście orki nie są ludźmi.”"
+        "\"Wszyscy ludzie zasługują na godne traktowanie, bez względu na pozycję. Orkowie to oczywiście nie ludzie.\""
       ]
     },
     "9:150": {
@@ -38608,7 +38608,7 @@
       "name": "Więź",
       "id": "150",
       "entries": [
-        "„Orki są zarazą na ziemi. Dla dobra naturalnego i cywilizowanego świata zabijam ich od razu.”"
+        "\"Orkowie to zaraza tej ziemi. Dla dobra przyrody i cywilizacji zabijam ich, gdy tylko ich zobaczę.\""
       ]
     },
     "9:151": {
@@ -38616,7 +38616,7 @@
       "name": "Wada",
       "id": "151",
       "entries": [
-        "„Nie potrafię przyznać się do błędu”."
+        "\"Nie potrafię się przyznać, że nie mam racji.\""
       ]
     },
     "9:152": {
@@ -38642,9 +38642,9 @@
               "name": "Nib Addlespur",
               "id": "154",
               "entries": [
-                "{@i Lekkostopy niziołek rzucający zaklęcia}",
-                "Nib jest pogodną hazardzistką, która trzyma w kieszeni kamizelki talię kart Three-Dragon Ante. Ma także szczygła o imieniu Lil.",
-                "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                "{@i Lekkostopa Niziołka Rzucająca Zaklęcia}",
+                "Nib to beztroska hazardzistka, która w kieszonce kamizelki trzyma talię kart do Trzech Smoków. Ma też szczygła imieniem Lil.",
+                "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
               ]
             },
             {
@@ -38652,7 +38652,7 @@
               "name": "Osobowość",
               "id": "155",
               "entries": [
-                "„Nie mogę się oprzeć pewnemu zakładowi ani przyjacielskiemu zakładowi”."
+                "\"Nie umiem oprzeć się pewniakowi ani przyjacielskiemu zakładowi.\""
               ]
             },
             {
@@ -38660,7 +38660,7 @@
               "name": "Ideał",
               "id": "156",
               "entries": [
-                "„Im bardziej skomplikowany schemat, tym lepiej”."
+                "\"Im bardziej skomplikowana intryga, tym lepiej.\""
               ]
             },
             {
@@ -38668,7 +38668,7 @@
               "name": "Więź",
               "id": "157",
               "entries": [
-                "„Kocham ptaki i zrobię wszystko, co w mojej mocy, aby się nimi opiekować”."
+                "\"Kocham ptaki i zrobię, co w mojej mocy, by się nimi opiekować.\""
               ]
             },
             {
@@ -38676,7 +38676,7 @@
               "name": "Wada",
               "id": "158",
               "entries": [
-                "„Przeraża mnie głęboka woda. Wolałbym zostać połknięty przez smoka, niż wsiąść do łodzi lub popływać”."
+                "\"Głęboka woda mnie przeraża. Wolę dać się połknąć smokowi, niż wsiąść do łodzi albo iść popływać.\""
               ]
             }
           ]
@@ -38692,9 +38692,9 @@
           "name": "Nib Addlespur",
           "id": "154",
           "entries": [
-            "{@i Lekkostopy niziołek rzucający zaklęcia}",
-            "Nib jest pogodną hazardzistką, która trzyma w kieszeni kamizelki talię kart Three-Dragon Ante. Ma także szczygła o imieniu Lil.",
-            "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+            "{@i Lekkostopa Niziołka Rzucająca Zaklęcia}",
+            "Nib to beztroska hazardzistka, która w kieszonce kamizelki trzyma talię kart do Trzech Smoków. Ma też szczygła imieniem Lil.",
+            "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
           ]
         },
         {
@@ -38702,7 +38702,7 @@
           "name": "Osobowość",
           "id": "155",
           "entries": [
-            "„Nie mogę się oprzeć pewnemu zakładowi ani przyjacielskiemu zakładowi”."
+            "\"Nie umiem oprzeć się pewniakowi ani przyjacielskiemu zakładowi.\""
           ]
         },
         {
@@ -38710,7 +38710,7 @@
           "name": "Ideał",
           "id": "156",
           "entries": [
-            "„Im bardziej skomplikowany schemat, tym lepiej”."
+            "\"Im bardziej skomplikowana intryga, tym lepiej.\""
           ]
         },
         {
@@ -38718,7 +38718,7 @@
           "name": "Więź",
           "id": "157",
           "entries": [
-            "„Kocham ptaki i zrobię wszystko, co w mojej mocy, aby się nimi opiekować”."
+            "\"Kocham ptaki i zrobię, co w mojej mocy, by się nimi opiekować.\""
           ]
         },
         {
@@ -38726,7 +38726,7 @@
           "name": "Wada",
           "id": "158",
           "entries": [
-            "„Przeraża mnie głęboka woda. Wolałbym zostać połknięty przez smoka, niż wsiąść do łodzi lub popływać”."
+            "\"Głęboka woda mnie przeraża. Wolę dać się połknąć smokowi, niż wsiąść do łodzi albo iść popływać.\""
           ]
         }
       ]
@@ -38736,9 +38736,9 @@
       "name": "Nib Addlespur",
       "id": "154",
       "entries": [
-        "{@i Lekkostopy niziołek rzucający zaklęcia}",
-        "Nib jest pogodną hazardzistką, która trzyma w kieszeni kamizelki talię kart Three-Dragon Ante. Ma także szczygła o imieniu Lil.",
-        "Skorzystaj z {@creature Spellcaster|ESK} blok statystyk pomocnika, który ją reprezentuje."
+        "{@i Lekkostopa Niziołka Rzucająca Zaklęcia}",
+        "Nib to beztroska hazardzistka, która w kieszonce kamizelki trzyma talię kart do Trzech Smoków. Ma też szczygła imieniem Lil.",
+        "Użyj dla niej bloku statystyk pomocnika {@creature Spellcaster|ESK|Rzucający Zaklęcia}."
       ]
     },
     "9:155": {
@@ -38746,7 +38746,7 @@
       "name": "Osobowość",
       "id": "155",
       "entries": [
-        "„Nie mogę się oprzeć pewnemu zakładowi ani przyjacielskiemu zakładowi”."
+        "\"Nie umiem oprzeć się pewniakowi ani przyjacielskiemu zakładowi.\""
       ]
     },
     "9:156": {
@@ -38754,7 +38754,7 @@
       "name": "Ideał",
       "id": "156",
       "entries": [
-        "„Im bardziej skomplikowany schemat, tym lepiej”."
+        "\"Im bardziej skomplikowana intryga, tym lepiej.\""
       ]
     },
     "9:157": {
@@ -38762,7 +38762,7 @@
       "name": "Więź",
       "id": "157",
       "entries": [
-        "„Kocham ptaki i zrobię wszystko, co w mojej mocy, aby się nimi opiekować”."
+        "\"Kocham ptaki i zrobię, co w mojej mocy, by się nimi opiekować.\""
       ]
     },
     "9:158": {
@@ -38770,7 +38770,7 @@
       "name": "Wada",
       "id": "158",
       "entries": [
-        "„Przeraża mnie głęboka woda. Wolałbym zostać połknięty przez smoka, niż wsiąść do łodzi lub popływać”."
+        "\"Głęboka woda mnie przeraża. Wolę dać się połknąć smokowi, niż wsiąść do łodzi albo iść popływać.\""
       ]
     },
     "9:159": {
@@ -38797,8 +38797,8 @@
               "id": "15b",
               "entries": [
                 "{@i Ekspert ludzki}",
-                "Pete lubi piwo i zwykle lepiej funkcjonuje, gdy jest pijany. W najlepszym wydaniu jest majsterkowiczem i wymyśla najróżniejsze szalone sposoby na załatwienie spraw.",
-                "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+                "Pete lubi piwo i zwykle lepiej działa na lekkim rauszu. W najlepszej formie jest niezłą złotą rączką i wpada na najdziwniejsze sposoby, by coś załatwić.",
+                "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
               ]
             },
             {
@@ -38806,7 +38806,7 @@
               "name": "Osobowość",
               "id": "15c",
               "entries": [
-                "„Moi przyjaciele wiedzą, że mogą na mnie polegać bez względu na wszystko”."
+                "\"Przyjaciele wiedzą, że mogą na mnie polegać, choćby nie wiem co.\""
               ]
             },
             {
@@ -38814,7 +38814,7 @@
               "name": "Ideał",
               "id": "15d",
               "entries": [
-                "„Lubię wymyślać nowe sposoby działania. Jakiego problemu nie da się rozwiązać przy odrobinie pomysłowości?”"
+                "\"Lubię wymyślać nowe sposoby robienia różnych rzeczy. Jakiego problemu nie rozwiąże odrobina pomysłowości?\""
               ]
             },
             {
@@ -38822,7 +38822,7 @@
               "name": "Więź",
               "id": "15e",
               "entries": [
-                "„Pełna butelka wina jest warta dziesięć kieszeni pełnych złota”."
+                "\"Pełny bukłak wina jest wart dziesięciu kieszeni złota.\""
               ]
             },
             {
@@ -38830,7 +38830,7 @@
               "name": "Wada",
               "id": "15f",
               "entries": [
-                "„Całe to picie szkodzi mojej pamięci. Poważnie, nie pamiętam swojego nazwiska”."
+                "\"Całe to picie szkodzi mi na pamięć. Serio, nie pamiętam własnego nazwiska.\""
               ]
             }
           ]
@@ -38847,8 +38847,8 @@
           "id": "15b",
           "entries": [
             "{@i Ekspert ludzki}",
-            "Pete lubi piwo i zwykle lepiej funkcjonuje, gdy jest pijany. W najlepszym wydaniu jest majsterkowiczem i wymyśla najróżniejsze szalone sposoby na załatwienie spraw.",
-            "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+            "Pete lubi piwo i zwykle lepiej działa na lekkim rauszu. W najlepszej formie jest niezłą złotą rączką i wpada na najdziwniejsze sposoby, by coś załatwić.",
+            "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
           ]
         },
         {
@@ -38856,7 +38856,7 @@
           "name": "Osobowość",
           "id": "15c",
           "entries": [
-            "„Moi przyjaciele wiedzą, że mogą na mnie polegać bez względu na wszystko”."
+            "\"Przyjaciele wiedzą, że mogą na mnie polegać, choćby nie wiem co.\""
           ]
         },
         {
@@ -38864,7 +38864,7 @@
           "name": "Ideał",
           "id": "15d",
           "entries": [
-            "„Lubię wymyślać nowe sposoby działania. Jakiego problemu nie da się rozwiązać przy odrobinie pomysłowości?”"
+            "\"Lubię wymyślać nowe sposoby robienia różnych rzeczy. Jakiego problemu nie rozwiąże odrobina pomysłowości?\""
           ]
         },
         {
@@ -38872,7 +38872,7 @@
           "name": "Więź",
           "id": "15e",
           "entries": [
-            "„Pełna butelka wina jest warta dziesięć kieszeni pełnych złota”."
+            "\"Pełny bukłak wina jest wart dziesięciu kieszeni złota.\""
           ]
         },
         {
@@ -38880,7 +38880,7 @@
           "name": "Wada",
           "id": "15f",
           "entries": [
-            "„Całe to picie szkodzi mojej pamięci. Poważnie, nie pamiętam swojego nazwiska”."
+            "\"Całe to picie szkodzi mi na pamięć. Serio, nie pamiętam własnego nazwiska.\""
           ]
         }
       ]
@@ -38891,8 +38891,8 @@
       "id": "15b",
       "entries": [
         "{@i Ekspert ludzki}",
-        "Pete lubi piwo i zwykle lepiej funkcjonuje, gdy jest pijany. W najlepszym wydaniu jest majsterkowiczem i wymyśla najróżniejsze szalone sposoby na załatwienie spraw.",
-        "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który go reprezentuje."
+        "Pete lubi piwo i zwykle lepiej działa na lekkim rauszu. W najlepszej formie jest niezłą złotą rączką i wpada na najdziwniejsze sposoby, by coś załatwić.",
+        "Użyj dla niego bloku statystyk pomocnika {@creature Expert|ESK|Ekspert}."
       ]
     },
     "9:15c": {
@@ -38900,7 +38900,7 @@
       "name": "Osobowość",
       "id": "15c",
       "entries": [
-        "„Moi przyjaciele wiedzą, że mogą na mnie polegać bez względu na wszystko”."
+        "\"Przyjaciele wiedzą, że mogą na mnie polegać, choćby nie wiem co.\""
       ]
     },
     "9:15d": {
@@ -38908,7 +38908,7 @@
       "name": "Ideał",
       "id": "15d",
       "entries": [
-        "„Lubię wymyślać nowe sposoby działania. Jakiego problemu nie da się rozwiązać przy odrobinie pomysłowości?”"
+        "\"Lubię wymyślać nowe sposoby robienia różnych rzeczy. Jakiego problemu nie rozwiąże odrobina pomysłowości?\""
       ]
     },
     "9:15e": {
@@ -38916,7 +38916,7 @@
       "name": "Więź",
       "id": "15e",
       "entries": [
-        "„Pełna butelka wina jest warta dziesięć kieszeni pełnych złota”."
+        "\"Pełny bukłak wina jest wart dziesięciu kieszeni złota.\""
       ]
     },
     "9:15f": {
@@ -38924,7 +38924,7 @@
       "name": "Wada",
       "id": "15f",
       "entries": [
-        "„Całe to picie szkodzi mojej pamięci. Poważnie, nie pamiętam swojego nazwiska”."
+        "\"Całe to picie szkodzi mi na pamięć. Serio, nie pamiętam własnego nazwiska.\""
       ]
     },
     "9:160": {
@@ -38950,8 +38950,8 @@
               "name": "Quinn Hightopple",
               "id": "162",
               "entries": [
-                "{@i Niziołek Lekkostopy Wojownik}",
-                "Quinn to wesoły mały złomiarz, który lubi bić ludzi w pachwinę.",
+                "{@i Lekkostopy Niziołek Wojownik}",
+                "Quinn to wesoły mały zabijaka, który lubi walić ludzi w krocze.",
                 "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który go reprezentuje."
               ]
             },
@@ -38960,7 +38960,7 @@
               "name": "Osobowość",
               "id": "163",
               "entries": [
-                "- Ładne masz zęby. Szkoda, jeśli przydarzyło im się coś złego."
+                "\"Ładne masz ząbki. Szkoda by było, gdyby stało im się coś złego.\""
               ]
             },
             {
@@ -38968,7 +38968,7 @@
               "name": "Ideał",
               "id": "164",
               "entries": [
-                "„Żadne wyzwanie nie jest zbyt duże, aby je pokonać. Jak zawsze mówi Papa Bartho, im są większe, tym mocniej upadają”."
+                "\"Nie ma wyzwania nie do pokonania. Jak mawia tata Bartho: im więksi, tym głośniej padają.\""
               ]
             },
             {
@@ -38976,7 +38976,7 @@
               "name": "Więź",
               "id": "165",
               "entries": [
-                "„Nie ma nic ważniejszego niż przyjaźń. Dlatego nigdy nie opuszczę przyjaciela”."
+                "\"Nic nie jest ważniejsze od przyjaźni. Dlatego nigdy nie zostawię przyjaciela w potrzebie.\""
               ]
             },
             {
@@ -38984,7 +38984,7 @@
               "name": "Wada",
               "id": "166",
               "entries": [
-                "„Nie mogę się oprzeć uderzeniu wysokiego faceta w pachwinę. Nazywam to Halfling Hello”."
+                "\"Nie mogę się powstrzymać przed waleniem wysokich w krocze. Nazywam to Niziołczym Powitaniem.\""
               ]
             }
           ]
@@ -39000,8 +39000,8 @@
           "name": "Quinn Hightopple",
           "id": "162",
           "entries": [
-            "{@i Niziołek Lekkostopy Wojownik}",
-            "Quinn to wesoły mały złomiarz, który lubi bić ludzi w pachwinę.",
+            "{@i Lekkostopy Niziołek Wojownik}",
+            "Quinn to wesoły mały zabijaka, który lubi walić ludzi w krocze.",
             "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który go reprezentuje."
           ]
         },
@@ -39010,7 +39010,7 @@
           "name": "Osobowość",
           "id": "163",
           "entries": [
-            "- Ładne masz zęby. Szkoda, jeśli przydarzyło im się coś złego."
+            "\"Ładne masz ząbki. Szkoda by było, gdyby stało im się coś złego.\""
           ]
         },
         {
@@ -39018,7 +39018,7 @@
           "name": "Ideał",
           "id": "164",
           "entries": [
-            "„Żadne wyzwanie nie jest zbyt duże, aby je pokonać. Jak zawsze mówi Papa Bartho, im są większe, tym mocniej upadają”."
+            "\"Nie ma wyzwania nie do pokonania. Jak mawia tata Bartho: im więksi, tym głośniej padają.\""
           ]
         },
         {
@@ -39026,7 +39026,7 @@
           "name": "Więź",
           "id": "165",
           "entries": [
-            "„Nie ma nic ważniejszego niż przyjaźń. Dlatego nigdy nie opuszczę przyjaciela”."
+            "\"Nic nie jest ważniejsze od przyjaźni. Dlatego nigdy nie zostawię przyjaciela w potrzebie.\""
           ]
         },
         {
@@ -39034,7 +39034,7 @@
           "name": "Wada",
           "id": "166",
           "entries": [
-            "„Nie mogę się oprzeć uderzeniu wysokiego faceta w pachwinę. Nazywam to Halfling Hello”."
+            "\"Nie mogę się powstrzymać przed waleniem wysokich w krocze. Nazywam to Niziołczym Powitaniem.\""
           ]
         }
       ]
@@ -39044,8 +39044,8 @@
       "name": "Quinn Hightopple",
       "id": "162",
       "entries": [
-        "{@i Niziołek Lekkostopy Wojownik}",
-        "Quinn to wesoły mały złomiarz, który lubi bić ludzi w pachwinę.",
+        "{@i Lekkostopy Niziołek Wojownik}",
+        "Quinn to wesoły mały zabijaka, który lubi walić ludzi w krocze.",
         "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który go reprezentuje."
       ]
     },
@@ -39054,7 +39054,7 @@
       "name": "Osobowość",
       "id": "163",
       "entries": [
-        "- Ładne masz zęby. Szkoda, jeśli przydarzyło im się coś złego."
+        "\"Ładne masz ząbki. Szkoda by było, gdyby stało im się coś złego.\""
       ]
     },
     "9:164": {
@@ -39062,7 +39062,7 @@
       "name": "Ideał",
       "id": "164",
       "entries": [
-        "„Żadne wyzwanie nie jest zbyt duże, aby je pokonać. Jak zawsze mówi Papa Bartho, im są większe, tym mocniej upadają”."
+        "\"Nie ma wyzwania nie do pokonania. Jak mawia tata Bartho: im więksi, tym głośniej padają.\""
       ]
     },
     "9:165": {
@@ -39070,7 +39070,7 @@
       "name": "Więź",
       "id": "165",
       "entries": [
-        "„Nie ma nic ważniejszego niż przyjaźń. Dlatego nigdy nie opuszczę przyjaciela”."
+        "\"Nic nie jest ważniejsze od przyjaźni. Dlatego nigdy nie zostawię przyjaciela w potrzebie.\""
       ]
     },
     "9:166": {
@@ -39078,7 +39078,7 @@
       "name": "Wada",
       "id": "166",
       "entries": [
-        "„Nie mogę się oprzeć uderzeniu wysokiego faceta w pachwinę. Nazywam to Halfling Hello”."
+        "\"Nie mogę się powstrzymać przed waleniem wysokich w krocze. Nazywam to Niziołczym Powitaniem.\""
       ]
     },
     "9:167": {
@@ -39105,8 +39105,8 @@
               "id": "169",
               "entries": [
                 "{@i Krasnoludzki wojownik z tarczą}",
-                "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu i wita każdy dzień ciepłym uśmiechem i odnowionym poczuciem optymizmu.",
-                "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+                "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu. Każdy dzień wita ciepłym uśmiechem i nową porcją optymizmu.",
+                "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
               ]
             },
             {
@@ -39122,7 +39122,7 @@
               "name": "Ideał",
               "id": "16b",
               "entries": [
-                "„Wszyscy powinniśmy dążyć do doskonalenia siebie. Zawsze jest miejsce na poprawę”."
+                "\"Wszyscy powinniśmy dążyć do tego, by stawać się lepsi. Zawsze jest coś do poprawienia.\""
               ]
             },
             {
@@ -39130,7 +39130,7 @@
               "name": "Więź",
               "id": "16c",
               "entries": [
-                "„Walczę za tych, którzy nie mogą walczyć o siebie”"
+                "\"Walczę za tych, którzy sami nie mogą walczyć.\""
               ]
             },
             {
@@ -39155,8 +39155,8 @@
           "id": "169",
           "entries": [
             "{@i Krasnoludzki wojownik z tarczą}",
-            "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu i wita każdy dzień ciepłym uśmiechem i odnowionym poczuciem optymizmu.",
-            "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+            "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu. Każdy dzień wita ciepłym uśmiechem i nową porcją optymizmu.",
+            "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
           ]
         },
         {
@@ -39172,7 +39172,7 @@
           "name": "Ideał",
           "id": "16b",
           "entries": [
-            "„Wszyscy powinniśmy dążyć do doskonalenia siebie. Zawsze jest miejsce na poprawę”."
+            "\"Wszyscy powinniśmy dążyć do tego, by stawać się lepsi. Zawsze jest coś do poprawienia.\""
           ]
         },
         {
@@ -39180,7 +39180,7 @@
           "name": "Więź",
           "id": "16c",
           "entries": [
-            "„Walczę za tych, którzy nie mogą walczyć o siebie”"
+            "\"Walczę za tych, którzy sami nie mogą walczyć.\""
           ]
         },
         {
@@ -39199,8 +39199,8 @@
       "id": "169",
       "entries": [
         "{@i Krasnoludzki wojownik z tarczą}",
-        "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu i wita każdy dzień ciepłym uśmiechem i odnowionym poczuciem optymizmu.",
-        "Skorzystaj z {@creature Warrior|ESK} blok statystyk pomocnika, który ją reprezentuje."
+        "Ruby brakuje zwyczajowego krasnoludzkiego stoicyzmu. Każdy dzień wita ciepłym uśmiechem i nową porcją optymizmu.",
+        "Użyj dla niej bloku statystyk pomocnika {@creature Warrior|ESK|Wojownik}."
       ]
     },
     "9:16a": {
@@ -39216,7 +39216,7 @@
       "name": "Ideał",
       "id": "16b",
       "entries": [
-        "„Wszyscy powinniśmy dążyć do doskonalenia siebie. Zawsze jest miejsce na poprawę”."
+        "\"Wszyscy powinniśmy dążyć do tego, by stawać się lepsi. Zawsze jest coś do poprawienia.\""
       ]
     },
     "9:16c": {
@@ -39224,7 +39224,7 @@
       "name": "Więź",
       "id": "16c",
       "entries": [
-        "„Walczę za tych, którzy nie mogą walczyć o siebie”"
+        "\"Walczę za tych, którzy sami nie mogą walczyć.\""
       ]
     },
     "9:16d": {
@@ -39268,7 +39268,7 @@
               "name": "Osobowość",
               "id": "171",
               "entries": [
-                "„Raz oszukałem śmierć. Mogę to zrobić ponownie”."
+                "\"Raz już oszukałem śmierć. Mogę to zrobić znowu.\""
               ]
             },
             {
@@ -39276,7 +39276,7 @@
               "name": "Ideał",
               "id": "172",
               "entries": [
-                "„Wielkie piękno może ukryć wielką brzydotę. Jest też odwrotnie”."
+                "\"Wielkie piękno może skrywać wielką brzydotę. Odwrotnie też bywa.\""
               ]
             },
             {
@@ -39284,7 +39284,7 @@
               "name": "Więź",
               "id": "173",
               "entries": [
-                "„Całe życie szukałem odpowiedzi na proste pytanie: czy jestem bogiem?”"
+                "\"Całe życie szukam odpowiedzi na proste pytanie: czy jestem bogiem?\""
               ]
             },
             {
@@ -39292,7 +39292,7 @@
               "name": "Wada",
               "id": "174",
               "entries": [
-                "„Nie lubię tajemnic. Ich rozwikłanie nie daje mi spać w nocy”."
+                "\"Nie lubię tajemnic. Ich rozwikływanie nie daje mi spać po nocach.\""
               ]
             }
           ]
@@ -39318,7 +39318,7 @@
           "name": "Osobowość",
           "id": "171",
           "entries": [
-            "„Raz oszukałem śmierć. Mogę to zrobić ponownie”."
+            "\"Raz już oszukałem śmierć. Mogę to zrobić znowu.\""
           ]
         },
         {
@@ -39326,7 +39326,7 @@
           "name": "Ideał",
           "id": "172",
           "entries": [
-            "„Wielkie piękno może ukryć wielką brzydotę. Jest też odwrotnie”."
+            "\"Wielkie piękno może skrywać wielką brzydotę. Odwrotnie też bywa.\""
           ]
         },
         {
@@ -39334,7 +39334,7 @@
           "name": "Więź",
           "id": "173",
           "entries": [
-            "„Całe życie szukałem odpowiedzi na proste pytanie: czy jestem bogiem?”"
+            "\"Całe życie szukam odpowiedzi na proste pytanie: czy jestem bogiem?\""
           ]
         },
         {
@@ -39342,7 +39342,7 @@
           "name": "Wada",
           "id": "174",
           "entries": [
-            "„Nie lubię tajemnic. Ich rozwikłanie nie daje mi spać w nocy”."
+            "\"Nie lubię tajemnic. Ich rozwikływanie nie daje mi spać po nocach.\""
           ]
         }
       ]
@@ -39362,7 +39362,7 @@
       "name": "Osobowość",
       "id": "171",
       "entries": [
-        "„Raz oszukałem śmierć. Mogę to zrobić ponownie”."
+        "\"Raz już oszukałem śmierć. Mogę to zrobić znowu.\""
       ]
     },
     "9:172": {
@@ -39370,7 +39370,7 @@
       "name": "Ideał",
       "id": "172",
       "entries": [
-        "„Wielkie piękno może ukryć wielką brzydotę. Jest też odwrotnie”."
+        "\"Wielkie piękno może skrywać wielką brzydotę. Odwrotnie też bywa.\""
       ]
     },
     "9:173": {
@@ -39378,7 +39378,7 @@
       "name": "Więź",
       "id": "173",
       "entries": [
-        "„Całe życie szukałem odpowiedzi na proste pytanie: czy jestem bogiem?”"
+        "\"Całe życie szukam odpowiedzi na proste pytanie: czy jestem bogiem?\""
       ]
     },
     "9:174": {
@@ -39386,7 +39386,7 @@
       "name": "Wada",
       "id": "174",
       "entries": [
-        "„Nie lubię tajemnic. Ich rozwikłanie nie daje mi spać w nocy”."
+        "\"Nie lubię tajemnic. Ich rozwikływanie nie daje mi spać po nocach.\""
       ]
     },
     "9:175": {
@@ -39413,7 +39413,7 @@
               "id": "177",
               "entries": [
                 "{@i Ekspert ludzki}",
-                "Talon uwielbia złoto i przygody i marzy o byciu sławnym poszukiwaczem złota.",
+                "Talon kocha złoto i przygody i marzy o sławie poszukiwacza złota.",
                 "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który ich reprezentuje."
               ]
             },
@@ -39422,7 +39422,7 @@
               "name": "Osobowość",
               "id": "178",
               "entries": [
-                "„Tak, jem jak świnia i mam złe maniery, ale to są moje jedyne wady, przysięgam. Poza tym jestem prawie idealny”."
+                "\"Tak, jem jak świnia i mam złe maniery, ale to moje jedyne wady, przysięgam. Poza tym jestem niemal ideałem.\""
               ]
             },
             {
@@ -39430,7 +39430,7 @@
               "name": "Ideał",
               "id": "179",
               "entries": [
-                "„Niscy są wywyższeni, a wysocy i potężni są poniżani. Zmiana jest naturą rzeczy”."
+                "\"Niscy zostają wyniesieni, a wielcy i możni strąceni. Zmiana leży w naturze rzeczy.\""
               ]
             },
             {
@@ -39438,7 +39438,7 @@
               "name": "Więź",
               "id": "17a",
               "entries": [
-                "„Lubię złoto. Podoba mi się jego kolor, faktura i majestatyczny blask”."
+                "\"Lubię złoto. Lubię jego barwę, fakturę i majestatyczny blask.\""
               ]
             },
             {
@@ -39446,7 +39446,7 @@
               "name": "Wada",
               "id": "17b",
               "entries": [
-                "„To nie jest kradzież, jeśli potrzebuję tego bardziej niż ktoś inny”."
+                "\"To nie kradzież, jeśli potrzebuję tego bardziej niż ktoś inny.\""
               ]
             }
           ]
@@ -39463,7 +39463,7 @@
           "id": "177",
           "entries": [
             "{@i Ekspert ludzki}",
-            "Talon uwielbia złoto i przygody i marzy o byciu sławnym poszukiwaczem złota.",
+            "Talon kocha złoto i przygody i marzy o sławie poszukiwacza złota.",
             "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który ich reprezentuje."
           ]
         },
@@ -39472,7 +39472,7 @@
           "name": "Osobowość",
           "id": "178",
           "entries": [
-            "„Tak, jem jak świnia i mam złe maniery, ale to są moje jedyne wady, przysięgam. Poza tym jestem prawie idealny”."
+            "\"Tak, jem jak świnia i mam złe maniery, ale to moje jedyne wady, przysięgam. Poza tym jestem niemal ideałem.\""
           ]
         },
         {
@@ -39480,7 +39480,7 @@
           "name": "Ideał",
           "id": "179",
           "entries": [
-            "„Niscy są wywyższeni, a wysocy i potężni są poniżani. Zmiana jest naturą rzeczy”."
+            "\"Niscy zostają wyniesieni, a wielcy i możni strąceni. Zmiana leży w naturze rzeczy.\""
           ]
         },
         {
@@ -39488,7 +39488,7 @@
           "name": "Więź",
           "id": "17a",
           "entries": [
-            "„Lubię złoto. Podoba mi się jego kolor, faktura i majestatyczny blask”."
+            "\"Lubię złoto. Lubię jego barwę, fakturę i majestatyczny blask.\""
           ]
         },
         {
@@ -39496,7 +39496,7 @@
           "name": "Wada",
           "id": "17b",
           "entries": [
-            "„To nie jest kradzież, jeśli potrzebuję tego bardziej niż ktoś inny”."
+            "\"To nie kradzież, jeśli potrzebuję tego bardziej niż ktoś inny.\""
           ]
         }
       ]
@@ -39507,7 +39507,7 @@
       "id": "177",
       "entries": [
         "{@i Ekspert ludzki}",
-        "Talon uwielbia złoto i przygody i marzy o byciu sławnym poszukiwaczem złota.",
+        "Talon kocha złoto i przygody i marzy o sławie poszukiwacza złota.",
         "Skorzystaj z {@creature Expert|ESK} blok statystyk pomocnika, który ich reprezentuje."
       ]
     },
@@ -39516,7 +39516,7 @@
       "name": "Osobowość",
       "id": "178",
       "entries": [
-        "„Tak, jem jak świnia i mam złe maniery, ale to są moje jedyne wady, przysięgam. Poza tym jestem prawie idealny”."
+        "\"Tak, jem jak świnia i mam złe maniery, ale to moje jedyne wady, przysięgam. Poza tym jestem niemal ideałem.\""
       ]
     },
     "9:179": {
@@ -39524,7 +39524,7 @@
       "name": "Ideał",
       "id": "179",
       "entries": [
-        "„Niscy są wywyższeni, a wysocy i potężni są poniżani. Zmiana jest naturą rzeczy”."
+        "\"Niscy zostają wyniesieni, a wielcy i możni strąceni. Zmiana leży w naturze rzeczy.\""
       ]
     },
     "9:17a": {
@@ -39532,7 +39532,7 @@
       "name": "Więź",
       "id": "17a",
       "entries": [
-        "„Lubię złoto. Podoba mi się jego kolor, faktura i majestatyczny blask”."
+        "\"Lubię złoto. Lubię jego barwę, fakturę i majestatyczny blask.\""
       ]
     },
     "9:17b": {
@@ -39540,7 +39540,7 @@
       "name": "Wada",
       "id": "17b",
       "entries": [
-        "„To nie jest kradzież, jeśli potrzebuję tego bardziej niż ktoś inny”."
+        "\"To nie kradzież, jeśli potrzebuję tego bardziej niż ktoś inny.\""
       ]
     },
     "9:17c": {
@@ -39548,7 +39548,7 @@
       "name": "Bloki statystyk pomocników",
       "id": "17c",
       "entries": [
-        "Poniższe bloki statystyk działają z dowolną rasą postaci. Jeśli ty i MG zgodzicie się, możecie ulepszyć swojego pomocnika odpowiednimi cechami rasowymi przedstawionymi w {@book chapter 2|PHB|2|Cechy Rasowe} w {@book Podręczniku Gracza|PHB}.",
+        "Poniższe bloki statystyk działają z dowolną rasą postaci. Jeśli ty i MG zgodzicie się, możecie ulepszyć swojego pomocnika odpowiednimi cechami rasowymi przedstawionymi w {@book rozdziale 2|PHB|2|Cechy Rasowe} w {@book Podręczniku Gracza|PHB}.",
         {
           "type": "list",
           "items": [
@@ -39566,7 +39566,7 @@
       "name": "Biegłości",
       "id": "180",
       "entries": [
-        "Pomocnik jest biegły w posługiwaniu się dowolną zbroją, bronią i narzędziami zawartymi w jego bloku statystyk. Ponadto {@b eksperci} biegle posługują się prostą bronią, rapierami, krótkimi mieczami i lekką zbroją; {@b czarodzieje} biegle posługuje się prostą bronią i lekką zbroją; i {@b wojownicy} są biegli w posługiwaniu się bronią prostą i wojskową, tarczami i wszelkimi zbrojami."
+        "Pomocnik jest biegły w każdej zbroi, broni i narzędziach zawartych w jego bloku statystyk. Ponadto {@b eksperci} są biegli z bronią prostą, rapierami, krótkimi mieczami i lekkimi zbrojami; {@b rzucający zaklęcia} są biegli z bronią prostą i lekkimi zbrojami; a {@b wojownicy} są biegli z bronią prostą i wojenną, tarczami i wszelkimi zbrojami."
       ]
     },
     "9:181": {
@@ -39575,7 +39575,7 @@
       "id": "181",
       "entries": [
         "W tej przygodzie pomocnik zaczyna jako postać na 9. poziomie. Kiedy bohaterowie i pomocnik wspólnie przeżywają przygodę, pomocnik zdobywa punkty doświadczenia i osiąga nowe poziomy w taki sam sposób, jak postać gracza, stosując zasady zawarte w {@book Podręczniku Gracza|PHB}.",
-        "Kiedy pomocnik zdobędzie poziom, spójrz na poniższą tabelę pomocnika i sprawdź wiersz nowego poziomu, który pokazuje nowy maksymalny punkt wytrzymałości pomocnika i jego nowe funkcje.",
+        "Gdy pomocnik zdobywa poziom, spójrz na poniższą tabelę pomocnika i sprawdź wiersz nowego poziomu, który pokazuje nowe maksimum punktów wytrzymałości i cechy pomocnika.",
         {
           "type": "entries",
           "name": "Eksperci poza 9. poziomem",
@@ -39647,7 +39647,7 @@
                     "type": "entries",
                     "name": "Wzmocnione zaklęcia",
                     "entries": [
-                      "Wybierz jeden {@book school of magic|PHB|10|Szkoły Magii}. Za każdym razem, gdy rzucający zaklęcie rzuca zaklęcie tej szkoły, zużywając miejsce zaklęcia, może dodać swój modyfikator cechy rzucania zaklęć do rzutu obrażeń lub rzutu leczenia zaklęcia, jeśli taki istnieje. Rzucanie zaklęć. Osoba rzucająca zaklęcie uczy się kolejnej sztuczki: {@spell spare the dying} (uzdrowiciel) lub {@spell shocking grasp} (mag). Rzucający zyskuje także jedno miejsce zaklęcia 5. poziomu i uczy się jednego nowego zaklęcia 5. poziomu: {@spell mass cure wounds} (uzdrawiacz) lub {@spell hold monster} (mag)."
+                      "Wybierz jeden {@book szkołę magii|PHB|10|Szkoły Magii}. Za każdym razem, gdy rzucający zaklęcie rzuca zaklęcie tej szkoły, zużywając miejsce zaklęcia, może dodać swój modyfikator cechy rzucania zaklęć do rzutu obrażeń lub rzutu leczenia zaklęcia, jeśli taki istnieje. Rzucanie zaklęć. Osoba rzucająca zaklęcie uczy się kolejnej sztuczki: {@spell spare the dying} (uzdrowiciel) lub {@spell shocking grasp} (mag). Rzucający zyskuje także jedno miejsce zaklęcia 5. poziomu i uczy się jednego nowego zaklęcia 5. poziomu: {@spell mass cure wounds} (uzdrawiacz) lub {@spell hold monster} (mag)."
                     ],
                     "id": "0f4"
                   }
@@ -39787,7 +39787,7 @@
                 "type": "entries",
                 "name": "Wzmocnione zaklęcia",
                 "entries": [
-                  "Wybierz jeden {@book school of magic|PHB|10|Szkoły Magii}. Za każdym razem, gdy rzucający zaklęcie rzuca zaklęcie tej szkoły, zużywając miejsce zaklęcia, może dodać swój modyfikator cechy rzucania zaklęć do rzutu obrażeń lub rzutu leczenia zaklęcia, jeśli taki istnieje. Rzucanie zaklęć. Osoba rzucająca zaklęcie uczy się kolejnej sztuczki: {@spell spare the dying} (uzdrowiciel) lub {@spell shocking grasp} (mag). Rzucający zyskuje także jedno miejsce zaklęcia 5. poziomu i uczy się jednego nowego zaklęcia 5. poziomu: {@spell mass cure wounds} (uzdrawiacz) lub {@spell hold monster} (mag)."
+                  "Wybierz jeden {@book szkołę magii|PHB|10|Szkoły Magii}. Za każdym razem, gdy rzucający zaklęcie rzuca zaklęcie tej szkoły, zużywając miejsce zaklęcia, może dodać swój modyfikator cechy rzucania zaklęć do rzutu obrażeń lub rzutu leczenia zaklęcia, jeśli taki istnieje. Rzucanie zaklęć. Osoba rzucająca zaklęcie uczy się kolejnej sztuczki: {@spell spare the dying} (uzdrowiciel) lub {@spell shocking grasp} (mag). Rzucający zyskuje także jedno miejsce zaklęcia 5. poziomu i uczy się jednego nowego zaklęcia 5. poziomu: {@spell mass cure wounds} (uzdrawiacz) lub {@spell hold monster} (mag)."
                 ],
                 "id": "0f4"
               }
@@ -39861,7 +39861,7 @@
       "entries": [
         "Jak zdobyć legendarnego smoka? Z pewnością wielki skarb. Zastanawiam się, co Ebondeath mógłby sądzić o perspektywie nieśmiertelności.",
         "Gdy moi koledzy z {@i kultura draconis} przygotują odpowiednie rytuały, będziemy mogli przejąć dowództwo nad jaszczurem i dodać jego siłę do naszych. Wtedy ja, Ularan Mortus, będę rozkazywać ich szacunek, a także strach przed tym żałosnym sojuszem panów.",
-        "Jeśli uda nam się tego dokonać, z pewnością żadne zadanie nie będzie zbyt wielkie dla prawdziwego wielbiciela pana kości. W tym momencie przejęcie {@i artefakt} od tej śmiesznej małej góry Leilon powinno być dziecinnie proste.",
+        "Jeśli uda nam się tego dokonać, z pewnością żadne zadanie nie będzie zbyt wielkie dla prawdziwego wielbiciela pana kości. Wtedy przejęcie {@i artefaktu} z tej śmiesznej mieściny Leilon powinno być dziecinnie proste.",
         "Dreadnaught staje się niespokojny. Emberlost beznadziejnie pragnie ponownego połączenia się ze swoją upadłą ojczyzną, Anaurią. Jak złagodzić obsesyjne zachowania {@i eques mortem}? Szczególnie w obecnym stanie?",
         "{@i [Notatka na marginesie, napisana inną ręką]}",
         "{@b Roadhouse? Czy Bard mógłby go przekonać}?"

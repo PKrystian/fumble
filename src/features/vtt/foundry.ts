@@ -1,16 +1,25 @@
+import { readSwarm } from '@/features/compendium/creatureMeta';
 import {
   abilityScore,
   ABILITY_KEYS,
+  CONDITION_IDS,
+  DAMAGE_TYPES,
   SKILLS,
   armorClass,
   effectiveMaxHp,
   classLevel,
   type Character,
+  type FeatureItem,
 } from '@/features/character/model';
+import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
 import {
   ABILITIES,
   SECTION_KINDS,
+  abilityMod,
+  draftInitiative,
+  draftProficiency,
   hitPoints,
+  signed,
   type MonsterDraft,
 } from '@/features/monsters/model';
 import {
@@ -23,6 +32,7 @@ import {
   schoolKey,
   skillIds,
 } from './common';
+import { OWN_VALUES, ownSheetValues } from './ownValues';
 
 export const FOUNDRY_SYSTEM_VERSION = '6.1.0';
 
@@ -110,6 +120,74 @@ const CREATURE_TYPES: Readonly<Record<string, string>> = {
   nieumarły: 'undead',
 };
 
+const LANGUAGE_NAMES = traitNames('languages', {
+  Aarakocra: 'aarakocra',
+  Abyssal: 'abyssal',
+  Aquan: 'aquan',
+  Auran: 'auran',
+  Celestial: 'celestial',
+  Common: 'common',
+  'Deep Speech': 'deep',
+  Draconic: 'draconic',
+  Druidic: 'druidic',
+  Dwarvish: 'dwarvish',
+  Elvish: 'elvish',
+  Giant: 'giant',
+  Gith: 'gith',
+  Gnoll: 'gnoll',
+  Gnomish: 'gnomish',
+  Goblin: 'goblin',
+  Halfling: 'halfling',
+  Ignan: 'ignan',
+  Infernal: 'infernal',
+  Orc: 'orc',
+  Primordial: 'primordial',
+  Sylvan: 'sylvan',
+  Terran: 'terran',
+  "Thieves' Cant": 'cant',
+  Undercommon: 'undercommon',
+});
+
+const sameKeys = (names: readonly string[]) =>
+  Object.fromEntries(names.map((name) => [name, name]));
+
+const DAMAGE_NAMES = traitNames('immunities', sameKeys(DAMAGE_TYPES));
+const CONDITION_NAMES = traitNames('conditionImmunities', sameKeys(CONDITION_IDS));
+
+function traitNames(
+  field: string,
+  keys: Readonly<Record<string, string>>,
+): ReadonlyMap<string, string> {
+  return new Map(
+    Object.entries(keys).flatMap(([name, key]) =>
+      [name, localizeCompendiumValue(name, 'pl', field) ?? name].map(
+        (label) => [label.toLowerCase(), key] as const,
+      ),
+    ),
+  );
+}
+
+export function sheetFeatures(
+  character: Character,
+): Array<Pick<FeatureItem, 'name' | 'notes' | 'source'>> {
+  return [
+    ...character.features,
+    ...character.actions.map((action) => ({ ...action, source: '' })),
+  ];
+}
+
+function knownTrait(text: string, names: ReadonlyMap<string, string>) {
+  const parts = text
+    .split(/[,;]/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const known = (part: string) => names.get(part.toLowerCase());
+  return {
+    value: parts.flatMap((part) => known(part) ?? []),
+    custom: parts.filter((part) => !known(part)).join('; '),
+  };
+}
+
 export interface CharacterNames {
   className: (value: string) => string;
   species: string;
@@ -195,9 +273,10 @@ export function characterToFoundry(character: Character, context: CharacterConte
       prepared: spell.prepared ? 1 : 0,
     });
   });
-  const featureItems = [...character.features, ...character.actions].map((feature) =>
+  const featureItems = sheetFeatures(character).map((feature) =>
     item(feature.name, 'feat', {
       ...described(feature.notes),
+      requirements: feature.source,
       type: { value: '', subtype: '' },
     }),
   );
@@ -290,7 +369,9 @@ export function characterToFoundry(character: Character, context: CharacterConte
       ...inventoryItems,
     ],
     effects: [],
-    flags: { fumble: { exportedFrom: 'Fumble' } },
+    flags: {
+      fumble: { exportedFrom: 'Fumble', [OWN_VALUES]: ownSheetValues(character) },
+    },
     _stats: stats(),
   };
 }
@@ -314,18 +395,23 @@ export function creatureType(text: string): {
   value: string;
   subtype: string;
   custom: string;
+  swarm: string;
 } {
   const trimmed = text.trim();
+  const swarm = readSwarm(trimmed);
   const subtype = /\(([^)]*)\)/.exec(trimmed)?.[1]?.trim() ?? '';
-  const base = trimmed
-    .replace(/\([^)]*\)/, '')
-    .trim()
-    .toLowerCase();
+  const base =
+    swarm?.type ??
+    trimmed
+      .replace(/\([^)]*\)/, '')
+      .trim()
+      .toLowerCase();
   const value = CREATURE_TYPES[base] ?? '';
   return {
     value: value || (base ? 'custom' : ''),
     subtype,
     custom: value ? '' : trimmed,
+    swarm: swarm ? (SIZES[swarm.size] ?? '') : '',
   };
 }
 
@@ -333,11 +419,22 @@ export function monsterToFoundry(draft: MonsterDraft) {
   const hp = hitPoints(draft);
   const speeds = parseSpeeds(draft.speed);
   const senses = parseSenses(draft.senses);
+  const pb = draftProficiency(draft);
   const skillValues = new Map(
-    monsterSkills(draft.skills, skillIds()).map((entry) => [entry.id, 1]),
+    monsterSkills(draft.skills, skillIds()).map(({ id, bonus }) => [id, bonus]),
   );
+  const skillValue = ({ id, ability }: (typeof SKILLS)[number]) => {
+    const trained = skillValues.get(id)! - abilityMod(draft.abilities[ability]);
+    const value = trained >= 2 * pb ? 2 : 1;
+    const extra = trained - value * pb;
+    return {
+      value,
+      ability,
+      ...(extra ? { bonuses: { check: signed(extra), passive: '' } } : {}),
+    };
+  };
   const items = SECTION_KINDS.flatMap((kind) =>
-    draft.sections[kind]
+    (draft.sections[kind] ?? [])
       .filter((section) => section.name.trim() || section.text.trim())
       .map((section) =>
         item(section.name.trim() || '-', 'feat', {
@@ -361,6 +458,9 @@ export function monsterToFoundry(draft: MonsterDraft) {
       attributes: {
         ac: { calc: 'flat', flat: draft.ac },
         hp: { value: hp.average, max: hp.average, formula: diceFormula(hp.formula) },
+        init: {
+          bonus: String(draftInitiative(draft) - abilityMod(draft.abilities.dex)),
+        },
         movement: {
           walk: speedText(speeds.walk),
           fly: speedText(speeds.fly),
@@ -374,22 +474,22 @@ export function monsterToFoundry(draft: MonsterDraft) {
       details: {
         biography: { value: draft.acNote ? paragraphs(draft.acNote) : '', public: '' },
         alignment: draft.alignment.trim(),
-        type: { ...creatureType(draft.creatureType), swarm: '' },
+        type: creatureType(draft.creatureType),
         cr: crNumber(draft.cr),
       },
       resources: { legact: { max: draft.legendaryUses, spent: 0 } },
       traits: {
         size: SIZES[draft.size] ?? 'med',
-        languages: { value: [], custom: draft.languages.trim() },
-        dr: { value: [], custom: draft.resistances.trim() },
-        di: { value: [], custom: draft.immunities.trim() },
-        dv: { value: [], custom: draft.vulnerabilities.trim() },
-        ci: { value: [], custom: draft.conditionImmunities.trim() },
+        languages: knownTrait(draft.languages, LANGUAGE_NAMES),
+        dr: knownTrait(draft.resistances, DAMAGE_NAMES),
+        di: knownTrait(draft.immunities, DAMAGE_NAMES),
+        dv: knownTrait(draft.vulnerabilities, DAMAGE_NAMES),
+        ci: knownTrait(draft.conditionImmunities, CONDITION_NAMES),
       },
       skills: Object.fromEntries(
         SKILLS.filter((skill) => skillValues.has(skill.id)).map((skill) => [
           FOUNDRY_SKILLS[skill.id]!,
-          { value: 1, ability: skill.ability },
+          skillValue(skill),
         ]),
       ),
     },

@@ -27,6 +27,12 @@ export interface ReferenceHint {
   description: string;
 }
 
+export interface OptionReference {
+  category: string;
+  name: string;
+  source: string;
+}
+
 export interface ResolvedReference {
   item: CompendiumEntryBase;
   slug: string;
@@ -107,7 +113,7 @@ function supplementalItems(categoryId: string, locale: Locale): CompendiumEntryB
   return [...fumbleItems, ...homebrewItems];
 }
 
-async function loadReferenceItems(
+export async function loadReferenceItems(
   categoryId: string,
   locale: Locale,
   source?: string,
@@ -160,6 +166,22 @@ export async function resolveReference(
   }
   const item = items.find((candidate) => matchesReference(candidate, slug, label));
   return item ? { item, slug: item.id } : null;
+}
+
+export async function loadReferenceEntry(
+  { category, name, source }: OptionReference,
+  locale: Locale,
+): Promise<CompendiumEntryBase | null> {
+  const resolved = await resolveReference(category, slugify(name), locale, name, source);
+  return resolved ? completeItem(category, resolved.item, locale) : null;
+}
+
+export async function loadReferenceNames(
+  categoryId: string,
+  locale: Locale,
+): Promise<Map<string, string>> {
+  const items = await loadReferenceItems(categoryId, locale);
+  return new Map(items.map((item) => [item.id, item.name]));
 }
 
 export async function loadReferenceName(

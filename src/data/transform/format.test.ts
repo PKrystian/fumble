@@ -1,3 +1,4 @@
+import { formatDailyLabel } from './spellcasting';
 import { describe, expect, it } from 'vitest';
 import * as format from './format';
 
@@ -16,7 +17,7 @@ describe('data formatters', () => {
     );
     expect(
       format.formatRange({ type: 'cone', distance: { type: 'feet', amount: 15 } }, 'pl'),
-    ).toBe('15 stóp (stożek, 15 stóp)');
+    ).toBe('Własny (stożek o długości 15 stóp)');
     expect(format.formatWeaponRange('30/120', 'pl')).toBe('30/120 stóp');
     expect(format.formatSize(['S', 'M'], 'pl')).toBe('Mały lub Średni');
     expect(format.formatSpeed({ walk: 30, fly: 60 }, 'pl')).toBe('30 stóp, lot 60 stóp');
@@ -30,11 +31,12 @@ describe('data formatters', () => {
     expect(format.formatMonsterCrDisplay({ cr: '5', xp: 1800 }, 'pl')).toBe(
       '5 (PD 1800; Premia biegłości +3)',
     );
-    expect(format.formatDailyLabel('2e', 'pl')).toBe('2/każdy dzień');
-    expect(format.formatDiet('V', 'pl')).toBe('Wegetariańskie');
+    expect(formatDailyLabel('2e', 'pl')).toBe('2/dzień każde');
+    expect(format.formatDiet('C', 'pl')).toBe('Wegetariańskie');
+    expect(format.formatDiet('X', 'pl')).toBe('Zawiera mięso');
     expect(format.formatFacilityType('basic', 'pl')).toBe('Podstawowa');
     expect(format.formatVehicleCapacity(5, 10, 2, 'pl')).toBe(
-      'Załoga 5, Pasażerowie 10, Ładunek 2 ton',
+      'Załoga 5, Pasażerowie 10, Ładunek 2 tony',
     );
   });
 
@@ -248,8 +250,8 @@ describe('data formatters', () => {
         { special: 'none' },
       ]),
     ).toBe('poisoned; charmed while awake; none');
-    expect(format.formatDailyLabel('2e')).toBe('2/day each');
-    expect(format.formatDailyLabel('5')).toBe('5/day');
+    expect(formatDailyLabel('2e')).toBe('2/day each');
+    expect(formatDailyLabel('5')).toBe('5/day');
     expect(format.formatLanguages(['Common', 'Elvish'])).toBe('Common, Elvish');
     expect(format.formatLanguageType('standard')).toBe('Standard');
     expect(format.formatStringList(['fire damage', 'cold'])).toBe('Fire Damage, Cold');
@@ -260,7 +262,7 @@ describe('data formatters', () => {
     );
     expect(format.formatDomains(['Life', 'Trickery'], 'pl')).toBe('Życie, Oszustwo');
     expect(format.formatServes({ exact: 4, note: 'people' }, 'pl')).toBe('4 osób');
-    expect(format.formatDiet(['C', 'X'])).toBe('Contains meat, Vegan');
+    expect(format.formatDiet(['C', 'X'])).toBe('Vegetarian, Contains meat');
     expect(format.formatServes({ min: 2, max: 4, note: 'people' })).toBe('2-4 people');
     expect(format.formatServes({ exact: 1 })).toBe('1');
     expect(format.formatFacilityType('basic')).toBe('Basic');
@@ -269,6 +271,29 @@ describe('data formatters', () => {
         { level: 5, membership: ['Guild'], other: 'Approval' },
       ]),
     ).toBe('Level 5+, Guild, Approval');
+    const gated = [
+      {
+        level: 9,
+        spellcastingFocus: ['arcane', 'tool', 'odd'],
+        expertise: true,
+        proficiency: [{ skill: ['medicine', 'arcana'] }, { tool: ['x'] }],
+        otherSummary: { entry: 'Own a {@item Lute|XPHB|fine lute}' },
+      },
+    ];
+    expect(format.formatFacilityPrereq(gated)).toBe(
+      'Level 9+, Ability to use an Arcane Focus or a tool or Odd as a Spellcasting Focus, Expertise in a skill, Proficiency in the Medicine skill, Proficiency in the Arcana skill, Own a Lute',
+    );
+    expect(format.formatFacilityPrereq(gated, 'pl')).toBe(
+      'Poziom 9+, Możliwość używania Ogniska Tajemnego lub narzędzia lub Odd jako Ogniska Magicznego, Ekspertyza w umiejętności, Biegłość w umiejętności Medycyna, Biegłość w umiejętności Arcana, Own a Lute',
+    );
+    const anyFocus = [{ spellcastingFocus: true }];
+    expect(format.formatFacilityPrereq(anyFocus)).toBe(
+      'Ability to use a Spellcasting Focus',
+    );
+    expect(format.formatFacilityPrereq(anyFocus, 'pl')).toBe(
+      'Możliwość używania Ogniska Magicznego',
+    );
+    expect(format.formatFacilityPrereq([{ spellcastingFocus: [] }])).toBe('');
     expect(format.formatObjectType('SW')).toBe('Siege Weapon');
     expect(format.formatImmunities(['fire', {}, 'cold'])).toBe('fire, cold');
     expect(format.formatImmunities(['fire', 'force', 'lightning'], 'pl')).toBe(
@@ -291,7 +316,7 @@ describe('data formatters', () => {
         type: 'line',
         distance: { type: 'meters', amount: 1 },
       }),
-    ).toBe('1 meter (1-foot line)');
+    ).toBe('Self (1-meter line)');
     expect(
       format.formatRange({
         type: 'point',
@@ -303,7 +328,7 @@ describe('data formatters', () => {
         type: 'cube',
         distance: { type: 'custom' },
       }),
-    ).toBe('undefined custom (cube)');
+    ).toBe('Self (cube)');
     expect(format.formatComponents({})).toBe('-');
     expect(
       format.formatDuration([
@@ -383,7 +408,9 @@ describe('data formatters', () => {
     expect(format.formatConditionList([{ conditionImmune: ['charmed'] }, {}])).toBe(
       'charmed',
     );
-    expect(format.formatDiet('V')).toBe('Vegetarian');
+    expect(format.formatDiet('V')).toBe('Vegan');
+    expect(format.formatDiet('C')).toBe('Vegetarian');
+    expect(format.formatDiet('X')).toBe('Contains meat');
     expect(format.formatDiet('custom')).toBe('custom');
     expect(format.formatServes({ note: 'varies' })).toBe('varies');
     expect(format.formatFacilityType(undefined)).toBe('Facility');
@@ -411,23 +438,23 @@ describe('data formatters', () => {
     expect(
       format.formatRange({ type: 'point', distance: { type: 'feet', amount: 1 } }, 'pl'),
     ).toContain('stopa');
-    expect(
-      format.formatRange({ type: 'self', distance: { type: 'custom' } }, 'pl'),
-    ).toContain('custom');
+    expect(format.formatRange({ type: 'self', distance: { type: 'custom' } }, 'pl')).toBe(
+      'Własny (self)',
+    );
     expect(
       format.formatRange({ type: 'point', distance: { type: 'yards', amount: 1 } }, 'pl'),
     ).toContain('yard');
     expect(
       format.formatRange({ type: 'point', distance: { type: 'yards', amount: 2 } }, 'pl'),
     ).toContain('yards');
-    expect(
-      format.formatRange({ type: 'self', distance: { type: 'self' } }, 'pl'),
-    ).toContain('Siebie');
+    expect(format.formatRange({ type: 'self', distance: { type: 'self' } }, 'pl')).toBe(
+      'Własny',
+    );
     expect(format.formatRange({ type: 'point', distance: { type: 'touch' } }, 'pl')).toBe(
       'Dotyk',
     );
     expect(format.formatRange({ type: 'point', distance: { type: 'sight' } }, 'pl')).toBe(
-      'Widoczność',
+      'Zasięg wzroku',
     );
     expect(
       format.formatRange({ type: 'point', distance: { type: 'unlimited' } }, 'pl'),
@@ -553,9 +580,8 @@ describe('data formatters', () => {
         ],
         'pl',
       ),
-    ).toContain('zauroczony');
-    expect(format.formatDailyLabel('9e', 'pl')).toContain('każdy');
-    expect(format.formatDailyLabel('9', 'pl')).toContain('dzień');
+    ).toContain('oczarowany');
+    expect(formatDailyLabel('9', 'pl')).toBe('9/dzień');
     expect(format.formatLanguages(['Common', 'Unknown'], 'pl')).toContain('Unknown');
     expect(format.formatLanguageType(undefined, 'pl')).toBeTruthy();
     expect(format.formatDiet(['C', 'custom'], 'pl')).toContain('custom');

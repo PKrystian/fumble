@@ -144,7 +144,9 @@ export function PlansListPage() {
                         {name}
                       </span>
                       <span className="text-sm text-ink-300 [overflow-wrap:anywhere]">
-                        {planSummary(plan, catalog) || t('planner.noLevels')}
+                        {status === 'loading'
+                          ? '\u00a0'
+                          : planSummary(plan, catalog) || t('planner.noLevels')}
                       </span>
                       <span className="text-xs text-ink-400">
                         {t(`spellbook.editions.${plan.edition}`)}

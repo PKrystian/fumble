@@ -110,7 +110,7 @@ describe('npc tracker', () => {
       attitude: 'friendly',
       notes: 'Owes us a book',
     });
-    expect(screen.getByText('Missing, Friendly, Harpers')).toBeVisible();
+    expect(screen.getByText('Missing, attitude: friendly, Harpers')).toBeVisible();
     expect(screen.getByRole('button', { name: /^Volo/ })).toHaveTextContent(
       'Author, Waterdeep, Missing',
     );

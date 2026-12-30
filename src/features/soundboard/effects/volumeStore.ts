@@ -1,10 +1,23 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { fumbleStorage } from '@/features/storage/safeStorage';
+import { mergeStored, protectedStorage } from '@/features/storage/keptData';
 
 export const SOUND_EFFECTS_KEY = 'fumble-sound-effects';
 export const isVolume = (value: unknown): value is number =>
   typeof value === 'number' && value >= 0 && value <= 1;
+
+interface Volumes {
+  volume?: number;
+  musicVolume?: number;
+}
+
+const isStored = (value: unknown): value is Volumes =>
+  typeof value === 'object' &&
+  value !== null &&
+  ['volume', 'musicVolume'].every((key) => {
+    const volume = (value as Record<string, unknown>)[key];
+    return volume === undefined || isVolume(volume);
+  });
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -24,17 +37,9 @@ export const useEffectVolume = create<{
     {
       name: SOUND_EFFECTS_KEY,
       version: 1,
-      storage: fumbleStorage,
+      storage: protectedStorage(1),
       partialize: ({ volume, musicVolume }) => ({ volume, musicVolume }),
-      merge: (persisted, current) => {
-        const stored = persisted as
-          { volume?: unknown; musicVolume?: unknown } | undefined;
-        return {
-          ...current,
-          ...(isVolume(stored?.volume) ? { volume: stored.volume } : {}),
-          ...(isVolume(stored?.musicVolume) ? { musicVolume: stored.musicVolume } : {}),
-        };
-      },
+      merge: mergeStored(SOUND_EFFECTS_KEY, isStored),
     },
   ),
 );

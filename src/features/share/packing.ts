@@ -9,7 +9,7 @@ import type {
 import { itemRow, spellRow, variantRow } from '@/features/character/compendiumRows';
 import { uid, type InventoryItem } from '@/features/character/model';
 import { getCategory } from '@/features/compendium/categories';
-import { entriesToPlainText } from '@/features/compendium/plainText';
+import { noteText } from '@/features/compendium/plainText';
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES, type Locale } from '@/i18n/locales';
 
 export const PACKED_KEYS = [
@@ -314,6 +314,10 @@ export const PACKED_KEYS = [
   'extras',
   'extraCategories',
   'blocked',
+  'ownNames',
+  'unarmored',
+  'saveBonus',
+  'optionalFeatures',
 ] as const;
 
 const CODES = new Map<string, string>(
@@ -440,7 +444,7 @@ export const REFERENCES: Record<'inventory' | 'spells' | 'features', Reference> 
       return (
         entry && {
           name: entry.name,
-          notes: entriesToPlainText(entry.entries, locale),
+          notes: noteText(entry.entries, locale),
           ...(option === undefined ? { featId: id } : { optionalFeatureId: option }),
         }
       );

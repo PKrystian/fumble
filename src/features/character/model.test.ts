@@ -24,6 +24,8 @@ import {
   effectiveMaxHp,
   setMaxHpBonus,
   withFeatureHp,
+  classHitDice,
+  recalculatedHp,
   armorClass,
   armorClassBreakdown,
   createCharacter,
@@ -136,7 +138,7 @@ describe('character math', () => {
   });
 
   it('uses default armor and shield values through the total helper', () => {
-    expect(armorClassBreakdown(make()).parts).toContain('Base 10');
+    expect(armorClassBreakdown(make()).parts).toContain('Base: 10');
     const character = make({
       inventory: [
         {
@@ -158,7 +160,7 @@ describe('character math', () => {
       ],
     });
     expect(armorClass(character)).toBe(12);
-    expect(armorClassBreakdown(character).parts).toContain('Shield +2');
+    expect(armorClassBreakdown(character).parts).toContain('Shield: +2');
   });
 
   it('adds and updates sorted spell slots', () => {
@@ -246,6 +248,52 @@ describe('hit points, rests and death saves', () => {
       ...base,
       current: 32,
     });
+  });
+
+  it('recalculates the maximum from the average and keeps the difference', () => {
+    const fighter = make({
+      level: 7,
+      hitDice: '7d10',
+      abilities: { ...createCharacter().abilities, con: 14 },
+      hp: { current: 60, max: 72, temp: 0, maxBonus: 5 },
+    });
+    expect(recalculatedHp(fighter, { ...fighter, level: 8 })).toEqual({
+      current: 68,
+      max: 80,
+      temp: 0,
+      maxBonus: 5,
+    });
+    expect(recalculatedHp(fighter, { ...fighter, level: 5 })).toMatchObject({
+      current: 60,
+      max: 56,
+    });
+    expect(recalculatedHp(fighter, { ...fighter, level: 1 })).toMatchObject({
+      current: 17,
+      max: 12,
+    });
+    expect(recalculatedHp(fighter, { ...fighter, hitDice: '' })).toBe(fighter.hp);
+    const unknown = { ...fighter, hitDice: '' };
+    expect(recalculatedHp(unknown, fighter)).toEqual(fighter.hp);
+    const empty = { ...unknown, hp: { current: 0, max: 0, temp: 0 } };
+    expect(recalculatedHp(empty, fighter)).toEqual({ current: 60, max: 60, temp: 0 });
+    const frail = { ...fighter, hp: { current: 9, max: 9, temp: 0 } };
+    expect(recalculatedHp(frail, { ...frail, level: 2 }).max).toBe(1);
+  });
+
+  it('reads class hit dice and falls back to the saved die', () => {
+    const mixed = make({
+      className: 'fighter',
+      level: 5,
+      hitDice: '5d10',
+      multiclass: [
+        { id: 'a', className: 'wizard', subclass: '', level: 2 },
+        { id: 'b', className: 'custom', subclass: '', level: 1 },
+      ],
+    });
+    const dice: Record<string, number> = { fighter: 12, wizard: 6 };
+    expect(classHitDice(mixed, (name) => dice[name] ?? 0)).toBe('2d12 + 2d6');
+    expect(classHitDice(mixed, () => 0)).toBe('2d10');
+    expect(classHitDice(make(), () => 0)).toBe('');
   });
 
   it('adds a temporary maximum hit point bonus', () => {

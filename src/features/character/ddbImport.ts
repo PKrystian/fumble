@@ -7,9 +7,11 @@ import type {
   SpellEntry,
 } from '@/data/compendium/types';
 import { sourceEdition } from '@/data/compendium/sources';
+import { CORE_SOURCE } from '@/features/creator/coreOptions';
 import { castingProfile } from '@/features/spellbook/casting';
 import { consumableEntry } from './compendiumRows';
-import { subclassKey } from './compendiumSync';
+import { findSubclassPair, subclassKey } from './compendiumSync';
+import { finishImport } from './importSync';
 import { combinedCasting, slotsFromProfile } from './levelUp';
 import {
   ABILITY_KEYS,
@@ -163,7 +165,11 @@ export function byName<T extends { name: string; englishName?: string; source: s
     (entry) =>
       entry.name.toLowerCase() === term || entry.englishName?.toLowerCase() === term,
   );
-  return matches.find((entry) => sourceEdition(entry.source) === '2024') ?? matches[0];
+  return (
+    matches.find((entry) => entry.source === CORE_SOURCE) ??
+    matches.find((entry) => sourceEdition(entry.source) === '2024') ??
+    matches[0]
+  );
 }
 
 function modifiers(data: Raw): Raw[] {
@@ -350,7 +356,11 @@ export interface ImportedClass {
   id?: string;
 }
 
-export function importClasses(classes: ClassEntry[], list: ImportedClass[]) {
+export function importClasses(
+  classes: ClassEntry[],
+  list: ImportedClass[],
+  english: ClassEntry[] = classes,
+) {
   const total = Math.min(
     20,
     Math.max(
@@ -361,32 +371,33 @@ export function importClasses(classes: ClassEntry[], list: ImportedClass[]) {
   const matched = list.map((entry) => {
     const key = (entry.id ?? entry.name).trim().toLowerCase();
     const found = classes.find((cls) => cls.id === key) ?? byName(classes, entry.name);
+    const pair = {
+      localized: found,
+      english: english.find((cls) => cls.id === found?.id) ?? found,
+    };
     const sub =
       found && entry.subclass ? byName(found.subclasses, entry.subclass) : undefined;
-    return { entry, cls: found, subclass: sub };
+    return {
+      entry,
+      cls: found,
+      subclass: sub,
+      rules: {
+        cls: pair.english,
+        subclass: sub && findSubclassPair(pair, subclassKey(sub)).english,
+      },
+    };
   });
-  const casters = matched.flatMap((item) => (item.cls ? [item] : []));
+  const casters = matched.flatMap(({ entry, rules }) =>
+    rules.cls
+      ? [{ cls: rules.cls, subclass: rules.subclass, level: entry.level, modifier: 0 }]
+      : [],
+  );
   const profile = casters
-    .map((item) =>
-      castingProfile(
-        item.cls!,
-        item.subclass,
-        item.entry.level,
-        0,
-        sourceEdition(item.cls!.source),
-        total,
-      ),
+    .map(({ cls, subclass, level }) =>
+      castingProfile(cls, subclass, level, 0, sourceEdition(cls.source), total),
     )
     .find(Boolean);
-  const slots = combinedCasting(
-    casters.map((item) => ({
-      cls: item.cls!,
-      subclass: item.subclass,
-      level: item.entry.level,
-      modifier: 0,
-    })),
-    total,
-  );
+  const slots = combinedCasting(casters, total);
   const [first] = matched;
   return {
     level: total,
@@ -527,5 +538,5 @@ export function fromDdb(data: Raw, catalog: DdbCatalog, labels: DdbLabels): DdbR
     exhaustion,
     notes: notes(data, labels),
   };
-  return { character, warnings };
+  return { character: finishImport(character, catalog, catalog), warnings };
 }

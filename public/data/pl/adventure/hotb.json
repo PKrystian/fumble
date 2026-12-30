@@ -165,7 +165,7 @@
           "id": "00d",
           "entries": [
             "{@i Bohaterowie Pogranicza} przeznaczony jest dla dwóch do czterech znaków poziomów 1-3. Przygoda nie ma nadrzędnej fabuły. Chociaż istnieją konflikty i tajemnice do odkrycia, historia, która się wyłania, jest tą, której doświadcza twoja grupa.",
-            "Przygoda jest podzielona na trzy niezależne sekcje, z których każda obejmuje inny obszar. Nie musisz czytać jednej sekcji, aby zrozumieć pozostałe. Możesz do nich grać i wracać do nich w dowolnej kolejności. Obszary przygód są następujące:",
+            "Przygoda dzieli się na trzy niezależne sekcje, a każda z nich dotyczy innego obszaru. Nie musisz czytać jednej, by zrozumieć pozostałe, i możesz je rozgrywać oraz do nich wracać w dowolnej kolejności. Obszary przygody to:",
             "{@adventure The Caves of Chaos|HotB|1} kusi poszukiwaczy przygód bogactwami i chwałą, którą może zdobyć każdy, kto odważy się stawić czoła tym jaskiniom pełnym potworów.",
             "{@adventure The Twierdza na Pograniczach|HotB|2} to ufortyfikowana osada, w której drużyna może odpoczywać, kupować towary i usługi oraz wchodzić w interakcje z mieszkańcami.",
             "{@adventure The Wilderness|HotB|3} leży poza zasięgiem prawa. Przyjaciele, wrogowie i niespodzianki czekają na odkrywców przemierzających te nieokiełznane dzikie tereny.",
@@ -480,7 +480,7 @@
       "id": "00d",
       "entries": [
         "{@i Bohaterowie Pogranicza} przeznaczony jest dla dwóch do czterech znaków poziomów 1-3. Przygoda nie ma nadrzędnej fabuły. Chociaż istnieją konflikty i tajemnice do odkrycia, historia, która się wyłania, jest tą, której doświadcza twoja grupa.",
-        "Przygoda jest podzielona na trzy niezależne sekcje, z których każda obejmuje inny obszar. Nie musisz czytać jednej sekcji, aby zrozumieć pozostałe. Możesz do nich grać i wracać do nich w dowolnej kolejności. Obszary przygód są następujące:",
+        "Przygoda dzieli się na trzy niezależne sekcje, a każda z nich dotyczy innego obszaru. Nie musisz czytać jednej, by zrozumieć pozostałe, i możesz je rozgrywać oraz do nich wracać w dowolnej kolejności. Obszary przygody to:",
         "{@adventure The Caves of Chaos|HotB|1} kusi poszukiwaczy przygód bogactwami i chwałą, którą może zdobyć każdy, kto odważy się stawić czoła tym jaskiniom pełnym potworów.",
         "{@adventure The Twierdza na Pograniczach|HotB|2} to ufortyfikowana osada, w której drużyna może odpoczywać, kupować towary i usługi oraz wchodzić w interakcje z mieszkańcami.",
         "{@adventure The Wilderness|HotB|3} leży poza zasięgiem prawa. Przyjaciele, wrogowie i niespodzianki czekają na odkrywców przemierzających te nieokiełznane dzikie tereny.",
@@ -976,7 +976,7 @@
                     {
                       "type": "item",
                       "name": "Krok 3:",
-                      "entry": "Opowiedz o wynikach. Postacie graczy ponoszą konsekwencje swoich działań zgodnie z opisem w tekście. Może to obejmować jeden lub więcej {@variantrule D20 Test|XPHB|Testy k20} (patrz {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}) w celu ustalenia wyniku. Może to również prowadzić do walki (patrz poniżej)."
+                      "entry": "Opowiedz o wynikach. Postacie graczy ponoszą konsekwencje swoich działań, jak opisano w tekście. Może to obejmować jeden lub więcej {@variantrule D20 Test|XPHB|Testy k20} (patrz {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}) w celu ustalenia wyniku. Może to również prowadzić do walki (patrz poniżej)."
                     },
                     {
                       "type": "item",
@@ -998,8 +998,8 @@
                 {
                   "type": "list",
                   "items": [
-                    "{@creature Animated Flying Sword|XMM}",
-                    "{@creature Bugbear Warrior|XMM}",
+                    "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+                    "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                     "{@creature Carrion Crawler|XMM}",
                     "{@creature Copper Dragon Wyrmling|XMM}",
                     "{@creature Cultist|XMM}",
@@ -1011,7 +1011,7 @@
                     "{@creature Goblin Boss|XMM}",
                     "{@creature Goblin Warrior|XMM}",
                     "{@creature Gray Ooze Glob|HotB}",
-                    "{@creature Hobgoblin Warrior|XMM}",
+                    "{@creature Hobgoblin Warrior|XMM|Wojownik Hobgoblinów}",
                     "{@creature Ivlis|HotB}",
                     "{@creature Kobold Warrior|XMM}",
                     "{@creature Kuo-Toa Marauder|HotB}",
@@ -1040,7 +1040,7 @@
               "page": 3,
               "id": "019",
               "entries": [
-                "W jaskiniach pełno jest zagrożeń. Znaki mogą mieć w sobie tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby wziąć {@variantrule Long Rest|XPHB|długi odpoczynek}, muszą najpierw opuścić dowolną jaskinię, w której się znajdują. Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+                "W jaskiniach pełno jest zagrożeń. Znaki mogą mieć w sobie tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby wziąć {@variantrule Long Rest|XPHB|długi odpoczynek}, muszą najpierw opuścić dowolną jaskinię, w której się znajdują. Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
               ]
             },
             {
@@ -1431,7 +1431,7 @@
                       "page": 5,
                       "id": "02c",
                       "entries": [
-                        "Ten głęboki na 10 stóp dół przykryty jest dużą, brudną tkaniną. Kiedy postać nadepnie na tkaninę, ustępuje ona, wrzucając ją do dołu, po czym dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, zabiera {@damage 1d6} Porażające obrażenia.",
+                        "Ten głęboki na 10 stóp dół przykrywa duża, brudna tkanina. Gdy postać na nią nadepnie, tkanina ustępuje i postać wpada do dołu, a dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, otrzymuje {@damage 1d6} obrażeń obuchowych.",
                         "Zasady wykrywania i ucieczki z pułapki są następujące:",
                         {
                           "type": "list",
@@ -1543,7 +1543,7 @@
                               "type": "list",
                               "style": "list-decimal",
                               "items": [
-                                "{@b Opisz Scenę}. Namaluj w myślach obraz kobolda, opisując jego słowa i działania lub aktywnie go odgrywając, nadając mu głos niczym aktor grający w danej roli.",
+                                "{@b Opisz Scenę}. Namaluj obraz kobolda słowami: opisz, co mówi i robi, albo odegraj go i daj mu głos jak aktor w roli.",
                                 "{@b Zapytaj graczy: \"Co robisz?\"} jeśli gracze nie są pewni, co zrobić, zasugeruj sposoby, w jakie mogliby zareagować na kobolda, na przykład próbując go oszukać lub przekonać.",
                                 "{@b Opowiedz o wynikach}. Stopień Trudności (ST) dla każdego wymienionego testu cechy wynosi 10. Jeśli suma {@dice d20} i jego modyfikatorów jest równa lub większa niż 10, test kończy się sukcesem. Na poziomie 9 lub niższym kończy się niepowodzeniem. W obu przypadkach opis obszaru informuje, co się stanie."
                               ]
@@ -1650,7 +1650,7 @@
                               "page": 7,
                               "id": "03d",
                               "entries": [
-                                "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z kawałków złota (GP), magicznych przedmiotów lub obu.",
+                                "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z sztuk złota (sz), magicznych przedmiotów lub obu.",
                                 "Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. W przypadku magicznych przedmiotów rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                                 {
                                   "type": "list",
@@ -3004,7 +3004,7 @@
               "page": 12,
               "id": "074",
               "entries": [
-                "Ta jaskinia jest połączona z {@area cave E|087|x} poprzez sekretne drzwi w {@adventure area D5|HotB|1|D5: Jaskinia Pajęcza} (patrz {@adventure map D|HotB|1|Mapa D: Leże goblinów (wersja MG, bez żetonów)}); Postacie mogą również wejść z {@area cave F|097|x} przez korytarz na zachód od {@adventure area D4|HotB|1|D4: Pokój szefa}. Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+                "Ta jaskinia jest połączona z {@area cave E|087|x} poprzez sekretne drzwi w {@adventure obszarze D5|HotB|1|D5: Jaskinia Pajęcza} (patrz {@adventure mapę D|HotB|1|Mapa D: Leże goblinów (wersja MG, bez żetonów)}); Postacie mogą również wejść z {@area cave F|097|x} przez korytarz na zachód od {@adventure obszaru D4|HotB|1|D4: Pokój szefa}. Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
                 {
                   "type": "insetReadaloud",
                   "page": 12,
@@ -3040,7 +3040,7 @@
                     {
                       "type": "item",
                       "name": "Drzwi i tajemnicze drzwi",
-                      "entry": "Drzwi do jaskini wykonane są z surowego drewna. Sekretne drzwi w {@adventure area D5|HotB|1|D5: Jaskinia Pajęcza} wtapiają się w otaczającą ścianę. W ramach akcji {@action Search|XPHB} postać może wykonać test Mądrości ({@skill Perception|XPHB}) {@dc 15}, aby przeskanować ten obszar w poszukiwaniu sekretnych drzwi i zauważyć je po pomyślnym teście."
+                      "entry": "Drzwi do jaskini wykonane są z surowego drewna. Sekretne drzwi w {@adventure obszarze D5|HotB|1|D5: Jaskinia Pajęcza} wtapiają się w otaczającą ścianę. W ramach akcji {@action Search|XPHB} postać może wykonać test Mądrości ({@skill Perception|XPHB}) {@dc 15}, aby przeskanować ten obszar w poszukiwaniu sekretnych drzwi i zauważyć je po pomyślnym teście."
                     },
                     {
                       "type": "item",
@@ -3410,7 +3410,7 @@
                       "page": 12,
                       "id": "07d",
                       "entries": [
-                        "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure area D4|HotB|1|D4: Pokój szefa})."
+                        "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure obszar D4|HotB|1|D4: Pokój szefa})."
                       ]
                     }
                   ]
@@ -3486,7 +3486,7 @@
                       "id": "083",
                       "entries": [
                         "Pod postrzępioną poduszką tronu ukryty jest piękny gobelin przeszyty srebrnymi i złotymi nićmi oraz jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Gobelin należy do Vinx i jest wart 90 sz.",
-                        "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure area D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
+                        "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure obszaru D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
                       ]
                     }
                   ]
@@ -4000,7 +4000,7 @@
                         "Grube, grudkowate niedźwiedzie skóry pokrywają podłogę tej jaskini, ale są ledwo widoczne pod potężnym, brzuchatym olbrzymem, który leży na jej szczycie i dłubie w zębach zardzewiałym mieczem."
                       ]
                     },
-                    "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom wypluć trochę monety lub wyjść, grożąc, że uderzy każdego, kto odmówi.",
+                    "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom sypnąć monetą albo się wynosić i grozi, że spierze każdego, kto odmówi.",
                     "Postać może zmienić nastawienie Oggduga z Wrogiego na Wrogie {@variantrule Indifferent [Attitude]|XPHB|Obojętny} zatrudniając go (patrz sekcja \"Zatrudnianie Ogra\" poniżej) lub biorąc {@action Influence|XPHB} akcję, aby wykonać jeden z poniższych testów cechy. Rozważ te przykłady:",
                     "{@b test Charyzmy ({@skill Deception|XPHB}) {@dc 10}.} Postać oszukuje ogra sprytnym podstępem lub dziwacznym kłamstwem.",
                     "{@b test Charyzmy ({@skill Performance|XPHB}) {@dc 10}.} Postać zabawia ogra drobnym występem, takim jak taniec lub magiczna sztuczka.",
@@ -4012,7 +4012,7 @@
                       "page": 15,
                       "id": "091",
                       "entries": [
-                        "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Jego stawka wynosi 50 sz za pracę, ale klienci korzystający z usługi po raz pierwszy otrzymują 50% zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
+                        "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Bierze 50 sz za zlecenie, ale nowi klienci dostają 50 procent zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
                         "Jeśli drużyna zapłaci ogrowi żądaną cenę, dołącza on do nich na pojedynczą walkę w którejkolwiek z jaskiń, z wyjątkiem dwóch jaskiń, które jego zdaniem są niedostępne (jaskinia G i jaskinia K). Po walce ogr wraca do tej jaskini chyba, że bohaterowie zapłacą mu za kolejną walkę. Za drugim razem, gdy bohaterowie zatrudniają ogra i za każdym razem, jego stawka wynosi 50 sz za pracę.",
                         "{@b \"Oggdug Smutny\".} jeśli postać zapyta Oggduga o którąkolwiek z niedostępnych jaskiń, ogr wzdycha ponuro i opowiada mu swoją tragiczną historię. Oggdug kiedyś dzielił tę jaskinię ze swoim starszym bratem Zurfem, zanim Zurf został zabity przez sowoniedźwiedzia w pobliżu jego legowiska ({@area cave G|0ab|x}). Kultyści animowali później na wpół zjedzone zwłoki Zurfa, które teraz strzegą legowiska kultystów ({@area cave K|0f6|x}). Oggdug unika teraz obu jaskiń."
                       ]
@@ -4094,7 +4094,7 @@
               "page": 16,
               "id": "098",
               "entries": [
-                "Jaskinia ta jest połączona z {@area cave D|073|x} poprzez korytarz na wschód od {@area obszaru F2|0a3|x} (patrz {@adventure map F|HotB|1|Mapa F: Leże hobgoblinów (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+                "Jaskinia ta jest połączona z {@area cave D|073|x} poprzez korytarz na wschód od {@area obszaru F2|0a3|x} (patrz {@adventure mapę F|HotB|1|Mapa F: Leże hobgoblinów (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
                 {
                   "type": "insetReadaloud",
                   "page": 16,
@@ -4578,7 +4578,7 @@
               "page": 18,
               "id": "0ac",
               "entries": [
-                "Jaskinia ta jest połączona z {@area cave K|0f6|x} schodami na południe od {@area obszaru G6|0b9|x} (patrz {@adventure map G|HotB|1|Mapa G: Unikane Jaskinie (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+                "Jaskinia ta jest połączona z {@area cave K|0f6|x} schodami na południe od {@area obszaru G6|0b9|x} (patrz {@adventure mapę G|HotB|1|Mapa G: Unikane Jaskinie (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
                 {
                   "type": "insetReadaloud",
                   "page": 18,
@@ -5347,7 +5347,7 @@
               "page": 20,
               "id": "0c0",
               "entries": [
-                "Ta jaskinia jest połączona z {@area cave I|0d3|x} poprzez sekretne drzwi w {@area obszarze H5|0cd|x} (patrz {@adventure map H|HotB|1|Mapa H: Leże straszaków (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+                "Ta jaskinia jest połączona z {@area cave I|0d3|x} poprzez sekretne drzwi w {@area obszarze H5|0cd|x} (patrz {@adventure mapę H|HotB|1|Mapa H: Leże straszaków (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
                 {
                   "type": "insetReadaloud",
                   "page": 20,
@@ -5787,7 +5787,7 @@
               "page": 22,
               "id": "0d4",
               "entries": [
-                "Ta jaskinia jest połączona z {@area cave H|0bf|x} poprzez sekretne drzwi w {@area obszarze I3|0dd|x} (patrz {@adventure map I|HotB|1|Mapa I: Leże minotaura (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+                "Ta jaskinia jest połączona z {@area cave H|0bf|x} poprzez sekretne drzwi w {@area obszarze I3|0dd|x} (patrz {@adventure mapę I|HotB|1|Mapa I: Leże minotaura (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
                 {
                   "type": "insetReadaloud",
                   "page": 22,
@@ -7197,7 +7197,7 @@
               "page": 26,
               "id": "0f7",
               "entries": [
-                "Jaskinia ta jest połączona z {@area cave G|0ab|x} schodami na wschód od {@area obszaru K5|100|x} (patrz {@adventure map K|HotB|1|Mapa K: Świątynia Złego Chaosu (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+                "Jaskinia ta jest połączona z {@area cave G|0ab|x} schodami na wschód od {@area obszaru K5|100|x} (patrz {@adventure mapę K|HotB|1|Mapa K: Świątynia Złego Chaosu (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
                 {
                   "type": "insetReadaloud",
                   "page": 26,
@@ -8286,7 +8286,7 @@
                 {
                   "type": "item",
                   "name": "Krok 3:",
-                  "entry": "Opowiedz o wynikach. Postacie graczy ponoszą konsekwencje swoich działań zgodnie z opisem w tekście. Może to obejmować jeden lub więcej {@variantrule D20 Test|XPHB|Testy k20} (patrz {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}) w celu ustalenia wyniku. Może to również prowadzić do walki (patrz poniżej)."
+                  "entry": "Opowiedz o wynikach. Postacie graczy ponoszą konsekwencje swoich działań, jak opisano w tekście. Może to obejmować jeden lub więcej {@variantrule D20 Test|XPHB|Testy k20} (patrz {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}) w celu ustalenia wyniku. Może to również prowadzić do walki (patrz poniżej)."
                 },
                 {
                   "type": "item",
@@ -8308,8 +8308,8 @@
             {
               "type": "list",
               "items": [
-                "{@creature Animated Flying Sword|XMM}",
-                "{@creature Bugbear Warrior|XMM}",
+                "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+                "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                 "{@creature Carrion Crawler|XMM}",
                 "{@creature Copper Dragon Wyrmling|XMM}",
                 "{@creature Cultist|XMM}",
@@ -8321,7 +8321,7 @@
                 "{@creature Goblin Boss|XMM}",
                 "{@creature Goblin Warrior|XMM}",
                 "{@creature Gray Ooze Glob|HotB}",
-                "{@creature Hobgoblin Warrior|XMM}",
+                "{@creature Hobgoblin Warrior|XMM|Wojownik Hobgoblinów}",
                 "{@creature Ivlis|HotB}",
                 "{@creature Kobold Warrior|XMM}",
                 "{@creature Kuo-Toa Marauder|HotB}",
@@ -8350,7 +8350,7 @@
           "page": 3,
           "id": "019",
           "entries": [
-            "W jaskiniach pełno jest zagrożeń. Znaki mogą mieć w sobie tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby wziąć {@variantrule Long Rest|XPHB|długi odpoczynek}, muszą najpierw opuścić dowolną jaskinię, w której się znajdują. Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+            "W jaskiniach pełno jest zagrożeń. Znaki mogą mieć w sobie tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby wziąć {@variantrule Long Rest|XPHB|długi odpoczynek}, muszą najpierw opuścić dowolną jaskinię, w której się znajdują. Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
           ]
         },
         {
@@ -8450,7 +8450,7 @@
             {
               "type": "item",
               "name": "Krok 3:",
-              "entry": "Opowiedz o wynikach. Postacie graczy ponoszą konsekwencje swoich działań zgodnie z opisem w tekście. Może to obejmować jeden lub więcej {@variantrule D20 Test|XPHB|Testy k20} (patrz {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}) w celu ustalenia wyniku. Może to również prowadzić do walki (patrz poniżej)."
+              "entry": "Opowiedz o wynikach. Postacie graczy ponoszą konsekwencje swoich działań, jak opisano w tekście. Może to obejmować jeden lub więcej {@variantrule D20 Test|XPHB|Testy k20} (patrz {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}) w celu ustalenia wyniku. Może to również prowadzić do walki (patrz poniżej)."
             },
             {
               "type": "item",
@@ -8472,8 +8472,8 @@
         {
           "type": "list",
           "items": [
-            "{@creature Animated Flying Sword|XMM}",
-            "{@creature Bugbear Warrior|XMM}",
+            "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
+            "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
             "{@creature Carrion Crawler|XMM}",
             "{@creature Copper Dragon Wyrmling|XMM}",
             "{@creature Cultist|XMM}",
@@ -8485,7 +8485,7 @@
             "{@creature Goblin Boss|XMM}",
             "{@creature Goblin Warrior|XMM}",
             "{@creature Gray Ooze Glob|HotB}",
-            "{@creature Hobgoblin Warrior|XMM}",
+            "{@creature Hobgoblin Warrior|XMM|Wojownik Hobgoblinów}",
             "{@creature Ivlis|HotB}",
             "{@creature Kobold Warrior|XMM}",
             "{@creature Kuo-Toa Marauder|HotB}",
@@ -8514,7 +8514,7 @@
       "page": 3,
       "id": "019",
       "entries": [
-        "W jaskiniach pełno jest zagrożeń. Znaki mogą mieć w sobie tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby wziąć {@variantrule Long Rest|XPHB|długi odpoczynek}, muszą najpierw opuścić dowolną jaskinię, w której się znajdują. Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+        "W jaskiniach pełno jest zagrożeń. Znaki mogą mieć w sobie tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby wziąć {@variantrule Long Rest|XPHB|długi odpoczynek}, muszą najpierw opuścić dowolną jaskinię, w której się znajdują. Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
       ]
     },
     "1:01a": {
@@ -8903,7 +8903,7 @@
                   "page": 5,
                   "id": "02c",
                   "entries": [
-                    "Ten głęboki na 10 stóp dół przykryty jest dużą, brudną tkaniną. Kiedy postać nadepnie na tkaninę, ustępuje ona, wrzucając ją do dołu, po czym dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, zabiera {@damage 1d6} Porażające obrażenia.",
+                    "Ten głęboki na 10 stóp dół przykrywa duża, brudna tkanina. Gdy postać na nią nadepnie, tkanina ustępuje i postać wpada do dołu, a dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, otrzymuje {@damage 1d6} obrażeń obuchowych.",
                     "Zasady wykrywania i ucieczki z pułapki są następujące:",
                     {
                       "type": "list",
@@ -9015,7 +9015,7 @@
                           "type": "list",
                           "style": "list-decimal",
                           "items": [
-                            "{@b Opisz Scenę}. Namaluj w myślach obraz kobolda, opisując jego słowa i działania lub aktywnie go odgrywając, nadając mu głos niczym aktor grający w danej roli.",
+                            "{@b Opisz Scenę}. Namaluj obraz kobolda słowami: opisz, co mówi i robi, albo odegraj go i daj mu głos jak aktor w roli.",
                             "{@b Zapytaj graczy: \"Co robisz?\"} jeśli gracze nie są pewni, co zrobić, zasugeruj sposoby, w jakie mogliby zareagować na kobolda, na przykład próbując go oszukać lub przekonać.",
                             "{@b Opowiedz o wynikach}. Stopień Trudności (ST) dla każdego wymienionego testu cechy wynosi 10. Jeśli suma {@dice d20} i jego modyfikatorów jest równa lub większa niż 10, test kończy się sukcesem. Na poziomie 9 lub niższym kończy się niepowodzeniem. W obu przypadkach opis obszaru informuje, co się stanie."
                           ]
@@ -9122,7 +9122,7 @@
                           "page": 7,
                           "id": "03d",
                           "entries": [
-                            "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z kawałków złota (GP), magicznych przedmiotów lub obu.",
+                            "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z sztuk złota (sz), magicznych przedmiotów lub obu.",
                             "Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. W przypadku magicznych przedmiotów rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                             {
                               "type": "list",
@@ -9605,7 +9605,7 @@
               "page": 5,
               "id": "02c",
               "entries": [
-                "Ten głęboki na 10 stóp dół przykryty jest dużą, brudną tkaniną. Kiedy postać nadepnie na tkaninę, ustępuje ona, wrzucając ją do dołu, po czym dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, zabiera {@damage 1d6} Porażające obrażenia.",
+                "Ten głęboki na 10 stóp dół przykrywa duża, brudna tkanina. Gdy postać na nią nadepnie, tkanina ustępuje i postać wpada do dołu, a dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, otrzymuje {@damage 1d6} obrażeń obuchowych.",
                 "Zasady wykrywania i ucieczki z pułapki są następujące:",
                 {
                   "type": "list",
@@ -9717,7 +9717,7 @@
                       "type": "list",
                       "style": "list-decimal",
                       "items": [
-                        "{@b Opisz Scenę}. Namaluj w myślach obraz kobolda, opisując jego słowa i działania lub aktywnie go odgrywając, nadając mu głos niczym aktor grający w danej roli.",
+                        "{@b Opisz Scenę}. Namaluj obraz kobolda słowami: opisz, co mówi i robi, albo odegraj go i daj mu głos jak aktor w roli.",
                         "{@b Zapytaj graczy: \"Co robisz?\"} jeśli gracze nie są pewni, co zrobić, zasugeruj sposoby, w jakie mogliby zareagować na kobolda, na przykład próbując go oszukać lub przekonać.",
                         "{@b Opowiedz o wynikach}. Stopień Trudności (ST) dla każdego wymienionego testu cechy wynosi 10. Jeśli suma {@dice d20} i jego modyfikatorów jest równa lub większa niż 10, test kończy się sukcesem. Na poziomie 9 lub niższym kończy się niepowodzeniem. W obu przypadkach opis obszaru informuje, co się stanie."
                       ]
@@ -9824,7 +9824,7 @@
                       "page": 7,
                       "id": "03d",
                       "entries": [
-                        "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z kawałków złota (GP), magicznych przedmiotów lub obu.",
+                        "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z sztuk złota (sz), magicznych przedmiotów lub obu.",
                         "Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. W przypadku magicznych przedmiotów rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                         {
                           "type": "list",
@@ -9984,7 +9984,7 @@
           "page": 5,
           "id": "02c",
           "entries": [
-            "Ten głęboki na 10 stóp dół przykryty jest dużą, brudną tkaniną. Kiedy postać nadepnie na tkaninę, ustępuje ona, wrzucając ją do dołu, po czym dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, zabiera {@damage 1d6} Porażające obrażenia.",
+            "Ten głęboki na 10 stóp dół przykrywa duża, brudna tkanina. Gdy postać na nią nadepnie, tkanina ustępuje i postać wpada do dołu, a dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, otrzymuje {@damage 1d6} obrażeń obuchowych.",
             "Zasady wykrywania i ucieczki z pułapki są następujące:",
             {
               "type": "list",
@@ -10040,7 +10040,7 @@
       "page": 5,
       "id": "02c",
       "entries": [
-        "Ten głęboki na 10 stóp dół przykryty jest dużą, brudną tkaniną. Kiedy postać nadepnie na tkaninę, ustępuje ona, wrzucając ją do dołu, po czym dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, zabiera {@damage 1d6} Porażające obrażenia.",
+        "Ten głęboki na 10 stóp dół przykrywa duża, brudna tkanina. Gdy postać na nią nadepnie, tkanina ustępuje i postać wpada do dołu, a dół nie jest już ukryty. Stworzenie, które wpadnie do dołu, otrzymuje {@damage 1d6} obrażeń obuchowych.",
         "Zasady wykrywania i ucieczki z pułapki są następujące:",
         {
           "type": "list",
@@ -10170,7 +10170,7 @@
                   "type": "list",
                   "style": "list-decimal",
                   "items": [
-                    "{@b Opisz Scenę}. Namaluj w myślach obraz kobolda, opisując jego słowa i działania lub aktywnie go odgrywając, nadając mu głos niczym aktor grający w danej roli.",
+                    "{@b Opisz Scenę}. Namaluj obraz kobolda słowami: opisz, co mówi i robi, albo odegraj go i daj mu głos jak aktor w roli.",
                     "{@b Zapytaj graczy: \"Co robisz?\"} jeśli gracze nie są pewni, co zrobić, zasugeruj sposoby, w jakie mogliby zareagować na kobolda, na przykład próbując go oszukać lub przekonać.",
                     "{@b Opowiedz o wynikach}. Stopień Trudności (ST) dla każdego wymienionego testu cechy wynosi 10. Jeśli suma {@dice d20} i jego modyfikatorów jest równa lub większa niż 10, test kończy się sukcesem. Na poziomie 9 lub niższym kończy się niepowodzeniem. W obu przypadkach opis obszaru informuje, co się stanie."
                   ]
@@ -10212,7 +10212,7 @@
           "type": "list",
           "style": "list-decimal",
           "items": [
-            "{@b Opisz Scenę}. Namaluj w myślach obraz kobolda, opisując jego słowa i działania lub aktywnie go odgrywając, nadając mu głos niczym aktor grający w danej roli.",
+            "{@b Opisz Scenę}. Namaluj obraz kobolda słowami: opisz, co mówi i robi, albo odegraj go i daj mu głos jak aktor w roli.",
             "{@b Zapytaj graczy: \"Co robisz?\"} jeśli gracze nie są pewni, co zrobić, zasugeruj sposoby, w jakie mogliby zareagować na kobolda, na przykład próbując go oszukać lub przekonać.",
             "{@b Opowiedz o wynikach}. Stopień Trudności (ST) dla każdego wymienionego testu cechy wynosi 10. Jeśli suma {@dice d20} i jego modyfikatorów jest równa lub większa niż 10, test kończy się sukcesem. Na poziomie 9 lub niższym kończy się niepowodzeniem. W obu przypadkach opis obszaru informuje, co się stanie."
           ]
@@ -10332,7 +10332,7 @@
                   "page": 7,
                   "id": "03d",
                   "entries": [
-                    "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z kawałków złota (GP), magicznych przedmiotów lub obu.",
+                    "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z sztuk złota (sz), magicznych przedmiotów lub obu.",
                     "Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. W przypadku magicznych przedmiotów rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                     {
                       "type": "list",
@@ -10376,7 +10376,7 @@
               "page": 7,
               "id": "03d",
               "entries": [
-                "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z kawałków złota (GP), magicznych przedmiotów lub obu.",
+                "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z sztuk złota (sz), magicznych przedmiotów lub obu.",
                 "Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. W przypadku magicznych przedmiotów rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                 {
                   "type": "list",
@@ -10406,7 +10406,7 @@
       "page": 7,
       "id": "03d",
       "entries": [
-        "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z kawałków złota (GP), magicznych przedmiotów lub obu.",
+        "Takie wpisy skarbów opisują łupy na danym obszarze. Zwykle skarb składa się z sztuk złota (sz), magicznych przedmiotów lub obu.",
         "Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. W przypadku magicznych przedmiotów rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
         {
           "type": "list",
@@ -13466,7 +13466,7 @@
           "page": 12,
           "id": "074",
           "entries": [
-            "Ta jaskinia jest połączona z {@area cave E|087|x} poprzez sekretne drzwi w {@adventure area D5|HotB|1|D5: Jaskinia Pajęcza} (patrz {@adventure map D|HotB|1|Mapa D: Leże goblinów (wersja MG, bez żetonów)}); Postacie mogą również wejść z {@area cave F|097|x} przez korytarz na zachód od {@adventure area D4|HotB|1|D4: Pokój szefa}. Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+            "Ta jaskinia jest połączona z {@area cave E|087|x} poprzez sekretne drzwi w {@adventure obszarze D5|HotB|1|D5: Jaskinia Pajęcza} (patrz {@adventure mapę D|HotB|1|Mapa D: Leże goblinów (wersja MG, bez żetonów)}); Postacie mogą również wejść z {@area cave F|097|x} przez korytarz na zachód od {@adventure obszaru D4|HotB|1|D4: Pokój szefa}. Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
             {
               "type": "insetReadaloud",
               "page": 12,
@@ -13502,7 +13502,7 @@
                 {
                   "type": "item",
                   "name": "Drzwi i tajemnicze drzwi",
-                  "entry": "Drzwi do jaskini wykonane są z surowego drewna. Sekretne drzwi w {@adventure area D5|HotB|1|D5: Jaskinia Pajęcza} wtapiają się w otaczającą ścianę. W ramach akcji {@action Search|XPHB} postać może wykonać test Mądrości ({@skill Perception|XPHB}) {@dc 15}, aby przeskanować ten obszar w poszukiwaniu sekretnych drzwi i zauważyć je po pomyślnym teście."
+                  "entry": "Drzwi do jaskini wykonane są z surowego drewna. Sekretne drzwi w {@adventure obszarze D5|HotB|1|D5: Jaskinia Pajęcza} wtapiają się w otaczającą ścianę. W ramach akcji {@action Search|XPHB} postać może wykonać test Mądrości ({@skill Perception|XPHB}) {@dc 15}, aby przeskanować ten obszar w poszukiwaniu sekretnych drzwi i zauważyć je po pomyślnym teście."
                 },
                 {
                   "type": "item",
@@ -13872,7 +13872,7 @@
                   "page": 12,
                   "id": "07d",
                   "entries": [
-                    "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure area D4|HotB|1|D4: Pokój szefa})."
+                    "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure obszar D4|HotB|1|D4: Pokój szefa})."
                   ]
                 }
               ]
@@ -13948,7 +13948,7 @@
                   "id": "083",
                   "entries": [
                     "Pod postrzępioną poduszką tronu ukryty jest piękny gobelin przeszyty srebrnymi i złotymi nićmi oraz jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Gobelin należy do Vinx i jest wart 90 sz.",
-                    "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure area D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
+                    "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure obszaru D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
                   ]
                 }
               ]
@@ -13989,7 +13989,7 @@
       "page": 12,
       "id": "074",
       "entries": [
-        "Ta jaskinia jest połączona z {@area cave E|087|x} poprzez sekretne drzwi w {@adventure area D5|HotB|1|D5: Jaskinia Pajęcza} (patrz {@adventure map D|HotB|1|Mapa D: Leże goblinów (wersja MG, bez żetonów)}); Postacie mogą również wejść z {@area cave F|097|x} przez korytarz na zachód od {@adventure area D4|HotB|1|D4: Pokój szefa}. Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+        "Ta jaskinia jest połączona z {@area cave E|087|x} poprzez sekretne drzwi w {@adventure obszarze D5|HotB|1|D5: Jaskinia Pajęcza} (patrz {@adventure mapę D|HotB|1|Mapa D: Leże goblinów (wersja MG, bez żetonów)}); Postacie mogą również wejść z {@area cave F|097|x} przez korytarz na zachód od {@adventure obszaru D4|HotB|1|D4: Pokój szefa}. Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
         {
           "type": "insetReadaloud",
           "page": 12,
@@ -14025,7 +14025,7 @@
             {
               "type": "item",
               "name": "Drzwi i tajemnicze drzwi",
-              "entry": "Drzwi do jaskini wykonane są z surowego drewna. Sekretne drzwi w {@adventure area D5|HotB|1|D5: Jaskinia Pajęcza} wtapiają się w otaczającą ścianę. W ramach akcji {@action Search|XPHB} postać może wykonać test Mądrości ({@skill Perception|XPHB}) {@dc 15}, aby przeskanować ten obszar w poszukiwaniu sekretnych drzwi i zauważyć je po pomyślnym teście."
+              "entry": "Drzwi do jaskini wykonane są z surowego drewna. Sekretne drzwi w {@adventure obszarze D5|HotB|1|D5: Jaskinia Pajęcza} wtapiają się w otaczającą ścianę. W ramach akcji {@action Search|XPHB} postać może wykonać test Mądrości ({@skill Perception|XPHB}) {@dc 15}, aby przeskanować ten obszar w poszukiwaniu sekretnych drzwi i zauważyć je po pomyślnym teście."
             },
             {
               "type": "item",
@@ -14395,7 +14395,7 @@
               "page": 12,
               "id": "07d",
               "entries": [
-                "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure area D4|HotB|1|D4: Pokój szefa})."
+                "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure obszar D4|HotB|1|D4: Pokój szefa})."
               ]
             }
           ]
@@ -14471,7 +14471,7 @@
               "id": "083",
               "entries": [
                 "Pod postrzępioną poduszką tronu ukryty jest piękny gobelin przeszyty srebrnymi i złotymi nićmi oraz jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Gobelin należy do Vinx i jest wart 90 sz.",
-                "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure area D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
+                "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure obszaru D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
               ]
             }
           ]
@@ -14563,7 +14563,7 @@
           "page": 12,
           "id": "07d",
           "entries": [
-            "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure area D4|HotB|1|D4: Pokój szefa})."
+            "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure obszar D4|HotB|1|D4: Pokój szefa})."
           ]
         }
       ]
@@ -14583,7 +14583,7 @@
       "page": 12,
       "id": "07d",
       "entries": [
-        "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure area D4|HotB|1|D4: Pokój szefa})."
+        "Vinx ukryła magiczny przedmiot na dnie jednej z beczek, zanim została schwytana; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Jeśli zostanie uwolniona, Vinx dyskretnie wyławia przedmiot z beczki i trzyma go przy sobie, dopóki bohaterowie nie znajdą gobelinu jej rodziny (patrz {@adventure obszar D4|HotB|1|D4: Pokój szefa})."
       ]
     },
     "1:07e": {
@@ -14657,7 +14657,7 @@
           "id": "083",
           "entries": [
             "Pod postrzępioną poduszką tronu ukryty jest piękny gobelin przeszyty srebrnymi i złotymi nićmi oraz jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Gobelin należy do Vinx i jest wart 90 sz.",
-            "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure area D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
+            "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure obszaru D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
           ]
         }
       ]
@@ -14669,7 +14669,7 @@
       "id": "083",
       "entries": [
         "Pod postrzępioną poduszką tronu ukryty jest piękny gobelin przeszyty srebrnymi i złotymi nićmi oraz jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot. Gobelin należy do Vinx i jest wart 90 sz.",
-        "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure area D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
+        "Jeśli postacie przekażą gobelin Vinx, ona nagrodzi je magicznym przedmiotem z {@adventure obszaru D2|HotB|1|D2: Ślepy tunel}. Jeśli jednak dowie się, że bohaterowie zamierzają zatrzymać gobelin, gorąco żąda zwrotu rodzinnej pamiątki i walczy z nimi, jeśli odmówią."
       ]
     },
     "1:084": {
@@ -15186,7 +15186,7 @@
                     "Grube, grudkowate niedźwiedzie skóry pokrywają podłogę tej jaskini, ale są ledwo widoczne pod potężnym, brzuchatym olbrzymem, który leży na jej szczycie i dłubie w zębach zardzewiałym mieczem."
                   ]
                 },
-                "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom wypluć trochę monety lub wyjść, grożąc, że uderzy każdego, kto odmówi.",
+                "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom sypnąć monetą albo się wynosić i grozi, że spierze każdego, kto odmówi.",
                 "Postać może zmienić nastawienie Oggduga z Wrogiego na Wrogie {@variantrule Indifferent [Attitude]|XPHB|Obojętny} zatrudniając go (patrz sekcja \"Zatrudnianie Ogra\" poniżej) lub biorąc {@action Influence|XPHB} akcję, aby wykonać jeden z poniższych testów cechy. Rozważ te przykłady:",
                 "{@b test Charyzmy ({@skill Deception|XPHB}) {@dc 10}.} Postać oszukuje ogra sprytnym podstępem lub dziwacznym kłamstwem.",
                 "{@b test Charyzmy ({@skill Performance|XPHB}) {@dc 10}.} Postać zabawia ogra drobnym występem, takim jak taniec lub magiczna sztuczka.",
@@ -15198,7 +15198,7 @@
                   "page": 15,
                   "id": "091",
                   "entries": [
-                    "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Jego stawka wynosi 50 sz za pracę, ale klienci korzystający z usługi po raz pierwszy otrzymują 50% zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
+                    "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Bierze 50 sz za zlecenie, ale nowi klienci dostają 50 procent zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
                     "Jeśli drużyna zapłaci ogrowi żądaną cenę, dołącza on do nich na pojedynczą walkę w którejkolwiek z jaskiń, z wyjątkiem dwóch jaskiń, które jego zdaniem są niedostępne (jaskinia G i jaskinia K). Po walce ogr wraca do tej jaskini chyba, że bohaterowie zapłacą mu za kolejną walkę. Za drugim razem, gdy bohaterowie zatrudniają ogra i za każdym razem, jego stawka wynosi 50 sz za pracę.",
                     "{@b \"Oggdug Smutny\".} jeśli postać zapyta Oggduga o którąkolwiek z niedostępnych jaskiń, ogr wzdycha ponuro i opowiada mu swoją tragiczną historię. Oggdug kiedyś dzielił tę jaskinię ze swoim starszym bratem Zurfem, zanim Zurf został zabity przez sowoniedźwiedzia w pobliżu jego legowiska ({@area cave G|0ab|x}). Kultyści animowali później na wpół zjedzone zwłoki Zurfa, które teraz strzegą legowiska kultystów ({@area cave K|0f6|x}). Oggdug unika teraz obu jaskiń."
                   ]
@@ -15737,7 +15737,7 @@
                 "Grube, grudkowate niedźwiedzie skóry pokrywają podłogę tej jaskini, ale są ledwo widoczne pod potężnym, brzuchatym olbrzymem, który leży na jej szczycie i dłubie w zębach zardzewiałym mieczem."
               ]
             },
-            "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom wypluć trochę monety lub wyjść, grożąc, że uderzy każdego, kto odmówi.",
+            "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom sypnąć monetą albo się wynosić i grozi, że spierze każdego, kto odmówi.",
             "Postać może zmienić nastawienie Oggduga z Wrogiego na Wrogie {@variantrule Indifferent [Attitude]|XPHB|Obojętny} zatrudniając go (patrz sekcja \"Zatrudnianie Ogra\" poniżej) lub biorąc {@action Influence|XPHB} akcję, aby wykonać jeden z poniższych testów cechy. Rozważ te przykłady:",
             "{@b test Charyzmy ({@skill Deception|XPHB}) {@dc 10}.} Postać oszukuje ogra sprytnym podstępem lub dziwacznym kłamstwem.",
             "{@b test Charyzmy ({@skill Performance|XPHB}) {@dc 10}.} Postać zabawia ogra drobnym występem, takim jak taniec lub magiczna sztuczka.",
@@ -15749,7 +15749,7 @@
               "page": 15,
               "id": "091",
               "entries": [
-                "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Jego stawka wynosi 50 sz za pracę, ale klienci korzystający z usługi po raz pierwszy otrzymują 50% zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
+                "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Bierze 50 sz za zlecenie, ale nowi klienci dostają 50 procent zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
                 "Jeśli drużyna zapłaci ogrowi żądaną cenę, dołącza on do nich na pojedynczą walkę w którejkolwiek z jaskiń, z wyjątkiem dwóch jaskiń, które jego zdaniem są niedostępne (jaskinia G i jaskinia K). Po walce ogr wraca do tej jaskini chyba, że bohaterowie zapłacą mu za kolejną walkę. Za drugim razem, gdy bohaterowie zatrudniają ogra i za każdym razem, jego stawka wynosi 50 sz za pracę.",
                 "{@b \"Oggdug Smutny\".} jeśli postać zapyta Oggduga o którąkolwiek z niedostępnych jaskiń, ogr wzdycha ponuro i opowiada mu swoją tragiczną historię. Oggdug kiedyś dzielił tę jaskinię ze swoim starszym bratem Zurfem, zanim Zurf został zabity przez sowoniedźwiedzia w pobliżu jego legowiska ({@area cave G|0ab|x}). Kultyści animowali później na wpół zjedzone zwłoki Zurfa, które teraz strzegą legowiska kultystów ({@area cave K|0f6|x}). Oggdug unika teraz obu jaskiń."
               ]
@@ -15910,7 +15910,7 @@
             "Grube, grudkowate niedźwiedzie skóry pokrywają podłogę tej jaskini, ale są ledwo widoczne pod potężnym, brzuchatym olbrzymem, który leży na jej szczycie i dłubie w zębach zardzewiałym mieczem."
           ]
         },
-        "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom wypluć trochę monety lub wyjść, grożąc, że uderzy każdego, kto odmówi.",
+        "Oggdug, {@creature Ogre|XMM}, opiera się na niedźwiedzich skórach. On jest początkowo {@variantrule Hostile [Attitude]|XPHB|Wrogi} w stronę bohaterów, ale jeśli podejdą pokojowo, Oggdug zakłada, że muszą chcieć go zatrudnić do pracy najemnej. Każe postaciom sypnąć monetą albo się wynosić i grozi, że spierze każdego, kto odmówi.",
         "Postać może zmienić nastawienie Oggduga z Wrogiego na Wrogie {@variantrule Indifferent [Attitude]|XPHB|Obojętny} zatrudniając go (patrz sekcja \"Zatrudnianie Ogra\" poniżej) lub biorąc {@action Influence|XPHB} akcję, aby wykonać jeden z poniższych testów cechy. Rozważ te przykłady:",
         "{@b test Charyzmy ({@skill Deception|XPHB}) {@dc 10}.} Postać oszukuje ogra sprytnym podstępem lub dziwacznym kłamstwem.",
         "{@b test Charyzmy ({@skill Performance|XPHB}) {@dc 10}.} Postać zabawia ogra drobnym występem, takim jak taniec lub magiczna sztuczka.",
@@ -15922,7 +15922,7 @@
           "page": 15,
           "id": "091",
           "entries": [
-            "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Jego stawka wynosi 50 sz za pracę, ale klienci korzystający z usługi po raz pierwszy otrzymują 50% zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
+            "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Bierze 50 sz za zlecenie, ale nowi klienci dostają 50 procent zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
             "Jeśli drużyna zapłaci ogrowi żądaną cenę, dołącza on do nich na pojedynczą walkę w którejkolwiek z jaskiń, z wyjątkiem dwóch jaskiń, które jego zdaniem są niedostępne (jaskinia G i jaskinia K). Po walce ogr wraca do tej jaskini chyba, że bohaterowie zapłacą mu za kolejną walkę. Za drugim razem, gdy bohaterowie zatrudniają ogra i za każdym razem, jego stawka wynosi 50 sz za pracę.",
             "{@b \"Oggdug Smutny\".} jeśli postać zapyta Oggduga o którąkolwiek z niedostępnych jaskiń, ogr wzdycha ponuro i opowiada mu swoją tragiczną historię. Oggdug kiedyś dzielił tę jaskinię ze swoim starszym bratem Zurfem, zanim Zurf został zabity przez sowoniedźwiedzia w pobliżu jego legowiska ({@area cave G|0ab|x}). Kultyści animowali później na wpół zjedzone zwłoki Zurfa, które teraz strzegą legowiska kultystów ({@area cave K|0f6|x}). Oggdug unika teraz obu jaskiń."
           ]
@@ -15944,7 +15944,7 @@
       "page": 15,
       "id": "091",
       "entries": [
-        "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Jego stawka wynosi 50 sz za pracę, ale klienci korzystający z usługi po raz pierwszy otrzymują 50% zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
+        "Oggdug jest przyzwyczajony do tego, że inni mieszkańcy Jaskiń Chaosu zatrudniają go do pracy najemnej. Bierze 50 sz za zlecenie, ale nowi klienci dostają 50 procent zniżki (25 sz). Cindertooth otrzymuje połowę zarobków Oggduga.",
         "Jeśli drużyna zapłaci ogrowi żądaną cenę, dołącza on do nich na pojedynczą walkę w którejkolwiek z jaskiń, z wyjątkiem dwóch jaskiń, które jego zdaniem są niedostępne (jaskinia G i jaskinia K). Po walce ogr wraca do tej jaskini chyba, że bohaterowie zapłacą mu za kolejną walkę. Za drugim razem, gdy bohaterowie zatrudniają ogra i za każdym razem, jego stawka wynosi 50 sz za pracę.",
         "{@b \"Oggdug Smutny\".} jeśli postać zapyta Oggduga o którąkolwiek z niedostępnych jaskiń, ogr wzdycha ponuro i opowiada mu swoją tragiczną historię. Oggdug kiedyś dzielił tę jaskinię ze swoim starszym bratem Zurfem, zanim Zurf został zabity przez sowoniedźwiedzia w pobliżu jego legowiska ({@area cave G|0ab|x}). Kultyści animowali później na wpół zjedzone zwłoki Zurfa, które teraz strzegą legowiska kultystów ({@area cave K|0f6|x}). Oggdug unika teraz obu jaskiń."
       ]
@@ -16049,7 +16049,7 @@
           "page": 16,
           "id": "098",
           "entries": [
-            "Jaskinia ta jest połączona z {@area cave D|073|x} poprzez korytarz na wschód od {@area obszaru F2|0a3|x} (patrz {@adventure map F|HotB|1|Mapa F: Leże hobgoblinów (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+            "Jaskinia ta jest połączona z {@area cave D|073|x} poprzez korytarz na wschód od {@area obszaru F2|0a3|x} (patrz {@adventure mapę F|HotB|1|Mapa F: Leże hobgoblinów (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
             {
               "type": "insetReadaloud",
               "page": 16,
@@ -16524,7 +16524,7 @@
       "page": 16,
       "id": "098",
       "entries": [
-        "Jaskinia ta jest połączona z {@area cave D|073|x} poprzez korytarz na wschód od {@area obszaru F2|0a3|x} (patrz {@adventure map F|HotB|1|Mapa F: Leże hobgoblinów (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+        "Jaskinia ta jest połączona z {@area cave D|073|x} poprzez korytarz na wschód od {@area obszaru F2|0a3|x} (patrz {@adventure mapę F|HotB|1|Mapa F: Leże hobgoblinów (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
         {
           "type": "insetReadaloud",
           "page": 16,
@@ -17244,7 +17244,7 @@
           "page": 18,
           "id": "0ac",
           "entries": [
-            "Jaskinia ta jest połączona z {@area cave K|0f6|x} schodami na południe od {@area obszaru G6|0b9|x} (patrz {@adventure map G|HotB|1|Mapa G: Unikane Jaskinie (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+            "Jaskinia ta jest połączona z {@area cave K|0f6|x} schodami na południe od {@area obszaru G6|0b9|x} (patrz {@adventure mapę G|HotB|1|Mapa G: Unikane Jaskinie (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
             {
               "type": "insetReadaloud",
               "page": 18,
@@ -18005,7 +18005,7 @@
       "page": 18,
       "id": "0ac",
       "entries": [
-        "Jaskinia ta jest połączona z {@area cave K|0f6|x} schodami na południe od {@area obszaru G6|0b9|x} (patrz {@adventure map G|HotB|1|Mapa G: Unikane Jaskinie (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+        "Jaskinia ta jest połączona z {@area cave K|0f6|x} schodami na południe od {@area obszaru G6|0b9|x} (patrz {@adventure mapę G|HotB|1|Mapa G: Unikane Jaskinie (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
         {
           "type": "insetReadaloud",
           "page": 18,
@@ -18974,7 +18974,7 @@
           "page": 20,
           "id": "0c0",
           "entries": [
-            "Ta jaskinia jest połączona z {@area cave I|0d3|x} poprzez sekretne drzwi w {@area obszarze H5|0cd|x} (patrz {@adventure map H|HotB|1|Mapa H: Leże straszaków (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+            "Ta jaskinia jest połączona z {@area cave I|0d3|x} poprzez sekretne drzwi w {@area obszarze H5|0cd|x} (patrz {@adventure mapę H|HotB|1|Mapa H: Leże straszaków (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
             {
               "type": "insetReadaloud",
               "page": 20,
@@ -19405,7 +19405,7 @@
       "page": 20,
       "id": "0c0",
       "entries": [
-        "Ta jaskinia jest połączona z {@area cave I|0d3|x} poprzez sekretne drzwi w {@area obszarze H5|0cd|x} (patrz {@adventure map H|HotB|1|Mapa H: Leże straszaków (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+        "Ta jaskinia jest połączona z {@area cave I|0d3|x} poprzez sekretne drzwi w {@area obszarze H5|0cd|x} (patrz {@adventure mapę H|HotB|1|Mapa H: Leże straszaków (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
         {
           "type": "insetReadaloud",
           "page": 20,
@@ -20043,7 +20043,7 @@
           "page": 22,
           "id": "0d4",
           "entries": [
-            "Ta jaskinia jest połączona z {@area cave H|0bf|x} poprzez sekretne drzwi w {@area obszarze I3|0dd|x} (patrz {@adventure map I|HotB|1|Mapa I: Leże minotaura (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+            "Ta jaskinia jest połączona z {@area cave H|0bf|x} poprzez sekretne drzwi w {@area obszarze I3|0dd|x} (patrz {@adventure mapę I|HotB|1|Mapa I: Leże minotaura (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
             {
               "type": "insetReadaloud",
               "page": 22,
@@ -20914,7 +20914,7 @@
       "page": 22,
       "id": "0d4",
       "entries": [
-        "Ta jaskinia jest połączona z {@area cave H|0bf|x} poprzez sekretne drzwi w {@area obszarze I3|0dd|x} (patrz {@adventure map I|HotB|1|Mapa I: Leże minotaura (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+        "Ta jaskinia jest połączona z {@area cave H|0bf|x} poprzez sekretne drzwi w {@area obszarze I3|0dd|x} (patrz {@adventure mapę I|HotB|1|Mapa I: Leże minotaura (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
         {
           "type": "insetReadaloud",
           "page": 22,
@@ -23198,7 +23198,7 @@
           "page": 26,
           "id": "0f7",
           "entries": [
-            "Jaskinia ta jest połączona z {@area cave G|0ab|x} schodami na wschód od {@area obszaru K5|100|x} (patrz {@adventure map K|HotB|1|Mapa K: Świątynia Złego Chaosu (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+            "Jaskinia ta jest połączona z {@area cave G|0ab|x} schodami na wschód od {@area obszaru K5|100|x} (patrz {@adventure mapę K|HotB|1|Mapa K: Świątynia Złego Chaosu (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
             {
               "type": "insetReadaloud",
               "page": 26,
@@ -23773,7 +23773,7 @@
       "page": 26,
       "id": "0f7",
       "entries": [
-        "Jaskinia ta jest połączona z {@area cave G|0ab|x} schodami na wschód od {@area obszaru K5|100|x} (patrz {@adventure map K|HotB|1|Mapa K: Świątynia Złego Chaosu (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
+        "Jaskinia ta jest połączona z {@area cave G|0ab|x} schodami na wschód od {@area obszaru K5|100|x} (patrz {@adventure mapę K|HotB|1|Mapa K: Świątynia Złego Chaosu (wersja MG, bez żetonów)}). Jeśli postacie zbliżają się spoza jaskini, na początek przeczytaj na głos następujący tekst w ramce:",
         {
           "type": "insetReadaloud",
           "page": 26,
@@ -25801,7 +25801,7 @@
               "page": 3,
               "id": "114",
               "entries": [
-                "Inaczej niż w pozostałych dwóch sceneriach przygodowych, twierdza jest bezpiecznym miejscem do odpoczynku i uzupełnienia zapasów. Postacie mogą swobodnie zabrać {@variantrule Long Rest|XPHB|Długie Odpoczynki} do twierdzy. Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+                "Inaczej niż w pozostałych dwóch sceneriach przygodowych, twierdza jest bezpiecznym miejscem do odpoczynku i uzupełnienia zapasów. Postacie mogą swobodnie zabrać {@variantrule Long Rest|XPHB|Długie Odpoczynki} do twierdzy. Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
               ]
             },
             {
@@ -26070,7 +26070,7 @@
                       "page": 4,
                       "id": "123",
                       "entries": [
-                        "Niektóre cechy lokalizacji pomagają określić nastrój lub opisać aspekty lokalizacji, podczas gdy inne szczegółowo określają ważne informacje dotyczące rozgrywki, takie jak głębokość fosy twierdzy (na wypadek, gdyby stwór do niej wpadł)."
+                        "Niektóre elementy miejsca pomagają zbudować nastrój lub opisują jego wygląd, a inne podają informacje ważne dla rozgrywki, na przykład głębokość fosy twierdzy (na wypadek, gdyby coś do niej wpadło)."
                       ]
                     }
                   ]
@@ -26204,7 +26204,7 @@
                           "page": 5,
                           "id": "12f",
                           "entries": [
-                            "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                            "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
                           ]
                         }
                       ]
@@ -26654,7 +26654,7 @@
                   "style": "list-hang",
                   "items": [
                     "{@i \"Od czasu do czasu poszukiwacze przygód wracają z Jaskiń Chaosu z magiczną bronią, ale przez większość czasu w ogóle nie wracają\". (PRAWDA})",
-                    "{@i \"Uważaj na sprzęt w pobliżu wycieków. Ich dotyk może spowodować korozję nawet najtwardszego metalu\". (PRAWDA})"
+                    "{@i \"Uważaj na sprzęt przy szlamach. Ich dotyk przeżera nawet najtwardsze metale\". (Prawda})"
                   ]
                 },
                 {
@@ -29214,7 +29214,7 @@
                       "id": "1b2",
                       "entries": [
                         "Szlachetni Poszukiwacze Przygód,",
-                        "Składam Państwu najserdeczniejsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
+                        "Składam wam najgłębsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
                         "Swoimi odważnymi czynami udowodniliście, że jesteście kimś więcej niż zwykłymi najemnikami i włóczęgami odkrywcami - jesteście bohaterami najwyższego kalibru. Oddałeś niesamowitą przysługę obywatelom tej twierdzy, zapewniając im spokojny rozwój.",
                         "W dowód wdzięczności zarezerwowałem dla ciebie komnatę w twierdzy. Ty i twoi towarzysze możecie wchodzić i wychodzić z twierdzy, kiedy wam się podoba. Odtąd uważaj to za bazę, z której możesz wyruszyć w przyszłe przygody, bez wątpienia dla dobra tych ziem i ludzi, którzy nazywają je domem.",
                         "Z wdzięcznością,",
@@ -30492,7 +30492,7 @@
           "page": 3,
           "id": "114",
           "entries": [
-            "Inaczej niż w pozostałych dwóch sceneriach przygodowych, twierdza jest bezpiecznym miejscem do odpoczynku i uzupełnienia zapasów. Postacie mogą swobodnie zabrać {@variantrule Long Rest|XPHB|Długie Odpoczynki} do twierdzy. Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+            "Inaczej niż w pozostałych dwóch sceneriach przygodowych, twierdza jest bezpiecznym miejscem do odpoczynku i uzupełnienia zapasów. Postacie mogą swobodnie zabrać {@variantrule Long Rest|XPHB|Długie Odpoczynki} do twierdzy. Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
           ]
         },
         {
@@ -30599,7 +30599,7 @@
       "page": 3,
       "id": "114",
       "entries": [
-        "Inaczej niż w pozostałych dwóch sceneriach przygodowych, twierdza jest bezpiecznym miejscem do odpoczynku i uzupełnienia zapasów. Postacie mogą swobodnie zabrać {@variantrule Long Rest|XPHB|Długie Odpoczynki} do twierdzy. Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+        "Inaczej niż w pozostałych dwóch sceneriach przygodowych, twierdza jest bezpiecznym miejscem do odpoczynku i uzupełnienia zapasów. Postacie mogą swobodnie zabrać {@variantrule Long Rest|XPHB|Długie Odpoczynki} do twierdzy. Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
       ]
     },
     "2:115": {
@@ -30866,7 +30866,7 @@
                   "page": 4,
                   "id": "123",
                   "entries": [
-                    "Niektóre cechy lokalizacji pomagają określić nastrój lub opisać aspekty lokalizacji, podczas gdy inne szczegółowo określają ważne informacje dotyczące rozgrywki, takie jak głębokość fosy twierdzy (na wypadek, gdyby stwór do niej wpadł)."
+                    "Niektóre elementy miejsca pomagają zbudować nastrój lub opisują jego wygląd, a inne podają informacje ważne dla rozgrywki, na przykład głębokość fosy twierdzy (na wypadek, gdyby coś do niej wpadło)."
                   ]
                 }
               ]
@@ -31000,7 +31000,7 @@
                       "page": 5,
                       "id": "12f",
                       "entries": [
-                        "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                        "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
                       ]
                     }
                   ]
@@ -31102,7 +31102,7 @@
               "page": 4,
               "id": "123",
               "entries": [
-                "Niektóre cechy lokalizacji pomagają określić nastrój lub opisać aspekty lokalizacji, podczas gdy inne szczegółowo określają ważne informacje dotyczące rozgrywki, takie jak głębokość fosy twierdzy (na wypadek, gdyby stwór do niej wpadł)."
+                "Niektóre elementy miejsca pomagają zbudować nastrój lub opisują jego wygląd, a inne podają informacje ważne dla rozgrywki, na przykład głębokość fosy twierdzy (na wypadek, gdyby coś do niej wpadło)."
               ]
             }
           ]
@@ -31126,7 +31126,7 @@
       "page": 4,
       "id": "123",
       "entries": [
-        "Niektóre cechy lokalizacji pomagają określić nastrój lub opisać aspekty lokalizacji, podczas gdy inne szczegółowo określają ważne informacje dotyczące rozgrywki, takie jak głębokość fosy twierdzy (na wypadek, gdyby stwór do niej wpadł)."
+        "Niektóre elementy miejsca pomagają zbudować nastrój lub opisują jego wygląd, a inne podają informacje ważne dla rozgrywki, na przykład głębokość fosy twierdzy (na wypadek, gdyby coś do niej wpadło)."
       ]
     },
     "2:124": {
@@ -31254,7 +31254,7 @@
                   "page": 5,
                   "id": "12f",
                   "entries": [
-                    "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                    "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
                   ]
                 }
               ]
@@ -31300,7 +31300,7 @@
               "page": 5,
               "id": "12f",
               "entries": [
-                "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
               ]
             }
           ]
@@ -31313,7 +31313,7 @@
       "page": 5,
       "id": "12f",
       "entries": [
-        "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+        "Nagrody w twierdzy zazwyczaj mają postać sztuk złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
       ]
     },
     "2:130": {
@@ -32057,7 +32057,7 @@
               "style": "list-hang",
               "items": [
                 "{@i „Od czasu do czasu poszukiwacze przygód wracają z Jaskiń Chaosu z magiczną bronią, ale przez większość czasu w ogóle nie wracają”. (PRAWDA})",
-                "{@i „Uważaj na sprzęt w pobliżu wycieków. Ich dotyk może spowodować korozję nawet najtwardszego metalu”. (PRAWDA})"
+                "{@i \"Uważaj na sprzęt przy szlamach. Ich dotyk przeżera nawet najtwardsze metale\". (Prawda})"
               ]
             },
             {
@@ -36391,7 +36391,7 @@
                   "id": "1b2",
                   "entries": [
                     "Szlachetni Poszukiwacze Przygód,",
-                    "Składam Państwu najserdeczniejsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
+                    "Składam wam najgłębsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
                     "Swoimi odważnymi czynami udowodniliście, że jesteście kimś więcej niż zwykłymi najemnikami i włóczęgami odkrywcami - jesteście bohaterami najwyższego kalibru. Oddałeś niesamowitą przysługę obywatelom tej twierdzy, zapewniając im spokojny rozwój.",
                     "W dowód wdzięczności zarezerwowałem dla ciebie komnatę w twierdzy. Ty i twoi towarzysze możecie wchodzić i wychodzić z twierdzy, kiedy wam się podoba. Odtąd uważaj to za bazę, z której możesz wyruszyć w przyszłe przygody, bez wątpienia dla dobra tych ziem i ludzi, którzy nazywają je domem.",
                     "Z wdzięcznością,",
@@ -36772,7 +36772,7 @@
               "id": "1b2",
               "entries": [
                 "Szlachetni Poszukiwacze Przygód,",
-                "Składam Państwu najserdeczniejsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
+                "Składam wam najgłębsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
                 "Swoimi odważnymi czynami udowodniliście, że jesteście kimś więcej niż zwykłymi najemnikami i włóczęgami odkrywcami - jesteście bohaterami najwyższego kalibru. Oddałeś niesamowitą przysługę obywatelom tej twierdzy, zapewniając im spokojny rozwój.",
                 "W dowód wdzięczności zarezerwowałem dla ciebie komnatę w twierdzy. Ty i twoi towarzysze możecie wchodzić i wychodzić z twierdzy, kiedy wam się podoba. Odtąd uważaj to za bazę, z której możesz wyruszyć w przyszłe przygody, bez wątpienia dla dobra tych ziem i ludzi, którzy nazywają je domem.",
                 "Z wdzięcznością,",
@@ -37054,7 +37054,7 @@
           "id": "1b2",
           "entries": [
             "Szlachetni Poszukiwacze Przygód,",
-            "Składam Państwu najserdeczniejsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
+            "Składam wam najgłębsze podziękowania. Twoje dzielne wysiłki zapobiegły siłom chaosu i sprawiły, że Borderlands stało się bezpieczniejszym miejscem. Tam, gdzie kiedyś była niepewność, teraz jest nadzieja.",
             "Swoimi odważnymi czynami udowodniliście, że jesteście kimś więcej niż zwykłymi najemnikami i włóczęgami odkrywcami - jesteście bohaterami najwyższego kalibru. Oddałeś niesamowitą przysługę obywatelom tej twierdzy, zapewniając im spokojny rozwój.",
             "W dowód wdzięczności zarezerwowałem dla ciebie komnatę w twierdzy. Ty i twoi towarzysze możecie wchodzić i wychodzić z twierdzy, kiedy wam się podoba. Odtąd uważaj to za bazę, z której możesz wyruszyć w przyszłe przygody, bez wątpienia dla dobra tych ziem i ludzi, którzy nazywają je domem.",
             "Z wdzięcznością,",
@@ -37345,7 +37345,7 @@
                     "path": "adventure/HotB/108-map-3.01-wilderness-unlabeled.webp"
                   },
                   "imageType": "map",
-                  "title": "Wersja bez etykiety",
+                  "title": "Wersja bez oznaczeń",
                   "credit": "Stacey Allan & William Doyle",
                   "width": 1700,
                   "height": 2468,
@@ -37423,7 +37423,7 @@
                   "type": "list",
                   "items": [
                     "{@creature Bandit|XMM}",
-                    "{@creature Bugbear Warrior|XMM}",
+                    "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                     "{@creature Commoner|XMM}",
                     "{@creature Cultist|XMM}",
                     "{@creature Curate|HotB}",
@@ -37432,7 +37432,7 @@
                     "{@creature Goblin Warrior|XMM}",
                     "{@creature Gray Ooze Glob|HotB}",
                     "{@creature Guard|XMM}",
-                    "{@creature Hobgoblin Warrior|XMM}",
+                    "{@creature Hobgoblin Warrior|XMM|Wojownik Hobgoblinów}",
                     "{@creature Jacko|HotB}",
                     "{@creature Knight|XMM}",
                     "{@creature Kuo-Toa Marauder|HotB}",
@@ -37460,7 +37460,7 @@
               "page": 2,
               "id": "1bd",
               "entries": [
-                "Niebezpieczeństwa dziczy trzymają podróżników w napięciu. Podczas eksploracji dzikiego regionu postacie mogą zabrać ze sobą tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby zdobyć {@variantrule Long Rest|XPHB|długi odpoczynek}, postać musi odwiedzić twierdzę (patrz „{@adventure Twierdza na Pograniczach|HotB|2}”). Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+                "Niebezpieczeństwa dziczy trzymają podróżników w napięciu. Podczas eksploracji dzikiego regionu postacie mogą zabrać ze sobą tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby zdobyć {@variantrule Long Rest|XPHB|długi odpoczynek}, postać musi odwiedzić twierdzę (patrz „{@adventure Twierdza na Pograniczach|HotB|2}”). Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
               ]
             },
             {
@@ -37729,7 +37729,7 @@
                               "page": 5,
                               "id": "1d3",
                               "entries": [
-                                "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                                "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
                               ]
                             }
                           ]
@@ -38122,7 +38122,7 @@
                       "page": 7,
                       "id": "1ea",
                       "entries": [
-                        "W krzakach ukryte są niedawne nielegalne zdobycze skradzione przez bandę Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
+                        "W krzakach ukryto niedawne łupy bandy Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                         {
                           "type": "inset",
                           "page": 7,
@@ -38817,7 +38817,7 @@
                     "Aby wytyczyć ścieżkę przez paprocie, każda postać musi pomyślnie przejść jeden z następujących testów:",
                     "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać przecina ścieżkę przez paprocie za pomocą broni lub kija.",
                     "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać znajduje bezpieczny szlak wśród paproci, po którym żyją dzikie zwierzęta.",
-                    "W przypadku nieudanego testu postać bierze {@damage 1d6} Zadaje obrażenia zadawane przez paprocie wędrujące przez wąwóz."
+                    "Przy nieudanym teście postać, przechodząc przez wąwóz, otrzymuje od paproci {@damage 1d6} obrażeń ciętych."
                   ]
                 }
               ]
@@ -38944,7 +38944,7 @@
                     "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać wspina się przez wąwóz w bezpieczne miejsce.",
                     "{@b test Zręczności ({@skill Acrobatics|XPHB}) {@dc 15}.} Postać skacze po gałęziach, unikając płomieni znajdujących się poniżej.",
                     "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać przecina gąszcz drzew ognioodpornym sokiem.",
-                    "W przypadku nieudanego testu postać bierze {@damage 2d6} Obrażenia spowodowane pożarem w drodze do bezpiecznego miejsca."
+                    "Przy nieudanym teście postać w drodze do bezpiecznego miejsca otrzymuje {@damage 2d6} obrażeń od ognia."
                   ]
                 },
                 {
@@ -39193,7 +39193,7 @@
               "rows": [
                 [
                   "1",
-                  "Bohaterowie spotykają Mallyna (patrz {@adventure appendix B|HotB|5|Mallyn}) podczas dziennej wędrówki. Mówi im, że nasiona sosny znalezione w całym regionie są pyszne (patrz spotkanie „{@area Pine Seeds|226|x}”)."
+                  "Bohaterowie spotykają Mallyna (patrz {@adventure dodatek B|HotB|5|Mallyn}) podczas dziennej wędrówki. Mówi im, że nasiona sosny znalezione w całym regionie są pyszne (patrz spotkanie „{@area Pine Seeds|226|x}”)."
                 ],
                 [
                   "2",
@@ -39244,7 +39244,7 @@
                 ],
                 [
                   "2",
-                  "Chaber (patrz {@adventure appendix B|HotB|5|Chaber}), pomocnik stodoły {@variantrule Friendly [Attitude]|XPHB|Przyjazny} twierdzy, zaprasza bohaterów na piknik przy szlaku."
+                  "Chaber (patrz {@adventure dodatek B|HotB|5|Chaber}), pomocnik stodoły {@variantrule Friendly [Attitude]|XPHB|Przyjazny} twierdzy, zaprasza bohaterów na piknik przy szlaku."
                 ],
                 [
                   "3",
@@ -39264,7 +39264,7 @@
                 ],
                 [
                   "7",
-                  "Shannik (patrz {@adventure appendix B|HotB|5|Shannik}) prowadzi szarżę kawalerii z twierdzy w ramach ćwiczeń szkoleniowych, a postacie zostają złapane na jej drodze. Każda postać musi zdać rzut obronny na Zręczność {@dc 15} lub otrzymać {@damage 2d8} obrażenia obuchowe od szarży."
+                  "Shannik (patrz {@adventure dodatek B|HotB|5|Shannik}) prowadzi szarżę kawalerii z twierdzy w ramach ćwiczeń szkoleniowych, a postacie zostają złapane na jej drodze. Każda postać musi zdać rzut obronny na Zręczność {@dc 15} lub otrzymać {@damage 2d8} obrażenia obuchowe od szarży."
                 ],
                 [
                   "8",
@@ -39291,7 +39291,7 @@
                 ],
                 [
                   "2",
-                  "Bohaterowie trafiają na połać drzew zgniłych przez dziwną zarazę. Postać badająca drzewa może wykonać: test Inteligencji ({@skill Arcana|XPHB}) {@dc 15}; Pomyślny test ujawnia, że przyczyną choroby jest zła magia wywołana okultystycznymi rytuałami."
+                  "Bohaterowie trafiają na połać drzew zgniłych przez dziwną zarazę. Postać, która bada drzewa, może wykonać test Inteligencji ({@skill Arcana|XPHB|Wiedza tajemna}) {@dc 15||dc15}. Udany test ujawnia, że choroba pochodzi od złej magii okultystycznych rytuałów."
                 ],
                 [
                   "3",
@@ -39307,7 +39307,7 @@
                 ],
                 [
                   "6",
-                  "Oleira (patrz {@adventure appendix B|HotB|5|Oleira}) handlarz zbiera grzyby. Może wskazać postaciom chatę Xanthe (patrz spotkanie „{@area Hermit's Hut|1f2|x}”)."
+                  "Oleira (patrz {@adventure dodatek B|HotB|5|Oleira}) handlarz zbiera grzyby. Może wskazać postaciom chatę Xanthe (patrz spotkanie „{@area Hermit's Hut|1f2|x}”)."
                 ],
                 [
                   "7",
@@ -39631,7 +39631,7 @@
                 "path": "adventure/HotB/108-map-3.01-wilderness-unlabeled.webp"
               },
               "imageType": "map",
-              "title": "Wersja bez etykiety",
+              "title": "Wersja bez oznaczeń",
               "credit": "Stacey Allan & William Doyle",
               "width": 1700,
               "height": 2468,
@@ -39709,7 +39709,7 @@
               "type": "list",
               "items": [
                 "{@creature Bandit|XMM}",
-                "{@creature Bugbear Warrior|XMM}",
+                "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
                 "{@creature Commoner|XMM}",
                 "{@creature Cultist|XMM}",
                 "{@creature Curate|HotB}",
@@ -39718,7 +39718,7 @@
                 "{@creature Goblin Warrior|XMM}",
                 "{@creature Gray Ooze Glob|HotB}",
                 "{@creature Guard|XMM}",
-                "{@creature Hobgoblin Warrior|XMM}",
+                "{@creature Hobgoblin Warrior|XMM|Wojownik Hobgoblinów}",
                 "{@creature Jacko|HotB}",
                 "{@creature Knight|XMM}",
                 "{@creature Kuo-Toa Marauder|HotB}",
@@ -39746,7 +39746,7 @@
           "page": 2,
           "id": "1bd",
           "entries": [
-            "Niebezpieczeństwa dziczy trzymają podróżników w napięciu. Podczas eksploracji dzikiego regionu postacie mogą zabrać ze sobą tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby zdobyć {@variantrule Long Rest|XPHB|długi odpoczynek}, postać musi odwiedzić twierdzę (patrz „{@adventure Twierdza na Pograniczach|HotB|2}”). Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+            "Niebezpieczeństwa dziczy trzymają podróżników w napięciu. Podczas eksploracji dzikiego regionu postacie mogą zabrać ze sobą tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby zdobyć {@variantrule Long Rest|XPHB|długi odpoczynek}, postać musi odwiedzić twierdzę (patrz „{@adventure Twierdza na Pograniczach|HotB|2}”). Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
           ]
         },
         {
@@ -39811,7 +39811,7 @@
           "type": "list",
           "items": [
             "{@creature Bandit|XMM}",
-            "{@creature Bugbear Warrior|XMM}",
+            "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
             "{@creature Commoner|XMM}",
             "{@creature Cultist|XMM}",
             "{@creature Curate|HotB}",
@@ -39820,7 +39820,7 @@
             "{@creature Goblin Warrior|XMM}",
             "{@creature Gray Ooze Glob|HotB}",
             "{@creature Guard|XMM}",
-            "{@creature Hobgoblin Warrior|XMM}",
+            "{@creature Hobgoblin Warrior|XMM|Wojownik Hobgoblinów}",
             "{@creature Jacko|HotB}",
             "{@creature Knight|XMM}",
             "{@creature Kuo-Toa Marauder|HotB}",
@@ -39848,7 +39848,7 @@
       "page": 2,
       "id": "1bd",
       "entries": [
-        "Niebezpieczeństwa dziczy trzymają podróżników w napięciu. Podczas eksploracji dzikiego regionu postacie mogą zabrać ze sobą tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby zdobyć {@variantrule Long Rest|XPHB|długi odpoczynek}, postać musi odwiedzić twierdzę (patrz „{@adventure Twierdza na Pograniczach|HotB|2}”). Więcej informacji na temat {@book resting|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
+        "Niebezpieczeństwa dziczy trzymają podróżników w napięciu. Podczas eksploracji dzikiego regionu postacie mogą zabrać ze sobą tylko {@variantrule Short Rest|XPHB|Krótkie Odpoczynki}. Aby zdobyć {@variantrule Long Rest|XPHB|długi odpoczynek}, postać musi odwiedzić twierdzę (patrz „{@adventure Twierdza na Pograniczach|HotB|2}”). Więcej informacji na temat {@book odpoczynku|XPHB|1|Odpoczynek} można znaleźć w dokumencie {@link D&D poza podstawowymi zasadami|https://www.dndbeyond.com/sources/dnd/br-2024}."
       ]
     },
     "3:1be": {
@@ -40115,7 +40115,7 @@
                           "page": 5,
                           "id": "1d3",
                           "entries": [
-                            "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                            "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
                           ]
                         }
                       ]
@@ -40508,7 +40508,7 @@
                   "page": 7,
                   "id": "1ea",
                   "entries": [
-                    "W krzakach ukryte są niedawne nielegalne zdobycze skradzione przez bandę Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
+                    "W krzakach ukryto niedawne łupy bandy Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                     {
                       "type": "inset",
                       "page": 7,
@@ -40783,7 +40783,7 @@
                       "page": 5,
                       "id": "1d3",
                       "entries": [
-                        "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                        "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
                       ]
                     }
                   ]
@@ -41176,7 +41176,7 @@
               "page": 7,
               "id": "1ea",
               "entries": [
-                "W krzakach ukryte są niedawne nielegalne zdobycze skradzione przez bandę Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
+                "W krzakach ukryto niedawne łupy bandy Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
                 {
                   "type": "inset",
                   "page": 7,
@@ -41300,7 +41300,7 @@
                   "page": 5,
                   "id": "1d3",
                   "entries": [
-                    "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                    "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
                   ]
                 }
               ]
@@ -41356,7 +41356,7 @@
               "page": 5,
               "id": "1d3",
               "entries": [
-                "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+                "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
               ]
             }
           ]
@@ -41369,7 +41369,7 @@
       "page": 5,
       "id": "1d3",
       "entries": [
-        "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (GP). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
+        "Wpisy do skarbów szczegółowo opisują łupy na danym obszarze, na przykład sztuki złota (sz). Za każdym razem, gdy postać gracza znajdzie złoto, przekaż mu ilość złota równą podanej wartości, która jest zaznaczona na jego karcie postaci. Zachęć graczy, aby podzielili swój skarb tak równo, jak to możliwe."
       ]
     },
     "3:1d4": {
@@ -42014,7 +42014,7 @@
           "page": 7,
           "id": "1ea",
           "entries": [
-            "W krzakach ukryte są niedawne nielegalne zdobycze skradzione przez bandę Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
+            "W krzakach ukryto niedawne łupy bandy Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
             {
               "type": "inset",
               "page": 7,
@@ -42069,7 +42069,7 @@
       "page": 7,
       "id": "1ea",
       "entries": [
-        "W krzakach ukryte są niedawne nielegalne zdobycze skradzione przez bandę Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
+        "W krzakach ukryto niedawne łupy bandy Prala. Jeśli bohaterowie pokonają Prala i jego drużynę, znajdą worek zawierający 20 sz i jeden magiczny przedmiot; rzuć raz w tabeli {@area Magic Items|22e|x} w {@adventure dodatku A|HotB|4} (przerzucanie duplikatów), aby określić przedmiot.",
         {
           "type": "inset",
           "page": 7,
@@ -43451,7 +43451,7 @@
                 "Aby wytyczyć ścieżkę przez paprocie, każda postać musi pomyślnie przejść jeden z następujących testów:",
                 "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać przecina ścieżkę przez paprocie za pomocą broni lub kija.",
                 "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać znajduje bezpieczny szlak wśród paproci, po którym żyją dzikie zwierzęta.",
-                "W przypadku nieudanego testu postać bierze {@damage 1d6} Zadaje obrażenia zadawane przez paprocie wędrujące przez wąwóz."
+                "Przy nieudanym teście postać, przechodząc przez wąwóz, otrzymuje od paproci {@damage 1d6} obrażeń ciętych."
               ]
             }
           ]
@@ -43740,7 +43740,7 @@
             "Aby wytyczyć ścieżkę przez paprocie, każda postać musi pomyślnie przejść jeden z następujących testów:",
             "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać przecina ścieżkę przez paprocie za pomocą broni lub kija.",
             "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać znajduje bezpieczny szlak wśród paproci, po którym żyją dzikie zwierzęta.",
-            "W przypadku nieudanego testu postać bierze {@damage 1d6} Zadaje obrażenia zadawane przez paprocie wędrujące przez wąwóz."
+            "Przy nieudanym teście postać, przechodząc przez wąwóz, otrzymuje od paproci {@damage 1d6} obrażeń ciętych."
           ]
         }
       ]
@@ -44029,7 +44029,7 @@
         "Aby wytyczyć ścieżkę przez paprocie, każda postać musi pomyślnie przejść jeden z następujących testów:",
         "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać przecina ścieżkę przez paprocie za pomocą broni lub kija.",
         "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać znajduje bezpieczny szlak wśród paproci, po którym żyją dzikie zwierzęta.",
-        "W przypadku nieudanego testu postać bierze {@damage 1d6} Zadaje obrażenia zadawane przez paprocie wędrujące przez wąwóz."
+        "Przy nieudanym teście postać, przechodząc przez wąwóz, otrzymuje od paproci {@damage 1d6} obrażeń ciętych."
       ]
     },
     "3:216": {
@@ -44152,7 +44152,7 @@
                 "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać wspina się przez wąwóz w bezpieczne miejsce.",
                 "{@b test Zręczności ({@skill Acrobatics|XPHB}) {@dc 15}.} Postać skacze po gałęziach, unikając płomieni znajdujących się poniżej.",
                 "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać przecina gąszcz drzew ognioodpornym sokiem.",
-                "W przypadku nieudanego testu postać bierze {@damage 2d6} Obrażenia spowodowane pożarem w drodze do bezpiecznego miejsca."
+                "Przy nieudanym teście postać w drodze do bezpiecznego miejsca otrzymuje {@damage 2d6} obrażeń od ognia."
               ]
             },
             {
@@ -44414,7 +44414,7 @@
             "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać wspina się przez wąwóz w bezpieczne miejsce.",
             "{@b test Zręczności ({@skill Acrobatics|XPHB}) {@dc 15}.} Postać skacze po gałęziach, unikając płomieni znajdujących się poniżej.",
             "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać przecina gąszcz drzew ognioodpornym sokiem.",
-            "W przypadku nieudanego testu postać bierze {@damage 2d6} Obrażenia spowodowane pożarem w drodze do bezpiecznego miejsca."
+            "Przy nieudanym teście postać w drodze do bezpiecznego miejsca otrzymuje {@damage 2d6} obrażeń od ognia."
           ]
         },
         {
@@ -44599,7 +44599,7 @@
         "{@b test Siły ({@skill Athletics|XPHB}) {@dc 15}.} Postać wspina się przez wąwóz w bezpieczne miejsce.",
         "{@b test Zręczności ({@skill Acrobatics|XPHB}) {@dc 15}.} Postać skacze po gałęziach, unikając płomieni znajdujących się poniżej.",
         "{@b test Mądrości ({@skill Survival|XPHB}) {@dc 15}.} Postać przecina gąszcz drzew ognioodpornym sokiem.",
-        "W przypadku nieudanego testu postać bierze {@damage 2d6} Obrażenia spowodowane pożarem w drodze do bezpiecznego miejsca."
+        "Przy nieudanym teście postać w drodze do bezpiecznego miejsca otrzymuje {@damage 2d6} obrażeń od ognia."
       ]
     },
     "3:21d": {
@@ -44939,7 +44939,7 @@
           "rows": [
             [
               "1",
-              "Bohaterowie spotykają Mallyna (patrz {@adventure appendix B|HotB|5|Mallyn}) podczas dziennej wędrówki. Mówi im, że nasiona sosny znalezione w całym regionie są pyszne (patrz spotkanie „{@area Pine Seeds|226|x}”)."
+              "Bohaterowie spotykają Mallyna (patrz {@adventure dodatek B|HotB|5|Mallyn}) podczas dziennej wędrówki. Mówi im, że nasiona sosny znalezione w całym regionie są pyszne (patrz spotkanie „{@area Pine Seeds|226|x}”)."
             ],
             [
               "2",
@@ -44990,7 +44990,7 @@
             ],
             [
               "2",
-              "Chaber (patrz {@adventure appendix B|HotB|5|Chaber}), pomocnik stodoły {@variantrule Friendly [Attitude]|XPHB|Przyjazny} twierdzy, zaprasza bohaterów na piknik przy szlaku."
+              "Chaber (patrz {@adventure dodatek B|HotB|5|Chaber}), pomocnik stodoły {@variantrule Friendly [Attitude]|XPHB|Przyjazny} twierdzy, zaprasza bohaterów na piknik przy szlaku."
             ],
             [
               "3",
@@ -45010,7 +45010,7 @@
             ],
             [
               "7",
-              "Shannik (patrz {@adventure appendix B|HotB|5|Shannik}) prowadzi szarżę kawalerii z twierdzy w ramach ćwiczeń szkoleniowych, a postacie zostają złapane na jej drodze. Każda postać musi zdać rzut obronny na Zręczność {@dc 15} lub otrzymać {@damage 2d8} obrażenia obuchowe od szarży."
+              "Shannik (patrz {@adventure dodatek B|HotB|5|Shannik}) prowadzi szarżę kawalerii z twierdzy w ramach ćwiczeń szkoleniowych, a postacie zostają złapane na jej drodze. Każda postać musi zdać rzut obronny na Zręczność {@dc 15} lub otrzymać {@damage 2d8} obrażenia obuchowe od szarży."
             ],
             [
               "8",
@@ -45037,7 +45037,7 @@
             ],
             [
               "2",
-              "Bohaterowie trafiają na połać drzew zgniłych przez dziwną zarazę. Postać badająca drzewa może wykonać: test Inteligencji ({@skill Arcana|XPHB}) {@dc 15}; Pomyślny test ujawnia, że przyczyną choroby jest zła magia wywołana okultystycznymi rytuałami."
+              "Bohaterowie trafiają na połać drzew zgniłych przez dziwną zarazę. Postać, która bada drzewa, może wykonać test Inteligencji ({@skill Arcana|XPHB|Wiedza tajemna}) {@dc 15||dc15}. Udany test ujawnia, że choroba pochodzi od złej magii okultystycznych rytuałów."
             ],
             [
               "3",
@@ -45053,7 +45053,7 @@
             ],
             [
               "6",
-              "Oleira (patrz {@adventure appendix B|HotB|5|Oleira}) handlarz zbiera grzyby. Może wskazać postaciom chatę Xanthe (patrz spotkanie „{@area Hermit's Hut|1f2|x}”)."
+              "Oleira (patrz {@adventure dodatek B|HotB|5|Oleira}) handlarz zbiera grzyby. Może wskazać postaciom chatę Xanthe (patrz spotkanie „{@area Hermit's Hut|1f2|x}”)."
             ],
             [
               "7",
@@ -45119,15 +45119,15 @@
               "rows": [
                 [
                   "1",
-                  "{@item Boots of Elvenkind|XDMG}"
+                  "{@item Boots of Elvenkind|XDMG|Buty Elfiego Rodu}"
                 ],
                 [
                   "2",
-                  "{@item Cloak of Billowing|XDMG}"
+                  "{@item Cloak of Billowing|XDMG|Płaszcz Falujący}"
                 ],
                 [
                   "3",
-                  "{@item Cloak of Elvenkind|XDMG}"
+                  "{@item Cloak of Elvenkind|XDMG|Płaszcz Elfiego Rodu}"
                 ],
                 [
                   "4",
@@ -45135,7 +45135,7 @@
                 ],
                 [
                   "5",
-                  "{@item Clothes of Mending|XDMG}"
+                  "{@item Clothes of Mending|XDMG|Ubrania Naprawy}"
                 ],
                 [
                   "6",
@@ -45155,11 +45155,11 @@
                 ],
                 [
                   "10",
-                  "{@item Pole of Collapsing|XDMG}"
+                  "{@item Pole of Collapsing|XDMG|Drąg Składany}"
                 ],
                 [
                   "11",
-                  "{@item Potion of Fire Breath|XDMG}"
+                  "{@item Potion of Fire Breath|XDMG|Mikstura Ognistego Oddechu}"
                 ],
                 [
                   "12-13",
@@ -45167,7 +45167,7 @@
                 ],
                 [
                   "14",
-                  "{@item Potion of Invisibility|XDMG}"
+                  "{@item Potion of Invisibility|XDMG|Mikstura Niewidzialności}"
                 ],
                 [
                   "15-16",
@@ -45183,7 +45183,7 @@
                 ],
                 [
                   "19",
-                  "{@item Slippers of Spider Climbing|XDMG}"
+                  "{@item Slippers of Spider Climbing|XDMG|Kapcie Pajęczej Wspinaczki}"
                 ],
                 [
                   "20",
@@ -45196,24 +45196,24 @@
               "type": "list",
               "columns": 3,
               "items": [
-                "{@item Boots of Elvenkind|XDMG}",
-                "{@item Cloak of Billowing|XDMG}",
-                "{@item Cloak of Elvenkind|XDMG}",
+                "{@item Boots of Elvenkind|XDMG|Buty Elfiego Rodu}",
+                "{@item Cloak of Billowing|XDMG|Płaszcz Falujący}",
+                "{@item Cloak of Elvenkind|XDMG|Płaszcz Elfiego Rodu}",
                 "{@item Clockwork Amulet|XDMG}",
-                "{@item Clothes of Mending|XDMG}",
+                "{@item Clothes of Mending|XDMG|Ubrania Naprawy}",
                 "{@item Dread Helm|XDMG}",
                 "{@item Eyes of the Eagle|XDMG}",
                 "{@item +1 Mace|XDMG}",
                 "{@item +1 Plate Armor|XDMG}",
-                "{@item Pole of Collapsing|XDMG}",
-                "{@item Potion of Fire Breath|XDMG}",
+                "{@item Pole of Collapsing|XDMG|Drąg Składany}",
+                "{@item Potion of Fire Breath|XDMG|Mikstura Ognistego Oddechu}",
                 "{@item Potion of Healing|XDMG}",
                 "{@item Potion of Greater Healing|XDMG}",
-                "{@item Potion of Invisibility|XDMG}",
+                "{@item Potion of Invisibility|XDMG|Mikstura Niewidzialności}",
                 "{@item Potion of Necrotic Resistance|XDMG}",
                 "{@item +1 Shortbow|XDMG}",
                 "{@item +1 Shortsword|XDMG}",
-                "{@item Slippers of Spider Climbing|XDMG}",
+                "{@item Slippers of Spider Climbing|XDMG|Kapcie Pajęczej Wspinaczki}",
                 "{@item Spell Scroll (Level 3)|XDMG}"
               ]
             }
@@ -45257,15 +45257,15 @@
           "rows": [
             [
               "1",
-              "{@item Boots of Elvenkind|XDMG}"
+              "{@item Boots of Elvenkind|XDMG|Buty Elfiego Rodu}"
             ],
             [
               "2",
-              "{@item Cloak of Billowing|XDMG}"
+              "{@item Cloak of Billowing|XDMG|Płaszcz Falujący}"
             ],
             [
               "3",
-              "{@item Cloak of Elvenkind|XDMG}"
+              "{@item Cloak of Elvenkind|XDMG|Płaszcz Elfiego Rodu}"
             ],
             [
               "4",
@@ -45273,7 +45273,7 @@
             ],
             [
               "5",
-              "{@item Clothes of Mending|XDMG}"
+              "{@item Clothes of Mending|XDMG|Ubrania Naprawy}"
             ],
             [
               "6",
@@ -45293,11 +45293,11 @@
             ],
             [
               "10",
-              "{@item Pole of Collapsing|XDMG}"
+              "{@item Pole of Collapsing|XDMG|Drąg Składany}"
             ],
             [
               "11",
-              "{@item Potion of Fire Breath|XDMG}"
+              "{@item Potion of Fire Breath|XDMG|Mikstura Ognistego Oddechu}"
             ],
             [
               "12-13",
@@ -45305,7 +45305,7 @@
             ],
             [
               "14",
-              "{@item Potion of Invisibility|XDMG}"
+              "{@item Potion of Invisibility|XDMG|Mikstura Niewidzialności}"
             ],
             [
               "15-16",
@@ -45321,7 +45321,7 @@
             ],
             [
               "19",
-              "{@item Slippers of Spider Climbing|XDMG}"
+              "{@item Slippers of Spider Climbing|XDMG|Kapcie Pajęczej Wspinaczki}"
             ],
             [
               "20",
@@ -45334,24 +45334,24 @@
           "type": "list",
           "columns": 3,
           "items": [
-            "{@item Boots of Elvenkind|XDMG}",
-            "{@item Cloak of Billowing|XDMG}",
-            "{@item Cloak of Elvenkind|XDMG}",
+            "{@item Boots of Elvenkind|XDMG|Buty Elfiego Rodu}",
+            "{@item Cloak of Billowing|XDMG|Płaszcz Falujący}",
+            "{@item Cloak of Elvenkind|XDMG|Płaszcz Elfiego Rodu}",
             "{@item Clockwork Amulet|XDMG}",
-            "{@item Clothes of Mending|XDMG}",
+            "{@item Clothes of Mending|XDMG|Ubrania Naprawy}",
             "{@item Dread Helm|XDMG}",
             "{@item Eyes of the Eagle|XDMG}",
             "{@item +1 Mace|XDMG}",
             "{@item +1 Plate Armor|XDMG}",
-            "{@item Pole of Collapsing|XDMG}",
-            "{@item Potion of Fire Breath|XDMG}",
+            "{@item Pole of Collapsing|XDMG|Drąg Składany}",
+            "{@item Potion of Fire Breath|XDMG|Mikstura Ognistego Oddechu}",
             "{@item Potion of Healing|XDMG}",
             "{@item Potion of Greater Healing|XDMG}",
-            "{@item Potion of Invisibility|XDMG}",
+            "{@item Potion of Invisibility|XDMG|Mikstura Niewidzialności}",
             "{@item Potion of Necrotic Resistance|XDMG}",
             "{@item +1 Shortbow|XDMG}",
             "{@item +1 Shortsword|XDMG}",
-            "{@item Slippers of Spider Climbing|XDMG}",
+            "{@item Slippers of Spider Climbing|XDMG|Kapcie Pajęczej Wspinaczki}",
             "{@item Spell Scroll (Level 3)|XDMG}"
           ]
         }
@@ -45859,7 +45859,7 @@
               "style": "list-hang",
               "items": [
                 "{@i „Od czasu do czasu poszukiwacze przygód wracają z Jaskiń Chaosu z magiczną bronią, ale przez większość czasu w ogóle nie wracają”. (PRAWDA})",
-                "{@i „Uważaj na sprzęt w pobliżu wycieków. Ich dotyk może spowodować korozję nawet najtwardszego metalu”. (PRAWDA})"
+                "{@i \"Uważaj na sprzęt przy szlamach. Ich dotyk przeżera nawet najtwardsze metale\". (Prawda})"
               ]
             },
             {
@@ -46510,14 +46510,14 @@
       "name": "Dodatek C: Potwory",
       "id": "259",
       "entries": [
-        "W tym dodatku opisano stworzenia pojawiające się w przygodach, prezentując je w kolejności alfabetycznej. {@book introduction|XMM|0} z {@book Podręcznika Potworów|XMM} wyjaśnia terminologię bloków statystyk i podaje zasady dotyczące różnych cech potworów. Potwory są tu przedstawione w kolejności alfabetycznej.",
+        "W tym dodatku opisano stworzenia pojawiające się w przygodach, prezentując je w kolejności alfabetycznej. {@book wprowadzenie|XMM|0} z {@book Podręcznika Potworów|XMM} wyjaśnia terminologię bloków statystyk i podaje zasady dotyczące różnych cech potworów. Potwory są tu przedstawione w kolejności alfabetycznej.",
         {
           "type": "list",
           "columns": 3,
           "items": [
-            "{@creature Animated Flying Sword|XMM}",
+            "{@creature Animated Flying Sword|XMM|Ożywiony Latający Miecz}",
             "{@creature Bandit|XMM}",
-            "{@creature Bugbear Warrior|XMM}",
+            "{@creature Bugbear Warrior|XMM|Straszak Wojownik}",
             "{@creature Carrion Crawler|XMM}",
             "{@creature Commoner|XMM}",
             "{@creature Copper Dragon Wyrmling|XMM}",
@@ -46533,7 +46533,7 @@
             "{@creature Gray Ooze Glob|HotB}",
             "{@creature Guard|XMM}",
             "{@creature Guard Captain|XMM}",
-            "{@creature Hobgoblin Warrior|XMM}",
+            "{@creature Hobgoblin Warrior|XMM|Wojownik Hobgoblinów}",
             "{@creature Ivlis|HotB}",
             "{@creature Jacko|HotB}",
             "{@creature Knight|XMM}",

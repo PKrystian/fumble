@@ -1,3 +1,4 @@
+import { JumpLink } from '@/features/ui/JumpLink';
 import { UserRoundPlus, UsersRound } from 'lucide-react';
 import { buttonClass, panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
@@ -40,12 +41,12 @@ export function FirstCharacterGuidePage() {
         <ol className="mt-2 space-y-1 text-sm">
           {GUIDE_SECTIONS.map((key) => (
             <li key={key}>
-              <a
-                href={`#${key}`}
+              <JumpLink
+                target={key}
                 className="text-arcane-300 underline underline-offset-4"
               >
                 {t(`guides.first.sections.${key}.title`)}
-              </a>
+              </JumpLink>
             </li>
           ))}
         </ol>

@@ -114,6 +114,7 @@ export function CombatantForm({
       ? original
       : parseCombatStat(stats[key], key === 'initiative');
   };
+  const hpAboveMax = Number(value('hpMax') ?? Infinity) < Number(value('hpCurrent') ?? 0);
   const initiativeInvalid = attempted && value('initiative') === undefined;
   const fields: { key: Stat; label: string }[] = [
     { key: 'hpCurrent', label: 'initiative.currentHp' },
@@ -137,6 +138,7 @@ export function CombatantForm({
           bonus === undefined ||
           hpCurrent === undefined ||
           hpMax === undefined ||
+          hpAboveMax ||
           ac === undefined ||
           uses.legendary === undefined ||
           uses.resistance === undefined
@@ -147,8 +149,10 @@ export function CombatantForm({
               ? 'initiative'
               : bonus === undefined
                 ? 'bonus'
-                : (fields.find(({ key }) => value(key) === undefined)?.key ??
-                  useFields.find(({ key }) => uses[key] === undefined)?.key);
+                : (fields.find(
+                    ({ key }) =>
+                      value(key) === undefined || (key === 'hpCurrent' && hpAboveMax),
+                  )?.key ?? useFields.find(({ key }) => uses[key] === undefined)?.key);
           document.getElementById(id + '-' + target)?.focus();
           return;
         }
@@ -170,6 +174,7 @@ export function CombatantForm({
                     conditionIds: initial.conditionIds,
                     characterId: initial.characterId,
                     monsterId: initial.monsterId,
+                    size: initial.size,
                   }
                 : {}),
               legendary: counter(uses.legendary, initial.legendary),
@@ -312,7 +317,8 @@ export function CombatantForm({
       {!lair && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {fields.map(({ key, label }) => {
-            const invalid = attempted && value(key) === undefined;
+            const tooHigh = key === 'hpCurrent' && hpAboveMax;
+            const invalid = attempted && (value(key) === undefined || tooHigh);
             const inputId = id + '-' + key;
             return (
               <div key={key} className="min-w-0 space-y-1">
@@ -332,7 +338,7 @@ export function CombatantForm({
                 />
                 {invalid && (
                   <p id={inputId + '-error'} className="text-sm text-red-300">
-                    {t('initiative.invalidStat')}
+                    {t(tooHigh ? 'initiative.hpAboveMax' : 'initiative.invalidStat')}
                   </p>
                 )}
               </div>

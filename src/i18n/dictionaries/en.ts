@@ -135,7 +135,13 @@ const en = {
     title: 'Search',
     placeholder: 'Search',
     shortcut: 'Ctrl K',
-    hint: 'Search tools, spells, monsters, items, homebrew, wiki pages and more.',
+    own: {
+      character: 'Your character',
+      npc: 'Your NPC',
+      spellbook: 'Your spellbook',
+      session: 'Your session',
+    },
+    hint: 'Search your characters and notes, tools, spells, monsters, items, homebrew, wiki pages and more.',
     toolCategory: 'Tool',
     noResults: 'No results.',
     results: 'Search results',
@@ -335,6 +341,7 @@ const en = {
       'The file {{filename}} is empty. Restoring it will remove all current Fumble data in this browser. Continue?',
     processing: 'Processing the backup. Please wait.',
     exported: 'Backup download started. Keep the file somewhere safe.',
+    restored: 'The data from the backup was restored.',
     invalid:
       'This file is not a valid Fumble backup. Choose a JSON backup downloaded from this page.',
     invalidData:
@@ -968,6 +975,8 @@ const en = {
     categoriesNav: 'Compendium categories',
     browseAll: 'Browse all entries',
     browsePage: '{{category}} - Page {{number}}',
+    browseDescription:
+      '{{category}} in the D&D Compendium, from {{from}} to {{to}}. Page {{number}} of {{count}}.',
     browsePrevious: 'Previous page',
     browseNext: 'Next page',
     sort: {
@@ -1041,7 +1050,7 @@ const en = {
         cardCount: 'Cards',
         collection: 'Collection',
         psionicType: 'Psionic Type',
-        order: 'Psionic Order',
+        psionicOrder: 'Psionic Order',
         difficulty: 'Difficulty',
         patternType: 'Pattern Type',
         size: 'Size',
@@ -1116,6 +1125,8 @@ const en = {
       cantripShort: 'Cantrip',
       levelShort: 'Level {{level}}',
       ritualSuffix: ' (ritual)',
+      rarity: 'Rarity',
+      typically: 'typically {{alignment}}',
       subraceOf: 'Subrace of {{parent}}',
       size: 'Size',
       speed: 'Speed',
@@ -1136,6 +1147,12 @@ const en = {
       tableRoll: 'Table roll',
       damage: 'Damage',
       attackRoll: 'Attack roll',
+      saveDcFormula:
+        '{{name}} save DC = 8 + your Proficiency Bonus + your {{ability}} modifier.',
+      attackFormula:
+        '{{name}} attack modifier = your Proficiency Bonus + your {{ability}} modifier.',
+      spellcastingAbility: 'spellcasting ability',
+      abilityOr: ' or ',
       modifier: 'modifier',
       armorClass: 'Armor Class',
       properties: 'Properties',
@@ -1236,9 +1253,61 @@ const en = {
       variantBaseItemsIntro:
         'This item variant can be applied to the following base items:',
       variantClassFeatures: 'Class Features',
+      mythicActions: 'Mythic Actions',
+      variants: 'Variants',
+      gear: 'Gear',
+      origin: 'Origin',
+      dialects: 'Dialects',
+      dishTypes: 'Dish Type',
+      allergens: 'Allergens',
+      makes: 'Makes',
+      province: 'Province',
+      deityGroup: 'Group',
+      plane: 'Home Plane',
+      worshipers: 'Worshipers',
+      altNames: 'Also Known As',
+      threat: 'Threat',
+      shots: 'Reload',
+      shotsValue: '{{count}} {{count:shot|shots}} before reloading',
+      vehicleGroups: {
+        traits: 'Traits',
+        control: 'Controls',
+        movement: 'Movement',
+        stations: 'Stations',
+        actions: 'Actions',
+        reactions: 'Reactions',
+      },
+      travel: {
+        feet: '{{value}} ft.',
+        pounds: '{{value}} lb.',
+        mph: '{{value}} mph',
+        crewRange: '{{min}} to {{max}}',
+        tons: '{{value}} {{value:ton|tons}}',
+        labels: {
+          speed: 'Speed',
+          carryingCapacity: 'Carrying Capacity',
+          crew: 'Crew',
+          passengers: 'Passengers',
+          cargo: 'Cargo',
+          armorClass: 'Armor Class',
+          hitPoints: 'Hit Points',
+          threshold: 'Damage Threshold',
+        },
+      },
       variantFoundOn: 'Found On',
     },
     sourceData: {
+      formulas: {
+        trait: 'the amount given in the trait',
+        ownHp: 'as much as the monster has, which doubles its effective hit points',
+        tripleTrait: '3 times the amount given in the trait',
+        thirdHp: "one third of the monster's hit points",
+        quarterHp:
+          'one quarter of the hit points if the expected challenge rating is 10 or lower',
+        perUse:
+          'for each use per day: 10 at CR 0 to 4, 20 at CR 5 to 10, 30 at CR 11 or higher',
+        byCr: '7 at CR 0 to 4, 14 at CR 5 to 10, 21 at CR 11 to 16, 28 at CR 17 or higher',
+      },
       range: 'Range',
       levelRange: 'Levels {{min}}-{{max}}',
       gemstones: 'gemstones',
@@ -1529,8 +1598,18 @@ const en = {
       speed: 'Speed',
       notes: 'Notes',
       transform: 'Take this form',
+      transformFree: 'Take it without spending Wild Shape',
+      wildShapeLeft:
+        'Taking a form spends a use of Wild Shape. Uses left: {{left}} of {{max}}. Take a form from a spell, such as Polymorph, without spending a use.',
       revert: 'Return to your own form',
-      activeForm: 'You are in this form now.',
+      activeForm:
+        'You are in this form now. The sheet uses its AC, speed, Strength, Dexterity, Constitution, and actions. You keep your own hit points and get temporary ones.',
+      activeForm2014:
+        'You are in this form now. The sheet uses its AC, speed, Strength, Dexterity, Constitution, and actions. Damage lowers its hit points first, and at 0 you return to your own form.',
+      formActions: 'Form actions: {{name}}',
+      formAttacksNote: 'Your own weapon attacks return with your own shape.',
+      challenge: 'CR {{cr}}',
+      inFormOnly: 'Form: {{name}}',
       inForm: 'Form: {{name}}, HP {{current}}/{{max}}',
       addToInitiative: 'Add to Initiative',
       added: 'Added to Initiative.',
@@ -1545,11 +1624,17 @@ const en = {
     gains: {
       title: 'Subclass and feat choices',
       legend: '{{name}}: {{kind}}',
+      legendAt: '{{name}} (level {{level}}): {{kind}}',
+      legendNumber: '{{legend}} ({{number}})',
       alignments: { good: 'Good', neutral: 'Neutral', evil: 'Evil' },
       kinds: {
         variant: 'version',
         casting: 'spellcasting ability',
         training: 'proficiencies',
+        skill: 'skill proficiency',
+        tool: 'tool proficiency',
+        language: 'languages',
+        weapon: 'weapons',
         expertise: 'Expertise',
         maneuver: 'maneuvers',
         rune: 'runes',
@@ -1558,10 +1643,19 @@ const en = {
         metamagic: 'Metamagic',
         invocation: 'Eldritch Invocation',
         style: 'Fighting Style',
+        feat: 'Origin feat',
         cantrip: 'cantrips',
         spell: 'spells',
         save: 'saving throw proficiency',
       },
+    },
+    missingChoices: {
+      open: 'Add missing subclass choices',
+      title: 'Missing subclass choices',
+      body: 'Add what your subclass gives and the sheet does not have yet, for example after an import. The sheet does not record where a skill or a language comes from, so pick only the ones that are really missing.',
+      none: 'This sheet already has everything your subclass gives.',
+      confirm: 'Add to the sheet',
+      done: 'Added the subclass choices to the sheet.',
     },
     levelUp: {
       open: 'Level up',
@@ -1583,6 +1677,7 @@ const en = {
       hpResult: 'Maximum hit points grow by {{gain}} to {{max}}.',
       hpRolled: 'Rolled {{roll}}. Maximum hit points grow by {{gain}} to {{max}}.',
       manualGain: 'Hit point increase',
+      gainFirst: 'Enter how many hit points this level gives.',
       noClass: 'Choose a class on the sheet to use its hit die.',
       choose: 'Choose',
       later: 'Choose later',
@@ -1612,6 +1707,17 @@ const en = {
       manualNote:
         'Compendium sync is off for this character, so add the features yourself on the Features tab.',
       choices: 'Choices at this level',
+      swaps: 'Replace known options',
+      swapsHint:
+        'When you gain a level you can replace one of each of these. Choose what you give up, then pick something new below.',
+      swap: {
+        cantrip: 'Cantrip to replace',
+        spell: 'Spell to replace',
+        invocation: 'Eldritch Invocation to replace',
+        metamagic: 'Metamagic option to replace',
+      },
+      noSwap: 'No change',
+      swapMissing: 'Choose the replacement below, or keep the old option.',
       coreSubclasses: "Player's Handbook 2024",
       otherSubclasses: 'Other books',
       choicesHint:
@@ -1759,7 +1865,7 @@ const en = {
       newTitle: 'New effect',
       editTitle: 'Edit effect',
       name: 'Name',
-      concentration: 'Requires concentration',
+      concentration: 'Requires this character to concentrate',
       concentrationTag: 'concentration',
       modifiers: 'What it changes',
       modifierNumber: 'Change {{number}}',
@@ -1776,6 +1882,9 @@ const en = {
         'Give the effect a name and at least one change. Check that bonuses are whole numbers and dice look like 1d4.',
       empty: 'No effects yet. Add a ready-made one or create your own.',
       limit: 'A character can keep up to {{max}} effects.',
+      castByOther: 'Someone else casts it',
+      replaces: 'Adding it ends your concentration on {{name}}.',
+      unarmored: '(without armor)',
       suppressed: 'Not working now: the character is not concentrating on it.',
       edit: 'Edit {{name}}',
       remove: 'Remove {{name}}',
@@ -1817,6 +1926,8 @@ const en = {
       quantity: 'Quantity',
       submit: 'Add',
       owned: '{{name}} already has this on the sheet.',
+      ownedRepeat:
+        '{{name}} already has this feat. You can take it again, so this adds another copy.',
       ownedItems: '{{name}} already carries {{count}}. Adding raises the quantity.',
       done: 'Added {{name}} to {{character}}.',
       openSheet: 'Open the sheet',
@@ -2004,6 +2115,8 @@ const en = {
       },
       identity: 'Character identity',
       editIdentity: 'Name, class, species, and background',
+      missingOwn:
+        '{{names}}: homebrew that is not saved in this browser. The sheet keeps its features as they are, but a new level will not add anything from it.',
       notFoundTitle: 'Character not found',
       notFound: 'This character could not be found in this browser.',
       backToCharacters: 'Back to characters',
@@ -2034,6 +2147,9 @@ const en = {
       validation: {
         range: 'Enter a whole number from {{min}} to {{max}}.',
         decimalRange: 'Enter a number from {{min}} to {{max}} with up to two decimals.',
+        kept: 'Use a whole number from {{min}} to {{max}}. The previous value is back.',
+        decimalKept:
+          'Use a number from {{min}} to {{max}} with up to two decimals. The previous value is back.',
       },
       sync: {
         restore: {
@@ -2114,6 +2230,8 @@ const en = {
           'Enter a positive whole number, then choose damage, healing, or temporary hit points.',
         applied: {
           damage: 'Took {{amount}} damage.',
+          formBroken:
+            'The form is gone and you are back in your own shape. You lose {{lost}} of your own hit points.',
           heal: 'Healed {{amount}} hit points.',
           temp: 'Temporary hit points set to at least {{amount}}.',
           dying: 'Damage at 0 hit points: one death save failure added.',
@@ -2152,10 +2270,10 @@ const en = {
       },
       hitDice: {
         summary: 'Hit dice: {{remaining}} of {{total}} d{{die}} remaining',
-        summaryMixed:
-          'Hit dice: {{remaining}} of {{total}} remaining ({{dice}}). Spending rolls the largest die.',
+        summaryMixed: 'Hit dice: {{remaining}} of {{total}} remaining ({{dice}}).',
         unknown: 'Choose a class to use hit dice.',
         spend: 'Spend hit die',
+        spendSize: 'Spend d{{size}}',
         rollLabel: 'Hit die',
         spent: 'Recovered {{amount}} hit points from a hit die.',
       },
@@ -2168,6 +2286,8 @@ const en = {
           'Spell slots, limited uses, and item charges that recover on a short rest are restored. Spend hit dice separately to heal.',
         longSummary:
           'Hit points are restored to {{max}}, temporary hit points and death saves are cleared, all spell slots, limited uses, and item charges that recover on a rest are restored, {{dice}} hit dice are recovered, and exhaustion drops by one level.',
+        longAtZero:
+          'This character has 0 hit points. By the rules you need at least 1 to start a long rest.',
         shortDone: 'Short rest complete.',
         longDone: 'Long rest complete.',
       },
@@ -2350,6 +2470,11 @@ const en = {
         syncedHelp:
           'These entries update when you change the class, level, species, or background. Copy one to edit it.',
         syncOff: 'Synchronization is off, so these entries no longer update.',
+        optional: 'Optional class features',
+        optionalHelp:
+          'Your DM decides whether these are in play. A feature that replaces another one hides it from the list below.',
+        optionalLevel: '(level {{level}})',
+        optionalReplaces: '(level {{level}}, replaces: {{name}})',
         empty: 'No personal features yet.',
         noMatches: 'No features match your search.',
         noDescription: 'No description.',
@@ -2426,6 +2551,8 @@ const en = {
         preparedNamed: 'Prepared: {{name}}',
         details: 'Details: {{name}}',
         castHow: 'Cast {{name}}: choose what to spend',
+        castAtWill: 'At will, no spell slot',
+        castAtWillDone: 'Cast {{name}} at will, no slot spent.',
         castFree: 'Free use ({{left}} of {{max}} left)',
         castOption: 'Level {{level}} slot ({{left}} of {{max}} left)',
         castPactOption: 'Pact Magic, level {{level}} slot ({{left}} of {{max}} left)',
@@ -2655,7 +2782,8 @@ const en = {
       skippedHelp:
         'These entries need item type and rarity metadata before they can be rolled. Their saved contents have not changed.',
       configuration: 'Reward settings',
-      edition: 'Content edition: {{edition}}',
+      edition: 'Content edition: {{edition}}.',
+      campaign: 'Campaign: {{name}}.',
       editions: { all: 'All content', '2014': 'D&D 2014', '2024': 'D&D 2024 & newer' },
       includeUnknown: 'Include items with unknown or variable rarity',
       unknownHelp:
@@ -3295,6 +3423,10 @@ const en = {
     openStatblock: 'Open the stat block: {{name}}',
     concentratingOn: 'Concentration: {{name}}',
     hpHint: 'Enter a value or a change, such as -7 (damage) or +5 (healing).',
+    invalidHpMax: 'Enter a number from 0 to {{max}}, or a change such as -7 or +5.',
+    hpAboveMax: 'Current HP cannot be higher than maximum HP.',
+    startUndecided:
+      'No initiative yet: {{names}}. Use Initiative rolls or type a result. If you start now, they go last.',
     invalidHp:
       'Enter a number of zero or more, or a change such as -7 or +5. A change needs known HP.',
     unnamed: 'Unnamed',
@@ -3564,6 +3696,7 @@ const en = {
     scaleHint:
       'Columns are the spaces across the map. More columns make the tokens smaller.',
     zoomValue: '{{size}} px',
+    zoomFit: 'Full width',
     map: 'Battle map',
     scrollArea: 'Scrollable battle map',
     distance: 'Distance: {{feet}} ft ({{squares}} spaces)',
@@ -3615,6 +3748,7 @@ const en = {
     imageHintFree:
       'The image keeps its proportions and stays in this browser. Large images are scaled down.',
     imageAdded: 'Background image added.',
+    imageMissing: 'The map image could not be loaded.',
     imageErrors: {
       type: 'Choose an image file.',
       size: 'The image is too large to keep in this browser. Use a smaller one.',
@@ -3818,6 +3952,7 @@ const en = {
     useRecap: 'Use as player recap',
   },
   sessionLog: {
+    paused: 'Saving the journal is paused. See the details below.',
     recorded: 'Recorded: {{time}}',
     sessionTitle: 'Session title',
     sessions: 'Sessions',
@@ -4465,6 +4600,7 @@ const en = {
       maintain: 'Maintain order for the whole bastion',
       noOrder: 'No order',
       closed: 'Shut down this turn',
+      recruits: 'New defenders ({{name}})',
       noSpecial: 'Add special facilities to issue orders.',
       end: 'End bastion turn',
       ordersSummary: 'Orders issued: {{count}}',
@@ -4476,6 +4612,7 @@ const en = {
       turn: 'Turn {{turn}}',
       maintain: 'Maintain order',
       noOrders: 'No orders issued.',
+      recruited: 'new defenders: {{count}}',
     },
     event: {
       roll: '(d100: {{roll}})',
@@ -4674,7 +4811,7 @@ const en = {
       open: 'Open characters',
       ac: 'AC',
       hp: 'HP',
-      perception: 'passive Perception',
+      perception: 'Passive Perception',
       insight: 'Insight',
       investigation: 'Investigation',
       dc: 'Spell DC',
@@ -4921,6 +5058,14 @@ const en = {
       noFaction: 'No faction',
       status: 'Status',
       attitude: 'Attitude toward the party',
+      attitudeLine: 'attitude: {{attitude}}',
+      attitudes: {
+        hostile: 'Hostile',
+        unfriendly: 'Unfriendly',
+        neutral: 'Neutral',
+        friendly: 'Friendly',
+        allied: 'Allied',
+      },
       notes: 'Notes',
     },
     traits: {
@@ -5126,6 +5271,7 @@ const en = {
       },
     },
     summary: {
+      playerNotes: 'Notes, {{name}}',
       none: 'none',
       tools: 'Safety tools',
       houseRules: 'House rules',
@@ -5351,6 +5497,11 @@ const en = {
     lootCreate: 'Create a character',
     privacy:
       'The link itself carries the data. Nothing was uploaded, and nothing is saved until you add it.',
+    safetyReplace:
+      'You already have answers from this person: {{name}}. Replace them with the new ones?',
+    safetyUnnamed: 'unnamed player',
+    safetyReplaceConfirm: 'Replace',
+    safetyKeepBoth: 'Keep both',
     monsterReplace: 'This replaces the monster you are editing in the Monster Builder.',
     campaignActivate: 'The campaign is added to your campaigns and put in use.',
     scheduleMerge:
@@ -5564,6 +5715,8 @@ const en = {
       forced:
         'Forced march: each hour past 8 calls for a Constitution save, up to DC {{dc}}, or a creature gains 1 Exhaustion level.',
       start: 'Start the journey',
+      startedFull:
+        'The calendar moved to the arrival time, but the journey was not saved because a calendar can hold up to 500 events.',
       started: '{{title}}. The calendar moved to the arrival time.',
       eventTitle: 'Journey of {{distance}} miles ({{mode}})',
       eventNote:
@@ -5585,6 +5738,12 @@ const en = {
       },
     },
     settings: {
+      change: 'Change calendar',
+      changeConfirm:
+        'The new calendar has different months, so events and weather will move to the same day of the year. Days it does not have go to the end of the year. You can undo the change right after making it.',
+      changed: 'Calendar changed.',
+      undo: 'Undo',
+      restored: 'The previous calendar and dates are back.',
       title: 'Calendar',
       calendar: 'Calendar',
       help: 'Changing the calendar keeps the year and the day of the year of every date.',
@@ -5919,7 +6078,7 @@ const en = {
       description:
         "What changed between the 2014 and the 2024 Player's Handbook: spells, classes, feats, species, and backgrounds compared side by side.",
       intro:
-        "Every spell, class, feat, species, and background that appears in both the 2014 and the 2024 Player's Handbook, with a summary of what changed and both texts side by side.",
+        "Spells, classes, feats, species, and backgrounds from the free SRD 5.2 rules that are also in the 2014 Player's Handbook, with a summary of what changed and both texts side by side.",
       search: 'Search comparisons',
       searchPlaceholder: 'For example: Fireball, Fighter',
     },
@@ -6001,6 +6160,9 @@ const en = {
       hp: 'Hit points: {{hp}}',
       hpExtra: 'Extra hit points',
       speed: 'Speed',
+      initiative: 'Initiative bonus',
+      initiativeScore: 'Score: {{score}}',
+      proficiency: 'Proficiency Bonus',
       cr: 'Challenge rating',
       crOption: 'CR {{cr}} ({{xp}} XP, PB +{{pb}})',
     },
@@ -6027,6 +6189,7 @@ const en = {
         conditionImmunities: 'Charmed, Frightened',
         senses: 'Darkvision 60 ft.',
         languages: 'Common, Draconic',
+        gear: 'Chain Mail, Longsword',
       },
     },
     sections: {
@@ -6303,6 +6466,7 @@ const en = {
     features: {
       description:
         'Choices your class gives you at this level: feats, weapon masteries, Fighting Style, Expertise, invocations and metamagic.',
+      noClass: 'Choose a class to see what it lets you choose.',
       none: 'Your class has nothing to choose here at this level.',
       improvement: 'Level {{level}}: feat',
       feat: 'Feat',
@@ -6413,7 +6577,8 @@ const en = {
       featList: 'Spell list',
       featCantrips: '{{name}} cantrips',
       featSpell: '{{name}} level 1 spell',
-      alsoKnown: 'You also know these spells from your species and feats: {{spells}}.',
+      alsoKnown:
+        'You also know these spells from your class, subclass, species, and feats: {{spells}}.',
       anyList: 'Any class',
       arcanum: 'Mystic Arcanum: level {{level}} spell',
       arcanumSource: 'Mystic Arcanum',
@@ -7216,6 +7381,7 @@ const en = {
     importExamples: 'Examples: {{names}}',
     importDuplicates: 'Duplicates skipped: {{count}}',
     importInvalid: 'Invalid entries skipped: {{count}}',
+    importRejected: 'Skipped, for example: {{names}}',
     importUnsupported: 'Unsupported entries skipped: {{count}}',
     importCopies: 'Skipped 5etools copies that reference other entries: {{count}}',
     sortDate: 'Date added, newest first',
@@ -7576,6 +7742,8 @@ const en = {
     searchForClass: 'Search for a class...',
     subclassOf: 'Subclass of {{className}}',
     deleteConfirm: 'Delete "{{label}}"?',
+    deleteUsed:
+      'Used by: {{names}}. Their sheets keep what they have now, but new levels will add nothing from this entry.',
     entryUpdated: 'Entry updated.',
     entryCreated: 'Entry created.',
     subclassCreated: 'Subclass created.',
@@ -8152,6 +8320,10 @@ const en = {
       sourceSearch: 'Search sources',
       selected: 'Selected sources: {{count}} of {{total}}',
       noSources: 'Choose at least one source.',
+      nothingLeft2014:
+        'All chosen sources are from D&D 2024, and this campaign shows only the 2014 edition, so the Compendium will be almost empty. Change the edition or the sources.',
+      nothingLeft2024:
+        'All chosen sources are from D&D 2014, and this campaign shows only the 2024 edition, so the Compendium will be almost empty. Change the edition or the sources.',
       selectGroup: 'Select all',
       clearGroup: 'Clear',
       groups: {
@@ -8302,7 +8474,7 @@ const en = {
         step3:
           'Each bastion turn, give every special facility an order, or give the whole bastion the Maintain order.',
         step4:
-          'Press End bastion turn. The Maintain order rolls a bastion event and applies its effects, such as lost or gained defenders, and everything goes into the history.',
+          'Press End bastion turn. The Recruit order adds the new defenders you typed, the Maintain order rolls a bastion event and applies its effects, and everything goes into the history.',
         q1: 'Are bastion events rolled for me?',
         a1: 'Yes. When you maintain the bastion, the tracker rolls the d100 event, shows the details, and asks you to decide where the event needs a choice.',
         q2: 'How many special facilities can I have?',
@@ -8362,7 +8534,7 @@ const en = {
         q2: 'What are the example campaigns?',
         a2: "Ready campaigns you can try. Some of them include Fumble's own optional rules, classes, and items.",
         q3: 'Can I switch back to everything?',
-        a3: 'Yes. Stop using the campaign and every tool shows all content again.',
+        a3: 'Yes. Stop using the campaign and the content edition you had before comes back.',
       },
       dice: {
         name: 'the dice roller',
@@ -8443,7 +8615,7 @@ const en = {
         step4:
           'Share the schedule with players or download the dates as an .ics file for your calendar.',
         q1: 'Can players add the dates to their calendar?',
-        a1: 'Yes. The .ics download works with Google Calendar, Apple Calendar, and Outlook.',
+        a1: 'Yes. The .ics download works with Google Calendar, Apple Calendar, and Outlook, and shows the right hour in every time zone.',
         q2: 'Do players see my private plan?',
         a2: 'No. Shared schedules and calendar files leave out plans and session log links.',
         q3: 'Can I link a session log entry?',
@@ -8512,7 +8684,7 @@ const en = {
         q1: 'Can I import homebrew from other sites?',
         a1: 'Yes. Paste or choose a homebrew JSON file made for 5etools, or a file exported from Fumble.',
         q2: 'Who can see my entries?',
-        a2: 'Only you. They stay in this browser until you export or share them.',
+        a2: 'Only you. They stay in this browser until you export or share them. A shared character keeps the name and features of your own class.',
         q3: 'How do I make a monster?',
         a3: 'Use the Monster Builder. It saves the finished stat block here.',
       },
@@ -8635,7 +8807,7 @@ const en = {
         q2: 'What do players see?',
         a2: 'The player view shows revealed areas, visible tokens, the round, and whose turn it is. Hidden tokens and fog stay hidden.',
         q3: 'Is the map linked to initiative?',
-        a3: "Yes. Tokens from Initiative use the participant's name, show the active turn with a gold ring, and fade at 0 hit points.",
+        a3: "Yes. Tokens from Initiative use the participant's name and size, show the active turn with a gold ring, and fade at 0 hit points.",
       },
       initiative: {
         name: 'the initiative tracker',
@@ -8670,7 +8842,7 @@ const en = {
         q2: 'Are my old results kept?',
         a2: 'Yes. The last 50 results are saved with their names and dates.',
         q3: 'Can I use my own homebrew items?',
-        a3: 'Yes. Complete homebrew items join the pool. Incomplete ones are skipped with a link to fix them.',
+        a3: 'Yes. Complete homebrew items join the pool. Incomplete ones are skipped with a link to fix them. When you use a campaign, the pool follows its books and blocked entries.',
       },
       treasury: {
         name: 'the party treasury',
@@ -8797,7 +8969,7 @@ const en = {
           'The monster builder creates a D&D monster stat block and calculates its challenge rating from hit points, Armor Class, damage per round, and attack bonus. Save it as homebrew to use it in the bestiary and encounters.',
         step1: 'Fill in the basics: name, size, type, ability scores, and hit dice.',
         step2:
-          'Add Armor Class, speed, senses, traits, and actions. Hit points, saving throws, and initiative are calculated for you.',
+          'Add Armor Class, speed, senses, traits, and actions. Hit points, saving throws, initiative, and the proficiency bonus are calculated for you, and you can type your own initiative and proficiency.',
         step3:
           'Check the challenge rating calculator and apply the suggested rating if it differs from yours.',
         step4:

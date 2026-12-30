@@ -19,6 +19,8 @@ import '@/features/print/homebrewery.css';
 import { PrintStatblock } from '@/features/print/PrintStatblock';
 import { confirmDialog } from '@/features/ui/confirmStore';
 import { StaticReading } from '@/features/ui/staticReading';
+import { repeatedResponse } from '@/features/safety/model';
+import { useSafetyStore } from '@/features/safety/store';
 import { decodeShare } from './codec';
 import { readShared, type ShareEntry, shareName, shareSummary } from './entries';
 import { importShared } from './importShared';
@@ -66,8 +68,23 @@ export function SharePage() {
     };
   }, [hash, attempt]);
 
-  const add = (entry: ShareEntry) => {
-    const result = importShared(entry, target?.id);
+  const add = async (entry: ShareEntry) => {
+    const earlier =
+      entry.kind === 'safety'
+        ? repeatedResponse(useSafetyStore.getState().responses, entry.data)
+        : undefined;
+    const replace =
+      earlier &&
+      (await confirmDialog(
+        t('share.safetyReplace', {
+          name: earlier.name.trim() || t('share.safetyUnnamed'),
+        }),
+        {
+          confirmLabel: t('share.safetyReplaceConfirm'),
+          cancelLabel: t('share.safetyKeepBoth'),
+        },
+      ));
+    const result = importShared(entry, target?.id, replace ? earlier.id : undefined);
     if (result.ok) navigate(result.path);
     else setError(t(`share.errors.${result.reason}`));
   };
@@ -101,7 +118,7 @@ export function SharePage() {
       }))
     )
       return;
-    add(entry);
+    void add(entry);
   };
 
   return (
@@ -203,7 +220,7 @@ export function SharePage() {
             <Button
               variant="primary"
               disabled={state.entry.kind === 'loot' && !target}
-              onClick={() => (monster ? addMonster(monster) : add(state.entry))}
+              onClick={() => (monster ? addMonster(monster) : void add(state.entry))}
             >
               <Download size={16} aria-hidden="true" />{' '}
               {t(state.entry.kind === 'loot' ? 'share.addLoot' : 'share.add')}

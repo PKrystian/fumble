@@ -40,6 +40,7 @@ import { imageUsage, storeImagesIn } from '@/features/storage/imageStore';
 type Status =
   | 'idle'
   | 'exported'
+  | 'restored'
   | 'invalid'
   | 'invalidData'
   | 'unsupportedVersion'
@@ -103,6 +104,18 @@ function importError(error: unknown): Status {
   return 'readError';
 }
 
+const RESTORED_KEY = 'fumble-restored';
+
+function restoreMark(change?: 'add' | 'remove'): boolean {
+  try {
+    if (change === 'add') sessionStorage.setItem(RESTORED_KEY, '1');
+    if (change === 'remove') sessionStorage.removeItem(RESTORED_KEY);
+    return sessionStorage.getItem(RESTORED_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 function BackupContents({ summary }: { summary: BackupSummary }) {
   const { t } = useT();
   return (
@@ -130,7 +143,12 @@ export function DataManagementPage() {
   const chooseRef = useRef<HTMLButtonElement>(null);
   const operation = useRef(0);
   const [current, setCurrent] = useState(readCurrent);
-  const [status, setStatus] = useState<Status>('idle');
+  const [status, setStatus] = useState<Status>(() =>
+    restoreMark() ? 'restored' : 'idle',
+  );
+  useEffect(() => {
+    restoreMark('remove');
+  }, []);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [busy, setBusy] = useState(false);
   const [emptyAccepted, setEmptyAccepted] = useState(false);
@@ -219,6 +237,7 @@ export function DataManagementPage() {
         restoreBackup(localStorage, selected.backup);
       });
       selected.onRestored?.();
+      restoreMark('add');
       window.location.reload();
     } catch {
       setStatus('storageError');
@@ -439,10 +458,10 @@ export function DataManagementPage() {
       )}
       <div className="mt-5 empty:hidden" aria-live="polite" aria-atomic="true">
         {busy && <p className="notice">{t('data.processing')}</p>}
-        {status === 'exported' && (
-          <p className="notice notice-success">{t('data.exported')}</p>
+        {(status === 'exported' || status === 'restored') && (
+          <p className="notice notice-success">{t(`data.${status}`)}</p>
         )}
-        {status !== 'idle' && status !== 'exported' && (
+        {status !== 'idle' && status !== 'exported' && status !== 'restored' && (
           <p role="alert" className="notice notice-error">
             {t(`data.${status}`)}
           </p>

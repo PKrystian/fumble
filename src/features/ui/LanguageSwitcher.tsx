@@ -56,6 +56,9 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
     if (code === locale) return;
     const { rest } = stripLocale(location.pathname);
     setLocale(code);
+    void import('@/features/character/relocalizeSaved')
+      .then(({ relocalizeSaved }) => relocalizeSaved(locale, code))
+      .catch(() => undefined);
     void loadDictionary(code).finally(() =>
       navigate(localizePath(rest, code) + location.search + location.hash, {
         state: location.state,

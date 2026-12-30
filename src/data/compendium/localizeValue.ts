@@ -1,4 +1,5 @@
 import type { Locale } from '../../i18n/locales';
+import { PL_SHAPES } from '../transform/rangeShapes';
 
 const POLISH_VALUES: Record<string, Record<string, string>> = {
   conditionKind: {
@@ -230,10 +231,10 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Potion: 'Mikstura',
     'Ranged Weapon': 'Broń dystansowa',
     Ring: 'Pierścień',
-    Rod: 'Pręt',
+    Rod: 'Berło',
     Scroll: 'Zwój',
     Shield: 'Tarcza',
-    'Spellcasting Focus': 'Ognisko rzucania zaklęć',
+    'Spellcasting Focus': 'Ognisko magiczne',
     'Tack and Harness': 'Uprząż i osprzęt',
     Tool: 'Narzędzie',
     'Trade Bar': 'Sztabka handlowa',
@@ -257,13 +258,13 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     'Ciężka zbroja': 'Ciężka zbroja',
     'Cudowny przedmiot': 'Cudowny przedmiot',
     'Jedzenie i Picie': 'Jedzenie i napoje',
-    Laska: 'Pręt',
+    Laska: 'Berło',
     'Lekka Zbroja': 'Lekka zbroja',
     'Lekka zbroja': 'Lekka zbroja',
     'Materiał Wybuchowy': 'Materiał wybuchowy',
     Napój: 'Mikstura',
     'Narzędzia Rzemieślnicze': 'Narzędzia rzemieślnicze',
-    'Ognisko Rzucania Zaklęć': 'Ognisko rzucania zaklęć',
+    'Ognisko Rzucania Zaklęć': 'Ognisko magiczne',
     'Pojazd (Kosmiczny)': 'Pojazd (kosmiczny)',
     'Pojazd (Ląd)': 'Pojazd (lądowy)',
     'Pojazd (Lądowy)': 'Pojazd (lądowy)',
@@ -281,9 +282,11 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     'Średnia Zbroja': 'Średnia zbroja',
     'Średni pancerz': 'Średnia zbroja',
     'Broń dystansowa': 'Broń dystansowa',
-    Pręt: 'Pręt',
+    Berło: 'Berło',
+    Pręt: 'Berło',
     Różdżka: 'Różdżka',
-    'Ognisko rzucania zaklęć': 'Ognisko rzucania zaklęć',
+    'Ognisko magiczne': 'Ognisko magiczne',
+    'Ognisko rzucania zaklęć': 'Ognisko magiczne',
   },
   rarity: {
     Artifact: 'Artefakt',
@@ -317,9 +320,9 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
   },
   featureType: {
     AS: 'AS',
-    'Artificer Infusion': 'Infuzja artificera',
+    'Artificer Infusion': 'Infuzja rzemieślnika',
     'Class Feature': 'Cecha klasy',
-    'Eldritch Invocation': 'Inwokacja nadnaturalna',
+    'Eldritch Invocation': 'Mroczna Inwokacja',
     'Fighting Style': 'Styl walki',
     Maneuver: 'Manewr',
     Metamagic: 'Metamagia',
@@ -327,9 +330,9 @@ const POLISH_VALUES: Record<string, Record<string, string>> = {
     Rune: 'Runa',
     Subclass: 'Podklasa',
     'Dobrodziejstwo Paktu': 'Dar paktu',
-    'Inwokacja Nieziemska': 'Inwokacja nadnaturalna',
-    'Niesamowita Inwokacja': 'Inwokacja nadnaturalna',
-    'Napar rzemieślniczy': 'Infuzja artificera',
+    'Inwokacja Nieziemska': 'Mroczna Inwokacja',
+    'Niesamowita Inwokacja': 'Mroczna Inwokacja',
+    'Napar rzemieślniczy': 'Infuzja rzemieślnika',
     'Pakt Boon': 'Dar paktu',
     'Styl walki': 'Styl walki',
   },
@@ -809,15 +812,16 @@ const POLISH_CONDITION_NAMES: Record<string, string> = {
 };
 
 const POLISH_SPACES: Record<string, string> = {
-  Cramped: 'Zatłoczona',
+  Cramped: 'Ciasna',
   Roomy: 'Przestronna',
   Vast: 'Ogromna',
-  Niezrozumiały: 'Zatłoczona',
-  Ciasny: 'Zatłoczona',
+  Niezrozumiały: 'Ciasna',
+  Ciasny: 'Ciasna',
   Pojemny: 'Przestronna',
   Przestronny: 'Przestronna',
   Rozległy: 'Ogromna',
-  Zatłoczona: 'Zatłoczona',
+  Zatłoczona: 'Ciasna',
+  Ciasna: 'Ciasna',
   Przestronna: 'Przestronna',
   Ogromna: 'Ogromna',
 };
@@ -916,18 +920,19 @@ const POLISH_PROPERTIES: Record<string, string> = {
   Reach: 'Zasięg',
   Reload: 'Przeładowanie',
   Special: 'Specjalna',
-  Thrown: 'Rzucana',
+  Thrown: 'Miotana',
   'Two-Handed': 'Dwuręczna',
   Versatile: 'Wszechstronna',
+  'Vestige of Divergence': 'Relikt Rozbieżności',
   'Amunicja (Broń Palna)': 'Amunicja (broń palna)',
   'Ogień Seryjny': 'Ogień seryjny',
   Finezyjna: 'Finezja',
   Lekkość: 'Lekka',
   Światło: 'Lekka',
-  Rzucanie: 'Rzucana',
-  Rzucenie: 'Rzucana',
-  Rzucony: 'Rzucana',
-  Rzucane: 'Rzucana',
+  Rzucanie: 'Miotana',
+  Rzucenie: 'Miotana',
+  Rzucony: 'Miotana',
+  Rzucane: 'Miotana',
   Wszechstronność: 'Wszechstronna',
   Wszechstronny: 'Wszechstronna',
   Ciężki: 'Ciężka',
@@ -936,6 +941,19 @@ const POLISH_PROPERTIES: Record<string, string> = {
 
 const CREATURE_DESCRIPTOR_VALUES: Record<string, string> = {
   'Any Race': 'Dowolna rasa',
+  'Shield Dwarf': 'Krasnolud tarczowy',
+  'High Elf': 'Wysoki elf',
+  'Strongheart Halfling': 'Niziołek silnego serca',
+  'Air Genasi': 'Genasi powietrza',
+  'Earth Genasi': 'Genasi ziemi',
+  'Fire Genasi': 'Genasi ognia',
+  'Water Genasi': 'Genasi wody',
+  'Chondathan Human': 'Człowiek, Chondathańczyk',
+  'Damaran Human': 'Człowiek, Damarańczyk',
+  'Illuskan Human': 'Człowiek, Illuskańczyk',
+  'Shou Human': 'Człowiek z ludu Shou',
+  'Tethyrian Human': 'Człowiek, Tetyryjczyk',
+  'Turami Human': 'Człowiek z ludu Turami',
   Archfey: 'Arcyfej',
   Beholder: 'Beholder',
   'Brother Broumane': 'Brat Broumane',
@@ -1064,18 +1082,32 @@ function localizeMeasure(value: string): string {
   );
 }
 
-function localizeDurationMeasure(value: string): string {
-  return value.replace(/(\d+)\s+(minutes?|hours?|days?)\b/gi, (_, amount, unit) => {
-    const units: Record<string, string> = {
-      day: 'dnia',
-      days: 'dni',
-      hour: 'godziny',
-      hours: 'godzin',
-      minute: 'minuty',
-      minutes: 'minut',
-    };
-    return `${amount} ${units[unit.toLowerCase()] ?? unit}`;
-  });
+const POLISH_TIME_UNITS: Record<string, [one: string, few: string, many: string]> = {
+  day: ['dzień', 'dni', 'dni'],
+  hour: ['godzina', 'godziny', 'godzin'],
+  minute: ['minuta', 'minuty', 'minut'],
+};
+
+function localizeDurationMeasure(value: string, limit: boolean): string {
+  return value.replace(
+    /(\d+)\s+(minute|hour|day)s?\b/gi,
+    (_, amount: string, unit: string) => {
+      const [one, few, many] = POLISH_TIME_UNITS[unit.toLowerCase()]!;
+      const single = amount === '1';
+      const form = limit
+        ? single
+          ? unit.toLowerCase() === 'day'
+            ? 'dnia'
+            : few
+          : many
+        : single
+          ? one
+          : /(?<!1)[2-4]$/.test(amount)
+            ? few
+            : many;
+      return `${amount} ${form}`;
+    },
+  );
 }
 
 function localizeSpeed(value: string): string {
@@ -1297,8 +1329,11 @@ function localizeHabitat(value: string): string {
 function localizeCreatureType(value: string): string {
   const match = /^(.+?)(?:\s*\((.*)\))?$/.exec(value.trim());
   if (!match) return value;
-  const base = lookupValue(POLISH_VALUES.creatureType!, match[1]!);
-  if (!base) return value;
+  const bases = match[1]!
+    .split(/ (?:or|lub) /)
+    .map((part) => lookupValue(POLISH_VALUES.creatureType!, part));
+  if (bases.some((part) => !part)) return value;
+  const base = bases.join(' lub ');
   const descriptors = match[2]
     ?.split(',')
     .map((part) => lookupValue(CREATURE_DESCRIPTOR_VALUES, part) ?? part.trim())
@@ -1366,7 +1401,12 @@ function localizeFieldValue(value: string, field: string): string {
     return polishNumbers(value)
       .replace(/\bXP\b/g, 'PD')
       .replace(/\bPB\b/g, 'Premia biegłości')
-      .replace(/, or ([\d\s]+) in lair\b/gu, ' lub $1 w legowisku');
+      .replace(/, or ([\d\s/]+) in lair\b/gu, ' lub $1 w legowisku')
+      .replace(/, or ([\d\s/]+) in a coven\b/gu, ' lub $1 w sabacie')
+      .replace(
+        'Premia biegłości equals your Proficiency Bonus',
+        'Premia biegłości równa twojej',
+      );
   }
   if (field === 'size') field = 'objectSize';
   if (field === 'castingTime') {
@@ -1389,16 +1429,22 @@ function localizeFieldValue(value: string, field: string): string {
     if (value === 'Instantaneous') return 'Natychmiastowa';
     if (value === 'Special') return 'Specjalna';
     if (value === 'Until dispelled') return 'Do rozproszenia';
+    if (value === 'Until dispelled or triggered') return 'Do rozproszenia lub wyzwolenia';
+    const limit = /^Up to (.+)$/.exec(value);
+    if (limit) return `Do ${localizeDurationMeasure(limit[1]!, true)}`;
     const concentration = /^Concentration, up to (.+)$/i.exec(value);
     return concentration
-      ? `Koncentracja, do ${localizeDurationMeasure(concentration[1]!).replace(/\bor\b/gi, 'lub')}`
-      : localizeDurationMeasure(value).replace(/\bor\b/gi, 'lub');
+      ? `Koncentracja, do ${localizeDurationMeasure(concentration[1]!, true).replace(/\bor\b/gi, 'lub')}`
+      : localizeDurationMeasure(value, false).replace(/\bor\b/gi, 'lub');
   }
   if (field === 'range') {
-    if (value === 'Self') return 'Siebie';
-    if (value === 'Self (point)') return 'Siebie (punkt)';
+    if (value === 'Self') return 'Własny';
+    if (value === 'Self (point)') return 'Własny';
+    const area = /^Self \((\d+)-(foot|mile) (\w+)\)$/.exec(value);
+    if (area && PL_SHAPES[area[3]!])
+      return `Własny (${PL_SHAPES[area[3]!]} ${area[1]} ${area[2] === 'foot' ? 'stóp' : 'mil'})`;
     if (value === 'Touch') return 'Dotyk';
-    if (value === 'Sight') return 'Widoczność';
+    if (value === 'Sight') return 'Zasięg wzroku';
     if (value === 'Special') return 'Specjalny';
     if (value === 'Unlimited') return 'Nieograniczony';
     return localizeMeasure(localizeSpeed(value));

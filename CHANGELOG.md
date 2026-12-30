@@ -4,9 +4,122 @@ All notable user-facing changes will be recorded here.
 
 This project follows Semantic Versioning.
 
-## 1.107.1 - 2026-12-30
+## 1.113.1 - 2026-12-30
 
-- The Armor Class line shows a magic shield or armor once, with its bonus included, such as Shield +1 +3, instead of listing the same item twice.
+- The filter window in the Compendium covers the artwork of the open entry.
+
+## 1.113.0 - 2026-12-30
+
+- Class pages show the full text and requirements of Eldritch Invocations, Metamagic, Pact Boons, maneuvers, runes, disciplines, and fighting styles right under the feature. Each name still opens its own entry.
+- The 2014 Warlock lists all its invocations, the 2014 Artificer its infusions, and the 2024 Fighter, Paladin, and Ranger the Fighting Style feats.
+- The 2014 classes show the 2014 text of their options. Names shared by both editions used to lead to the 2024 version.
+- Headings inside a class feature are smaller than the name of the feature, and the table of contents lists features only.
+- Sorting Psionics in descending order no longer hides every entry.
+- Pressing Enter in the search window right after the results appear always opens the first result.
+- Corrected the Polish text of about twenty options, such as Fire Rune, Stone Rune, Water Whip, and Ghostly Gaze.
+
+## 1.112.0 - 2026-12-30
+
+- Recipes show the right diet: vegetarian, vegan, or contains meat. All 241 were mixed up. Ingredients in groups, such as a filling or a sauce, are back in 39 recipes, 17 of which had no ingredients at all.
+- The character sheet keeps the tables of class features, feats, and species, such as Creating Spell Slots, Wild Magic, or the plans of an Artificer.
+- A 2014 character no longer gets an optional feature together with the one it replaces. The Features tab lists optional class features, and you choose the ones your group uses. Features that replace another one start switched off.
+- Monsters have their spells where the stat block puts them: among actions, bonus actions, reactions, or legendary actions. Notes the books hide are gone, swarms say what they are made of, and advantage on initiative counts in the tracker.
+- Hags show the spells of their coven, warlock-like casters show the level of their slots, and Orcus, the Mossback Steward, and the Magewright have the spells that were missing.
+- Summoned creatures name your spell attack modifier instead of an empty bonus. Skill bonuses have a plus sign, and an ability score has its modifier.
+- Links to books keep the words of the sentence instead of the title of a section. Ten tables have both rows of their header, including Travel Pace, and quotes name the work they come from.
+- Magic items from Exandria are Vestiges of Divergence, not Versatile.
+- Importing 5etools homebrew accepts numbers in tables and names the entries it had to leave out. The Monster Builder keeps gear and mythic actions, also in exports to Foundry VTT and Roll20.
+- The plan list and the loot party no longer flash untranslated names, and the comparison table scrolls with the keyboard. Links to a section of a guide no longer add a step to the browser history.
+- Spell cards and the sheet no longer show raw codes in the casting time of the smite spells and Shield.
+- Corrected Polish books and adventures: about a hundred rules that said something else than the original, 1,800 links left in English, 1,700 references to chapters, areas, and maps in the right grammatical form, and the names of languages and creatures.
+
+## 1.111.0 - 2026-12-30
+
+- Feats say which ability score they raise, by how much, and up to what maximum. The 2014 species and lineages show their ability score increases, and the 2024 species show their height.
+- Eldritch Invocations, infusions, runes, and disciplines show the level they need, other options they build on, and the campaign they belong to.
+- Traps tell what triggers them, what they do, and how to find and disarm them. Traps and hazards show their danger and the levels they suit.
+- Monsters show their gear, every Armor Class with its reason, Mythic Actions, variant rules, the notes before actions and reactions, and the Challenge Rating in a lair or a coven. Effects marked Hit or Miss say so.
+- Spells that start from you say Self and then the area, such as Thunderwave: Self (15-foot Cube). Control Weather has its radius in miles, and Prestidigitation lasts up to 1 hour.
+- Ships and airships show crew, Armor Class, hit points, speed, and cargo. Riding animals show speed and carrying capacity, and firearms show the number of shots. Infernal war machines have their traits, stations, and actions, and carry pounds instead of tons.
+- Objects no longer show made-up ability scores and have their descriptions. Gods have titles, provinces, other names, worshipers, and symbols. Recipes show allergens, equipment, notes, and what they make. Languages show their origin, and cults show their goals and signature spells.
+- Tables show their footnotes, lists show their titles, numbers, and the names of their points, and quotes show their author. This also covers books and adventures.
+- Everything above is translated into Polish.
+- Changing the campaign calendar asks first and can be undone. You can move an event to another day, and a journey says when its event did not fit.
+- Session Zero asks whether to replace the answers a player sent again. The copied summary has the notes of the players.
+- Notes on Compendium entries are saved while you type. Favorites show names in the current language.
+- Repeated game dates keep the whole title and raise only the session number. The view follows a changed date, Polish lengths use a comma, and calendar files split long lines correctly.
+- On phones the inventory has short rows that open for more. With larger text the bar at the top of the sheet takes less space.
+- The backstory generator rolls every die in its results, a met adventurer has a class, and the Polish birthplaces and causes of death match their rolls again.
+- A damaged list of sound effects is protected and reported like in other tools. Offline downloads show progress until they finish.
+- The 2014 and 2024 comparison no longer counts the same features in another order as a change.
+- Corrected small Polish mistakes, such as one name for each kind of treasure and Tajemny Strzał for Arcane Shot.
+
+## 1.110.0 - 2026-12-28
+
+- The Features tab has a button that adds missing subclass choices: maneuvers, skills, languages, cantrips, and spells. It helps characters that lost these choices during level up in Polish and characters imported from other tools.
+- Spell cards and monster cards wait for their fonts before they split the text, so the first cards you open no longer lose their last lines. A paragraph longer than a card gets smaller letters.
+- Thousands of Polish passages in books and adventures are translated again, because they made no sense or lost part of the text. Rules, names, coins, and abbreviations in them match the rest of the app.
+
+## 1.109.1 - 2026-12-27
+
+- A subclass picked during level up in Polish gives the same spells, spell slots, and choices as in English. A subclass saved with a Polish name repairs itself when you open the sheet, together with missing spell slots, and stays after a change of language.
+- Characters imported from Foundry VTT and Roll20 no longer have every class feature twice. They keep spell slots, limited uses, and tool proficiencies in Polish too, and a file made in the other language is recognized.
+- A Warlock with Pact of the Tome can be created again. Level up also asks for the cantrips and rituals of the tome, Lessons of the First Ones gives an Origin feat, and invocations that cast a spell at will add it to the sheet.
+- Level up lets you replace a cantrip, a spell, an invocation, or a Metamagic option, and take a repeatable invocation again. Invocations, Metamagic, and maneuvers have a full description to open.
+- The sheet counts more limited uses, such as Paladin's Smite, Faithful Steed, Wild Resurgence, Spell-Storing Item, and each Mystic Arcanum separately. The Cast button offers the free uses.
+- An Arcane Trickster gets the right number of cantrips. The creator hides spells that a feat already gives, and the Weapon Mastery list shows only weapons.
+- A campaign without multiclassing also blocks extra classes on the sheet, in spellbooks, and in the Level Planner.
+- Spell cards continue long tables on the next card instead of cutting them. Features in PDF sheets fit their boxes.
+- Special facilities in the bastion show all their prerequisites.
+- A monster exported to Foundry VTT keeps expertise, languages, and resistances. A stat block made from a character has shorter traits and counts spell damage.
+- Spells imported from 5etools keep their classes. Own entries written in English stay in English on Polish pages, and own monsters written in Polish appear in filters.
+- Restoring a backup ends with a confirmation. Tavern meals follow the prices of the edition in use.
+- Corrected more than a thousand Polish descriptions: who takes damage from a saving throw, what happens on a success, areas in feet, languages, and declension. Weapon masteries, Eldritch Invocations, and shifters have one name everywhere, and the 2024 species, invocations, and starting equipment were reworded.
+
+## 1.109.0 - 2026-12-27
+
+- A character changed in Foundry VTT keeps those changes after the import. Fumble used to put its own hit points, ability scores, and attunement back.
+- Class features that announce a list of options show that list: Eldritch Invocations, Maneuvers, Metamagic, Fighting Styles, and others. The formulas for a save DC and an attack bonus appear next to them.
+- Wild Shape spends one use, and the sheet shows how many are left. A second button takes a form that does not cost a use, such as one from a spell. In a form the sheet shows the attacks of the creature instead of your weapons.
+- In the 2014 rules taking the same form again starts it at full hit points. A message says when a form ends and how much damage passed to you.
+- Level up in a form shows the right hit points. A character whose own class is missing shows its name instead of a code and cannot gain a level without hit points.
+- Saving throws with two steps say First Failure and Second Failure. Descriptions of gods show their names instead of book codes.
+- Changing the language also translates lair actions and concentration in Initiative and gems in the treasury.
+- Search understands swapped and missing letters, such as magic missle.
+- The Loot Generator shows the name of the sample campaign, PDF sheets separate subtitles from the text, and a battle map without its image says so.
+- Polish texts of the 2024 classes, feats, and spells use the right terms and forms, and features have one name in headings and in sentences. Evasion is now called Wymknięcie się, so it no longer shares a name with the Dodge action.
+- Polish Multiattack names the same attacks as the list of actions, in more than 600 monsters. Conditions and areas of effect are declined, and monsters are called the same in the name and in the description.
+- Spells, powers, and items added by Fumble have Polish components and corrected Polish descriptions.
+
+## 1.108.0 - 2026-12-27
+
+- Polish sheets get everything a feat, a subclass, or a species gives: skills, languages, spells, and resistances. Some feats used to add nothing when the site was in Polish. Weights such as 0.5 lb. no longer count ten times too much, and stored items repair themselves.
+- Own classes and species survive sharing. The receiver sees the name and the features, and deleting an own class first says which characters use it and leaves its name on their sheets.
+- A character exported to Foundry VTT or Roll20 and imported back has the same Armor Class, hit points, and bonuses.
+- Own classes with their own levels for Ability Score Improvements get them during level up, and feats that can be taken more than once show up again.
+- Wild Shape and other forms change the sheet: Armor Class, speed, Strength, Dexterity, Constitution, and the actions of the creature. Druids get temporary hit points in the 2024 rules, and in the 2014 rules damage lowers the hit points of the form first.
+- Effects cast by someone else, such as Bless, no longer need your concentration. Mage Armor stops working in armor, and putting on armor takes off the old one.
+- Mixed hit dice have a button for each size, a long rest at 0 hit points says what the rules require, and Fey Touched and Shadow Touched count each spell separately.
+- Texts in the exported PDF sheet fit their fields.
+- Spells of the 2014 and 2024 classes no longer mix in spellbooks, and Magical Secrets open the right lists at the right levels.
+- The monster builder has fields for the initiative bonus and the proficiency bonus.
+- Initiative asks before a fight starts without someone's roll, does not accept current hit points above the maximum, and rolling for everyone leaves lair actions at 20.
+- The Battle Map takes the size of monsters from the Bestiary, a map without a grid fills the board, and the player screen fits the window.
+- The Loot Generator follows the campaign in use. When you stop using a campaign, the edition you had before comes back.
+- The Recruit order in a bastion adds defenders. Calendar files show the right hour in every time zone.
+- Search finds your characters, NPCs, spellbooks, and session log entries, puts exact names first, and shows the book next to entries with the same name.
+- Changing the language also translates boons, companions, names in Initiative, items in the treasury, and the sheets in the party overview.
+- Editing an own creature opens the monster builder. The Classes list shows sidekicks and older classes when you filter by their book.
+- A number that a field does not accept goes back to the previous value with an explanation.
+- Polish texts: names of rules, items, spells, and conditions are declined inside sentences in more than a thousand places, core rules such as Grapple, Opportunity Attack, and Attack are rewritten, and alignment, speed, ranged attacks, spell slots, and creature names use one term everywhere. English leftovers in items, backgrounds, and monsters are translated.
+- On phones the buttons in headers have equal width, long names in the treasury are readable, and rolls in stat blocks are easier to tap.
+
+## 1.107.1 - 2026-12-27
+
+- The hit point maximum on the character sheet follows the class, the level, and Constitution. Changing any of them by hand used to leave the old maximum. Rolled hit points keep their difference from the average, a sheet without hit points gets the average, and level 1 always gives the full hit die.
+- Typing a new maximum, Max bonus, level, or Constitution counts after you leave the field or press Enter. Typing 72 used to count 7 first and cut current hit points.
+- Level up shows the full new maximum, with Max bonus and features such as Dwarven Toughness and Tough.
+- The note under Armor Class gives one value for each item, such as Plate Armor: 18, Shield +1: +3. A magic shield used to be listed twice.
 
 ## 1.107.0 - 2026-12-26
 

@@ -161,7 +161,9 @@ localized name automatically, so an untranslated tag still renders in Polish.
 
 - Regenerating data: `npm run data:build` needs a pinned 5etools checkout in `.cache/`
   (gitignored). CI does not rebuild; the committed JSON in `src/data/generated/` is what
-  ships. Regenerating overwrites hand-fixes - prefer the `pl/` overlay.
+  ships. Regenerating overwrites hand-fixes - prefer the `pl/` overlay. A build keeps the ids
+  and the plain punctuation of the committed files, and fails when a source field is neither
+  read in `src/data/transform/` nor listed in `scripts/data/skippedFields.json`.
 - `@mlc-ai/web-llm` is lazy-loaded on purpose (huge chunk; `chunkSizeWarningLimit: 7000`).
 - Never give two files in one folder names that differ only in letter case or extension
   (`levelUp.ts` and `LevelUp.tsx`). Windows treats them as one file and the import loads the

@@ -1,3 +1,5 @@
+import { markupToPlainText } from '@/features/compendium/plainText';
+import { sourceLabel } from '@/features/compendium/sourceLabel';
 import { type CSSProperties, type Ref, useMemo } from 'react';
 import type { Entry } from '@/data/compendium/entry';
 import { localizeCompendiumValue } from '@/data/compendium/localizeValue';
@@ -7,11 +9,11 @@ import { spellSchoolLabel } from '@/features/compendium/filterValues';
 import { parseMarkup } from '@/features/compendium/markup';
 import type { Locale } from '@/i18n/locales';
 import { useT } from '@/i18n/useT';
-import { type CardBlock, type CardPart, spellBlocks } from './spellCards';
+import { type CardBlock, type CardPart, joinTables, spellBlocks } from './spellCards';
 import { useCardParts } from './useCardParts';
 
 function Block({ block, locale }: { block: CardBlock; locale: Locale }) {
-  const { entry } = block;
+  const { entry, table } = block;
   if (typeof entry === 'string') return <p>{parseMarkup(entry, locale)}</p>;
   const [first, ...rest] = entry.entries ?? [];
   if (entry.type === 'entries' && entry.name && typeof first === 'string')
@@ -25,7 +27,7 @@ function Block({ block, locale }: { block: CardBlock; locale: Locale }) {
       </div>
     );
   return (
-    <div>
+    <div {...(table ? { 'data-card-table': '' } : {})}>
       <EntryRenderer entries={[entry]} />
     </div>
   );
@@ -51,7 +53,7 @@ function Card({
       ? t('compendium.detail.cantrip', { school })
       : t('compendium.detail.levelSchool', { level: spell.level, school });
   const value = (text: string, field: string) =>
-    localizeCompendiumValue(text, locale, field)!;
+    markupToPlainText(localizeCompendiumValue(text, locale, field) ?? text, locale);
   const stats = [
     [t('compendium.detail.castingTime'), value(spell.castingTime, 'castingTime')],
     [t('compendium.detail.range'), value(spell.range, 'range')],
@@ -84,13 +86,13 @@ function Card({
         className="hb-card-body"
         style={{ '--hb-card-font': `${part.size}mm` } as CSSProperties}
       >
-        {blocks.slice(part.from, part.to).map((block, blockIndex) => (
+        {joinTables(blocks.slice(part.from, part.to)).map((block, blockIndex) => (
           <Block key={part.from + blockIndex} block={block} locale={locale} />
         ))}
       </div>
       <footer className="hb-card-footer">
         <span>{spell.classes?.join(', ')}</span>
-        <span>{spell.source}</span>
+        <span>{sourceLabel(spell.source, t)}</span>
       </footer>
     </article>
   );

@@ -98,6 +98,40 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('level up dialog', () => {
+  it('counts species traits, feats and bonuses in the new maximum', async () => {
+    const dwarf = hero({
+      species: 'dwarf',
+      features: [
+        { id: 'tough', name: 'Tough', source: 'Soldier', notes: '', featId: 'tough' },
+        { id: 'oath', name: 'Oath', source: '', notes: '' },
+      ],
+      hp: {
+        current: 42,
+        max: 28,
+        temp: 0,
+        maxBonus: 5,
+        featureBonus: 9,
+        featureSources: ['Dwarven Toughness', 'Tough'],
+      },
+    });
+    const { onDone } = await open(dwarf);
+    expect(screen.getByText('Maximum hit points grow by 11 to 53.')).toBeVisible();
+    fireEvent.click(screen.getByRole('radio', { name: 'Decide later' }));
+    confirm(4);
+    expect(onDone.mock.calls[0]![0].hp).toMatchObject({ max: 36, featureBonus: 9 });
+  });
+
+  it('leaves the feature bonus alone when synchronization is off', async () => {
+    await open(
+      hero({
+        species: 'dwarf',
+        autoSyncFeatures: false,
+        hp: { current: 31, max: 28, temp: 0, featureBonus: 3 },
+      }),
+    );
+    expect(screen.getByText('Maximum hit points grow by 8 to 39.')).toBeVisible();
+  });
+
   it('waits for class data and does not level up without it', async () => {
     const onDone = vi.fn();
     const dialog = (
@@ -599,6 +633,51 @@ describe('level up dialog', () => {
     });
   });
 
+  it('levels an own class that is not on this device with its name and hit die', async () => {
+    plan(['x', 'x', 'x', 'nonexistent']);
+    const { onDone } = await open(
+      hero({ className: 'hb-rune-singer', subclass: '', hitDice: '3d10' }),
+    );
+    expect(
+      screen.getByRole('option', { name: 'Rune singer (level 3)' }),
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Class to level up'), {
+      target: { value: 'primary' },
+    });
+    confirm(4);
+    expect(onDone.mock.calls[0]![0].hp).toMatchObject({ max: 36, current: 36 });
+  });
+
+  it('does not add a level without hit points', async () => {
+    const { onDone } = await open(hero({ className: '' }));
+    confirm(4);
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Enter how many hit points this level gives.',
+    );
+    expect(onDone).not.toHaveBeenCalled();
+  });
+
+  it('ignores the form when counting hit points', async () => {
+    const form = {
+      id: 'c1',
+      name: 'Wolf',
+      kind: 'form' as const,
+      monsterId: 'wolf',
+      ac: 12,
+      hpCurrent: 11,
+      hpMax: 11,
+      speed: '40 ft.',
+      initiativeBonus: 2,
+      notes: '',
+      abilities: { str: 14, dex: 15, con: 20 },
+    };
+    const { onDone } = await open(hero({ companions: [form], activeForm: 'c1' }));
+    expect(screen.getByText('Maximum hit points grow by 8 to 36.')).toBeVisible();
+    fireEvent.click(screen.getByRole('radio', { name: 'Decide later' }));
+    confirm(4);
+    expect(onDone.mock.calls[0]![0].hp).toMatchObject({ max: 36 });
+  });
+
   it('adds a Bard with a skill, an instrument, spells, and a casting ability', async () => {
     const { onDone } = await open(
       hero({ abilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 14 } }),
@@ -649,5 +728,92 @@ describe('level up dialog', () => {
     expect(names[1]).toEqual(
       expect.arrayContaining([expect.stringContaining('Samurai')]),
     );
+  });
+
+  it('replaces a known spell and an invocation together with what it gave', async () => {
+    const warlock = hero({
+      className: 'warlock',
+      level: 4,
+      abilities: { str: 8, dex: 12, con: 14, int: 10, wis: 10, cha: 16 },
+      spellcastingAbility: 'cha',
+      features: [
+        {
+          id: 'i',
+          name: 'Armor of Shadows',
+          notes: '',
+          source: 'Warlock 1',
+          optionalFeatureId: 'armor-of-shadows',
+        },
+      ],
+      spells: [
+        {
+          id: 'a',
+          spellId: 'mage-armor',
+          name: 'Mage Armor',
+          level: 1,
+          prepared: true,
+          extra: true,
+          source: 'Armor of Shadows',
+        },
+        { id: 'h', spellId: 'hex', name: 'Hex', level: 1, prepared: true },
+      ],
+    });
+    const { onDone } = await open(warlock);
+    const swap = await screen.findByLabelText(
+      'Eldritch Invocation to replace',
+      {},
+      { timeout: 8000 },
+    );
+    fireEvent.change(swap, { target: { value: 'armor-of-shadows' } });
+    fireEvent.change(screen.getByLabelText('Spell to replace'), {
+      target: { value: 'hex' },
+    });
+    const invocations = () =>
+      within(screen.getByRole('group', { name: /^Eldritch Invocations/ }));
+    expect(invocations().queryByLabelText(/^Armor of Shadows/)).toBeNull();
+    confirm(5);
+    expect(onDone).not.toHaveBeenCalled();
+    expect(
+      screen.getByText('Choose the replacement below, or keep the old option.'),
+    ).toBeVisible();
+
+    const picked = ['Agonizing Blast', "Devil's Sight", 'Mask of Many Faces'];
+    for (const name of picked)
+      fireEvent.click(invocations().getAllByLabelText(new RegExp(`^${name}`))[0]!);
+    fireEvent.click(screen.getAllByLabelText(/^Armor of Agathys/)[0]!);
+    fireEvent.click(screen.getAllByLabelText(/^Fireball|^Fly/)[0]!);
+    confirm(5);
+    const patch = onDone.mock.calls[0]![0] as Partial<Character>;
+    expect(patch.features!.map((feature) => feature.name).sort()).toEqual(picked);
+    expect(patch.spells!.map((spell) => spell.name).sort()).toEqual([
+      'Armor of Agathys',
+      'Disguise Self',
+      'Fly',
+    ]);
+  });
+
+  it('stores the English key of a subclass and drops an undone replacement', async () => {
+    const { onDone } = await open(
+      hero({
+        className: 'cleric',
+        level: 2,
+        features: [],
+        spells: [{ id: 'l', spellId: 'light', name: 'Light', level: 0, prepared: true }],
+      }),
+    );
+    const swap = await screen.findByLabelText(
+      'Cantrip to replace',
+      {},
+      { timeout: 8000 },
+    );
+    fireEvent.change(swap, { target: { value: 'light' } });
+    fireEvent.change(swap, { target: { value: '' } });
+    fireEvent.change(screen.getByRole('combobox', { name: /subclass/i }), {
+      target: { value: 'Life Domain|XPHB' },
+    });
+    confirm(3);
+    const patch = onDone.mock.calls[0]![0] as Partial<Character>;
+    expect(patch.subclass).toBe('Life Domain|XPHB');
+    expect(patch.spells?.map((spell) => spell.name) ?? ['Light']).toContain('Light');
   });
 });

@@ -347,7 +347,8 @@ function scrollLines(spells: ShopSpell[], settings: ShopSettings, rng: Rng): Sto
 }
 
 export const LODGING = [7, 10, 50, 80, 200, 400];
-export const MEALS = [3, 6, 30, 50, 80, 200];
+export const MEALS = [1, 2, 10, 20, 30, 60];
+export const MEALS_2014 = [3, 6, 30, 50, 80, 200];
 export const DRINKS: [string, number, number][] = [
   ['aleMug', 4, 0],
   ['aleGallon', 20, 0],
@@ -374,6 +375,7 @@ function tavernLines(
   flavor: Flavor,
   labels: ServiceLabels,
   rng: Rng,
+  meals: readonly number[],
 ): StockLine[] {
   const size = SETTLEMENTS.indexOf(settings.settlement);
   const factor = PRICE_FACTOR[settings.prices];
@@ -404,13 +406,13 @@ function tavernLines(
       service(`lodging-${tier}`, labels.lodging(tier), LODGING[index]!, 'lodging'),
     ),
     ...tiers.map((tier, index) =>
-      service(`meal-${tier}`, labels.meal(tier), MEALS[index]!, 'meals'),
+      service(`meal-${tier}`, labels.meal(tier), meals[index]!, 'meals'),
     ),
     ...weightedSample(dishes, () => 1, 3, rng).map((dish, index) =>
       service(
         `dish-${index}`,
         dish,
-        MEALS[2 + Math.floor(rng() * Math.min(3, size + 1))]! / 2 +
+        meals[2 + Math.floor(rng() * Math.min(3, size + 1))]! / 2 +
           Math.floor(rng() * 10),
         'specials',
       ),
@@ -434,7 +436,7 @@ export function generateShop(
   catalog: ShopCatalog,
   flavor: Flavor,
   labels: ServiceLabels,
-  options: { id: string; now: number; rng?: Rng },
+  options: { id: string; now: number; rng?: Rng; classic?: boolean },
 ): Shop {
   const rng = options.rng ?? Math.random;
   const size = SETTLEMENTS.indexOf(settings.settlement);
@@ -527,7 +529,13 @@ export function generateShop(
             : 'tools',
     );
   } else {
-    lines = tavernLines(settings, flavor, labels, rng);
+    lines = tavernLines(
+      settings,
+      flavor,
+      labels,
+      rng,
+      options.classic ? MEALS_2014 : MEALS,
+    );
   }
   if (settings.kind !== 'tavern' && settings.kind !== 'scrolls')
     lines.sort(

@@ -3,7 +3,7 @@ import { Dices, ExternalLink } from 'lucide-react';
 import { getCategory } from '@/features/compendium/categories';
 import { useCategoryItems } from '@/features/compendium/useCategoryItems';
 import { SendToTreasury } from '@/features/treasury/SendToTreasury';
-import { useContentModeStore } from '@/features/ui/contentModeStore';
+import { useContentFilter } from '@/features/campaign/store';
 import { Button } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
@@ -32,23 +32,27 @@ function LootRoller({ party, name }: { party: LootParty | null; name: string }) 
   );
   const catalog = useMemo(() => lootCatalog(items), [items]);
   const byId = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]);
-  const edition = useContentModeStore((state) => state.mode);
+  const { mode: edition, profile } = useContentFilter();
   const blocked = useLootStore((state) => state.blocked);
   const [result, setResult] = useState<LootResult | null>(null);
   const [failed, setFailed] = useState(false);
 
   const roll = (reward: LootReward) => {
     try {
-      const generated = generateLoot(catalog.valid, {
-        mode: 'party',
-        reward,
-        tierId: tierForLevel(party!.level).id,
-        partySize: party!.size,
-        partyLevel: party!.level,
-        party: [],
-        edition,
-        includeUnknown: false,
-      });
+      const generated = generateLoot(
+        catalog.valid,
+        {
+          mode: 'party',
+          reward,
+          tierId: tierForLevel(party!.level).id,
+          partySize: party!.size,
+          partyLevel: party!.level,
+          party: [],
+          edition,
+          includeUnknown: false,
+        },
+        profile,
+      );
       const named = { ...generated, name: name.trim() };
       useLootStore.getState().addResult(named);
       setResult(named);

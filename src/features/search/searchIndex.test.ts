@@ -81,6 +81,19 @@ describe('search index scoring', () => {
     expect(searchResults(pool, '   ')).toEqual([]);
   });
 
+  it('finds names with typing mistakes before partial matches', () => {
+    const pool = [
+      result('Magic Circle'),
+      { ...result('Magic Misile'), to: '/compendium/recipes/misile' },
+      result('Magiczny Pocisk', 'Magic Missile'),
+    ];
+    const names = (query: string) => searchResults(pool, query).map(({ name }) => name);
+    expect(names('magic missle')[0]).toBe('Magiczny Pocisk');
+    expect(names('magczny pocsk')).toEqual(['Magiczny Pocisk']);
+    expect(names('zzz')).toEqual([]);
+    expect(names('magic zzzzz')).toContain('Magic Circle');
+  });
+
   it('finds words in any order and offers partial matches only as a last resort', () => {
     const pool = ['Usu\u0144 Kl\u0105tw\u0119', 'Czerwony Smok', 'Smok'].map((name) => ({
       kind: 'compendium' as const,

@@ -84,9 +84,11 @@ function olderSave(text: string): Partial<AttackDraft> | null {
 
 export function parseAction(text: string): Partial<AttackDraft> | null {
   const hit = /\{@hit ([+-]?\d+)\}/.exec(text);
-  const onHit = text.indexOf('{@h}');
+  const onHit = text.search(/\{@h(?:om)?\}/);
   if (hit && onHit >= 0) {
-    const damage = damageTags(firstSentence(text.slice(onHit + 4)).split(/,? or /)[0]!);
+    const damage = damageTags(
+      firstSentence(text.slice(text.indexOf('}', onHit) + 1)).split(/,? or /)[0]!,
+    );
     return damage ? { kind: 'attack', bonus: Number(hit[1]), damage } : null;
   }
   const save = /\{@actSave \w+\} \{@dc (\d+)\}/.exec(text);

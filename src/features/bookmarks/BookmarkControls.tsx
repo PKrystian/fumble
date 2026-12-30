@@ -3,7 +3,7 @@ import { NotebookPen, Star, Pencil, Trash2 } from 'lucide-react';
 import { Button } from '@/features/ui/primitives';
 import { inputClass, panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
-import { NOTE_MAX, type BookmarkTarget } from './model';
+import { bookmarkKey, NOTE_MAX, type BookmarkTarget } from './model';
 import { useBookmark, useBookmarkStore } from './store';
 
 export function FavoriteButton({ target }: { target: BookmarkTarget }) {
@@ -58,6 +58,9 @@ export function NoteButton({
   );
 }
 
+const readNote = (category: string, id: string) =>
+  useBookmarkStore.getState().bookmarks[bookmarkKey(category, id)]?.note ?? '';
+
 export function EntryNote({
   target,
   editing,
@@ -74,19 +77,27 @@ export function EntryNote({
   const [failed, setFailed] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
 
+  const original = useRef(note);
+  const { category, id: entryId } = target;
+
   useEffect(() => {
-    if (editing) {
-      setDraft(note);
-      field.current?.focus();
-    }
-  }, [editing, note]);
+    if (!editing) return;
+    const stored = readNote(category, entryId);
+    original.current = stored;
+    setDraft(stored);
+    setFailed(false);
+    field.current?.focus();
+  }, [editing, category, entryId]);
 
   if (!editing && !note) return null;
 
-  const save = (value: string) => {
+  const store = (value: string) => {
     const ok = useBookmarkStore.getState().setNote(target, value);
     setFailed(!ok);
-    if (ok) onEditingChange(false);
+    return ok;
+  };
+  const save = (value: string) => {
+    if (store(value)) onEditingChange(false);
   };
 
   return (
@@ -107,7 +118,10 @@ export function EntryNote({
             maxLength={NOTE_MAX}
             aria-describedby={`${id}-hint`}
             value={draft}
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => {
+              setDraft(event.target.value);
+              store(event.target.value);
+            }}
           />
           <p id={`${id}-hint`} className="text-xs text-ink-400">
             {t('bookmarks.noteHint', { count: draft.length, max: NOTE_MAX })}
@@ -118,7 +132,7 @@ export function EntryNote({
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => onEditingChange(false)}>
+            <Button size="sm" onClick={() => save(original.current)}>
               {t('common.cancel')}
             </Button>
             <Button size="sm" variant="primary" onClick={() => save(draft)}>

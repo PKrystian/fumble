@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { X, RotateCcw } from 'lucide-react';
 import type { CompendiumCategoryId } from '@/data/compendium/types';
-import { sourceName } from '@/data/compendium/sources';
+import { sourceEdition, sourceName } from '@/data/compendium/sources';
 import {
   FUMBLE_CAMPAIGNS,
   type FumbleCampaignId,
@@ -61,6 +61,10 @@ export function CampaignDialog({
   const groups = useMemo(() => groupedSources(locale), [locale]);
   const term = normalizeSearchText(query.trim());
   const chosen = fields.sources ?? [];
+  const nothingLeft =
+    fields.edition !== 'all' &&
+    chosen.length > 0 &&
+    chosen.every((code) => sourceEdition(code) !== fields.edition);
   const extraCategories = fields.extraCategories ?? EXTRA_CATEGORIES;
   const errors = {
     name: !fields.name.trim(),
@@ -214,6 +218,13 @@ export function CampaignDialog({
               </p>
               {attempted && errors.sources && (
                 <p className="text-sm text-red-300">{t('campaigns.dialog.noSources')}</p>
+              )}
+              {nothingLeft && (
+                <p role="status" className="notice notice-warning text-sm">
+                  {t(
+                    `campaigns.dialog.nothingLeft${fields.edition === '2014' ? '2014' : '2024'}`,
+                  )}
+                </p>
               )}
               {SOURCE_GROUPS.map((group) => {
                 const codes = groups[group];

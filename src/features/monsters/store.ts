@@ -38,6 +38,7 @@ interface BuilderState {
 export const useMonsterBuilderStore = create<BuilderState>()(
   persist(
     (set, get) => {
+      const listOf = (kind: SectionKind) => get().draft.sections[kind] ?? [];
       const sections = (kind: SectionKind, list: SectionDraft[]) =>
         set({
           draft: { ...get().draft, sections: { ...get().draft.sections, [kind]: list } },
@@ -66,7 +67,7 @@ export const useMonsterBuilderStore = create<BuilderState>()(
         setCalc: (patch) =>
           set({ draft: { ...get().draft, calc: { ...get().draft.calc, ...patch } } }),
         addSection: (kind, section = { name: '', text: '' }) => {
-          const list = get().draft.sections[kind];
+          const list = listOf(kind);
           if (list.length >= SECTION_LIMIT) return null;
           const id = crypto.randomUUID();
           sections(kind, [...list, { id, ...section }]);
@@ -75,17 +76,17 @@ export const useMonsterBuilderStore = create<BuilderState>()(
         updateSection: (kind, id, patch) =>
           sections(
             kind,
-            get().draft.sections[kind].map((section) =>
+            listOf(kind).map((section) =>
               section.id === id ? { ...section, ...patch } : section,
             ),
           ),
         removeSection: (kind, id) =>
           sections(
             kind,
-            get().draft.sections[kind].filter((section) => section.id !== id),
+            listOf(kind).filter((section) => section.id !== id),
           ),
         moveSection: (kind, id, offset) => {
-          const list = [...get().draft.sections[kind]];
+          const list = [...listOf(kind)];
           const index = list.findIndex((section) => section.id === id);
           const target = index + offset;
           if (index < 0 || target < 0 || target >= list.length) return;

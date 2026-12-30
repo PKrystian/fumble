@@ -1,4 +1,10 @@
-import { type CombinedTopic, type Expectations, PILLARS, type Rating } from './model';
+import {
+  type CombinedTopic,
+  type Expectations,
+  PILLARS,
+  type Rating,
+  type ResponseSheet,
+} from './model';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -13,6 +19,7 @@ export function summaryText(
   expectations: Expectations,
   combined: CombinedTopic[],
   t: Translate,
+  responses: ResponseSheet[] = [],
 ): string {
   const list = (rating: Rating | null) =>
     combined
@@ -43,5 +50,15 @@ export function summaryText(
     ...optional('houseRules', expectations.houseRules),
     ...optional('schedule', expectations.schedule),
     ...optional('notes', expectations.notes),
+    ...responses.flatMap((response, index) =>
+      response.notes.trim()
+        ? [
+            `${t('sessionZero.summary.playerNotes', {
+              name:
+                response.name.trim() || t('sessionZero.group.player', { n: index + 1 }),
+            })}: ${response.notes.trim()}`,
+          ]
+        : [],
+    ),
   ].join('\n');
 }

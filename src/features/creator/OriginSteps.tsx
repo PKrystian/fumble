@@ -7,12 +7,14 @@ import { NumberField } from '@/features/character/fields';
 import { ABILITY_KEYS, SKILLS, type AbilityKey } from '@/features/character/model';
 import { EntryRenderer } from '@/features/compendium/EntryRenderer';
 import { TextInput } from '@/features/ui/primitives';
+import { sourceName } from '@/data/compendium/sources';
 import { inputClass } from '@/features/ui/styles';
 import { SelectField } from '@/features/dpr/Fields';
 import { allowsEntry } from '@/features/campaign/model';
 import { useActiveProfile, useContentFilter } from '@/features/campaign/store';
 import { useFumbleVisible } from '@/features/homebrew/fumbleHomebrewStore';
 import { useT } from '@/i18n/useT';
+import { sortedByLabel } from '@/i18n/sortedByLabel';
 import type { CreatorData } from './data';
 import {
   CUSTOM_ABILITY_COUNT,
@@ -258,13 +260,13 @@ function CustomBackgroundForm({
   draft,
   more,
 }: Omit<StepProps, 'resolved'> & { more: boolean }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const id = useId();
   const abilityName = useAbilityName();
   const custom = draft.custom ?? emptyCustom();
   const tools = [
     ...new Set([...data.items.values()].filter(isToolItem).map((entry) => entry.name)),
-  ].sort((a, b) => a.localeCompare(b));
+  ].sort((a, b) => a.localeCompare(b, locale));
   return (
     <div className="flex flex-col gap-4 rounded-lg border border-ink-700 p-3 sm:p-4">
       <p className="text-sm text-ink-300">{t('creator.background.customRules')}</p>
@@ -314,10 +316,14 @@ function CustomBackgroundForm({
       />
       <CheckGroup
         legend={t('creator.background.customSkills')}
-        options={SKILLS.map((skill) => ({
-          id: skill.id,
-          name: t(`character.sheet.skillNames.${skill.id}`),
-        }))}
+        options={sortedByLabel(
+          SKILLS.map((skill) => ({
+            id: skill.id,
+            name: t(`character.sheet.skillNames.${skill.id}`),
+          })),
+          (option) => option.name,
+          locale,
+        )}
         value={custom.skills}
         max={CUSTOM_SKILL_COUNT}
         onChange={(skills) => store().setCustom({ skills })}
@@ -368,7 +374,7 @@ function CustomBackgroundForm({
 }
 
 export function BackgroundStep({ data, draft, resolved }: StepProps) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const abilityName = useAbilityName();
   const featName = (id: string | null) =>
     data.originFeats.find((pair) => pair.id === id)?.local.name;
@@ -388,7 +394,7 @@ export function BackgroundStep({ data, draft, resolved }: StepProps) {
         meta: [
           (info.abilities as AbilityKey[]).map(abilityName).join(', '),
           featName(info.feat) ?? info.featLabel,
-          en.source !== CORE_SOURCE && en.source,
+          en.source !== CORE_SOURCE && sourceName(en.source, locale),
         ]
           .filter(Boolean)
           .join(', '),
@@ -430,7 +436,11 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
     ({ id, local, en }) => ({
       id,
       name: local.name,
-      meta: [local.size, local.speed, en.source !== CORE_SOURCE && en.source]
+      meta: [
+        local.size,
+        local.speed,
+        en.source !== CORE_SOURCE && sourceName(en.source, locale),
+      ]
         .filter(Boolean)
         .join(', '),
     }),
@@ -519,14 +529,20 @@ export function SpeciesStep({ data, draft, resolved }: StepProps) {
       {skills && (
         <CheckGroup
           legend={t('creator.species.skills')}
-          options={SKILLS.filter(
-            (skill) => !skills.from || skills.from.includes(skill.id),
-          ).map((skill) => ({
-            id: skill.id,
-            name: t(`character.sheet.skillNames.${skill.id}`),
-          }))}
+          options={sortedByLabel(
+            SKILLS.filter((skill) => !skills.from || skills.from.includes(skill.id)).map(
+              (skill) => ({
+                id: skill.id,
+                name: t(`character.sheet.skillNames.${skill.id}`),
+              }),
+            ),
+            (option) => option.name,
+            locale,
+          )}
           value={draft.speciesSkills}
           max={skills.count}
+          locked={resolved.builderBackground?.skills ?? []}
+          lockedNote={t('creator.equipment.alreadyProficient')}
           onChange={(speciesSkills) => store().edit({ speciesSkills })}
         />
       )}

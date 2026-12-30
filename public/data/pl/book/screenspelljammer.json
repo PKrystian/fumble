@@ -178,15 +178,15 @@
           "name": "Spotkania Astralne",
           "id": "009",
           "entries": [
-            "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG} dla {@book ship descriptions|AAG|2|Statki Spelljammer}).",
-            "W tej książce pojawiają się stworzenia oznaczone gwiazdką (*); reszta opisana jest w {@book Podręczniku Potworów|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
+            "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG} dla {@book opisów statków|AAG|2|Statki Spelljammer}).",
+            "Stworzenia oznaczone gwiazdką (*) opisane są w tej książce, a pozostałe w {@book Podręczniku Potworów|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
             "Jeśli humanoid nie ma określonej rasy, może należeć do dowolnej rasy, którą wybierzesz.",
             {
               "type": "entries",
               "name": "Postawa początkowa",
               "id": "00a",
               "entries": [
-                "Aby losowo określić początkowe nastawienie napotkanych stworzeń, wykonaj rzut nastawienia wymagany we wpisie tabeli spotkań, a następnie zapoznaj się z odpowiednią linijką tabeli nastawienia początkowego.",
+                "Aby losowo ustalić początkowe nastawienie napotkanych stworzeń, wykonaj rzut podany we wpisie tabeli spotkań i sprawdź odpowiedni wiersz tabeli Początkowe nastawienie.",
                 {
                   "type": "table",
                   "caption": "Postawa początkowa",
@@ -234,12 +234,12 @@
                     ],
                     [
                       "04",
-                      "1 {@creature cosmic horror|BAM}* (30 procent szans, że śpi)",
+                      "1 {@creature cosmic horror|BAM|Kosmiczny Koszmar}* (30 procent szans, że śpi)",
                       "{@dice 1d6}"
                     ],
                     [
                       "05",
-                      "1 {@creature esthetic|BAM}* pilotowany przez 1 {@creature reigar|BAM|reigara}*†",
+                      "1 {@creature esthetic|BAM|Estetyk}* pilotowany przez 1 {@creature reigar|BAM|reigara}*†",
                       "{@dice 1d12}"
                     ],
                     [
@@ -254,7 +254,7 @@
                     ],
                     [
                       "12-13",
-                      "1 {@creature giant octopus}, która ma szybkość latania 60 stóp i nie musi oddychać powietrzem",
+                      "1 {@creature giant octopus||Olbrzymia Ośmiornica}, która ma szybkość latania 60 stóp i nie musi oddychać powietrzem",
                       "{@dice 1d10}"
                     ],
                     [
@@ -299,17 +299,17 @@
                     ],
                     [
                       "45-48",
-                      "1 {@creature night scavver|BAM}* i {@dice 2d6} {@creature Gray Scavver|BAM|szarych padlinożerców}*",
+                      "1 {@creature night scavver|BAM|Nocny Ścierwojad}* i {@dice 2d6} {@creature Gray Scavver|BAM|szare ścierwojady}*",
                       "{@dice 1d8}"
                     ],
                     [
                       "49-50",
-                      "1 {@creature void scavver|BAM}*",
+                      "1 {@creature void scavver|BAM|Ścierwojad Pustki}*",
                       "{@dice 1d6}"
                     ],
                     [
                       "51-52",
-                      "Wrak statku, na którym wciąż mogą być skarby lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} księgi {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG})",
+                      "Wrak statku, na którym wciąż mogą być skarby lub stworzenia (wybierz statek z {@book rozdziału 2|AAG|2|Statki Spelljammer} księgi {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG})",
                       "-"
                     ],
                     [
@@ -324,7 +324,7 @@
                     ],
                     [
                       "60",
-                      "1 {@creature starlight apparition|BAM}*",
+                      "1 {@creature starlight apparition|BAM|Zjawa Blasku Gwiazd}*",
                       "{@dice 2d6 + 2}"
                     ],
                     [
@@ -365,12 +365,12 @@
                   "rows": [
                     [
                       "01-02",
-                      "1 {@creature aartuk starhorror|BAM}*† i {@dice 2d4} {@creature Aartuk Weedling|BAM|aartuk chwaścików}*",
+                      "1 {@creature aartuk starhorror|BAM|Aartuk Gwiezdny Postrach}*† i {@dice 2d4} {@creature Aartuk Weedling|BAM|aartuk chwaścików}*",
                       "{@dice 1d12}"
                     ],
                     [
                       "03-09",
-                      "1 {@creature archmage}† używający zaklęcia {@spell astral projection}",
+                      "1 {@creature archmage||Arcymag}† używający zaklęcia {@spell astral projection||Projekcja Astralna}",
                       "{@dice 1d10 + 3}"
                     ],
                     [
@@ -380,7 +380,7 @@
                     ],
                     [
                       "12",
-                      "1 {@creature cosmic horror|BAM}* (70 procent szans, że śpi)",
+                      "1 {@creature cosmic horror|BAM|Kosmiczny Koszmar}* (70 procent szans, że śpi)",
                       "{@dice 1d6}"
                     ],
                     [
@@ -390,12 +390,12 @@
                     ],
                     [
                       "16-28",
-                      "1 {@creature githyanki knight}† i {@dice 1d6} {@creature Githyanki Warrior||wojowników githyanki}†",
+                      "1 {@creature githyanki knight||Githyanki Rycerz}† i {@dice 1d6} {@creature Githyanki Warrior||wojowników githyanki}†",
                       "{@dice 1d10}"
                     ],
                     [
                       "29-31",
-                      "1 {@creature githyanki knight}† na grzbiecie {@creature young red dragon||młodego czerwonego smoka}",
+                      "1 {@creature githyanki knight||Githyanki Rycerz}† na grzbiecie {@creature young red dragon||młodego czerwonego smoka}",
                       "{@dice 1d8}"
                     ],
                     [
@@ -410,7 +410,7 @@
                     ],
                     [
                       "39",
-                      "1 {@creature mercane|BAM}*† i 1 {@creature beholder} jako ochroniarz",
+                      "1 {@creature mercane|BAM}*† i 1 {@creature beholder||Obserwator} jako ochroniarz",
                       "{@dice 1d8 + 4}"
                     ],
                     [
@@ -445,7 +445,7 @@
                     ],
                     [
                       "53",
-                      "1 {@creature monodrone}, który się zbuntował",
+                      "1 {@creature monodrone||Monodron}, który się zbuntował",
                       "{@dice 2d6 + 3}"
                     ],
                     [
@@ -460,7 +460,7 @@
                     ],
                     [
                       "59-63",
-                      "{@dice 3d6} {@creature Gray Scavver|BAM|szarych padlinożerców}*",
+                      "{@dice 3d6} {@creature Gray Scavver|BAM|szare ścierwojady}*",
                       "{@dice 1d8}"
                     ],
                     [
@@ -475,7 +475,7 @@
                     ],
                     [
                       "67",
-                      "1 {@creature starlight apparition|BAM}*",
+                      "1 {@creature starlight apparition|BAM|Zjawa Blasku Gwiazd}*",
                       "{@dice 2d6 + 2}"
                     ],
                     [
@@ -511,32 +511,32 @@
                   "rows": [
                     [
                       "01-07",
-                      "{@vehicle Bombard|AAG} Leviathan pod dowództwem Myrtle Hunt ({@creature giff warlord|BAM}*) z załogą: 8 {@creature Giff Shipmate|BAM|giffów marynarzy}* i 3 {@creature Mage||magów}†",
+                      "{@vehicle Bombard|AAG|Bombarda} Leviathan pod dowództwem Myrtle Hunt ({@creature giff warlord|BAM|Giff Watażka}*) z załogą: 8 {@creature Giff Shipmate|BAM|giffów marynarzy}* i 3 {@creature Mage||magów}†",
                       "{@dice 1d10 + 2}"
                     ],
                     [
                       "08-16",
-                      "{@vehicle Damselfly ship|AAG} Voidwinder pod dowództwem Kriga Kalu ({@creature hadozee explorer|BAM}*) z załogą: 1 {@creature drow}† i 7 {@creature Hadozee Shipmate|BAM|hadozee marynarzy}*",
+                      "{@vehicle Damselfly ship|AAG|Statek Ważka} Voidwinder pod dowództwem Kriga Kalu ({@creature hadozee explorer|BAM|Hadozee Odkrywca}*) z załogą: 1 {@creature drow}† i 7 {@creature Hadozee Shipmate|BAM|hadozee marynarzy}*",
                       "{@dice 2d6 + 3}"
                     ],
                     [
                       "17-23",
-                      "{@vehicle Flying fish ship|AAG} Horizon pod dowództwem Thaala Voda (zbuntowany {@creature mind flayer arcanist}†) z załogą: 9 {@creature Plasmoid Warrior|BAM|plazmoidów wojowników}*",
+                      "{@vehicle Flying fish ship|AAG|Statek Latająca Ryba} Horizon pod dowództwem Thaala Voda (zbuntowany {@creature mind flayer arcanist||Pożeracz Umysłów Arkanista}†) z załogą: 9 {@creature Plasmoid Warrior|BAM|plazmoidów wojowników}*",
                       "{@dice 1d12}"
                     ],
                     [
                       "24-31",
-                      "{@vehicle Hammerhead ship|AAG} Jander Sunstar pod dowództwem Veluny Valderak ({@creature vampirate captain|BAM}*) z załogą: 13 {@creature Vampirate|BAM|wampiratów}* i 1 {@creature priest}†",
+                      "{@vehicle Hammerhead ship|AAG|Statek Głowomłot} Jander Sunstar pod dowództwem Veluny Valderak ({@creature vampirate captain|BAM|Kapitan Wampiratów}*) z załogą: 13 {@creature Vampirate|BAM|wampiratów}* i 1 {@creature priest||Duchowny}†",
                       "{@dice 1d12}"
                     ],
                     [
                       "32-36",
-                      "{@vehicle Lamprey ship|AAG} Astral Prize z załogą: 15 {@creature Psurlon Ringer|BAM|podszywaczy psurlonów},*† w tym kapitan Uscath",
+                      "{@vehicle Lamprey ship|AAG|Statek Minoga} Astral Prize z załogą: 15 {@creature Psurlon Ringer|BAM|podszywaczy psurlonów},*† w tym kapitan Uscath",
                       "{@dice 1d12}"
                     ],
                     [
                       "37-39",
-                      "{@vehicle Living ship|AAG} Eldervine pod dowództwem Quetha ({@creature aartuk elder|BAM}*) z załogą: 2 {@creature Aartuk Starhorror|BAM|aartuk gwiezdne postrachy},*† 8 {@creature Aartuk Weedling|BAM|aartuk chwaścików}* i Eldervine ({@creature treant})",
+                      "{@vehicle Living ship|AAG|Żywy Statek} Eldervine pod dowództwem Quetha ({@creature aartuk elder|BAM|Starszy Aartuk}*) z załogą: 2 {@creature Aartuk Starhorror|BAM|aartuk gwiezdne postrachy},*† 8 {@creature Aartuk Weedling|BAM|aartuk chwaścików}* i Eldervine ({@creature treant||Drzewiec})",
                       "{@dice 1d10}"
                     ],
                     [
@@ -546,52 +546,52 @@
                     ],
                     [
                       "46-50",
-                      "{@vehicle Nightspider|AAG} Malevolence pod dowództwem Yeshka ({@creature neogi void hunter|BAM}*†) z załogą: 24 {@creature Neogi Pirate|BAM|piratów neogi}* i 5 {@creature Umber Hulk||umbrowych kadłubów}",
+                      "{@vehicle Nightspider|AAG|Nocny Pająk} Malevolence pod dowództwem Yeshka ({@creature neogi void hunter|BAM|Łowca Pustki Neogi}*†) z załogą: 24 {@creature Neogi Pirate|BAM|piratów neogi}* i 5 {@creature Umber Hulk||umbrowych kolosów}",
                       "{@dice 1d6}"
                     ],
                     [
                       "51-55",
-                      "{@vehicle Scorpion ship|AAG} Claws of Huraj pod dowództwem Huraja ({@creature hobgoblin captain}) z załogą: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgoblinów} i 2 hobgoblińskich {@creature Priest||duchownych}†",
+                      "{@vehicle Scorpion ship|AAG|Statek Skorpion} Claws of Huraj pod dowództwem Huraja ({@creature hobgoblin captain||Kapitan Hobgoblinów}) z załogą: 1 {@creature bugbear||Straszak} (pierwszy oficer), 8 {@creature Hobgoblin||hobgoblinów} i 2 hobgoblińskich {@creature Priest||duchownych}†",
                       "{@dice 1d12}"
                     ],
                     [
                       "56-61",
-                      "{@vehicle Shrike ship|AAG} Fedifensor pod dowództwem Yaja ({@creature githyanki xenomancer|BAM}*†) z załogą: 10 {@creature Githyanki Buccaneer|BAM|korsarzy githyanki}*†",
+                      "{@vehicle Shrike ship|AAG|Statek Dzierzba} Fedifensor pod dowództwem Yaja ({@creature githyanki xenomancer|BAM|Githyanki Ksenomanta}*†) z załogą: 10 {@creature Githyanki Buccaneer|BAM|korsarzy githyanki}*†",
                       "{@dice 1d12}"
                     ],
                     [
                       "62-66",
-                      "{@vehicle Space galleon|AAG} Eleventh pod dowództwem Xorphy Jedenaście Oczu ({@creature beholder}) z załogą: 1 {@creature spectator} (pierwszy oficer), 3 {@creature Cult Fanatic||fanatyków kultu}† i 16 {@creature Cultist||kultystów}",
+                      "{@vehicle Space galleon|AAG|Galeon Kosmiczny} Eleventh pod dowództwem Xorphy Jedenaście Oczu ({@creature beholder||Obserwator}) z załogą: 1 {@creature spectator||Widz} (pierwszy oficer), 3 {@creature Cult Fanatic||fanatyków kultu}† i 16 {@creature Cultist||kultystów}",
                       "{@dice 1d12}"
                     ],
                     [
                       "67-72",
-                      "{@vehicle Space galleon|AAG} Great Kindori pod dowództwem Mystana Potężnego ({@creature djinni}†) z załogą: 1 {@creature invisible stalker} (pierwszy oficer), 1 {@creature couatl},† 17 {@creature aarakocra} i 1 {@creature rug of smothering}",
+                      "{@vehicle Space galleon|AAG|Galeon Kosmiczny} Great Kindori pod dowództwem Mystana Potężnego ({@creature djinni||Dżinn}†) z załogą: 1 {@creature invisible stalker||Niewidzialny Prześladowca} (pierwszy oficer), 1 {@creature couatl},† 17 {@creature aarakocra||Aarakokra} i 1 {@creature rug of smothering||Dusiący Dywan}",
                       "{@dice 2d6 + 2}"
                     ],
                     [
                       "73-78",
-                      "{@vehicle Squid ship|AAG} Syken's Reach pod dowództwem pirata Arviglasa Sykena (ludzki {@creature bandit captain}) z załogą: 1 {@creature cambion}† (Tenebra, córka Sykena) i 11 {@creature Thug||zbirów}",
+                      "{@vehicle Squid ship|AAG|Statek Kałamarnica} Syken's Reach pod dowództwem pirata Arviglasa Sykena (ludzki {@creature bandit captain||Kapitan Bandytów}) z załogą: 1 {@creature cambion||Kambion}† (Tenebra, córka Sykena) i 11 {@creature Thug||zbirów}",
                       "{@dice 1d12}"
                     ],
                     [
                       "79-84",
-                      "{@vehicle Star moth|AAG} Apex pod dowództwem Xaleen ({@creature astral elf commander|BAM}*†) z załogą: 11 {@creature Astral Elf Warrior|BAM|astralnych elfów wojowników}* i 1 {@creature astral elf aristocrat|BAM}*†",
+                      "{@vehicle Star moth|AAG|Gwiezdna Ćma} Apex pod dowództwem Xaleen ({@creature astral elf commander|BAM|Astralny Elf Dowódca}*†) z załogą: 11 {@creature Astral Elf Warrior|BAM|astralnych elfów wojowników}* i 1 {@creature astral elf aristocrat|BAM|Astralny Elf Arystokrata}*†",
                       "{@dice 1d12}"
                     ],
                     [
                       "85-90",
-                      "{@vehicle Turtle ship|AAG} Snorkel pod dowództwem Shelby Norkel (gnomi {@creature mage}†) z załogą: 15 {@creature Autognome|BAM|autognomów}*",
+                      "{@vehicle Turtle ship|AAG|Statek Żółw} Snorkel pod dowództwem Shelby Norkel (gnomi {@creature mage||Mag}†) z załogą: 15 {@creature Autognome|BAM|autognomów}*",
                       "{@dice 1d10 + 3}"
                     ],
                     [
                       "91-94",
-                      "{@vehicle Tyrant ship|AAG} Doomdreamer z załogą: {@dice 2d4 + 2} {@creature Beholder||obserwatorów}",
+                      "{@vehicle Tyrant ship|AAG|Statek Tyrana} Doomdreamer z załogą: {@dice 2d4 + 2} {@creature Beholder||obserwatorów}",
                       "{@dice 1d8}"
                     ],
                     [
                       "95-00",
-                      "{@vehicle Wasp ship|AAG} Adventure, opuszczony i dryfujący (25 procent szans, że {@item spelljamming helm|AAG|hełm spelljammera} wciąż jest na pokładzie)",
+                      "{@vehicle Wasp ship|AAG|Statek Osa} Adventure, opuszczony i dryfujący (25 procent szans, że {@item spelljamming helm|AAG|ster spelljammingowy} wciąż jest na pokładzie)",
                       "-"
                     ]
                   ],
@@ -607,7 +607,7 @@
               "type": "entries",
               "name": "Odległość początkowa od statku do statku",
               "entries": [
-                "Na początku starcia MG decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
+                "Na początku starcia MG decyduje, jak daleko statek znajduje się od swoich wrogów. Trzy możliwości podano w tabeli Odległość Startowa Starcia. Im krótsza odległość, tym mniej czasu mają załogi na naładowanie broni i inne przygotowania.",
                 {
                   "type": "table",
                   "colLabels": [
@@ -629,7 +629,7 @@
                     ],
                     [
                       "1000 stóp",
-                      "Poza zasięgiem większości broni dystansowych"
+                      "Poza zasięgiem większości broni dystansowej"
                     ]
                   ]
                 }
@@ -644,7 +644,7 @@
                 {
                   "type": "table",
                   "colLabels": [
-                    "Rozmiar istoty lub przedmiotu uderzonego",
+                    "Rozmiar Uderzonego Stworzenia lub Obiektu",
                     "Obrażenia obuchowe"
                   ],
                   "colStyles": [
@@ -1022,15 +1022,15 @@
       "name": "Spotkania Astralne",
       "id": "009",
       "entries": [
-        "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG} dla {@book ship descriptions|AAG|2|Statki Spelljammer}).",
-        "W tej książce pojawiają się stworzenia oznaczone gwiazdką (*); reszta opisana jest w {@book Podręczniku Potworów|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
+        "Możesz wygenerować losowe spotkanie na Planie Astralnym, rzucając odpowiednio na tabelę Spotkań w Dzikiej Przestrzeni lub tabeli Spotkań na Morzu Astralnym, lub wybierając spotkanie, które ci się podoba. Jeśli spotkanie odbywa się ze statkiem zakłócającym zaklęcia, możesz rzucić na Spotkania Statków, aby określić statek i jego załogę, lub możesz stworzyć własne spotkanie ze statkiem (patrz {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG} dla {@book opisów statków|AAG|2|Statki Spelljammer}).",
+        "Stworzenia oznaczone gwiazdką (*) opisane są w tej książce, a pozostałe w {@book Podręczniku Potworów|MM}. Każde stworzenie oznaczone sztyletem (†) może służyć jako zakłócacz zaklęć, ponieważ jest rzucającym zaklęcia.",
         "Jeśli humanoid nie ma określonej rasy, może należeć do dowolnej rasy, którą wybierzesz.",
         {
           "type": "entries",
           "name": "Postawa początkowa",
           "id": "00a",
           "entries": [
-            "Aby losowo określić początkowe nastawienie napotkanych stworzeń, wykonaj rzut nastawienia wymagany we wpisie tabeli spotkań, a następnie zapoznaj się z odpowiednią linijką tabeli nastawienia początkowego.",
+            "Aby losowo ustalić początkowe nastawienie napotkanych stworzeń, wykonaj rzut podany we wpisie tabeli spotkań i sprawdź odpowiedni wiersz tabeli Początkowe nastawienie.",
             {
               "type": "table",
               "caption": "Postawa początkowa",
@@ -1078,12 +1078,12 @@
                 ],
                 [
                   "04",
-                  "1 {@creature cosmic horror|BAM}* (30 procent szans, że śpi)",
+                  "1 {@creature cosmic horror|BAM|Kosmiczny Koszmar}* (30 procent szans, że śpi)",
                   "{@dice 1d6}"
                 ],
                 [
                   "05",
-                  "1 {@creature esthetic|BAM}* pilotowany przez 1 {@creature reigar|BAM|reigara}*†",
+                  "1 {@creature esthetic|BAM|Estetyk}* pilotowany przez 1 {@creature reigar|BAM|reigara}*†",
                   "{@dice 1d12}"
                 ],
                 [
@@ -1098,7 +1098,7 @@
                 ],
                 [
                   "12-13",
-                  "1 {@creature giant octopus}, która ma szybkość latania 60 stóp i nie musi oddychać powietrzem",
+                  "1 {@creature giant octopus||Olbrzymia Ośmiornica}, która ma szybkość latania 60 stóp i nie musi oddychać powietrzem",
                   "{@dice 1d10}"
                 ],
                 [
@@ -1143,17 +1143,17 @@
                 ],
                 [
                   "45-48",
-                  "1 {@creature night scavver|BAM}* i {@dice 2d6} {@creature Gray Scavver|BAM|szarych padlinożerców}*",
+                  "1 {@creature night scavver|BAM|Nocny Ścierwojad}* i {@dice 2d6} {@creature Gray Scavver|BAM|szare ścierwojady}*",
                   "{@dice 1d8}"
                 ],
                 [
                   "49-50",
-                  "1 {@creature void scavver|BAM}*",
+                  "1 {@creature void scavver|BAM|Ścierwojad Pustki}*",
                   "{@dice 1d6}"
                 ],
                 [
                   "51-52",
-                  "Wrak statku, na którym wciąż mogą być skarby lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} księgi {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG})",
+                  "Wrak statku, na którym wciąż mogą być skarby lub stworzenia (wybierz statek z {@book rozdziału 2|AAG|2|Statki Spelljammer} księgi {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG})",
                   "-"
                 ],
                 [
@@ -1168,7 +1168,7 @@
                 ],
                 [
                   "60",
-                  "1 {@creature starlight apparition|BAM}*",
+                  "1 {@creature starlight apparition|BAM|Zjawa Blasku Gwiazd}*",
                   "{@dice 2d6 + 2}"
                 ],
                 [
@@ -1209,12 +1209,12 @@
               "rows": [
                 [
                   "01-02",
-                  "1 {@creature aartuk starhorror|BAM}*† i {@dice 2d4} {@creature Aartuk Weedling|BAM|aartuk chwaścików}*",
+                  "1 {@creature aartuk starhorror|BAM|Aartuk Gwiezdny Postrach}*† i {@dice 2d4} {@creature Aartuk Weedling|BAM|aartuk chwaścików}*",
                   "{@dice 1d12}"
                 ],
                 [
                   "03-09",
-                  "1 {@creature archmage}† używający zaklęcia {@spell astral projection}",
+                  "1 {@creature archmage||Arcymag}† używający zaklęcia {@spell astral projection||Projekcja Astralna}",
                   "{@dice 1d10 + 3}"
                 ],
                 [
@@ -1224,7 +1224,7 @@
                 ],
                 [
                   "12",
-                  "1 {@creature cosmic horror|BAM}* (70 procent szans, że śpi)",
+                  "1 {@creature cosmic horror|BAM|Kosmiczny Koszmar}* (70 procent szans, że śpi)",
                   "{@dice 1d6}"
                 ],
                 [
@@ -1234,12 +1234,12 @@
                 ],
                 [
                   "16-28",
-                  "1 {@creature githyanki knight}† i {@dice 1d6} {@creature Githyanki Warrior||wojowników githyanki}†",
+                  "1 {@creature githyanki knight||Githyanki Rycerz}† i {@dice 1d6} {@creature Githyanki Warrior||wojowników githyanki}†",
                   "{@dice 1d10}"
                 ],
                 [
                   "29-31",
-                  "1 {@creature githyanki knight}† na grzbiecie {@creature young red dragon||młodego czerwonego smoka}",
+                  "1 {@creature githyanki knight||Githyanki Rycerz}† na grzbiecie {@creature young red dragon||młodego czerwonego smoka}",
                   "{@dice 1d8}"
                 ],
                 [
@@ -1254,7 +1254,7 @@
                 ],
                 [
                   "39",
-                  "1 {@creature mercane|BAM}*† i 1 {@creature beholder} jako ochroniarz",
+                  "1 {@creature mercane|BAM}*† i 1 {@creature beholder||Obserwator} jako ochroniarz",
                   "{@dice 1d8 + 4}"
                 ],
                 [
@@ -1289,7 +1289,7 @@
                 ],
                 [
                   "53",
-                  "1 {@creature monodrone}, który się zbuntował",
+                  "1 {@creature monodrone||Monodron}, który się zbuntował",
                   "{@dice 2d6 + 3}"
                 ],
                 [
@@ -1304,7 +1304,7 @@
                 ],
                 [
                   "59-63",
-                  "{@dice 3d6} {@creature Gray Scavver|BAM|szarych padlinożerców}*",
+                  "{@dice 3d6} {@creature Gray Scavver|BAM|szare ścierwojady}*",
                   "{@dice 1d8}"
                 ],
                 [
@@ -1319,7 +1319,7 @@
                 ],
                 [
                   "67",
-                  "1 {@creature starlight apparition|BAM}*",
+                  "1 {@creature starlight apparition|BAM|Zjawa Blasku Gwiazd}*",
                   "{@dice 2d6 + 2}"
                 ],
                 [
@@ -1355,32 +1355,32 @@
               "rows": [
                 [
                   "01-07",
-                  "{@vehicle Bombard|AAG} Leviathan pod dowództwem Myrtle Hunt ({@creature giff warlord|BAM}*) z załogą: 8 {@creature Giff Shipmate|BAM|giffów marynarzy}* i 3 {@creature Mage||magów}†",
+                  "{@vehicle Bombard|AAG|Bombarda} Leviathan pod dowództwem Myrtle Hunt ({@creature giff warlord|BAM|Giff Watażka}*) z załogą: 8 {@creature Giff Shipmate|BAM|giffów marynarzy}* i 3 {@creature Mage||magów}†",
                   "{@dice 1d10 + 2}"
                 ],
                 [
                   "08-16",
-                  "{@vehicle Damselfly ship|AAG} Voidwinder pod dowództwem Kriga Kalu ({@creature hadozee explorer|BAM}*) z załogą: 1 {@creature drow}† i 7 {@creature Hadozee Shipmate|BAM|hadozee marynarzy}*",
+                  "{@vehicle Damselfly ship|AAG|Statek Ważka} Voidwinder pod dowództwem Kriga Kalu ({@creature hadozee explorer|BAM|Hadozee Odkrywca}*) z załogą: 1 {@creature drow}† i 7 {@creature Hadozee Shipmate|BAM|hadozee marynarzy}*",
                   "{@dice 2d6 + 3}"
                 ],
                 [
                   "17-23",
-                  "{@vehicle Flying fish ship|AAG} Horizon pod dowództwem Thaala Voda (zbuntowany {@creature mind flayer arcanist}†) z załogą: 9 {@creature Plasmoid Warrior|BAM|plazmoidów wojowników}*",
+                  "{@vehicle Flying fish ship|AAG|Statek Latająca Ryba} Horizon pod dowództwem Thaala Voda (zbuntowany {@creature mind flayer arcanist||Pożeracz Umysłów Arkanista}†) z załogą: 9 {@creature Plasmoid Warrior|BAM|plazmoidów wojowników}*",
                   "{@dice 1d12}"
                 ],
                 [
                   "24-31",
-                  "{@vehicle Hammerhead ship|AAG} Jander Sunstar pod dowództwem Veluny Valderak ({@creature vampirate captain|BAM}*) z załogą: 13 {@creature Vampirate|BAM|wampiratów}* i 1 {@creature priest}†",
+                  "{@vehicle Hammerhead ship|AAG|Statek Głowomłot} Jander Sunstar pod dowództwem Veluny Valderak ({@creature vampirate captain|BAM|Kapitan Wampiratów}*) z załogą: 13 {@creature Vampirate|BAM|wampiratów}* i 1 {@creature priest||Duchowny}†",
                   "{@dice 1d12}"
                 ],
                 [
                   "32-36",
-                  "{@vehicle Lamprey ship|AAG} Astral Prize z załogą: 15 {@creature Psurlon Ringer|BAM|podszywaczy psurlonów},*† w tym kapitan Uscath",
+                  "{@vehicle Lamprey ship|AAG|Statek Minoga} Astral Prize z załogą: 15 {@creature Psurlon Ringer|BAM|podszywaczy psurlonów},*† w tym kapitan Uscath",
                   "{@dice 1d12}"
                 ],
                 [
                   "37-39",
-                  "{@vehicle Living ship|AAG} Eldervine pod dowództwem Quetha ({@creature aartuk elder|BAM}*) z załogą: 2 {@creature Aartuk Starhorror|BAM|aartuk gwiezdne postrachy},*† 8 {@creature Aartuk Weedling|BAM|aartuk chwaścików}* i Eldervine ({@creature treant})",
+                  "{@vehicle Living ship|AAG|Żywy Statek} Eldervine pod dowództwem Quetha ({@creature aartuk elder|BAM|Starszy Aartuk}*) z załogą: 2 {@creature Aartuk Starhorror|BAM|aartuk gwiezdne postrachy},*† 8 {@creature Aartuk Weedling|BAM|aartuk chwaścików}* i Eldervine ({@creature treant||Drzewiec})",
                   "{@dice 1d10}"
                 ],
                 [
@@ -1390,52 +1390,52 @@
                 ],
                 [
                   "46-50",
-                  "{@vehicle Nightspider|AAG} Malevolence pod dowództwem Yeshka ({@creature neogi void hunter|BAM}*†) z załogą: 24 {@creature Neogi Pirate|BAM|piratów neogi}* i 5 {@creature Umber Hulk||umbrowych kadłubów}",
+                  "{@vehicle Nightspider|AAG|Nocny Pająk} Malevolence pod dowództwem Yeshka ({@creature neogi void hunter|BAM|Łowca Pustki Neogi}*†) z załogą: 24 {@creature Neogi Pirate|BAM|piratów neogi}* i 5 {@creature Umber Hulk||umbrowych kolosów}",
                   "{@dice 1d6}"
                 ],
                 [
                   "51-55",
-                  "{@vehicle Scorpion ship|AAG} Claws of Huraj pod dowództwem Huraja ({@creature hobgoblin captain}) z załogą: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgoblinów} i 2 hobgoblińskich {@creature Priest||duchownych}†",
+                  "{@vehicle Scorpion ship|AAG|Statek Skorpion} Claws of Huraj pod dowództwem Huraja ({@creature hobgoblin captain||Kapitan Hobgoblinów}) z załogą: 1 {@creature bugbear||Straszak} (pierwszy oficer), 8 {@creature Hobgoblin||hobgoblinów} i 2 hobgoblińskich {@creature Priest||duchownych}†",
                   "{@dice 1d12}"
                 ],
                 [
                   "56-61",
-                  "{@vehicle Shrike ship|AAG} Fedifensor pod dowództwem Yaja ({@creature githyanki xenomancer|BAM}*†) z załogą: 10 {@creature Githyanki Buccaneer|BAM|korsarzy githyanki}*†",
+                  "{@vehicle Shrike ship|AAG|Statek Dzierzba} Fedifensor pod dowództwem Yaja ({@creature githyanki xenomancer|BAM|Githyanki Ksenomanta}*†) z załogą: 10 {@creature Githyanki Buccaneer|BAM|korsarzy githyanki}*†",
                   "{@dice 1d12}"
                 ],
                 [
                   "62-66",
-                  "{@vehicle Space galleon|AAG} Eleventh pod dowództwem Xorphy Jedenaście Oczu ({@creature beholder}) z załogą: 1 {@creature spectator} (pierwszy oficer), 3 {@creature Cult Fanatic||fanatyków kultu}† i 16 {@creature Cultist||kultystów}",
+                  "{@vehicle Space galleon|AAG|Galeon Kosmiczny} Eleventh pod dowództwem Xorphy Jedenaście Oczu ({@creature beholder||Obserwator}) z załogą: 1 {@creature spectator||Widz} (pierwszy oficer), 3 {@creature Cult Fanatic||fanatyków kultu}† i 16 {@creature Cultist||kultystów}",
                   "{@dice 1d12}"
                 ],
                 [
                   "67-72",
-                  "{@vehicle Space galleon|AAG} Great Kindori pod dowództwem Mystana Potężnego ({@creature djinni}†) z załogą: 1 {@creature invisible stalker} (pierwszy oficer), 1 {@creature couatl},† 17 {@creature aarakocra} i 1 {@creature rug of smothering}",
+                  "{@vehicle Space galleon|AAG|Galeon Kosmiczny} Great Kindori pod dowództwem Mystana Potężnego ({@creature djinni||Dżinn}†) z załogą: 1 {@creature invisible stalker||Niewidzialny Prześladowca} (pierwszy oficer), 1 {@creature couatl},† 17 {@creature aarakocra||Aarakokra} i 1 {@creature rug of smothering||Dusiący Dywan}",
                   "{@dice 2d6 + 2}"
                 ],
                 [
                   "73-78",
-                  "{@vehicle Squid ship|AAG} Syken's Reach pod dowództwem pirata Arviglasa Sykena (ludzki {@creature bandit captain}) z załogą: 1 {@creature cambion}† (Tenebra, córka Sykena) i 11 {@creature Thug||zbirów}",
+                  "{@vehicle Squid ship|AAG|Statek Kałamarnica} Syken's Reach pod dowództwem pirata Arviglasa Sykena (ludzki {@creature bandit captain||Kapitan Bandytów}) z załogą: 1 {@creature cambion||Kambion}† (Tenebra, córka Sykena) i 11 {@creature Thug||zbirów}",
                   "{@dice 1d12}"
                 ],
                 [
                   "79-84",
-                  "{@vehicle Star moth|AAG} Apex pod dowództwem Xaleen ({@creature astral elf commander|BAM}*†) z załogą: 11 {@creature Astral Elf Warrior|BAM|astralnych elfów wojowników}* i 1 {@creature astral elf aristocrat|BAM}*†",
+                  "{@vehicle Star moth|AAG|Gwiezdna Ćma} Apex pod dowództwem Xaleen ({@creature astral elf commander|BAM|Astralny Elf Dowódca}*†) z załogą: 11 {@creature Astral Elf Warrior|BAM|astralnych elfów wojowników}* i 1 {@creature astral elf aristocrat|BAM|Astralny Elf Arystokrata}*†",
                   "{@dice 1d12}"
                 ],
                 [
                   "85-90",
-                  "{@vehicle Turtle ship|AAG} Snorkel pod dowództwem Shelby Norkel (gnomi {@creature mage}†) z załogą: 15 {@creature Autognome|BAM|autognomów}*",
+                  "{@vehicle Turtle ship|AAG|Statek Żółw} Snorkel pod dowództwem Shelby Norkel (gnomi {@creature mage||Mag}†) z załogą: 15 {@creature Autognome|BAM|autognomów}*",
                   "{@dice 1d10 + 3}"
                 ],
                 [
                   "91-94",
-                  "{@vehicle Tyrant ship|AAG} Doomdreamer z załogą: {@dice 2d4 + 2} {@creature Beholder||obserwatorów}",
+                  "{@vehicle Tyrant ship|AAG|Statek Tyrana} Doomdreamer z załogą: {@dice 2d4 + 2} {@creature Beholder||obserwatorów}",
                   "{@dice 1d8}"
                 ],
                 [
                   "95-00",
-                  "{@vehicle Wasp ship|AAG} Adventure, opuszczony i dryfujący (25 procent szans, że {@item spelljamming helm|AAG|hełm spelljammera} wciąż jest na pokładzie)",
+                  "{@vehicle Wasp ship|AAG|Statek Osa} Adventure, opuszczony i dryfujący (25 procent szans, że {@item spelljamming helm|AAG|ster spelljammingowy} wciąż jest na pokładzie)",
                   "-"
                 ]
               ],
@@ -1451,7 +1451,7 @@
           "type": "entries",
           "name": "Odległość początkowa od statku do statku",
           "entries": [
-            "Na początku starcia MG decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
+            "Na początku starcia MG decyduje, jak daleko statek znajduje się od swoich wrogów. Trzy możliwości podano w tabeli Odległość Startowa Starcia. Im krótsza odległość, tym mniej czasu mają załogi na naładowanie broni i inne przygotowania.",
             {
               "type": "table",
               "colLabels": [
@@ -1473,7 +1473,7 @@
                 ],
                 [
                   "1000 stóp",
-                  "Poza zasięgiem większości broni dystansowych"
+                  "Poza zasięgiem większości broni dystansowej"
                 ]
               ]
             }
@@ -1488,7 +1488,7 @@
             {
               "type": "table",
               "colLabels": [
-                "Rozmiar istoty lub przedmiotu uderzonego",
+                "Rozmiar Uderzonego Stworzenia lub Obiektu",
                 "Obrażenia obuchowe"
               ],
               "colStyles": [
@@ -1521,7 +1521,7 @@
       "name": "Postawa początkowa",
       "id": "00a",
       "entries": [
-        "Aby losowo określić początkowe nastawienie napotkanych stworzeń, wykonaj rzut nastawienia wymagany we wpisie tabeli spotkań, a następnie zapoznaj się z odpowiednią linijką tabeli nastawienia początkowego.",
+        "Aby losowo ustalić początkowe nastawienie napotkanych stworzeń, wykonaj rzut podany we wpisie tabeli spotkań i sprawdź odpowiedni wiersz tabeli Początkowe nastawienie.",
         {
           "type": "table",
           "caption": "Postawa początkowa",
@@ -1569,12 +1569,12 @@
             ],
             [
               "04",
-              "1 {@creature cosmic horror|BAM}* (30 procent szans, że śpi)",
+              "1 {@creature cosmic horror|BAM|Kosmiczny Koszmar}* (30 procent szans, że śpi)",
               "{@dice 1d6}"
             ],
             [
               "05",
-              "1 {@creature esthetic|BAM}* pilotowany przez 1 {@creature reigar|BAM|reigara}*†",
+              "1 {@creature esthetic|BAM|Estetyk}* pilotowany przez 1 {@creature reigar|BAM|reigara}*†",
               "{@dice 1d12}"
             ],
             [
@@ -1589,7 +1589,7 @@
             ],
             [
               "12-13",
-              "1 {@creature giant octopus}, która ma szybkość latania 60 stóp i nie musi oddychać powietrzem",
+              "1 {@creature giant octopus||Olbrzymia Ośmiornica}, która ma szybkość latania 60 stóp i nie musi oddychać powietrzem",
               "{@dice 1d10}"
             ],
             [
@@ -1634,17 +1634,17 @@
             ],
             [
               "45-48",
-              "1 {@creature night scavver|BAM}* i {@dice 2d6} {@creature Gray Scavver|BAM|szarych padlinożerców}*",
+              "1 {@creature night scavver|BAM|Nocny Ścierwojad}* i {@dice 2d6} {@creature Gray Scavver|BAM|szare ścierwojady}*",
               "{@dice 1d8}"
             ],
             [
               "49-50",
-              "1 {@creature void scavver|BAM}*",
+              "1 {@creature void scavver|BAM|Ścierwojad Pustki}*",
               "{@dice 1d6}"
             ],
             [
               "51-52",
-              "Wrak statku, na którym wciąż mogą być skarby lub stworzenia (wybierz statek z {@book chapter 2|AAG|2|Statki Spelljammer} księgi {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG})",
+              "Wrak statku, na którym wciąż mogą być skarby lub stworzenia (wybierz statek z {@book rozdziału 2|AAG|2|Statki Spelljammer} księgi {@book Przewodnik Astralnego Poszukiwacza Przygód|AAG})",
               "-"
             ],
             [
@@ -1659,7 +1659,7 @@
             ],
             [
               "60",
-              "1 {@creature starlight apparition|BAM}*",
+              "1 {@creature starlight apparition|BAM|Zjawa Blasku Gwiazd}*",
               "{@dice 2d6 + 2}"
             ],
             [
@@ -1700,12 +1700,12 @@
           "rows": [
             [
               "01-02",
-              "1 {@creature aartuk starhorror|BAM}*† i {@dice 2d4} {@creature Aartuk Weedling|BAM|aartuk chwaścików}*",
+              "1 {@creature aartuk starhorror|BAM|Aartuk Gwiezdny Postrach}*† i {@dice 2d4} {@creature Aartuk Weedling|BAM|aartuk chwaścików}*",
               "{@dice 1d12}"
             ],
             [
               "03-09",
-              "1 {@creature archmage}† używający zaklęcia {@spell astral projection}",
+              "1 {@creature archmage||Arcymag}† używający zaklęcia {@spell astral projection||Projekcja Astralna}",
               "{@dice 1d10 + 3}"
             ],
             [
@@ -1715,7 +1715,7 @@
             ],
             [
               "12",
-              "1 {@creature cosmic horror|BAM}* (70 procent szans, że śpi)",
+              "1 {@creature cosmic horror|BAM|Kosmiczny Koszmar}* (70 procent szans, że śpi)",
               "{@dice 1d6}"
             ],
             [
@@ -1725,12 +1725,12 @@
             ],
             [
               "16-28",
-              "1 {@creature githyanki knight}† i {@dice 1d6} {@creature Githyanki Warrior||wojowników githyanki}†",
+              "1 {@creature githyanki knight||Githyanki Rycerz}† i {@dice 1d6} {@creature Githyanki Warrior||wojowników githyanki}†",
               "{@dice 1d10}"
             ],
             [
               "29-31",
-              "1 {@creature githyanki knight}† na grzbiecie {@creature young red dragon||młodego czerwonego smoka}",
+              "1 {@creature githyanki knight||Githyanki Rycerz}† na grzbiecie {@creature young red dragon||młodego czerwonego smoka}",
               "{@dice 1d8}"
             ],
             [
@@ -1745,7 +1745,7 @@
             ],
             [
               "39",
-              "1 {@creature mercane|BAM}*† i 1 {@creature beholder} jako ochroniarz",
+              "1 {@creature mercane|BAM}*† i 1 {@creature beholder||Obserwator} jako ochroniarz",
               "{@dice 1d8 + 4}"
             ],
             [
@@ -1780,7 +1780,7 @@
             ],
             [
               "53",
-              "1 {@creature monodrone}, który się zbuntował",
+              "1 {@creature monodrone||Monodron}, który się zbuntował",
               "{@dice 2d6 + 3}"
             ],
             [
@@ -1795,7 +1795,7 @@
             ],
             [
               "59-63",
-              "{@dice 3d6} {@creature Gray Scavver|BAM|szarych padlinożerców}*",
+              "{@dice 3d6} {@creature Gray Scavver|BAM|szare ścierwojady}*",
               "{@dice 1d8}"
             ],
             [
@@ -1810,7 +1810,7 @@
             ],
             [
               "67",
-              "1 {@creature starlight apparition|BAM}*",
+              "1 {@creature starlight apparition|BAM|Zjawa Blasku Gwiazd}*",
               "{@dice 2d6 + 2}"
             ],
             [
@@ -1846,32 +1846,32 @@
           "rows": [
             [
               "01-07",
-              "{@vehicle Bombard|AAG} Leviathan pod dowództwem Myrtle Hunt ({@creature giff warlord|BAM}*) z załogą: 8 {@creature Giff Shipmate|BAM|giffów marynarzy}* i 3 {@creature Mage||magów}†",
+              "{@vehicle Bombard|AAG|Bombarda} Leviathan pod dowództwem Myrtle Hunt ({@creature giff warlord|BAM|Giff Watażka}*) z załogą: 8 {@creature Giff Shipmate|BAM|giffów marynarzy}* i 3 {@creature Mage||magów}†",
               "{@dice 1d10 + 2}"
             ],
             [
               "08-16",
-              "{@vehicle Damselfly ship|AAG} Voidwinder pod dowództwem Kriga Kalu ({@creature hadozee explorer|BAM}*) z załogą: 1 {@creature drow}† i 7 {@creature Hadozee Shipmate|BAM|hadozee marynarzy}*",
+              "{@vehicle Damselfly ship|AAG|Statek Ważka} Voidwinder pod dowództwem Kriga Kalu ({@creature hadozee explorer|BAM|Hadozee Odkrywca}*) z załogą: 1 {@creature drow}† i 7 {@creature Hadozee Shipmate|BAM|hadozee marynarzy}*",
               "{@dice 2d6 + 3}"
             ],
             [
               "17-23",
-              "{@vehicle Flying fish ship|AAG} Horizon pod dowództwem Thaala Voda (zbuntowany {@creature mind flayer arcanist}†) z załogą: 9 {@creature Plasmoid Warrior|BAM|plazmoidów wojowników}*",
+              "{@vehicle Flying fish ship|AAG|Statek Latająca Ryba} Horizon pod dowództwem Thaala Voda (zbuntowany {@creature mind flayer arcanist||Pożeracz Umysłów Arkanista}†) z załogą: 9 {@creature Plasmoid Warrior|BAM|plazmoidów wojowników}*",
               "{@dice 1d12}"
             ],
             [
               "24-31",
-              "{@vehicle Hammerhead ship|AAG} Jander Sunstar pod dowództwem Veluny Valderak ({@creature vampirate captain|BAM}*) z załogą: 13 {@creature Vampirate|BAM|wampiratów}* i 1 {@creature priest}†",
+              "{@vehicle Hammerhead ship|AAG|Statek Głowomłot} Jander Sunstar pod dowództwem Veluny Valderak ({@creature vampirate captain|BAM|Kapitan Wampiratów}*) z załogą: 13 {@creature Vampirate|BAM|wampiratów}* i 1 {@creature priest||Duchowny}†",
               "{@dice 1d12}"
             ],
             [
               "32-36",
-              "{@vehicle Lamprey ship|AAG} Astral Prize z załogą: 15 {@creature Psurlon Ringer|BAM|podszywaczy psurlonów},*† w tym kapitan Uscath",
+              "{@vehicle Lamprey ship|AAG|Statek Minoga} Astral Prize z załogą: 15 {@creature Psurlon Ringer|BAM|podszywaczy psurlonów},*† w tym kapitan Uscath",
               "{@dice 1d12}"
             ],
             [
               "37-39",
-              "{@vehicle Living ship|AAG} Eldervine pod dowództwem Quetha ({@creature aartuk elder|BAM}*) z załogą: 2 {@creature Aartuk Starhorror|BAM|aartuk gwiezdne postrachy},*† 8 {@creature Aartuk Weedling|BAM|aartuk chwaścików}* i Eldervine ({@creature treant})",
+              "{@vehicle Living ship|AAG|Żywy Statek} Eldervine pod dowództwem Quetha ({@creature aartuk elder|BAM|Starszy Aartuk}*) z załogą: 2 {@creature Aartuk Starhorror|BAM|aartuk gwiezdne postrachy},*† 8 {@creature Aartuk Weedling|BAM|aartuk chwaścików}* i Eldervine ({@creature treant||Drzewiec})",
               "{@dice 1d10}"
             ],
             [
@@ -1881,52 +1881,52 @@
             ],
             [
               "46-50",
-              "{@vehicle Nightspider|AAG} Malevolence pod dowództwem Yeshka ({@creature neogi void hunter|BAM}*†) z załogą: 24 {@creature Neogi Pirate|BAM|piratów neogi}* i 5 {@creature Umber Hulk||umbrowych kadłubów}",
+              "{@vehicle Nightspider|AAG|Nocny Pająk} Malevolence pod dowództwem Yeshka ({@creature neogi void hunter|BAM|Łowca Pustki Neogi}*†) z załogą: 24 {@creature Neogi Pirate|BAM|piratów neogi}* i 5 {@creature Umber Hulk||umbrowych kolosów}",
               "{@dice 1d6}"
             ],
             [
               "51-55",
-              "{@vehicle Scorpion ship|AAG} Claws of Huraj pod dowództwem Huraja ({@creature hobgoblin captain}) z załogą: 1 {@creature bugbear} (pierwszy oficer), 8 {@creature Hobgoblin||hobgoblinów} i 2 hobgoblińskich {@creature Priest||duchownych}†",
+              "{@vehicle Scorpion ship|AAG|Statek Skorpion} Claws of Huraj pod dowództwem Huraja ({@creature hobgoblin captain||Kapitan Hobgoblinów}) z załogą: 1 {@creature bugbear||Straszak} (pierwszy oficer), 8 {@creature Hobgoblin||hobgoblinów} i 2 hobgoblińskich {@creature Priest||duchownych}†",
               "{@dice 1d12}"
             ],
             [
               "56-61",
-              "{@vehicle Shrike ship|AAG} Fedifensor pod dowództwem Yaja ({@creature githyanki xenomancer|BAM}*†) z załogą: 10 {@creature Githyanki Buccaneer|BAM|korsarzy githyanki}*†",
+              "{@vehicle Shrike ship|AAG|Statek Dzierzba} Fedifensor pod dowództwem Yaja ({@creature githyanki xenomancer|BAM|Githyanki Ksenomanta}*†) z załogą: 10 {@creature Githyanki Buccaneer|BAM|korsarzy githyanki}*†",
               "{@dice 1d12}"
             ],
             [
               "62-66",
-              "{@vehicle Space galleon|AAG} Eleventh pod dowództwem Xorphy Jedenaście Oczu ({@creature beholder}) z załogą: 1 {@creature spectator} (pierwszy oficer), 3 {@creature Cult Fanatic||fanatyków kultu}† i 16 {@creature Cultist||kultystów}",
+              "{@vehicle Space galleon|AAG|Galeon Kosmiczny} Eleventh pod dowództwem Xorphy Jedenaście Oczu ({@creature beholder||Obserwator}) z załogą: 1 {@creature spectator||Widz} (pierwszy oficer), 3 {@creature Cult Fanatic||fanatyków kultu}† i 16 {@creature Cultist||kultystów}",
               "{@dice 1d12}"
             ],
             [
               "67-72",
-              "{@vehicle Space galleon|AAG} Great Kindori pod dowództwem Mystana Potężnego ({@creature djinni}†) z załogą: 1 {@creature invisible stalker} (pierwszy oficer), 1 {@creature couatl},† 17 {@creature aarakocra} i 1 {@creature rug of smothering}",
+              "{@vehicle Space galleon|AAG|Galeon Kosmiczny} Great Kindori pod dowództwem Mystana Potężnego ({@creature djinni||Dżinn}†) z załogą: 1 {@creature invisible stalker||Niewidzialny Prześladowca} (pierwszy oficer), 1 {@creature couatl},† 17 {@creature aarakocra||Aarakokra} i 1 {@creature rug of smothering||Dusiący Dywan}",
               "{@dice 2d6 + 2}"
             ],
             [
               "73-78",
-              "{@vehicle Squid ship|AAG} Syken's Reach pod dowództwem pirata Arviglasa Sykena (ludzki {@creature bandit captain}) z załogą: 1 {@creature cambion}† (Tenebra, córka Sykena) i 11 {@creature Thug||zbirów}",
+              "{@vehicle Squid ship|AAG|Statek Kałamarnica} Syken's Reach pod dowództwem pirata Arviglasa Sykena (ludzki {@creature bandit captain||Kapitan Bandytów}) z załogą: 1 {@creature cambion||Kambion}† (Tenebra, córka Sykena) i 11 {@creature Thug||zbirów}",
               "{@dice 1d12}"
             ],
             [
               "79-84",
-              "{@vehicle Star moth|AAG} Apex pod dowództwem Xaleen ({@creature astral elf commander|BAM}*†) z załogą: 11 {@creature Astral Elf Warrior|BAM|astralnych elfów wojowników}* i 1 {@creature astral elf aristocrat|BAM}*†",
+              "{@vehicle Star moth|AAG|Gwiezdna Ćma} Apex pod dowództwem Xaleen ({@creature astral elf commander|BAM|Astralny Elf Dowódca}*†) z załogą: 11 {@creature Astral Elf Warrior|BAM|astralnych elfów wojowników}* i 1 {@creature astral elf aristocrat|BAM|Astralny Elf Arystokrata}*†",
               "{@dice 1d12}"
             ],
             [
               "85-90",
-              "{@vehicle Turtle ship|AAG} Snorkel pod dowództwem Shelby Norkel (gnomi {@creature mage}†) z załogą: 15 {@creature Autognome|BAM|autognomów}*",
+              "{@vehicle Turtle ship|AAG|Statek Żółw} Snorkel pod dowództwem Shelby Norkel (gnomi {@creature mage||Mag}†) z załogą: 15 {@creature Autognome|BAM|autognomów}*",
               "{@dice 1d10 + 3}"
             ],
             [
               "91-94",
-              "{@vehicle Tyrant ship|AAG} Doomdreamer z załogą: {@dice 2d4 + 2} {@creature Beholder||obserwatorów}",
+              "{@vehicle Tyrant ship|AAG|Statek Tyrana} Doomdreamer z załogą: {@dice 2d4 + 2} {@creature Beholder||obserwatorów}",
               "{@dice 1d8}"
             ],
             [
               "95-00",
-              "{@vehicle Wasp ship|AAG} Adventure, opuszczony i dryfujący (25 procent szans, że {@item spelljamming helm|AAG|hełm spelljammera} wciąż jest na pokładzie)",
+              "{@vehicle Wasp ship|AAG|Statek Osa} Adventure, opuszczony i dryfujący (25 procent szans, że {@item spelljamming helm|AAG|ster spelljammingowy} wciąż jest na pokładzie)",
               "-"
             ]
           ],
@@ -1942,7 +1942,7 @@
       "type": "entries",
       "name": "Odległość początkowa od statku do statku",
       "entries": [
-        "Na początku starcia MG decyduje, jak daleko statek znajduje się od wrogów. W tabeli Dystans spotkania początkowego podane są trzy możliwości. Im krótszy dystans, tym mniej czasu załogi mają na załadowanie broni i inne przygotowania.",
+        "Na początku starcia MG decyduje, jak daleko statek znajduje się od swoich wrogów. Trzy możliwości podano w tabeli Odległość Startowa Starcia. Im krótsza odległość, tym mniej czasu mają załogi na naładowanie broni i inne przygotowania.",
         {
           "type": "table",
           "colLabels": [
@@ -1964,7 +1964,7 @@
             ],
             [
               "1000 stóp",
-              "Poza zasięgiem większości broni dystansowych"
+              "Poza zasięgiem większości broni dystansowej"
             ]
           ]
         }
@@ -1979,7 +1979,7 @@
         {
           "type": "table",
           "colLabels": [
-            "Rozmiar istoty lub przedmiotu uderzonego",
+            "Rozmiar Uderzonego Stworzenia lub Obiektu",
             "Obrażenia obuchowe"
           ],
           "colStyles": [

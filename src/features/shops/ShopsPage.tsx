@@ -104,7 +104,7 @@ export function ShopsPage() {
           t('shops.tavern.meal', { tier: t(`shops.tavern.mealTiers.${tier}`) }),
         drink: (key) => t(`shops.tavern.drinks.${key}`),
       },
-      { id: crypto.randomUUID(), now: Date.now() },
+      { id: crypto.randomUUID(), now: Date.now(), classic: mode.mode === '2014' },
     );
     setDraft(next);
     setOpenId(null);

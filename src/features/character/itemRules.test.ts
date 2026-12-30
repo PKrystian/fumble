@@ -28,6 +28,7 @@ const numbers = (entry: ItemEntry) => {
     stealth: row.stealth,
     armorType: row.armorType,
     baseAc: row.baseAc,
+    weight: row.weight,
     damage: row.weapon?.damage,
     versatile: row.weapon?.versatile,
     codes: row.weapon?.codes,
@@ -89,6 +90,15 @@ describe('item rules', () => {
     const done = stored('1-shield', { rules: ITEM_RULES });
     expect(refresh(done)).toBe(done);
     expect(refreshedItem(own, [])).toBe(own);
+  });
+
+  it('repairs weights saved without their decimal point', () => {
+    const bolt = refresh(stored('crossbow-bolt', { weight: 75, rules: 1 }));
+    expect(bolt).toMatchObject({ weight: 0.075, rules: ITEM_RULES });
+    expect(refresh(stored('crossbow-bolt', { weight: 2, rules: 1 })).weight).toBe(2);
+    expect(refresh(stored('1-shield', { rules: 1, bonuses: { ac: 5 } })).bonuses).toEqual(
+      { ac: 5 },
+    );
   });
 
   it('refreshes only rows that need it', () => {

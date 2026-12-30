@@ -42,9 +42,9 @@
     "ruleType": "Podstawowa"
   },
   "save": {
-    "name": "Rzut Obronny",
+    "name": "Rzut na Obronę",
     "entries": [
-      "Rzut Obronny (ang. Save) to inna nazwa {@variantrule Saving Throw|XPHB|rzutu obronnego}."
+      "Rzut na obronę to skrótowe określenie {@variantrule Saving Throw|XPHB|rzutu obronnego}."
     ],
     "ruleType": "Podstawowa"
   },
@@ -316,7 +316,7 @@
   "resistance": {
     "name": "Odporność",
     "entries": [
-      "Jeśli masz Odporność Częściową na {@variantrule Damage Types|XPHB|typ obrażeń}, obrażenia tego typu są wobec ciebie zmniejszone o połowę (zaokrąglając w dół). Odporność Częściowa jest stosowana tylko raz do danego przypadku obrażeń."
+      "Jeśli masz Odporność na {@variantrule Damage Types|XPHB|typ obrażeń}, obrażenia tego typu są wobec ciebie zmniejszone o połowę (zaokrąglając w dół). Odporność jest stosowana tylko raz do danego przypadku obrażeń."
     ],
     "ruleType": "Podstawowa"
   },
@@ -358,7 +358,7 @@
   "hover": {
     "name": "Zawisanie",
     "entries": [
-      "Niektóre stworzenia mogą zawisać, co zaznaczono w ich kartach statystyk, a niektóre zaklęcia i inne efekty przyznają zdolność zawisania. Zawisanie podczas {@variantrule Flying|XPHB|latania} zapobiega upadkowi w pewnych okolicznościach."
+      "Niektóre stworzenia mogą zawisać, co zaznaczono w ich blokach statystyk, a niektóre zaklęcia i inne efekty przyznają zdolność zawisania. Zawisanie podczas {@variantrule Flying|XPHB|latania} zapobiega upadkowi w pewnych okolicznościach."
     ],
     "ruleType": "Podstawowa"
   },
@@ -379,7 +379,7 @@
   "size": {
     "name": "Rozmiar",
     "entries": [
-      "Stworzenie lub obiekt należy do kategorii rozmiaru: Malutki, Mały, Średni, Duży, Wielki lub Gigantyczny. Rozmiar stworzenia określa, ile miejsca zajmuje ono w walce. Rozmiar obiektu wpływa na jego {@variantrule Hit Points|XPHB|punkty wytrzymałości}."
+      "Stworzenie lub obiekt należy do kategorii rozmiaru: Malutki, Mały, Średni, Duży, Wielki lub Gigantyczny. Rozmiar stworzenia określa, ile miejsca zajmuje ono w walce. Rozmiar obiektu wpływa na jego {@variantrule Hit Points|XPHB|punktach wytrzymałości}."
     ],
     "ruleType": "Podstawowa"
   },
@@ -414,7 +414,7 @@
   "skill": {
     "name": "Umiejętność",
     "entries": [
-      "Umiejętność to {@book area of specialization|XPHB|1|Lista Umiejętności} powiązany z testem cechy. Jeśli masz biegłość w umiejętności, możesz dodać swój {@variantrule Proficiency|XPHB|Premia Biegłości} podczas wykonywania testu cechy powiązanego z tą umiejętnością."
+      "Umiejętność to {@book obszar specjalizacji|XPHB|1|obszar specjalizacji} powiązany z testem cechy. Jeśli masz biegłość w umiejętności, możesz dodać swoją {@variantrule Proficiency|XPHB|Premię Biegłości} podczas wykonywania testu cechy powiązanego z tą umiejętnością."
     ],
     "ruleType": "Podstawowa"
   },
@@ -587,14 +587,14 @@
   "saving-throw": {
     "name": "Rzut Obronny",
     "entries": [
-      "Rzut obronny - zwany też ratunkowym - reprezentuje próbę uniknięcia lub oparcia się zagrożeniu. Zwykle wykonujesz rzut obronny tylko wtedy, gdy zasada tego wymaga, ale możesz zdecydować się na nieudany rzut bez rzucania kośćmi. Wynik rzutu obronnego jest opisany w efekcie, który go wywołał. Jeśli cel jest zmuszony do wykonania rzutu obronnego, a nie posiada użytej w nim wartości cechy, cel automatycznie zawodzi."
+      "Rzut obronny, zwany też rzutem na obronę, to próba uniknięcia zagrożenia lub oparcia się mu. Zwykle wykonujesz rzut obronny tylko wtedy, gdy zasada tego wymaga, ale możesz zdecydować się na niepowodzenie bez rzucania kośćmi. Wynik rzutu obronnego jest opisany w efekcie, który go wywołał. Jeśli cel jest zmuszony do wykonania rzutu obronnego, a nie posiada użytej w nim wartości cechy, rzut automatycznie się nie udaje."
     ],
     "ruleType": "Podstawowa"
   },
   "simultaneous-effects": {
     "name": "Efekty Jednoczesne",
     "entries": [
-      "Jeśli w tej samej turze dzieją się dwie lub więcej rzeczy jednocześnie, osoba przy tabeli - gracz lub MG, którego to jest tura - decyduje o kolejności, w jakiej się one dzieją. Na przykład, jeśli dwa efekty występują na początku tury {@variantrule Player Character|XPHB|postaci gracza}, gracz decyduje, który z efektów następuje pierwszy."
+      "Jeśli w tej samej turze dzieją się dwie lub więcej rzeczy jednocześnie, osoba przy stole - gracz lub MG, którego to jest tura - decyduje o kolejności, w jakiej się one dzieją. Na przykład, jeśli dwa efekty występują na początku tury {@variantrule Player Character|XPHB|postaci gracza}, gracz decyduje, który z efektów następuje pierwszy."
     ],
     "otherVersions": [
       {
@@ -628,8 +628,8 @@
   "expertise": {
     "name": "Ekspertyza",
     "entries": [
-      "Ekspertyza to cecha wzmacniająca twoje użycie biegłości w umiejętności. Gdy wykonujesz test cechy z biegłością w umiejętności, w której masz Ekspertyzę, twój {@variantrule Proficiency|XPHB|Premia Biegłości} jest podwajany dla tego testu, chyba że premia jest podwajany przez inną cechę.",
-      "Jeśli zyskujesz Ekspertyzę, zyskujesz ją w jednej {@variantrule skill|XPHB|Umiejętność}, w której masz biegłość. Nie możesz mieć Ekspertyzy w tej samej biegłości w umiejętności więcej niż raz."
+      "Ekspertyza to cecha wzmacniająca twoje użycie biegłości w umiejętności. Gdy wykonujesz test cechy z biegłością w umiejętności, w której masz Ekspertyzę, twoja {@variantrule Proficiency|XPHB|Premia Biegłości} jest podwajana dla tego testu, chyba że premia jest podwajana przez inną cechę.",
+      "Jeśli zyskujesz Ekspertyzę, zyskujesz ją w jednej {@variantrule skill|XPHB|Umiejętności}, w której masz biegłość. Nie możesz mieć Ekspertyzy w tej samej biegłości w umiejętności więcej niż raz."
     ],
     "ruleType": "Podstawowa"
   },
@@ -669,7 +669,7 @@
   "armor-training": {
     "name": "Wyszkolenie w Pancerzu",
     "entries": [
-      "Wyszkolenie w pancerzu pozwala ci używać pancerza danej kategorii bez następujących wad. Jeśli nosisz {@filter Lekki|items|type=Light Armor}, {@filter Średni|items|type=Medium Armor} lub {@filter Ciężki|items|type=Heavy Armor} pancerz i nie masz w nim wyszkolenia, masz {@variantrule Disadvantage|XPHB|utrudnienie} do każdego {@variantrule D20 Test|XPHB|testu k20} obejmującego Siłę lub Zręczność i nie możesz rzucać zaklęć. Jeśli używasz {@item Shield|XPHB|Tarcza} i nie masz w niej wyszkolenia, nie zyskujesz jej premii do KP."
+      "Wyszkolenie w pancerzu pozwala ci używać pancerza danej kategorii bez następujących wad. Jeśli nosisz {@filter Lekki|items|type=Light Armor}, {@filter Średni|items|type=Medium Armor} lub {@filter Ciężki|items|type=Heavy Armor} pancerz i nie masz w nim wyszkolenia, masz {@variantrule Disadvantage|XPHB|utrudnienie} do każdego {@variantrule D20 Test|XPHB|testu k20} obejmującego Siłę lub Zręczność i nie możesz rzucać zaklęć. Jeśli używasz {@item Shield|XPHB|Tarczy} i nie masz w niej wyszkolenia, nie zyskujesz jej premii do KP."
     ],
     "ruleType": "Podstawowa"
   },
@@ -842,7 +842,7 @@
   "simultaneous-effects-xge": {
     "name": "Efekty Jednoczesne",
     "entries": [
-      "Większość efektów w grze zachodzi kolejno, zgodnie z porządkiem ustalonym przez zasady lub MG. W rzadkich przypadkach efekty mogą zachodzić jednocześnie, zwłaszcza na początku lub końcu tury stworzenia. Jeśli dwie lub więcej rzeczy dzieje się jednocześnie w turze postaci lub potwora, osoba przy tabeli - gracz lub MG - kontrolująca to stworzenie decyduje o kolejności, w jakiej te rzeczy się dzieją. Na przykład, jeśli dwa efekty występują na końcu tury postaci gracza, gracz decyduje, który z nich następuje pierwszy."
+      "Większość efektów w grze zachodzi kolejno, zgodnie z porządkiem ustalonym przez zasady lub MG. W rzadkich przypadkach efekty mogą zachodzić jednocześnie, zwłaszcza na początku lub końcu tury stworzenia. Jeśli dwie lub więcej rzeczy dzieje się jednocześnie w turze postaci lub potwora, osoba przy stole - gracz lub MG - kontrolująca to stworzenie decyduje o kolejności, w jakiej te rzeczy się dzieją. Na przykład, jeśli dwa efekty występują na końcu tury postaci gracza, gracz decyduje, który z nich następuje pierwszy."
     ],
     "hidden": true,
     "otherVersions": [
@@ -917,7 +917,7 @@
     "entries": [
       "Pobożna postać może spędzić czas między przygodami na odprawianiu świętych obrzędów w świątyni związanej z bóstwem, które czci. Między obrzędami postać spędza czas na medytacji i modlitwie.",
       "Postać będąca kapłanem świątyni może przewodniczyć tym obrzędom, do których mogą należeć śluby, pogrzeby i święcenia. Osoba świecka może składać ofiary w świątyni lub pomagać kapłanowi w obrzędzie.",
-      "Postać, która spędzi co najmniej 10 dni na odprawianiu świętych obrzędów, zyskuje {@book inspiration|PHB|4|Inspiracja} (opisaną w rozdziale 4 {@book Podręcznika Gracza|PHB}) na początku każdego dnia przez następne {@dice 2d6} dni."
+      "Postać, która spędzi co najmniej 10 dni na odprawianiu świętych obrzędów, zyskuje {@book inspirację|PHB|4|Inspiracja} (opisaną w rozdziale 4 {@book Podręcznika Gracza|PHB}) na początku każdego dnia przez następne {@dice 2d6} dni."
     ],
     "ruleType": "Opcjonalna"
   },
@@ -941,7 +941,7 @@
   "encumbrance": {
     "name": "Obciążenie",
     "entries": [
-      "Zasady dźwigania i noszenia są celowo proste. Oto wariant, jeśli szukasz bardziej szczegółowych zasad określających, jak postać jest utrudniona przez wagę ekwipunku. Używając tego wariantu, zignoruj kolumnę Siły w tabeli Pancerzy w {@book chapter 5|PHB|5|Pancerze i Tarcze}.",
+      "Zasady dźwigania i noszenia są celowo proste. Oto wariant, jeśli szukasz bardziej szczegółowych zasad określających, jak postać jest utrudniona przez wagę ekwipunku. Używając tego wariantu, zignoruj kolumnę Siły w tabeli Pancerzy w {@book rozdziale 5|PHB|5|Pancerze i Tarcze}.",
       "Jeśli niesiesz wagę przekraczającą 5-krotność twojej wartości Siły, jesteś obciążony, co oznacza, że twoja szybkość spada o 10 stóp.",
       "Jeśli niesiesz wagę przekraczającą 10-krotność twojej wartości Siły, aż do maksymalnej nośności, jesteś zamiast tego mocno obciążony, co oznacza, że twoja szybkość spada o 20 stóp i masz utrudnienie do testów cech, rzutów ataku oraz rzutów obronnych wykorzystujących Siłę, Zręczność lub Kondycję."
     ],
@@ -950,7 +950,7 @@
   "challenge-rating": {
     "name": "Skala Wyzwania",
     "entries": [
-      "Skala Wyzwania (SW) podsumowuje zagrożenie, jakie {@variantrule Monster|XPHB|potwór} stanowi dla grupy czterech {@variantrule Player Character|XPHB|postaci graczy}. Porównaj PW {@variantrule Monster|XPHB|potwora} z poziomem postaci. Jeśli PW jest wyższy, {@variantrule Monster|XPHB|potwór} prawdopodobnie stanowi zagrożenie. Jeśli PW jest niższy, {@variantrule Monster|XPHB|potwór} prawdopodobnie stanowi niewielkie zagrożenie. Jednak okoliczności i liczba {@variantrule Player Character|XPHB|postaci graczy} mogą znacząco zmienić, jak groźny jest {@variantrule Monster|XPHB|potwór} w rzeczywistej rozgrywce. {@book Przewodnik Mistrza Podziemi|XDMG} zawiera wskazówki dla MG dotyczące używania PW podczas planowania potencjalnych {@variantrule Encounter|XPHB|starć} bojowych."
+      "Skala Wyzwania (SW) podsumowuje zagrożenie, jakie {@variantrule Monster|XPHB|potwór} stanowi dla grupy czterech {@variantrule Player Character|XPHB|postaci graczy}. Porównaj SW {@variantrule Monster|XPHB|potwora} z poziomem postaci. Jeśli SW jest wyższy, {@variantrule Monster|XPHB|potwór} prawdopodobnie stanowi zagrożenie. Jeśli SW jest niższy, {@variantrule Monster|XPHB|potwór} prawdopodobnie stanowi niewielkie zagrożenie. Jednak okoliczności i liczba {@variantrule Player Character|XPHB|postaci graczy} mogą znacząco zmienić, jak groźny jest {@variantrule Monster|XPHB|potwór} w rzeczywistej rozgrywce. {@book Przewodnik Mistrza Podziemi|XDMG} zawiera wskazówki dla MG dotyczące używania SW podczas planowania potencjalnych {@variantrule Encounter|XPHB|starć} bojowych."
     ],
     "ruleType": "Podstawowa"
   },
@@ -974,7 +974,7 @@
   "damage-types": {
     "name": "Typy Obrażeń",
     "entries": [
-      "Ataki i inne szkodliwe efekty zadają różne typy obrażeń. Typy obrażeń nie mają własnych zasad, ale inne zasady, jak Odporność Częściowa, opierają się na typach. Tabela Typów Obrażeń zawiera przykłady pomagające MG przypisać typ nowemu efektowi.",
+      "Ataki i inne szkodliwe efekty zadają różne typy obrażeń. Typy obrażeń nie mają własnych zasad, ale inne zasady, jak Odporność, opierają się na typach. Tabela Typów Obrażeń zawiera przykłady pomagające MG przypisać typ nowemu efektowi.",
       {
         "type": "table",
         "caption": "Typy Obrażeń",
@@ -1149,7 +1149,7 @@
   "feats": {
     "name": "Atuty",
     "entries": [
-      "Biegłość bojowa (ang. feat) reprezentuje talent lub obszar specjalizacji, który daje postaci specjalne zdolności. Ucieleśnia trening, doświadczenie i umiejętności wykraczające poza to, co daje klasa.",
+      "Atut (ang. feat) oznacza talent lub obszar specjalizacji, który daje postaci specjalne zdolności. Ucieleśnia trening, doświadczenie i umiejętności wykraczające poza to, co daje klasa.",
       "Na pewnych poziomach twoja klasa daje ci cechę Zwiększenie Wartości Cech. Korzystając z opcjonalnej zasady biegłości bojowych, możesz zrezygnować z tej cechy, by zamiast niej wybrać biegłość bojową. Każdą biegłość bojową możesz wziąć tylko raz, chyba że jej opis stanowi inaczej.",
       "Musisz spełniać wszelkie wymagania wstępne określone w biegłości bojowej, by ją wziąć. Jeśli kiedykolwiek stracisz wymóg wstępny biegłości bojowej, nie możesz z niej korzystać, dopóki nie odzyskasz tego wymogu. Na przykład biegłość bojowa Chwytacz wymaga Siły 13 lub wyższej. Jeśli twoja Siła spadnie poniżej 13 z jakiegoś powodu - na przykład przez wyniszczającą klątwę - nie możesz korzystać z Chwytacza, dopóki twoja Siła nie zostanie przywrócona.",
       "Zobacz {@5etools sekcję Biegłości Bojowe|feats.html}, by dowiedzieć się więcej."
@@ -1210,7 +1210,7 @@
   "player-characters-as-vampires": {
     "name": "Postacie Graczy jako Wampiry",
     "entries": [
-      "Statystyki gry postaci gracza przemienionej w {@creature vampire spawn||Przychówek Wampira}, a następnie w {@creature vampire||Wampir}, nie zmieniają się, z wyjątkiem tego, że wartości Siły, Zręczności i Kondycji postaci stają się 18, jeśli nie są wyższe. Dodatkowo postać zyskuje odporności na obrażenia wampira, {@sense darkvision}, cechy i akcje. Rzuty ataku i obrażenia dla ataków wampira opierają się na Sile. ST rzutu obronnego przeciw Oczarowaniu wynosi 8 plus premia biegłości wampira plus modyfikator Charyzmy wampira. Charakter postaci staje się praworządny zły, a MG może przejąć kontrolę nad postacią, dopóki wampiryzm nie zostanie odwrócony zaklęciem {@spell wish||Życzenie} lub postać nie zostanie zabita i wskrzeszona.",
+      "Statystyki gry postaci gracza przemienionej w {@creature vampire spawn||Przychówek Wampira}, a następnie w {@creature vampire||Wampira}, nie zmieniają się, z wyjątkiem tego, że wartości Siły, Zręczności i Kondycji postaci stają się 18, jeśli nie są wyższe. Dodatkowo postać zyskuje odporności na obrażenia wampira, {@sense darkvision}, cechy i akcje. Rzuty ataku i obrażenia dla ataków wampira opierają się na Sile. ST rzutu obronnego przeciw Oczarowaniu wynosi 8 plus premia biegłości wampira plus modyfikator Charyzmy wampira. Charakter postaci staje się praworządny zły, a MG może przejąć kontrolę nad postacią, dopóki wampiryzm nie zostanie odwrócony zaklęciem {@spell wish||Życzenie} lub postać nie zostanie zabita i wskrzeszona.",
       {
         "type": "entries",
         "name": "Jiangshi",
@@ -1268,8 +1268,8 @@
   "proficiency-dice": {
     "name": "Kości Biegłości",
     "entries": [
-      "Ta opcjonalna zasada zastępuje premia biegłości postaci kością biegłości, dodając więcej losowości do gry i czyniąc biegłość mniej wiarygodnym wskaźnikiem mistrzostwa. Zamiast dodawać premia biegłości do testu cechy, rzutu ataku lub rzutu obronnego, gracz rzuca kością. Tabela Kości Biegłości pokazuje, jaką kość lub kości rzucić, w zależności od poziomu postaci.",
-      "Zawsze, gdy cecha, jak Ekspertyza łotrzyka, pozwala postaci podwoić premia biegłości, gracz rzuca kością biegłości postaci dwukrotnie zamiast raz.",
+      "Ta opcjonalna zasada zastępuje premię biegłości postaci kością biegłości, dodając więcej losowości do gry i czyniąc biegłość mniej wiarygodnym wskaźnikiem mistrzostwa. Zamiast dodawać premię biegłości do testu cechy, rzutu ataku lub rzutu obronnego, gracz rzuca kością. Tabela Kości Biegłości pokazuje, jaką kość lub kości rzucić, w zależności od poziomu postaci.",
+      "Zawsze, gdy cecha, jak Ekspertyza łotrzyka, pozwala postaci podwoić premię biegłości, gracz rzuca kością biegłości postaci dwukrotnie zamiast raz.",
       "Ta opcja jest przeznaczona dla postaci graczy i postaci niezależnych, które mają poziomy, w przeciwieństwie do potworów, które ich nie mają.",
       {
         "type": "table",
@@ -1358,7 +1358,7 @@
   "improvised-weapons": {
     "name": "Broń Improwizowana",
     "entries": [
-      "Broń improwizowana to obiekt używany jako prowizoryczna broń, jak potłuczone szkło, noga tabeli czy patelnia. Broń Prosta lub Wojskowa również liczy się jako broń improwizowana, jeśli jest używana w sposób sprzeczny z jej przeznaczeniem; jeśli używasz broni Dystansowej do ataku wręcz lub rzucasz bronią do Walki Wręcz, która nie ma właściwości Rzucana, broń liczy się jako improwizowana. Broń improwizowana podlega poniższym zasadom.",
+      "Broń improwizowana to obiekt używany jako prowizoryczna broń, jak potłuczone szkło, noga od stołu czy patelnia. Broń Prosta lub Wojskowa również liczy się jako broń improwizowana, jeśli jest używana w sposób sprzeczny z jej przeznaczeniem; jeśli używasz broni dystansowej do ataku wręcz lub rzucasz bronią do Walki Wręcz, która nie ma właściwości Miotana, broń liczy się jako improwizowana. Broń improwizowana podlega poniższym zasadom.",
       {
         "type": "entries",
         "entries": [
@@ -1366,7 +1366,7 @@
             "type": "entries",
             "name": "Biegłość",
             "entries": [
-              "Nie dodawaj swojego {@variantrule Proficiency|XPHB|Bonusu Biegłości} do rzutów ataku bronią improwizowaną."
+              "Nie dodawaj swojej {@variantrule Proficiency|XPHB|Premii Biegłości} do rzutów ataku bronią improwizowaną."
             ]
           },
           {
@@ -1387,7 +1387,7 @@
             "type": "entries",
             "name": "Odpowiedniki Broni",
             "entries": [
-              "Jeśli broń improwizowana przypomina broń Prostą lub Wojskową, MG może uznać, że funkcjonuje ona jak ta broń i stosuje jej zasady. Na przykład MG może potraktować nogę tabeli jak {@item Club|XPHB|Maczuga}."
+              "Jeśli broń improwizowana przypomina broń prostą lub Wojskową, MG może uznać, że funkcjonuje ona jak ta broń i stosuje jej zasady. Na przykład MG może potraktować nogę tabeli jak {@item Club|XPHB|Maczuga}."
             ]
           }
         ]
@@ -1476,7 +1476,7 @@
         "items": [
           "{@variantrule Cone [Area of Effect]|XPHB|Stożek}",
           "{@variantrule Cube [Area of Effect]|XPHB|Sześcian}",
-          "{@variantrule Cylinder [Area of Effect]|XPHB|Cylinder}",
+          "{@variantrule Cylinder [Area of Effect]|XPHB|Walec}",
           "{@variantrule Emanation [Area of Effect]|XPHB|Emanacja}",
           "{@variantrule Line [Area of Effect]|XPHB|Linia}",
           "{@variantrule Sphere [Area of Effect]|XPHB|Kula}"
@@ -1490,7 +1490,7 @@
   "skills-with-different-abilities": {
     "name": "Umiejętności z Innymi Cechami",
     "entries": [
-      "Zwykle twoja biegłość w umiejętności odnosi się tylko do konkretnego rodzaju testu cechy. Biegłość w {@skill Athletics}, na przykład, zazwyczaj odnosi się do testów Siły. W niektórych sytuacjach jednak twoja biegłość może rozsądnie odnosić się do innego rodzaju testu. W takich przypadkach MG może poprosić o test z niezwykłą kombinacją cechy i umiejętności, albo ty możesz zapytać swojego MG, czy możesz zastosować biegłość do innego testu. Na przykład, jeśli musisz przepłynąć z wyspy przybrzeżnej na stały ląd, twój MG może wezwać do testu Kondycji, by sprawdzić, czy masz wytrzymałość, by dopłynąć tak daleko. W tym przypadku twój MG może pozwolić ci zastosować biegłość w {@skill Athletics} i poprosić o test Kondycji ({@skill Athletics}). Jeśli więc jesteś biegły w {@skill Athletics}, stosujesz swoją premię biegłości do testu Kondycji, tak jak zwykle robiłbyś to przy teście Siły ({@skill Athletics}). Podobnie, gdy twój pół-orkowy barbarzyńca używa pokazu surowej siły, by zastraszyć wroga, twój MG może poprosić o test Siły ({@skill Intimidation}), mimo że {@skill Intimidation} zwykle wiąże się z Charyzmą."
+      "Zwykle twoja biegłość w umiejętności odnosi się tylko do konkretnego rodzaju testu cechy. Biegłość w {@skill Athletics||Atletyce}, na przykład, zazwyczaj odnosi się do testów Siły. W niektórych sytuacjach jednak twoja biegłość może rozsądnie odnosić się do innego rodzaju testu. W takich przypadkach MG może poprosić o test z niezwykłą kombinacją cechy i umiejętności, albo ty możesz zapytać swojego MG, czy możesz zastosować biegłość do innego testu. Na przykład, jeśli musisz przepłynąć z wyspy przybrzeżnej na stały ląd, twój MG może wezwać do testu Kondycji, by sprawdzić, czy masz wytrzymałość, by dopłynąć tak daleko. W tym przypadku twój MG może pozwolić ci zastosować biegłość w {@skill Athletics||Atletyce} i poprosić o test Kondycji ({@skill Athletics}). Jeśli więc jesteś biegły w {@skill Athletics||Atletyce}, stosujesz swoją premię biegłości do testu Kondycji, tak jak zwykle robiłbyś to przy teście Siły ({@skill Athletics}). Podobnie, gdy twój pół-orkowy barbarzyńca używa pokazu surowej siły, by zastraszyć wroga, twój MG może poprosić o test Siły ({@skill Intimidation}), mimo że {@skill Intimidation} zwykle wiąże się z Charyzmą."
     ],
     "ruleType": "Wariant"
   },
@@ -1729,7 +1729,7 @@
   "scroll-mishaps": {
     "name": "Wypadki ze Zwojem",
     "entries": [
-      "Stworzenie, które próbuje i nie zdoła rzucić zaklęcia ze {@item spell scroll}, musi wykonać rzut obronny na Inteligencję o {@dc 10}. Jeśli rzut obronny się nie powiedzie, rzuć na tabeli Wypadek ze Zwojem.",
+      "Stworzenie, które próbuje i nie zdoła rzucić zaklęcia ze {@item spell scroll||Zwoju Zaklęcia}, musi wykonać rzut obronny na Inteligencję o {@dc 10}. Jeśli rzut obronny się nie powiedzie, rzuć na tabeli Wypadek ze Zwojem.",
       {
         "type": "table",
         "caption": "Wypadek ze Zwojem",
@@ -1789,7 +1789,7 @@
             "type": "entries",
             "name": "Jeden Chwyt na Rękę",
             "entries": [
-              "Stworzenie musi mieć wolną rękę, by chwycić inne stworzenie. Niektóre karty statystyk i efekty w grze pozwalają stworzeniu chwytać za pomocą macki, paszczy lub innej części ciała. Niezależnie od tego, jakiej części użyje chwytający, może chwycić nią tylko jedno stworzenie naraz i nie może użyć tej części, by zaatakować inny cel, chyba że zakończy chwyt."
+              "Stworzenie musi mieć wolną rękę, by chwycić inne stworzenie. Niektóre bloki statystyk i efekty w grze pozwalają stworzeniu chwytać za pomocą macki, paszczy lub innej części ciała. Niezależnie od tego, jakiej części użyje chwytający, może chwycić nią tylko jedno stworzenie naraz i nie może użyć tej części, by zaatakować inny cel, chyba że zakończy chwyt."
             ]
           },
           {
@@ -1872,7 +1872,7 @@
   "downtime-activity-crafting": {
     "name": "Aktywność w Czasie Wolnym: Rzemiosło",
     "entries": [
-      "Możesz wytwarzać niemagiczne przedmioty, w tym ekwipunek przygodowy i dzieła sztuki. Musisz być biegły w narzędziach związanych z przedmiotem, który próbujesz stworzyć (zazwyczaj narzędziach rzemieślniczych). Możesz też potrzebować dostępu do specjalnych materiałów lub miejsc niezbędnych do jego stworzenia. Na przykład ktoś biegły w {@item smith's tools|phb|Narzędzia Kowala} potrzebuje kuźni, by wykonać miecz lub zbroję.",
+      "Możesz wytwarzać niemagiczne przedmioty, w tym ekwipunek przygodowy i dzieła sztuki. Musisz być biegły w narzędziach związanych z przedmiotem, który próbujesz stworzyć (zazwyczaj narzędziach rzemieślniczych). Możesz też potrzebować dostępu do specjalnych materiałów lub miejsc niezbędnych do jego stworzenia. Na przykład ktoś biegły w {@item smith's tools|phb|Narzędziach Kowala} potrzebuje kuźni, by wykonać miecz lub zbroję.",
       "Za każdy dzień czasu wolnego spędzony na rzemiośle możesz wytworzyć jeden lub więcej przedmiotów o łącznej wartości rynkowej nieprzekraczającej 5 sz, i musisz zużyć surowce o wartości połowy tej łącznej wartości rynkowej. Jeśli przedmiot, który chcesz wytworzyć, ma wartość rynkową większą niż 5 sz, robisz postępy każdego dnia w krokach po 5 sz, dopóki nie osiągniesz wartości rynkowej przedmiotu. Na przykład zbroja płytowa (wartość rynkowa 1500 sz) zajmuje 300 dni samodzielnego wytwarzania.",
       "Wielu postaci może połączyć wysiłki nad wytwarzaniem pojedynczego przedmiotu, pod warunkiem że wszystkie mają biegłość w wymaganych narzędziach i pracują razem w tym samym miejscu. Każda postać wnosi wysiłek warty 5 sz za każdy dzień spędzony na pomocy w wytwarzaniu przedmiotu. Na przykład trzy postacie z wymaganą biegłością w narzędziach i odpowiednim zapleczem mogą wytworzyć zbroję płytową w 100 dni, przy łącznym koszcie 750 sz.",
       "Podczas rzemiosła możesz utrzymywać skromny styl życia bez konieczności płacenia 1 sz dziennie, lub wygodny styl życia za połowę normalnego kosztu (zob. rozdział 5, więcej informacji o kosztach stylu życia)."
@@ -1942,8 +1942,8 @@
     "entries": [
       "Czasem losowość rzutu {@dice d20} prowadzi do absurdalnych wyników. Załóżmy, że drzwi wymagają testu Siły o {@dc 15}, by je wyważyć. Wojownik o Sile 20 może bezradnie miotać się przy drzwiach z powodu pechowych rzutów. Tymczasem łotrzyk o Sile 10 wyrzuca naturalną 20 przy pierwszym teście i wyrywa drzwi z zawiasów.",
       "Jeśli takie wyniki cię irytują, zezwól na automatyczny sukces w testach dla postaci o wysokich wartościach cech. Zgodnie z tą opcjonalną zasadą postać automatycznie zdaje każdy test cechy o ST niższej lub równej odpowiedniej wartości cechy minus 5. Tak więc w powyższym przykładzie wojownik automatycznie wyważyłby drzwi. Ta zasada nie dotyczy konkurencji, rzutów obronnych ani rzutów ataku.",
-      "Wadą tego podejścia jest jego przewidywalność. Gdy wartość cechy postaci osiągnie 20, testy {@dc 15} i niższych przy użyciu tej umiejętności stają się automatycznymi sukcesami. Sprytni gracze będą wtedy zawsze starali się dopasować postać z najwyższą wartością cechy w danym teście. Jeśli chcesz mieć pewne ryzyko awarii, musisz ustawić wyższe ST.Może to jednak jedynie pogorszyć problem, który próbujesz rozwiązać: wyższe ST wymagają częstszych rzutów kostkami, a zatem jeszcze bardziej polegają na szczęściu.",
-      "Możesz zmodyfikować tę zasadę, by uwzględnić biegłości, korzystając z dodatkowej opcji. Jeśli postać może zastosować premia biegłości do testu, automatycznie odnosi sukces, jeśli jego ST jest mniejsza lub równa odpowiedniej wartości cechy. Jeśli nie przeszkadza ci przewidywalność i potrafisz oprzeć się pokusie zwiększania ST, możesz odkryć, że ten wariant przyspiesza rozgrywkę i skupia uwagę na naprawdę trudnych, napiętych sytuacjach."
+      "Wadą tego podejścia jest jego przewidywalność. Gdy wartość cechy postaci osiągnie 20, testy {@dc 15} i niższych przy użyciu tej umiejętności stają się automatycznymi sukcesami. Sprytni gracze będą wtedy zawsze starali się dopasować postać z najwyższą wartością cechy w danym teście. Jeśli chcesz mieć pewne ryzyko awarii, musisz ustawić wyższe ST. Może to jednak jedynie pogorszyć problem, który próbujesz rozwiązać: wyższe ST wymagają częstszych rzutów kostkami, a zatem jeszcze bardziej polegają na szczęściu.",
+      "Możesz zmodyfikować tę zasadę, by uwzględnić biegłości, korzystając z dodatkowej opcji. Jeśli postać może zastosować premię biegłości do testu, automatycznie odnosi sukces, jeśli jego ST jest mniejsza lub równa odpowiedniej wartości cechy. Jeśli nie przeszkadza ci przewidywalność i potrafisz oprzeć się pokusie zwiększania ST, możesz odkryć, że ten wariant przyspiesza rozgrywkę i skupia uwagę na naprawdę trudnych, napiętych sytuacjach."
     ],
     "ruleType": "Wariant opcjonalny"
   },
@@ -1959,21 +1959,21 @@
             "type": "entries",
             "name": "Obrażenia",
             "entries": [
-              "Wykonujesz rzut ataku przeciwko celowi. Twoja premia do rzutu równa się twojemu modyfikatorowi Siły plus twój {@variantrule Proficiency|XPHB|Premia Biegłości}. Przy trafieniu cel otrzymuje obrażenia obuchowe równe 1 plus twój modyfikator Siły."
+              "Wykonujesz rzut ataku przeciwko celowi. Twoja premia do rzutu równa się twojemu modyfikatorowi Siły plus twoja {@variantrule Proficiency|XPHB|Premia Biegłości}. Przy trafieniu cel otrzymuje obrażenia obuchowe równe 1 plus twój modyfikator Siły."
             ]
           },
           {
             "type": "entries",
             "name": "Chwyt",
             "entries": [
-              "Cel musi odnieść sukces w zakresie Siły lub Zręczności {@variantrule Saving Throw|XPHB|rzut obronny} (wybiera który) lub musi spełnić stan {@condition Grappled|XPHB|Chwycony}.ST dla {@variantrule Saving Throw|XPHB|rzut obronny} i wszelkich prób ucieczki wynosi 8 plus twój modyfikator Siły i {@variantrule Proficiency|XPHB|Premia Biegłości}.Chwytanie to jest możliwe tylko wtedy, gdy cel jest nie więcej niż o jeden rozmiar większy od ciebie i masz wolną rękę, aby go chwycić."
+              "Cel musi wykonać udany {@variantrule Saving Throw|XPHB|rzut obronny} na Siłę lub Zręczność (sam wybiera, który), inaczej ma stan {@condition Grappled|XPHB|Chwycony}. ST {@variantrule Saving Throw|XPHB|rzutu obronnego} i wszelkich prób ucieczki wynosi 8 plus twój modyfikator Siły i {@variantrule Proficiency|XPHB|Premia Biegłości}. Ten chwyt jest możliwy tylko wtedy, gdy cel jest najwyżej o jeden rozmiar większy od ciebie i masz wolną rękę, by go złapać."
             ]
           },
           {
             "type": "entries",
             "name": "Odepchnięcie",
             "entries": [
-              "Cel musi odnieść sukces w Siłie lub Zręczności {@variantrule Saving Throw|XPHB|rzut obronny} (decyduje, które) albo odepchniesz go na odległość 5 stóp, albo sprawisz, że będzie miał stan {@condition Prone|XPHB|Powalony}.ST dla {@variantrule Saving Throw|XPHB|rzut obronny} wynosi 8 plus twój modyfikator Siły i {@variantrule Proficiency|XPHB|Premia Biegłości}.To pchnięcie jest możliwe tylko wtedy, gdy cel jest nie więcej niż o jeden rozmiar większy od ciebie."
+              "Cel musi wykonać udany {@variantrule Saving Throw|XPHB|rzut obronny} na Siłę lub Zręczność (sam wybiera, który), inaczej odpychasz go na 5 stóp albo nakładasz na niego stan {@condition Prone|XPHB|Powalony}. ST {@variantrule Saving Throw|XPHB|rzutu obronnego} wynosi 8 plus twój modyfikator Siły i {@variantrule Proficiency|XPHB|Premia Biegłości}. To odepchnięcie jest możliwe tylko wtedy, gdy cel jest najwyżej o jeden rozmiar większy od ciebie."
             ]
           }
         ]
@@ -2033,7 +2033,7 @@
   "rest-variants": {
     "name": "Warianty Odpoczynku",
     "entries": [
-      "Zasady krótkiego i długiego odpoczynku przedstawione w rozdziale 8 {@book Player's Handbook|PHB|8|Odpoczynek} dobrze sprawdzają się w kampanii w heroicznym stylu. Postacie mogą stawać oko w oko ze śmiertelnymi wrogami, otrzymywać obrażenia niemal do granicy życia, a mimo to być gotowe walczyć następnego dnia. Jeśli takie podejście nie pasuje do twojej kampanii, rozważ poniższe warianty.",
+      "Zasady krótkiego i długiego odpoczynku przedstawione w rozdziale 8 {@book Podręcznika Gracza|PHB|8|Odpoczynek} dobrze sprawdzają się w kampanii w heroicznym stylu. Postacie mogą stawać oko w oko ze śmiertelnymi wrogami, otrzymywać obrażenia niemal do granicy życia, a mimo to być gotowe walczyć następnego dnia. Jeśli takie podejście nie pasuje do twojej kampanii, rozważ poniższe warianty.",
       {
         "type": "entries",
         "name": "Heroizm Epicki",
@@ -2217,7 +2217,7 @@
             "type": "entries",
             "name": "Typy Obrażeń a Przedmioty",
             "entries": [
-              "Przedmioty mają {@variantrule Immunity|XPHB|niewrażliwość} na obrażenia od trucizny i Psychiczne. MG może zdecydować, że niektóre {@variantrule Damage Types|XPHB|typy obrażeń} są bardziej lub mniej skuteczne wobec przedmiotu. Na przykład obrażenia obuchowe dobrze sprawdzają się przy rozbijaniu, ale nie przy sieczne. Przedmioty z papieru lub tkaniny mogą mieć {@variantrule Vulnerability|XPHB|podatność} na obrażenia od ognia."
+              "Przedmioty mają {@variantrule Immunity|XPHB|niewrażliwość} na obrażenia od trucizny i psychiczne. MG może zdecydować, że niektóre {@variantrule Damage Types|XPHB|typy obrażeń} są bardziej lub mniej skuteczne wobec przedmiotu. Na przykład obrażenia obuchowe dobrze sprawdzają się przy rozbijaniu, ale nie przy cięciu. Przedmioty z papieru lub tkaniny mogą mieć {@variantrule Vulnerability|XPHB|podatność} na obrażenia od ognia."
             ]
           },
           {
@@ -2244,7 +2244,7 @@
     "entries": [
       "Skoczek przestrzenny może wbić swój statek w inny obiekt lub stworzenie, przesuwając statek na pole celu i wykonując specjalny rzut ataku ({@dice 1d20} plus premia biegłości skoczka) przeciwko Klasie Pancerza celu. Jeśli atak trafia, dochodzi do zderzenia; w przeciwnym razie cel usuwa się z drogi statku, unikając kolizji. Jeśli MG zdecyduje, że zderzenie jest nieuniknione, rzut ataku nie jest potrzebny, a zderzenie następuje automatycznie.",
       "Gdy statek skoczka przestrzennego zderza się z czymś, co mogłoby rozsądnie go uszkodzić, zarówno statek, jak i uderzone stworzenie lub obiekt otrzymują obrażenia obuchowe zależne od rozmiaru uderzonego obiektu, zgodnie z tabelą Obrażenia przy Zderzeniu. Jeśli statek uderza w coś, co nie ma punktów wytrzymałości (np. planetę lub księżyc), obrażenia otrzymuje tylko statek. Statek zatrzymuje się po zderzeniu z Gigantycznym lub nieruchomym stworzeniem albo obiektem; w przeciwnym razie statek może kontynuować ruch, jeśli pozostało mu jeszcze ruchu, a to, w co uderzył, przesuwa się na najbliższe niezajęte pole poza torem statku.",
-      "Po rozpatrzeniu skutków zderzenia ustal, czy płaszczyzna grawitacji statku zostaje stłumiona (patrz \"{@book Overlapping Gravity Planes|AAG|2|Nakładające się płaszczyzny grawitacyjne}\" wcześniej w rozdziale). Jeśli stłumienie płaszczyzny grawitacji statku spowodowałoby upadek stworzeń na nim lub w nim, spadają one w kierunku odpowiednim dla nagłej zmiany grawitacji. By ustalić obrażenia z upadku, patrz zasady {@book falling|PHB|8|Spadanie} w {@book Podręczniku Gracza|PHB}.",
+      "Po rozpatrzeniu skutków zderzenia ustal, czy płaszczyzna grawitacji statku zostaje stłumiona (patrz \"{@book Overlapping Gravity Planes|AAG|2|Nakładające się płaszczyzny grawitacyjne}\" wcześniej w rozdziale). Jeśli stłumienie płaszczyzny grawitacji statku spowodowałoby upadek stworzeń na nim lub w nim, spadają one w kierunku odpowiednim dla nagłej zmiany grawitacji. By ustalić obrażenia z upadku, patrz zasady {@book spadania|PHB|8|Spadanie} w {@book Podręczniku Gracza|PHB}.",
       {
         "type": "table",
         "caption": "Obrażenia przy Zderzeniu",
@@ -2278,7 +2278,7 @@
     "name": "Zwrócenie",
     "entries": [
       "Jeśli chcesz precyzyjnie wiedzieć, w którą stronę zwrócone jest stworzenie, rozważ użycie tej opcjonalnej zasady. Gdy stworzenie kończy swój ruch, może zmienić swoje zwrócenie. Każde stworzenie ma łuk przedni (kierunek, w który patrzy), łuki boczne po lewej i prawej stronie oraz łuk tylny. Stworzenie może też zmienić zwrócenie jako reakcję, gdy inne stworzenie się porusza.",
-      "Stworzenie może zwykle celować tylko w stworzeń znajdujących się w jego łuku przednim lub bocznym. Nie widzi w swoim łuku tylnym. Oznacza to, że atakujący w łuku tylnym stworzenia wykonuje rzuty ataku przeciwko niemu z przewagą.",
+      "Stworzenie może zwykle celować tylko w stworzenia znajdujące się w jego łuku przednim lub bocznym. Nie widzi w swoim łuku tylnym. Oznacza to, że atakujący w łuku tylnym stworzenia wykonuje rzuty ataku przeciwko niemu z przewagą.",
       "Tarcze dają swoją premię do KP tylko przeciwko atakom z łuku przedniego lub tego samego łuku bocznego, po którego stronie znajduje się tarcza. Na przykład wojownik z tarczą na lewym ramieniu może jej użyć tylko przeciwko atakom z łuku przedniego i lewego.",
       "Możesz swobodnie zdecydować, że nie każde stworzenie ma każdy typ łuku. Na przykład bezkształtna galareta ochrowa mogłaby traktować wszystkie swoje łuki jako przednie, podczas gdy hydra mogłaby mieć trzy łuki przednie i jeden tylny. Na polach kwadratowych wybierz jedną stronę pola stworzenia jako kierunek, w który jest zwrócone. Poprowadź linię przekątną na zewnątrz od każdego rogu tej strony, by ustalić pola w jego łuku przednim. Przeciwna strona pola wyznacza w ten sam sposób jego łuk tylny. Pozostałe pola po obu stronach stworzenia tworzą jego łuki boczne.",
       "Na polach heksagonalnych ustalenie łuków przedniego, tylnego i bocznych wymaga więcej oceny. Wybierz jedną stronę pola stworzenia i utwórz kształt klina rozszerzający się od niej dla łuku przedniego, a drugi po przeciwnej stronie stworzenia dla łuku tylnego. Pozostałe pola po obu stronach stworzenia to jego łuki boczne.",
@@ -2289,7 +2289,7 @@
   "falling": {
     "name": "Upadek",
     "entries": [
-      "Upadek z dużej wysokości to poważne ryzyko dla poszukiwaczy przygód i ich wrogów. Zasada podana w {@book Player's Handbook|PHB|8|Spadanie} jest prosta: pod koniec upadku otrzymujesz {@damage 1d6} obrażeń obuchowych za każde 10 stóp upadku, maksymalnie {@damage 20d6}. Lądujesz też w stanie {@condition prone||Powalony}, chyba że w jakiś sposób unikniesz obrażeń z upadku. Oto dwie opcjonalne zasady rozszerzające tę prostą regułę.",
+      "Upadek z dużej wysokości to poważne ryzyko dla poszukiwaczy przygód i ich wrogów. Zasada podana w {@book Podręczniku Gracza|PHB|8|Spadanie} jest prosta: pod koniec upadku otrzymujesz {@damage 1d6} obrażeń obuchowych za każde 10 stóp upadku, maksymalnie {@damage 20d6}. Lądujesz też w stanie {@condition prone||Powalony}, chyba że w jakiś sposób unikniesz obrażeń z upadku. Oto dwie opcjonalne zasady rozszerzające tę prostą regułę.",
       {
         "type": "entries",
         "name": "Tempo Upadku",
@@ -2302,9 +2302,9 @@
         "type": "entries",
         "name": "Latające Stworzenia a Upadek",
         "entries": [
-          "Latające stworzenie w locie spada, jeśli zostanie powalone do stanu {@condition prone||Powalony}, jego prędkość zostanie zredukowana do 0 stóp, lub w inny sposób straci zdolność ruchu, chyba że potrafi się unosić lub jest utrzymywany w powietrzu przez magię, taką jak zaklęcie {@spell fly||Lot}.",
-          "Jeśli chcesz, aby stworzenie latające miało większe szanse na przeżycie upadku niż stworzenie nielatające, zastosuj następującą zasadę: odejmij aktualną prędkość lotu stworzenia od odległości, na którą spadło, przed obliczeniem obrażeń od upadku. Ta zasada jest pomocna dla latającego, który został przewrócony {@condition prone||Powalony}, ale nadal jest przytomny i ma aktualną prędkość lotu większą niż 0 stóp. Zasada ma na celu symulowanie stworzenia wściekle machającego skrzydłami lub podejmującego podobne działania w celu spowolnienia prędkości upadku.",
-          "Jeśli zastosujesz regułę szybkości spadania opisaną w poprzedniej sekcji, latające stworzenie w turze spadania spadnie na wysokość 500 stóp, tak jak robią to inne stworzenia. Ale jeśli ta istota zacznie spadać w którejkolwiek z późniejszych tur i będzie miała stan {@condition prone||Powalony}, może zatrzymać upadek w swojej turze, wydając połowę swojej prędkości lotu, aby przeciwdziałać stanowi {@condition prone||Powalony} (tak jakby stała w powietrzu)."
+          "Latające stworzenie w locie spada, jeśli zostanie powalone do stanu {@condition prone||Powalony}, jego szybkość zostanie zredukowana do 0 stóp, lub w inny sposób straci zdolność ruchu, chyba że potrafi się unosić lub jest utrzymywany w powietrzu przez magię, taką jak zaklęcie {@spell fly||Lot}.",
+          "Jeśli chcesz, aby stworzenie latające miało większe szanse na przeżycie upadku niż stworzenie nielatające, zastosuj następującą zasadę: odejmij aktualną szybkość lotu stworzenia od odległości, na którą spadło, przed obliczeniem obrażeń od upadku. Ta zasada jest pomocna dla latającego, który został przewrócony {@condition prone||Powalony}, ale nadal jest przytomny i ma aktualną szybkość lotu większą niż 0 stóp. Zasada ma na celu symulowanie stworzenia wściekle machającego skrzydłami lub podejmującego podobne działania w celu spowolnienia szybkości upadku.",
+          "Jeśli zastosujesz regułę szybkości spadania opisaną w poprzedniej sekcji, latające stworzenie w turze spadania spadnie na wysokość 500 stóp, tak jak robią to inne stworzenia. Ale jeśli ta istota zacznie spadać w którejkolwiek z późniejszych tur i będzie miała stan {@condition prone||Powalony}, może zatrzymać upadek w swojej turze, wydając połowę swojej szybkości lotu, aby przeciwdziałać stanowi {@condition prone||Powalony} (tak jakby stała w powietrzu)."
         ]
       }
     ],
@@ -2662,7 +2662,7 @@
   "sleep": {
     "name": "Sen",
     "entries": [
-      "Podobnie jak w prawdziwym świecie, bohaterowie D&D spędzają wiele godzin śpiąc, najczęściej w ramach długiego odpoczynku. Większość potworów też potrzebuje snu. Kiedy stworzenie śpi, podlega stanowi {@condition unconscious||Nieprzytomny}.Oto kilka zasad, które rozszerzają ten podstawowy fakt.",
+      "Podobnie jak w prawdziwym świecie, bohaterowie D&D spędzają wiele godzin śpiąc, najczęściej w ramach długiego odpoczynku. Większość potworów też potrzebuje snu. Kiedy stworzenie śpi, podlega stanowi {@condition unconscious||Nieprzytomny}. Oto kilka zasad, które rozszerzają ten podstawowy fakt.",
       {
         "type": "entries",
         "name": "Budzenie Kogoś",
@@ -2676,7 +2676,7 @@
         "name": "Sen w Zbroi",
         "entries": [
           "Sen w lekkiej zbroi nie ma negatywnego wpływu na noszącego, ale sen w średniej lub ciężkiej zbroi utrudnia pełną regenerację podczas długiego odpoczynku.",
-          "Kiedy zakończysz długi odpoczynek, podczas którego spałeś w średnim lub ciężkim zbroi, odzyskujesz tylko jedną czwartą wydanych Kości wytrzymałości (minimum jedną kość).Jeśli masz jakiekolwiek poziomy {@condition exhaustion||Wyczerpania}, reszta nie obniży twojego poziomu {@condition exhaustion||Wyczerpania}."
+          "Kiedy zakończysz długi odpoczynek, podczas którego spałeś w średniej lub ciężkiej zbroi, odzyskujesz tylko jedną czwartą wydanych Kości wytrzymałości (minimum jedną kość). Jeśli masz jakiekolwiek poziomy {@condition exhaustion||Wyczerpania}, reszta nie obniży twojego poziomu {@condition exhaustion||Wyczerpania}."
         ]
       },
       {
@@ -2725,7 +2725,7 @@
         "entries": [
           "Jako akcję postać może rzucić granatem w punkt oddalony o maksymalnie 60 stóp. Z wyrzutnią granatów postać może wystrzelić granat na odległość do 120 stóp.",
           "Każde stworzenie w promieniu 20 stóp od wybuchającego granatu odłamkowego musi wykonać rzut obronny na Zręczność ({@dc 15}), otrzymując {@damage 5d6} obrażeń kłutych przy nieudanym rzucie, lub połowę tej wartości przy udanym.",
-          "Jedną rundę po tym, jak granat dymny wyląduje, emituje chmurę dymu tworzącą mocno przesłonięty obszar w promieniu 20 stóp. Umiarkowany wiatr (co najmniej 10 mil na godzinę) rozprasza dym w 4 rundy; silny wiatr (20 lub więcej mil na godzinę) rozprasza go w 1 rundę."
+          "Jedną rundę po tym, jak granat dymny wyląduje, emituje chmurę dymu tworzącą Silnie Zasłonięty obszar w promieniu 20 stóp. Umiarkowany wiatr (co najmniej 10 mil na godzinę) rozprasza dym w 4 rundy; silny wiatr (20 lub więcej mil na godzinę) rozprasza go w 1 rundę."
         ]
       }
     ],
@@ -2764,7 +2764,7 @@
       "Zamiast zdobywać pewną liczbę poziomów zaklęć, by rzucać swoje zaklęcia z cechy Rzucanie Zaklęć, zdobywasz zamiast tego pulę punktów zaklęć. Wydajesz pewną liczbę punktów zaklęć, by utworzyć poziom zaklęcia danego stopnia, a następnie używasz tego poziomu, by rzucić zaklęcie. Nie możesz zmniejszyć sumy swoich punktów zaklęć poniżej 0 i odzyskujesz wszystkie wydane punkty zaklęć, gdy kończysz długi odpoczynek.",
       "Zaklęcia 6. poziomu i wyższe są szczególnie wymagające w rzucaniu. Możesz użyć punktów zaklęć, by utworzyć jeden poziom każdego stopnia 6. lub wyższego. Nie możesz utworzyć kolejnego poziomu tego samego stopnia, dopóki nie zakończysz długiego odpoczynku.",
       "Liczba punktów zaklęć, jakie masz do wydania, zależy od twojego poziomu jako rzucającego zaklęcia, jak pokazano w tabeli Punkty Zaklęć wg Poziomu. Twój poziom określa też maksymalny stopień poziomu zaklęcia, jaki możesz utworzyć. Nawet jeśli miałbyś wystarczająco punktów, by utworzyć poziom powyżej tego maksimum, nie możesz tego zrobić.",
-      "Tabela Punkty Zaklęć wg Poziomu odnosi się do {@class bard||bardów}, {@class cleric||kapłanów}, {@class druid||druidów}, {@class sorcerer||czarodziejów} i {@class wizard||magów}. Dla {@class paladin} lub {@class ranger||Łowca} podziel poziom postaci w tej klasie na pół, a następnie sprawdź tabelę. Dla {@class fighter|phb|wojownik (Eldritch Knight)|Eldritch Knight} lub {@class rogue|phb|łotrzyk (Tajemny oszust)|Arcane Trickster} podziel poziom postaci w tej klasie przez trzy.",
+      "Tabela Punkty Zaklęć wg Poziomu odnosi się do {@class bard||bardów}, {@class cleric||kapłanów}, {@class druid||druidów}, {@class sorcerer||czarodziejów} i {@class wizard||magów}. Dla {@class paladin||paladyna} lub {@class ranger||łowcy} podziel poziom postaci w tej klasie na pół, a następnie sprawdź tabelę. Dla {@class fighter|phb|wojownika (Mistyczny Rycerz)|Eldritch Knight} lub {@class rogue|phb|łotrzyka (Tajemny Oszust)|Arcane Trickster} podziel poziom postaci w tej klasie przez trzy.",
       "Ten system można zastosować do potworów rzucających zaklęcia za pomocą poziomów zaklęć, ale nie jest to zalecane. Śledzenie wydatków punktów zaklęć potwora może być kłopotliwe.",
       {
         "type": "table",
@@ -3095,7 +3095,7 @@
               ]
             ]
           },
-          "Nie stosuj tego samego modyfikatora więcej niż raz w turze stworzenia. Na przykład łotrzyk walczący dwoma sztyletami zyskuje premia +2 za użycie lekkiej lub finezyjnej broni tylko raz. W przypadku rzucania zaklęć zastosuj tylko modyfikator z zaklęcia najwyższego poziomu.",
+          "Nie stosuj tego samego modyfikatora więcej niż raz w turze stworzenia. Na przykład łotrzyk walczący dwoma sztyletami zyskuje premię +2 za użycie lekkiej lub finezyjnej broni tylko raz. W przypadku rzucania zaklęć zastosuj tylko modyfikator z zaklęcia najwyższego poziomu.",
           "Zastosuj wszelkie modyfikatory za akcje dodatkowe do tury tego stworzenia, pamiętając, by nigdy nie stosować tego samego modyfikatora dwukrotnie. Na przykład paladyn rzuca zaklęcie 2. poziomu jako akcję dodatkową, a następnie atakuje krótkim mieczem. Paladyn otrzymuje karę -2 za zaklęcie i premia +2 za użycie lekkiej broni, co daje łączny modyfikator +0.",
           "Tabela to tylko punkt wyjścia. Możesz się do niej odnieść, oceniając dowolne działania postaci, które twoim zdaniem powinny być szybsze lub wolniejsze. Szybkie, łatwe akcje powinny dawać premia, a wolne, trudne powinny nakładać karę. Zasadniczo stosuj premia lub karę w wysokości 2 lub 5 do akcji.",
           "Na przykład wojownik chce obrócić kołowrotem, by podnieść kratę. To złożona, trudna akcja. Możesz uznać, że nakłada ona karę -5 do inicjatywy.",
@@ -3151,7 +3151,7 @@
             "type": "entries",
             "name": "KP, Inicjatywa i PW",
             "entries": [
-              "Te wpisy dają {@variantrule Monster|XPHB|potwora} {@variantrule Armor Class|XPHB|Klasa Pancerza}, {@variantrule Initiative|XPHB|Inicjatywa} i {@variantrule Hit Points|XPHB|Punkty Wytrzymałości}, które są szczegółowo opisane w {@book rozdziale 1|XPHB|1}.W nawiasach po {@variantrule Hit Points|XPHB|punktach wytrzymałości} podano {@variantrule Monster|XPHB|potwora} {@variantrule Hit Point Dice|XPHB|kości wytrzymałości} wraz z wkładem jego kondycji, jeśli taki istnieje, do jego {@variantrule Hit Points|XPHB|punktów wytrzymałości}.Po modyfikatorze {@variantrule Initiative|XPHB|Inicjatywa} następuje wynik {@variantrule Initiative|XPHB|inicjatywy}.Niektórym stworzeniom stworzonym za pomocą magii brakuje Kości wytrzymałości i informacji {@variantrule Initiative|XPHB|Inicjatywa}."
+              "Te wpisy dają {@variantrule Monster|XPHB|potwora} {@variantrule Armor Class|XPHB|Klasa Pancerza}, {@variantrule Initiative|XPHB|Inicjatywa} i {@variantrule Hit Points|XPHB|Punkty Wytrzymałości}, które są szczegółowo opisane w {@book rozdziale 1|XPHB|1}. W nawiasach po {@variantrule Hit Points|XPHB|punktach wytrzymałości} podano {@variantrule Monster|XPHB|potwora} {@variantrule Hit Point Dice|XPHB|kości wytrzymałości} wraz z wkładem jego kondycji, jeśli taki istnieje, do jego {@variantrule Hit Points|XPHB|punktów wytrzymałości}. Po modyfikatorze {@variantrule Initiative|XPHB|Inicjatywa} następuje wynik {@variantrule Initiative|XPHB|inicjatywy}. Niektórym stworzeniom stworzonym za pomocą magii brakuje Kości wytrzymałości i informacji {@variantrule Initiative|XPHB|Inicjatywa}."
             ]
           },
           {
@@ -3212,9 +3212,9 @@
           },
           {
             "type": "entries",
-            "name": "PW (Poziom Wyzwania)",
+            "name": "SW (Skala Wyzwania)",
             "entries": [
-              "Skala Wyzwania podsumowuje zagrożenie, jakie stanowi {@variantrule Monster|XPHB|potwór}, i jest szczegółowo opisany w {@book Podręczniku Potworów|XMM}. Następnie podane są Punkty Doświadczenia, jakie postacie otrzymują za pokonanie {@variantrule Monster|XPHB|potwora}, oraz jego {@variantrule Proficiency|XPHB|Premia Biegłości}. Niektóre stworzenia stworzone magią nie mają PW."
+              "Skala Wyzwania podsumowuje zagrożenie, jakie stanowi {@variantrule Monster|XPHB|potwór}, i jest szczegółowo opisana w {@book Podręczniku Potworów|XMM}. Następnie podane są Punkty Doświadczenia, jakie postacie otrzymują za pokonanie {@variantrule Monster|XPHB|potwora}, oraz {@variantrule Proficiency|XPHB|Premia Biegłości}. Niektóre stworzenia stworzone magią nie mają SW."
             ]
           },
           {
@@ -3372,7 +3372,7 @@
                 "Siła 13"
               ],
               [
-                "{@class Bard}",
+                "{@class Bard||Bard}",
                 "Charyzma 13"
               ],
               [
@@ -3380,7 +3380,7 @@
                 "Mądrość 13"
               ],
               [
-                "{@class Druid}",
+                "{@class Druid||Druid}",
                 "Mądrość 13"
               ],
               [
@@ -3388,11 +3388,11 @@
                 "Siła 13 lub Zręczność 13"
               ],
               [
-                "{@class Monk}",
+                "{@class Monk||Mnich}",
                 "Zręczność 13 i Mądrość 13"
               ],
               [
-                "{@class Paladin}",
+                "{@class Paladin||Paladyn}",
                 "Siła 13 i Charyzma 13"
               ],
               [
@@ -3400,7 +3400,7 @@
                 "Zręczność 13 i Mądrość 13"
               ],
               [
-                "{@class Rogue}",
+                "{@class Rogue||Łotrzyk}",
                 "Zręczność 13"
               ],
               [
@@ -3412,7 +3412,7 @@
                 "Charyzma 13"
               ],
               [
-                "{@class Wizard}",
+                "{@class Wizard||Czarodziej}",
                 "Inteligencja 13"
               ]
             ]
@@ -3463,15 +3463,15 @@
                 "Tarcze, broń prosta, broń wojskowa"
               ],
               [
-                "{@class Bard}",
-                "Lekka zbroja, jedna umiejętność wedle wyboru, jeden {@item musical instrument|PHB} wedle wyboru"
+                "{@class Bard||Bard}",
+                "Lekka zbroja, jedna umiejętność wedle wyboru, jeden {@item musical instrument|PHB|Instrument Muzyczny} wedle wyboru"
               ],
               [
                 "{@class Cleric||Kapłan}",
                 "Lekka zbroja, średnia zbroja, tarcze"
               ],
               [
-                "{@class Druid}",
+                "{@class Druid||Druid}",
                 "Lekka zbroja, średnia zbroja, tarcze (druidzi nie noszą zbroi ani nie używają tarcz wykonanych z metalu)"
               ],
               [
@@ -3479,11 +3479,11 @@
                 "Lekka zbroja, średnia zbroja, tarcze, broń prosta, broń wojskowa"
               ],
               [
-                "{@class Monk}",
+                "{@class Monk||Mnich}",
                 "Broń prosta, krótkie miecze"
               ],
               [
-                "{@class Paladin}",
+                "{@class Paladin||Paladyn}",
                 "Lekka zbroja, średnia zbroja, tarcze, broń prosta, broń wojskowa"
               ],
               [
@@ -3491,7 +3491,7 @@
                 "Lekka zbroja, średnia zbroja, tarcze, broń prosta, broń wojskowa, jedna umiejętność z listy umiejętności klasy"
               ],
               [
-                "{@class Rogue}",
+                "{@class Rogue||Łotrzyk}",
                 "Lekka zbroja, jedna umiejętność z listy umiejętności klasy, {@item thieves' tools|PHB|Złodziejskie Narzędzia}"
               ],
               [
@@ -3503,7 +3503,7 @@
                 "Lekka zbroja, broń prosta"
               ],
               [
-                "{@class Wizard}",
+                "{@class Wizard||Czarodziej}",
                 "-"
               ]
             ]
@@ -3526,7 +3526,7 @@
             "type": "entries",
             "name": "Dodatkowy Atak",
             "entries": [
-              "Jeśli zdobywasz cechę klasową Dodatkowy Atak z więcej niż jednej klasy, cechy się nie sumują. Nie możesz wykonać więcej niż dwóch ataków tą cechą, chyba że jest napisane inaczej (jak w wersji Dodatkowego Ataku wojownika). Podobnie eldrycka inwokacja czarownika Spragniona Ostrza nie daje ci dodatkowych ataków, jeśli masz już Dodatkowy Atak."
+              "Jeśli zdobywasz cechę klasową Dodatkowy Atak z więcej niż jednej klasy, cechy się nie sumują. Nie możesz wykonać więcej niż dwóch ataków tą cechą, chyba że jest napisane inaczej (jak w wersji Dodatkowego Ataku wojownika). Podobnie nadprzyrodzona inwokacja czarownika Spragniona Ostrza nie daje ci dodatkowych ataków, jeśli masz już Dodatkowy Atak."
             ]
           },
           {
@@ -3998,7 +3998,7 @@
           ]
         ]
       },
-      "Postać musi wydawać 1 sz dziennie na pokrycie kosztów napojów, występów towarzyskich i tym podobnych. Pod koniec czasu spędzonego na sianiu plotek postać musi wykonać test Charyzmy ({@skill Deception} lub {@skill Persuasion}) {@dc 15}.Jeśli test się powiedzie, dominująca postawa społeczności wobec podmiotu zmienia się o jeden krok w kierunku przyjaznego lub wrogiego, w zależności od woli postaci. Jeśli weryfikacja się nie powiedzie, plotka nie zyskuje na popularności, a dalsze próby jej rozpowszechniania kończą się niepowodzeniem.",
+      "Postać musi wydawać 1 sz dziennie na pokrycie kosztów napojów, występów towarzyskich i tym podobnych. Pod koniec czasu spędzonego na sianiu plotek postać musi wykonać test Charyzmy ({@skill Deception} lub {@skill Persuasion}) {@dc 15}. Jeśli test się powiedzie, dominująca postawa społeczności wobec podmiotu zmienia się o jeden krok w kierunku przyjaznego lub wrogiego, w zależności od woli postaci. Jeśli weryfikacja się nie powiedzie, plotka nie zyskuje na popularności, a dalsze próby jej rozpowszechniania kończą się niepowodzeniem.",
       "Zmiana ogólnego nastawienia społeczności do osoby lub organizacji nie wpływa na wszystkich w społeczności. Poszczególne jednostki mogą trzymać się własnych opinii, zwłaszcza jeśli mają osobiste doświadczenia w kontaktach z tematem plotek."
     ],
     "ruleType": "Opcjonalna"
@@ -4088,7 +4088,7 @@
         "type": "entries",
         "name": "Rozstrzygnięcie",
         "entries": [
-          "By ustalić, ile pieniędzy zarabia postać, wykonuje ona test cechy: Siły ({@skill Athletics}), Zręczności ({@skill Acrobatics}), Inteligencji przy użyciu zestawu narzędzi, Charyzmy ({@skill Performance}), lub Charyzmy przy użyciu {@item musical instrument|PHB}. Sprawdź w tabeli Zarobki, ile pieniędzy zostaje wygenerowane w zależności od sumy testu.",
+          "By ustalić, ile pieniędzy zarabia postać, wykonuje ona test cechy: Siły ({@skill Athletics}), Zręczności ({@skill Acrobatics}), Inteligencji przy użyciu zestawu narzędzi, Charyzmy ({@skill Performance}), lub Charyzmy przy użyciu {@item musical instrument|PHB|Instrumentu Muzycznego}. Sprawdź w tabeli Zarobki, ile pieniędzy zostaje wygenerowane w zależności od sumy testu.",
           {
             "type": "table",
             "caption": "Zarobki",
@@ -4232,12 +4232,12 @@
   "downtime-activity-scribing-a-spell-scroll": {
     "name": "Aktywność w Czasie Wolnym: Spisywanie Zwoju Zaklęcia",
     "entries": [
-      "Z czasem i cierpliwością rzucający zaklęcia może przenieść zaklęcie na zwój, tworząc {@item spell scroll}.",
+      "Z czasem i cierpliwością rzucający zaklęcia może przenieść zaklęcie na zwój, tworząc {@item spell scroll||Zwój Zaklęcia}.",
       {
         "type": "entries",
         "name": "Zasoby",
         "entries": [
-          "Zapisanie {@item spell scroll} zajmuje trochę czasu i pieniędzy w zależności od poziomu zaklęcia, które postać chce napisać, jak pokazano w tabeli kosztów {@item Spell Scroll}.Ponadto postać musi posiadać biegłość w umiejętności {@skill Arcana} i musi posiadać wszelkie komponenty materialne potrzebne do rzucenia zaklęcia. Co więcej, postać musi mieć przygotowane zaklęcie lub musi ono należeć do znanych jej zaklęć, aby zapisać zwój tego zaklęcia.",
+          "Zapisanie {@item spell scroll||Zwoju Zaklęcia} zajmuje trochę czasu i pieniędzy w zależności od poziomu zaklęcia, które postać chce napisać, jak pokazano w tabeli kosztów {@item Spell Scroll||Zwoju Zaklęcia}. Ponadto postać musi posiadać biegłość w umiejętności {@skill Arcana} i musi posiadać wszelkie komponenty materialne potrzebne do rzucenia zaklęcia. Co więcej, postać musi mieć przygotowane zaklęcie lub musi ono należeć do znanych jej zaklęć, aby zapisać zwój tego zaklęcia.",
           "Jeśli spisywane zaklęcie jest zaklęciem, wersja na zwoju działa tak, jakby rzucający był 1. poziomu.",
           {
             "type": "table",
@@ -4311,7 +4311,7 @@
         "type": "entries",
         "name": "Komplikacje",
         "entries": [
-          "Tworzenie {@item spell scroll} to samotne zadanie, mało prawdopodobne, by przyciągnąć wiele uwagi. Powstające komplikacje są bardziej związane z przygotowaniami potrzebnymi do tej aktywności. Każdy tydzień roboczy spędzony na spisywaniu niesie ze sobą {@chance 10} szansy na komplikację, których przykłady znajdują się w tabeli Komplikacje przy Spisywaniu Zwoju.",
+          "Tworzenie {@item spell scroll||Zwoju Zaklęcia} to samotne zadanie, mało prawdopodobne, by przyciągnąć wiele uwagi. Powstające komplikacje są bardziej związane z przygotowaniami potrzebnymi do tej aktywności. Każdy tydzień roboczy spędzony na spisywaniu niesie ze sobą {@chance 10} szansy na komplikację, których przykłady znajdują się w tabeli Komplikacje przy Spisywaniu Zwoju.",
           {
             "type": "table",
             "caption": "Komplikacje przy Spisywaniu Zwoju",
@@ -4374,7 +4374,7 @@
         "name": "Rozstrzygnięcie",
         "entries": [
           "Postać musi wykonać serię testów, przy czym ST jest ustalany losowo na podstawie jakości konkurencji, na jaką natrafia postać. Częścią ryzyka hazardu jest to, że nigdy nie wiadomo, kto może usiąść naprzeciwko przy stole.",
-          "Postać wykonuje trzy testy: Mądrości ({@skill Insight}), Charyzmy ({@skill Deception}) i Charyzmy ({@skill Intimidation}). Jeśli postać posiada biegłość w odpowiednim {@item gaming set|PHB}, ta biegłość narzędziowa może zastąpić odpowiednią umiejętność w dowolnym z testów. ST każdego z testów wynosi {@dice 5 + 2d10}; wygeneruj osobny ST dla każdego. Sprawdź w tabeli Wyniki Hazardu, jak poszło postaci.",
+          "Postać wykonuje trzy testy: Mądrości ({@skill Insight}), Charyzmy ({@skill Deception}) i Charyzmy ({@skill Intimidation}). Jeśli postać posiada biegłość w odpowiednim {@item gaming set|PHB|Zestawie do Gier}, ta biegłość narzędziowa może zastąpić odpowiednią umiejętność w dowolnym z testów. ST każdego z testów wynosi {@dice 5 + 2d10}; wygeneruj osobny ST dla każdego. Sprawdź w tabeli Wyniki Hazardu, jak poszło postaci.",
           {
             "type": "table",
             "caption": "Wyniki Hazardu",
@@ -4745,7 +4745,7 @@
         "type": "entries",
         "name": "Poruszanie i Sterowanie Statkiem",
         "entries": [
-          "Skoczek przestrzenny może użyć {@item spelljamming helm|AAG|Ster Żeglugi Astralnej} statku, by poruszać nim i sterować bez wydawania własnych akcji ani ruchu. W swojej turze skoczek przestrzenny ustala, jak daleko statek się porusza (do jego maksymalnej prędkości) i decyduje, czy zbliżyć się do innego statku, czy zwiększyć odległość między nimi.",
+          "Skoczek przestrzenny może użyć {@item spelljamming helm|AAG|Steru Żeglugi Astralnej} statku, by poruszać nim i sterować bez wydawania własnych akcji ani ruchu. W swojej turze skoczek przestrzenny ustala, jak daleko statek się porusza (do jego maksymalnej szybkości) i decyduje, czy zbliżyć się do innego statku, czy zwiększyć odległość między nimi.",
           "W swojej turze statek może zostać obrócony i zreorientowany, tak by cała jego broń mogła celować i strzelać do dowolnego celu w zasięgu, niezależnie od tego, gdzie znajduje się na pokładzie."
         ]
       },
@@ -4768,7 +4768,7 @@
         "type": "entries",
         "name": "Zasoby",
         "entries": [
-          "Pełnienie służby religijnej wymaga dostępu do, i często obecności w, świątyni, której wierzenia i etos zgadzają się z tymi postaci. Jeśli takie miejsce jest dostępne, aktywność zajmuje jeden tydzień roboczy, ale nie wiąże się z żadnym wydatkiem złota."
+          "Pełnienie służby religijnej wymaga dostępu do, i często obecności w, świątyni, której wierzenia i etos zgadzają się z wierzeniami postaci. Jeśli takie miejsce jest dostępne, aktywność zajmuje jeden tydzień roboczy, ale nie wiąże się z żadnym wydatkiem złota."
         ]
       },
       {
@@ -4874,7 +4874,7 @@
         "entries": [
           "Postać musi wykonać serię testów, przy czym ST dla wszystkich testów wybiera postać, w zależności od wysokości zysku pożądanego z przestępstwa.",
           "Wybrany ST może wynosić 10, 15, 20 lub 25. Pomyślne dokonanie przestępstwa daje pewną liczbę sztuk złota, jak pokazano w tabeli Wartość Łupu.",
-          "By spróbować dokonać przestępstwa, postać wykonuje trzy testy: Zręczności ({@skill Stealth}), Zręczności przy użyciu {@item thieves' tools|PHB|Złodziejskie Narzędzia} oraz, wedle wyboru gracza, Inteligencji ({@skill Investigation}), Mądrości ({@skill Perception}) lub Charyzmy ({@skill Deception}).",
+          "By spróbować dokonać przestępstwa, postać wykonuje trzy testy: Zręczności ({@skill Stealth}), Zręczności przy użyciu {@item thieves' tools|PHB|Złodziejskich Narzędzi} oraz, wedle wyboru gracza, Inteligencji ({@skill Investigation}), Mądrości ({@skill Perception}) lub Charyzmy ({@skill Deception}).",
           "Jeśli żaden z testów się nie powiedzie, postać zostaje złapana i uwięziona. Postać musi zapłacić grzywnę równą zyskowi, jaki przyniosłoby przestępstwo, i musi spędzić tydzień w więzieniu za każde 25 sz grzywny.",
           "Jeśli powiedzie się tylko jeden test, skok się nie udaje, ale postać ucieka.",
           "Jeśli powiodą się dwa testy, skok jest częściowym sukcesem, przynosząc postaci połowę zysku.",
@@ -5046,11 +5046,11 @@
           ],
           [
             "3",
-            "{@bold Utrata Stopy lub Nogi.} twoja prędkość poruszania się pieszo zostaje zmniejszona o połowę i musisz używać laski lub kul, chyba że masz drewnianą nogę lub inną protezę. Po użyciu akcji {@action Dash} padasz {@condition prone||Powalony}. Masz utrudnienie do testów Zręczności wykonywanych w celu utrzymania równowagi. Magia taka jak zaklęcie {@spell regenerate||Regeneracja} może przywrócić utraconą kończynę."
+            "{@bold Utrata Stopy lub Nogi.} twoja szybkość poruszania się pieszo zostaje zmniejszona o połowę i musisz używać laski lub kul, chyba że masz drewnianą nogę lub inną protezę. Po użyciu akcji {@action Dash} padasz {@condition prone||Powalony}. Masz utrudnienie do testów Zręczności wykonywanych w celu utrzymania równowagi. Magia taka jak zaklęcie {@spell regenerate||Regeneracja} może przywrócić utraconą kończynę."
           ],
           [
             "4",
-            "{@bold Kulawizna.} twoja prędkość poruszania się pieszo zostaje zmniejszona o 5 stóp. Po użyciu akcji {@action Dash} musisz wykonać rzut obronny na Zręczność o {@dc 10}. Przy nieudanym rzucie padasz {@condition prone||Powalony}. Magiczne leczenie usuwa kulawiznę."
+            "{@bold Kulawizna.} twoja szybkość poruszania się pieszo zostaje zmniejszona o 5 stóp. Po użyciu akcji {@action Dash} musisz wykonać rzut obronny na Zręczność o {@dc 10}. Przy nieudanym rzucie padasz {@condition prone||Powalony}. Magiczne leczenie usuwa kulawiznę."
           ],
           [
             "5-7",
@@ -5105,7 +5105,7 @@
                 "Siła, Zręczność lub Mądrość"
               ],
               [
-                "{@class Bard}",
+                "{@class Bard||Bard}",
                 "Dowolna"
               ],
               [
@@ -5113,7 +5113,7 @@
                 "Inteligencja, Mądrość lub Charyzma"
               ],
               [
-                "{@class Druid}",
+                "{@class Druid||Druid}",
                 "Inteligencja lub Mądrość"
               ],
               [
@@ -5121,11 +5121,11 @@
                 "Siła, Zręczność lub Mądrość"
               ],
               [
-                "{@class Monk}",
+                "{@class Monk||Mnich}",
                 "Siła, Zręczność lub Inteligencja"
               ],
               [
-                "{@class Paladin}",
+                "{@class Paladin||Paladyn}",
                 "Siła, Mądrość lub Charyzma"
               ],
               [
@@ -5133,7 +5133,7 @@
                 "Siła, Zręczność lub Mądrość"
               ],
               [
-                "{@class Rogue}",
+                "{@class Rogue||Łotrzyk}",
                 "Zręczność, Inteligencja, Mądrość lub Charyzma"
               ],
               [
@@ -5145,7 +5145,7 @@
                 "Inteligencja lub Charyzma"
               ],
               [
-                "{@class Wizard}",
+                "{@class Wizard||Czarodziej}",
                 "Inteligencja lub Mądrość"
               ]
             ]
@@ -5239,7 +5239,7 @@
               ]
             ]
           },
-          "Na przykład, poszukiwacze przygód wysoki elf mają biegłość w mieczach długich, które są bronią wojskową. Sprawdzając tabelę Zamian Biegłości, widzimy, że twój wysoki elf może zamienić tę biegłość na biegłość w innej broni lub narzędziu. Twój elf może być muzykiem, który wybiera biegłość w {@item musical instrument|PHB} - rodzaju narzędzia - zamiast w mieczach długich. Podobnie, elfy zaczynają z biegłością w umiejętności {@skill Perception}. Twój elf może nie mieć bystrych zmysłów kojarzonych z jego pobratymcami i mógłby wziąć biegłość w innej umiejętności, na przykład {@skill Performance}.",
+          "Na przykład, poszukiwacze przygód wysoki elf mają biegłość w mieczach długich, które są bronią wojskową. Sprawdzając tabelę Zamian Biegłości, widzimy, że twój wysoki elf może zamienić tę biegłość na biegłość w innej broni lub narzędziu. Twój elf może być muzykiem, który wybiera biegłość w {@item musical instrument|PHB|Instrumencie Muzycznym} - rodzaju narzędzia - zamiast w mieczach długich. Podobnie, elfy zaczynają z biegłością w umiejętności {@skill Perception}. Twój elf może nie mieć bystrych zmysłów kojarzonych z jego pobratymcami i mógłby wziąć biegłość w innej umiejętności, na przykład {@skill Performance}.",
           "Rozdział \"{@book Equipment|PHB|5}\" z {@book Podręcznika Gracza|PHB} zawiera broń i narzędzia odpowiednie do takich zamian, a twój MG może zezwolić na dodatkowe opcje."
         ]
       },
@@ -5269,8 +5269,8 @@
                   },
                   {
                     "type": "item",
-                    "name": "Prędkość",
-                    "entry": "Twoja bazowa prędkość marszu wynosi 30 stóp."
+                    "name": "Szybkość",
+                    "entry": "Twoja bazowa szybkość marszu wynosi 30 stóp."
                   },
                   {
                     "type": "item",
@@ -5279,8 +5279,8 @@
                   },
                   {
                     "type": "item",
-                    "name": "Talent",
-                    "entry": "Zyskujesz jeden wybrany przez siebie talent, do którego się kwalifikujesz."
+                    "name": "Atut",
+                    "entry": "Zyskujesz jeden wybrany przez siebie atut, do którego się kwalifikujesz."
                   },
                   {
                     "type": "item",
@@ -5304,7 +5304,7 @@
   },
   "fear-and-stress": {
     "entries": [
-      "Groza zbiera swoje żniwo. Skutki przerażających doświadczeń mogą przybrać formę chwilowego szoku wywołanego instynktem albo trwałego, traumatycznego echa. {@book Przewodnik Mistrza Podziemi|DMG} przedstawia opcje dotyczące {@book fear and horror|DMG|9|Strach i przerażenie}, pomagające wzmocnić przerażające motywy w grze. Ten rozdział przedstawia system alternatywny, badający reakcje spersonalizowane dla poszczególnych postaci i zachęcający graczy do wcielania się w chwile strachu podczas odgrywania ról. Opcje dotyczące strachu dostarczają wskazówek do tworzenia przerażających chwil dla postaci poza zaklęciami czy zdolnościami potworów, natomiast zasady dotyczące stresu modelują trwałe żniwo, jakie takie wydarzenia mogą zbierać. Żadna z tych opcji nie jest wymagana, by stworzyć przyjemne doświadczenie odgrywania grozy, ale dostarczają one sposobów na mierzenie skutków stawiania czoła przez postacie ich lękom i przezwyciężania ich.",
+      "Groza zbiera swoje żniwo. Skutki przerażających doświadczeń mogą przybrać formę chwilowego szoku wywołanego instynktem albo trwałego, traumatycznego echa. {@book Przewodnik Mistrza Podziemi|DMG} przedstawia {@book zasady strachu i przerażenia|DMG|9|Strach i przerażenie}, pomagające wzmocnić przerażające motywy w grze. Ten rozdział przedstawia system alternatywny, badający reakcje spersonalizowane dla poszczególnych postaci i zachęcający graczy do wcielania się w chwile strachu podczas odgrywania ról. Opcje dotyczące strachu dostarczają wskazówek do tworzenia przerażających chwil dla postaci poza zaklęciami czy zdolnościami potworów, natomiast zasady dotyczące stresu modelują trwałe żniwo, jakie takie wydarzenia mogą zbierać. Żadna z tych opcji nie jest wymagana, by stworzyć przyjemne doświadczenie odgrywania grozy, ale dostarczają one sposobów na mierzenie skutków stawiania czoła przez postacie ich lękom i przezwyciężania ich.",
       {
         "type": "entries",
         "name": "Zalążki Strachu",
@@ -5499,11 +5499,11 @@
               ],
               [
                 "81-90",
-                "Postać zostaje {@condition stunned||Oszołomiony}."
+                "Postać zostaje {@condition stunned||Oszołomiona}."
               ],
               [
                 "91-100",
-                "Postać pada {@condition unconscious||Nieprzytomny}."
+                "Postać pada {@condition unconscious||Nieprzytomna}."
               ]
             ]
           },
@@ -5545,7 +5545,7 @@
               ],
               [
                 "56-65",
-                "Postać jest {@condition blinded||Oślepiony} (25%) lub {@condition deafened||Ogłuchły} (75%)."
+                "Postać jest {@condition blinded||Oślepiona} (25%) lub {@condition deafened||Ogłuchła} (75%)."
               ],
               [
                 "66-75",
@@ -5565,7 +5565,7 @@
               ],
               [
                 "96-100",
-                "Postać pada {@condition unconscious||Nieprzytomny}. Żadne potrząsanie ani obrażenia nie mogą obudzić postaci."
+                "Postać pada {@condition unconscious||Nieprzytomna}. Żadne potrząsanie ani obrażenia nie mogą obudzić postaci."
               ]
             ]
           },
@@ -5871,7 +5871,7 @@
   },
   "player-characters-as-lycanthropes": {
     "entries": [
-      "Postać, która staje się likantropem, zachowuje swoje statystyki, poza tym, co określa typ likantropa. Postać zyskuje prędkości likantropa w postaci niehumanoidalnej, niewrażliwości na obrażenia, cechy i akcje niewymagające ekwipunku. Postać jest biegła w naturalnych atakach likantropa, takich jak ugryzienie czy pazury, które zadają obrażenia zgodnie ze statystykami likantropa. Postać nie może mówić, będąc w postaci zwierzęcej.",
+      "Postać, która staje się likantropem, zachowuje swoje statystyki, poza tym, co określa typ likantropa. Postać zyskuje szybkości likantropa w postaci niehumanoidalnej, niewrażliwości na obrażenia, cechy i akcje niewymagające ekwipunku. Postać jest biegła w naturalnych atakach likantropa, takich jak ugryzienie czy pazury, które zadają obrażenia zgodnie ze statystykami likantropa. Postać nie może mówić, będąc w postaci zwierzęcej.",
       "Humanoid niebędący likantropem, trafiony atakiem niosącym klątwę likantropii, musi zdać rzut obronny na Kondycję ({@dc 8} + premia biegłości likantropa + modyfikator Kondycji likantropa) albo zostaje przeklęty. Jeśli postać przyjmie klątwę, jej charakter zmienia się na ten określony dla danego likantropa. MG może swobodnie zdecydować, że zmiana charakteru oddaje postać pod kontrolę MG, dopóki klątwa likantropii nie zostanie usunięta.",
       "Poniższe informacje dotyczą konkretnych likantropów.",
       {
@@ -5936,7 +5936,7 @@
             "source": "VRGR",
             "page": 237,
             "entries": [
-              "Humanoidalna istota, która ulega likantropii loup garou, staje się {@creature werewolf||Wilkołak}. Ta forma likantropii nie może zostać usunięta, dopóki żyje loup garou, który nałożył klątwę.",
+              "Humanoidalna istota, która ulega likantropii loup garou, staje się {@creature werewolf||Wilkołakiem}. Ta forma likantropii nie może zostać usunięta, dopóki żyje loup garou, który nałożył klątwę.",
               "Po zabiciu loup garou, zaklęcie {@spell remove curse||Usuń Klątwę} rzucone podczas nocy pełni na dowolnym dotkniętym klątwą wilkołaku, którego stworzył, zmusza cel do wykonania rzutu obronnego na Kondycję o {@dc 17}. Przy sukcesie klątwa zostaje złamana, a cel wraca do swojej normalnej postaci i zyskuje 3 poziomy {@condition exhaustion||Wyczerpania}. Przy niepowodzeniu klątwa pozostaje, a cel automatycznie nie zdaje każdego rzutu obronnego wykonywanego, by złamać tę klątwę, przez 1 miesiąc."
             ]
           }
@@ -5968,7 +5968,7 @@
         "type": "entries",
         "name": "Oszpecony (Poczytalność 4-5)",
         "entries": [
-          "Na trzecim etapie wargi kurczą się, odsłaniając zęby, które mogą gnić i wypadać. Palce rąk i stóp czasem zrastają się ze sobą lub zaczynają przekształcać się w macki. Na skórze pojawiają się krwawiące owrzodzenia, a pod skórą mogą wyrastać bulwiaste narośla. Kultyści w Nefalii często zapuszczają płetwopodobne wyrostki lub dłonie przypominające kleszcze. Na tym etapie stworzenia mogą przejawiać ulepszony naturalny pancerz lub broń, albo proste korzyści, takie jak cecha Płazi ({@creature bullywug}), Ślepe Zmysły ({@creature grimlock||Grimlok}), Kameleonowa Skóra jak u {@creature troglodyte||Troglodyta}, cecha Śliski jak u {@creature kuo-toa} czy cecha Wspinaczka Pajęcza jak u {@creature ettercap}."
+          "Na trzecim etapie wargi kurczą się, odsłaniając zęby, które mogą gnić i wypadać. Palce rąk i stóp czasem zrastają się ze sobą lub zaczynają przekształcać się w macki. Na skórze pojawiają się krwawiące owrzodzenia, a pod skórą mogą wyrastać bulwiaste narośla. Kultyści w Nefalii często zapuszczają płetwopodobne wyrostki lub dłonie przypominające kleszcze. Na tym etapie stworzenia mogą przejawiać ulepszony naturalny pancerz lub broń, albo proste korzyści, takie jak cecha Płazi ({@creature bullywug}), Ślepe Zmysły ({@creature grimlock||Grimlok}), Kameleonowa Skóra jak u {@creature troglodyte||Troglodyty}, cecha Śliski jak u {@creature kuo-toa} czy cecha Wspinaczka Pajęcza jak u {@creature ettercap}."
         ]
       },
       {
@@ -6080,7 +6080,7 @@
                   "Opieranie się efektowi wywołanemu atakiem lub zaklęciem zadającym obrażenia psychiczne"
                 ]
               },
-              "Nieudany rzut obronny Poczytalności może skutkować {@table short-term madness||krótkotrwałym szaleństwem}, {@table long-term madness||długotrwałym szaleństwem} lub {@table indefinite madness}, jak opisano w rozdziale 8, \"Prowadzenie Gry\". Ilekroć postać cierpi na długotrwałe lub trwałe szaleństwo, jej Poczytalność zmniejsza się o 1. Zaklęcie {@spell greater restoration||Większe Przywrócenie} może przywrócić Poczytalność utraconą w ten sposób, a postać może zwiększyć swoją Poczytalność poprzez awans na wyższy poziom."
+              "Nieudany rzut obronny Poczytalności może skutkować {@table short-term madness||krótkotrwałym szaleństwem}, {@table long-term madness||długotrwałym szaleństwem} lub {@table indefinite madness||Nieokreślone Szaleństwo}, jak opisano w rozdziale 8, \"Prowadzenie Gry\". Ilekroć postać cierpi na długotrwałe lub trwałe szaleństwo, jej Poczytalność zmniejsza się o 1. Zaklęcie {@spell greater restoration||Większe Przywrócenie} może przywrócić Poczytalność utraconą w ten sposób, a postać może zwiększyć swoją Poczytalność poprzez awans na wyższy poziom."
             ]
           }
         ]
@@ -6318,39 +6318,39 @@
         "rows": [
           [
             "1-5",
-            "Rzuć {@dice 1d6} razy na {@table Magic Item Table A}."
+            "Rzuć {@dice 1d6} razy na {@table Magic Item Table A||Tabelę Przedmiotów Magicznych A}."
           ],
           [
             "6-10",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table B}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table B||Tabelę Przedmiotów Magicznych B}."
           ],
           [
             "11-15",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table C}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table C||Tabelę Przedmiotów Magicznych C}."
           ],
           [
             "16-20",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table D}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table D||Tabelę Przedmiotów Magicznych D}."
           ],
           [
             "21-25",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table E}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table E||Tabelę Przedmiotów Magicznych E}."
           ],
           [
             "26-30",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table F}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table F||Tabelę Przedmiotów Magicznych F}."
           ],
           [
             "31-35",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table G}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table G||Tabelę Przedmiotów Magicznych G}."
           ],
           [
             "36-40",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table H}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table H||Tabelę Przedmiotów Magicznych H}."
           ],
           [
             "41+",
-            "Rzuć {@dice 1d4} razy na {@table Magic Item Table I}."
+            "Rzuć {@dice 1d4} razy na {@table Magic Item Table I||Tabelę Przedmiotów Magicznych I}."
           ]
         ]
       },
@@ -6376,7 +6376,7 @@
           ],
           [
             "Rzadki",
-            "{@dice 2d10 × 1,000} sz"
+            "{@dice 2d10 × 1,000|2k10 × 1000} sz"
           ],
           [
             "Bardzo rzadki",
@@ -6475,7 +6475,7 @@
         "name": "Zasoby",
         "entries": [
           "Hulanka obejmuje tydzień pracy pełen wybornego jedzenia, mocnego trunku i towarzyskich spotkań. Postać może próbować hulać wśród ludu niższej, średniej lub wyższej klasy. Postać może hulać z niższą klasą za 10 sz na pokrycie wydatków, lub za 50 sz ze średnią klasą. Hulanka z wyższą klasą wymaga 250 sz za tydzień pracy oraz dostępu do lokalnej szlachty.",
-          "Postać z pochodzeniem szlachcica może przebywać wśród wyższej klasy, ale inne postacie mogą to zrobić tylko jeśli uznasz, że postać nawiązała wystarczające kontakty. Alternatywnie, postać może użyć {@item disguise kit|PHB|Zestaw do Charakteryzacji} i umiejętności {@skill Deception}, by uchodzić za szlachcica z odległego miasta."
+          "Postać z pochodzeniem szlachcica może przebywać wśród wyższej klasy, ale inne postacie mogą to zrobić tylko jeśli uznasz, że postać nawiązała wystarczające kontakty. Alternatywnie, postać może użyć {@item disguise kit|PHB|Zestawu do Charakteryzacji} i umiejętności {@skill Deception}, by uchodzić za szlachcica z odległego miasta."
         ]
       },
       {
@@ -6696,7 +6696,7 @@
     "name": "Aktywność w czasie wolnym: Tworzenie magicznego przedmiotu",
     "entries": [
       "Magiczne przedmioty należą do gestii MG, więc to ty decydujesz, jak trafiają w posiadanie drużyny. Jako opcję możesz pozwolić graczom tworzyć magiczne przedmioty.",
-      "Tworzenie magicznego przedmiotu to długie, kosztowne zadanie. Na początek postać musi posiadać formułę opisującą konstrukcję przedmiotu. Postać musi też być rzucającym zaklęcia posiadającym miejsca zaklęć i musi być w stanie rzucić dowolne zaklęcia, które przedmiot może wytwarzać. Ponadto postać musi spełniać minimalny poziom określony przez rzadkość przedmiotu, jak pokazano w tabeli Tworzenie Magicznych Przedmiotów. Na przykład postać 3. poziomu mogłaby stworzyć {@item wand of magic missiles||Różdżka Magicznych Pocisków} (przedmiot niepospolity), o ile postać ma miejsca zaklęć i potrafi rzucić {@spell magic missile||Magiczny Pocisk}. Ta sama postać mogłaby wykonać {@item +1 weapon||+1 Broń} (kolejny przedmiot niepospolity), bez potrzeby konkretnego zaklęcia.",
+      "Tworzenie magicznego przedmiotu to długie, kosztowne zadanie. Na początek postać musi posiadać formułę opisującą konstrukcję przedmiotu. Postać musi też być rzucającym zaklęcia posiadającym miejsca zaklęć i musi być w stanie rzucić dowolne zaklęcia, które przedmiot może wytwarzać. Ponadto postać musi spełniać minimalny poziom określony przez rzadkość przedmiotu, jak pokazano w tabeli Tworzenie Magicznych Przedmiotów. Na przykład postać 3. poziomu mogłaby stworzyć {@item wand of magic missiles||Różdżkę Magicznych Pocisków} (przedmiot niepospolity), o ile postać ma miejsca zaklęć i potrafi rzucić {@spell magic missile||Magiczny Pocisk}. Ta sama postać mogłaby wykonać {@item +1 weapon||+1 Broń} (kolejny przedmiot niepospolity), bez potrzeby konkretnego zaklęcia.",
       "Możesz zdecydować, że pewne przedmioty wymagają też specjalnych materiałów lub miejsc do stworzenia. Na przykład postać może potrzebować {@item alchemist's supplies|phb|Przybory Alchemika}, by uwarzyć konkretny eliksir, albo formuła {@item flame tongue||Płomienny Język} może wymagać, by broń została wykuta w lawie.",
       {
         "type": "table",
@@ -6740,7 +6740,7 @@
         ]
       },
       "Przedmiot ma koszt stworzenia określony w tabeli Tworzenie Magicznych Przedmiotów. Postać zajmująca się tworzeniem magicznego przedmiotu robi postępy w przyrostach po 25 sz, wydając tę kwotę za każdy dzień pracy, aż zostanie zapłacony całkowity koszt. Zakłada się, że postać pracuje przez 8 godzin każdego z tych dni. Zatem stworzenie niepospolitego magicznego przedmiotu zajmuje 20 dni i 500 sz. Możesz swobodnie dostosować koszty, by lepiej pasowały do twojej kampanii.",
-      "Jeśli tworzony przedmiot ma wytwarzać zaklęcie, twórca musi wydać jedno miejsce zaklęcia odpowiedniego poziomu za każdy dzień procesu tworzenia. Materiałowe składniki zaklęcia muszą być również pod ręką przez cały proces. Jeśli zaklęcie normalnie zużywa te składniki, są one zużywane w procesie tworzenia. Jeśli przedmiot będzie mógł wytworzyć zaklęcie tylko raz, jak {@item spell scroll}, składniki są zużywane przez proces tylko raz. W przeciwnym razie składniki są zużywane raz każdego dnia tworzenia przedmiotu.",
+      "Jeśli tworzony przedmiot ma wytwarzać zaklęcie, twórca musi wydać jedno miejsce zaklęcia odpowiedniego poziomu za każdy dzień procesu tworzenia. Materiałowe składniki zaklęcia muszą być również pod ręką przez cały proces. Jeśli zaklęcie normalnie zużywa te składniki, są one zużywane w procesie tworzenia. Jeśli przedmiot będzie mógł wytworzyć zaklęcie tylko raz, jak {@item spell scroll||Zwój Zaklęcia}, składniki są zużywane przez proces tylko raz. W przeciwnym razie składniki są zużywane raz każdego dnia tworzenia przedmiotu.",
       "Wielu postaci może połączyć wysiłki, by stworzyć magiczny przedmiot, jeśli każda z nich spełnia wymóg poziomu. Każda postać może wnieść zaklęcia, miejsca zaklęć i składniki, o ile wszyscy uczestniczą przez cały proces tworzenia. Każda postać może wnieść wysiłek o wartości 25 sz za każdy dzień spędzony na pomocy w tworzeniu przedmiotu.",
       "Zazwyczaj postać podejmująca się tej aktywności tworzy magiczny przedmiot opisany w rozdziale 7, \"Skarby\". Według własnego uznania możesz pozwolić graczom zaprojektować własne magiczne przedmioty, korzystając z wytycznych w rozdziale 9, \"Warsztat Mistrza Gry\".",
       "Podczas tworzenia magicznego przedmiotu postać może utrzymywać skromny styl życia bez konieczności płacenia 1 sz dziennie, lub wygodny styl życia za połowę normalnego kosztu (zobacz rozdział 5, \"{@book Equipment|PHB|5|Wydatki związane ze stylem życia}\", {@book Podręcznika Gracza|PHB}).",
@@ -6806,7 +6806,7 @@
         "name": "Tworzenie Magicznych Przedmiotów",
         "entries": [
           "Tworzenie magicznego przedmiotu wymaga więcej niż tylko czasu, wysiłku i materiałów. To długotrwały proces obejmujący jedną lub więcej przygód w celu odnalezienia rzadkich materiałów i wiedzy potrzebnej do stworzenia przedmiotu.",
-          "Eliksiry leczenia i zwoje zaklęć są wyjątkami od poniższych zasad. Więcej informacji znajduje się w \"Warzenie Eliksirów Leczenia\" dalej w tej sekcji oraz w sekcji \"Spisywanie {@item Spell Scroll}\" poniżej.",
+          "Eliksiry leczenia i zwoje zaklęć są wyjątkami od poniższych zasad. Więcej informacji znajduje się w \"Warzenie Eliksirów Leczenia\" dalej w tej sekcji oraz w sekcji \"Spisywanie {@item Spell Scroll||Zwoju Zaklęcia}\" poniżej.",
           "Na początek postać potrzebuje formuły magicznego przedmiotu, by go stworzyć. Formuła jest jak przepis. Wymienia potrzebne materiały i kroki wymagane do wykonania przedmiotu.",
           "Przedmiot niezmiennie wymaga do ukończenia egzotycznego materiału. Ten materiał może sięgać od skóry yeti po fiolkę wody zaczerpniętej z wiru na Żywiole Wody. Znalezienie tego materiału powinno odbywać się w ramach przygody.",
           "Tabela Składniki Magicznych Przedmiotów sugeruje poziom zagrożenia stworzenia, z którym postacie muszą się zmierzyć, by zdobyć materiały na przedmiot. Zwróć uwagę, że stawienie czoła stworzeniu niekoniecznie oznacza, że postacie muszą zebrać przedmioty z jego zwłok. Zamiast tego stworzenie może strzec miejsca lub zasobu, do którego postacie potrzebują dostępu.",
@@ -6946,7 +6946,7 @@
         "type": "entries",
         "name": "Warzenie Eliksirów Leczenia",
         "entries": [
-          "Eliksiry leczenia należą do specjalnej kategorii tworzenia przedmiotów, oddzielnej od innych magicznych przedmiotów. Postać biegła w {@item herbalism kit|PHB|Zestaw Zielarski} może stworzyć te eliksiry. Czasy i koszty tego procesu podsumowano w tabeli Tworzenie {@item Potion of Healing||Mikstura Leczenia}.",
+          "Eliksiry leczenia należą do specjalnej kategorii tworzenia przedmiotów, oddzielnej od innych magicznych przedmiotów. Postać biegła w {@item herbalism kit|PHB|Zestawie Zielarskim} może stworzyć te eliksiry. Czasy i koszty tego procesu podsumowano w tabeli Tworzenie {@item Potion of Healing||Mikstura Leczenia}.",
           {
             "type": "table",
             "caption": "Tworzenie Eliksiru Leczenia",
@@ -7624,7 +7624,7 @@
   "downtime-and-franchise-activity-running-a-franchise": {
     "name": "Aktywność w czasie wolnym i franczyzy: Prowadzenie Franczyzy",
     "entries": [
-      "Prowadzenie działalności gospodarczej to jedna z {@book downtime activities|DMG|6|Zajęcia w czasie wolnym} przedstawionych w {@book Przewodniku Mistrza Podziemi|DMG}, ale franczyza Acquisitions Incorporated to nie zwykła działalność. Ta nowa aktywność w czasie wolnym i franczyzy obejmuje wiele różnorodnych obowiązków niezbędnych do sprawnego funkcjonowania franczyzy i określa, jak dobrze postacie i ich personel radzą sobie z tymi obowiązkami.",
+      "Prowadzenie działalności gospodarczej to jedna z {@book aktywności w czasie wolnym|DMG|6|Zajęcia w czasie wolnym} przedstawionych w {@book Przewodniku Mistrza Podziemi|DMG}, ale franczyza Acquisitions Incorporated to nie zwykła działalność. Ta nowa aktywność w czasie wolnym i franczyzy obejmuje wiele różnorodnych obowiązków niezbędnych do sprawnego funkcjonowania franczyzy i określa, jak dobrze postacie i ich personel radzą sobie z tymi obowiązkami.",
       {
         "type": "entries",
         "entries": [
@@ -8251,7 +8251,7 @@
   "downtime-revisited": {
     "name": "Czas Wolny na Nowo",
     "entries": [
-      "Możliwe jest, by postacie rozpoczęły kampanię na 1. poziomie, zanurzyły się w epickiej historii i osiągnęły 10. poziom i więcej w krótkim czasie gry. Choć takie tempo sprawdza się dobrze w wielu kampaniach, niektórzy MG wolą fabułę kampanii z wbudowanymi przerwami - czasami, gdy poszukiwacze przygód nie wyruszają na przygody. Zasady czasu wolnego podane w tej sekcji mogą być użyte jako alternatywa dla podejścia w {@book Player's Handbook|PHB|8|Zajęcia w czasie wolnym} i {@book Dungeon Master's Guide|DMG|6|Zajęcia w czasie wolnym}, albo możesz użyć zawartego tu materiału, by zainspirować stworzenie własnych opcji.",
+      "Możliwe jest, by postacie rozpoczęły kampanię na 1. poziomie, zanurzyły się w epickiej historii i osiągnęły 10. poziom i więcej w krótkim czasie gry. Choć takie tempo sprawdza się dobrze w wielu kampaniach, niektórzy MG wolą fabułę kampanii z wbudowanymi przerwami - czasami, gdy poszukiwacze przygód nie wyruszają na przygody. Zasady czasu wolnego podane w tej sekcji mogą być użyte jako alternatywa dla podejścia w {@book Podręczniku Gracza|PHB|8|Zajęcia w czasie wolnym} i {@book Przewodnik Mistrza Podziemi|DMG|6|Zajęcia w czasie wolnym}, albo możesz użyć zawartego tu materiału, by zainspirować stworzenie własnych opcji.",
       "Angażując postacie w aktywności w czasie wolnym, które zajmują tygodnie, a nawet miesiące, możesz nadać kampanii dłuższą oś czasu - taką, w której wydarzenia w świecie rozgrywają się na przestrzeni lat. Wojny zaczynają się i kończą, tyrani przychodzą i odchodzą, a linie królewskie powstają i upadają w trakcie historii, którą opowiadacie ty i postacie.",
       "Zasady czasu wolnego zapewniają też sposoby, by postacie mogły wydać - lub zostać uwolnione od - pieniężnego skarbu, który gromadzą podczas przygód.",
       "System przedstawiony tutaj składa się z dwóch elementów. Po pierwsze, wprowadza pojęcie rywali. Po drugie, opisuje szereg aktywności w czasie wolnym, które mogą podjąć postacie.",
@@ -8590,21 +8590,21 @@
         "type": "entries",
         "name": "Plany Zewnętrzne: Psychiczny Dysonans",
         "entries": [
-          "Każdy z Planów Zewnętrznych emanuje psychicznym dysonansem, który wpływa na odwiedzających o niekompatybilnym nastawieniu - dobre stworzenia na Niższych Planach, złe na Wyższych Planach - jeśli spędzą zbyt dużo czasu na tym planie. Możesz odzwierciedlić ten dysonans tą opcjonalną zasadą. Na koniec długiego odpoczynku spędzonego na niekompatybilnym planie, odwiedzający musi wykonać rzut obronny na Kondycję {@dc 10}. Przy nieudanym rzucie obronnym stworzenie zyskuje jeden poziom {@condition exhaustion||Wyczerpania}. Niekompatybilność między nastawieniem praworządnym a chaotycznym nie ma tego samego efektu, więc Mechanus i Limbo nie mają tej cechy."
+          "Każdy z Planów Zewnętrznych emanuje psychicznym dysonansem, który wpływa na odwiedzających o niekompatybilnym charakterze - dobre stworzenia na Niższych Planach, złe na Wyższych Planach - jeśli spędzą zbyt dużo czasu na tym planie. Możesz odzwierciedlić ten dysonans tą opcjonalną zasadą. Na koniec długiego odpoczynku spędzonego na niekompatybilnym planie, odwiedzający musi wykonać rzut obronny na Kondycję {@dc 10}. Przy nieudanym rzucie obronnym stworzenie zyskuje jeden poziom {@condition exhaustion||Wyczerpania}. Niekompatybilność między charakterem praworządnym a chaotycznym nie ma tego samego efektu, więc Mechanus i Limbo nie mają tej cechy."
         ]
       },
       {
         "type": "entries",
         "name": "Górski Niebiańskiny: Błogosławiona Życzliwość",
         "entries": [
-          "W przeciwieństwie do dysonansu odczuwanego przez złe stworzenia tutaj, dobre stworzenia są dosłownie błogosławione wszechobecną życzliwością planu. Stworzenia o dobrym nastawieniu zyskują korzyść zaklęcia {@spell bless||Błogosławieństwo}, dopóki pozostają na planie. Dodatkowo, ukończenie długiego odpoczynku na planie daje dobremu stworzeniu korzyść zaklęcia {@spell lesser restoration||Mniejsze Przywrócenie}."
+          "W przeciwieństwie do dysonansu odczuwanego przez złe stworzenia tutaj, dobre stworzenia są dosłownie błogosławione wszechobecną życzliwością planu. Stworzenia o dobrym charakterze zyskują korzyść zaklęcia {@spell bless||Błogosławieństwo}, dopóki pozostają na planie. Dodatkowo, ukończenie długiego odpoczynku na planie daje dobremu stworzeniu korzyść zaklęcia {@spell lesser restoration||Mniejsze Przywrócenie}."
         ]
       },
       {
         "type": "entries",
         "name": "Bytopia: Wszechobecna Życzliwość",
         "entries": [
-          "Na koniec każdego długiego odpoczynku podjętego na tym planie, odwiedzający, który nie jest ani praworządnie dobry, ani neutralnie dobry, musi wykonać rzut obronny na Mądrość {@dc 10}. Przy nieudanym rzucie obronnym nastawienie stworzenia zmienia się na praworządnie dobre lub neutralnie dobre (w zależności od tego, co jest bliższe obecnemu nastawieniu stworzenia). Zmiana staje się trwała, jeśli stworzenie nie opuści planu w ciągu {@dice 1d4} dni. W przeciwnym razie nastawienie stworzenia wraca do normy po jednym dniu spędzonym na planie innym niż Bytopia. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie również przywraca jego pierwotne nastawienie."
+          "Na koniec każdego długiego odpoczynku podjętego na tym planie, odwiedzający, który nie jest ani praworządnie dobry, ani neutralnie dobry, musi wykonać rzut obronny na Mądrość {@dc 10}. Przy nieudanym rzucie obronnym charakter stworzenia zmienia się na praworządny dobry lub neutralny dobry (w zależności od tego, który jest bliższy obecnemu charakterowi stworzenia). Zmiana staje się trwała, jeśli stworzenie nie opuści planu w ciągu {@dice 1d4} dni. W przeciwnym razie charakter stworzenia wraca do normy po jednym dniu spędzonym na planie innym niż Bytopia. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie również przywraca jego pierwotny charakter."
         ]
       },
       {
@@ -8664,7 +8664,7 @@
         "entries": [
           "Nie-złowrogi odwiedzający, który kończy długi odpoczynek w Otchłani, musi wykonać rzut obronny na Charyzmę {@dc 10}. Przy porażce stworzenie zostaje zepsute. Zajrzyj do tabeli Otchłanne Zepsucie, by ustalić efekty tego zepsucia. Możesz zastąpić inne efekty zepsucia własnego pomysłu.",
           "Po ukończeniu długiego odpoczynku, zepsute stworzenie może wykonać rzut obronny na Charyzmę {@dc 15}. Przy udanym rzucie obronnym efekt zepsucia kończy się. Zaklęcie {@spell dispel evil and good||Rozprosz Zło i Dobro} lub jakakolwiek magia usuwająca klątwę również kończy efekt.",
-          "Jeśli zepsute stworzenie nie opuści planu w ciągu {@dice 1d4 + 2} dni, jego nastawienie zmienia się na chaotycznie złe. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie przywraca jego pierwotne nastawienie.",
+          "Jeśli zepsute stworzenie nie opuści planu w ciągu {@dice 1d4 + 2} dni, jego charakter zmienia się na chaotyczny zły. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie przywraca jego pierwotny charakter.",
           {
             "type": "table",
             "caption": "Otchłanne Zepsucie",
@@ -8724,7 +8724,7 @@
         "type": "entries",
         "name": "Dziewięć Piekieł: Wszechobecne Zło",
         "entries": [
-          "Zło przenika Dziewięć Piekieł, a odwiedzający ten plan odczuwają jego wpływ. Na koniec każdego długiego odpoczynku podjętego na tym planie, odwiedzający, który nie jest zły, musi wykonać rzut obronny na Mądrość {@dc 10}. Przy nieudanym rzucie obronnym nastawienie stworzenia zmienia się na praworządnie złe. Zmiana staje się trwała, jeśli stworzenie nie opuści planu w ciągu {@dice 1d4} dni. W przeciwnym razie nastawienie stworzenia wraca do normy po jednym dniu spędzonym na planie innym niż Dziewięć Piekieł. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie również przywraca jego pierwotne nastawienie."
+          "Zło przenika Dziewięć Piekieł, a odwiedzający ten plan odczuwają jego wpływ. Na koniec każdego długiego odpoczynku podjętego na tym planie, odwiedzający, który nie jest zły, musi wykonać rzut obronny na Mądrość {@dc 10}. Przy nieudanym rzucie obronnym charakter stworzenia zmienia się na praworządny zły. Zmiana staje się trwała, jeśli stworzenie nie opuści planu w ciągu {@dice 1d4} dni. W przeciwnym razie charakter stworzenia wraca do normy po jednym dniu spędzonym na planie innym niż Dziewięć Piekieł. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie również przywraca jego pierwotny charakter."
         ]
       },
       {
@@ -8745,14 +8745,14 @@
         "type": "entries",
         "name": "Mechanus: Narzucający się Porządek",
         "entries": [
-          "Na koniec każdego długiego odpoczynku podjętego na tym planie, odwiedzający, który nie jest praworządnie neutralny, musi wykonać rzut obronny na Mądrość {@dc 10}. Przy nieudanym rzucie obronnym nastawienie stworzenia zmienia się na praworządnie neutralne. Nastawienie stworzenia wraca do normy po jednym dniu spędzonym na planie innym niż Mechanus. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie również przywraca jego pierwotne nastawienie."
+          "Na koniec każdego długiego odpoczynku podjętego na tym planie, odwiedzający, który nie jest praworządnie neutralny, musi wykonać rzut obronny na Mądrość {@dc 10}. Przy nieudanym rzucie obronnym charakter stworzenia zmienia się na praworządny neutralny. Nastawienie stworzenia wraca do normy po jednym dniu spędzonym na planie innym niż Mechanus. Rzucenie zaklęcia {@spell dispel evil and good||Rozprosz Zło i Dobro} na stworzenie również przywraca jego pierwotny charakter."
         ]
       },
       {
         "type": "entries",
         "name": "Arkadia: Planarna Witalność",
         "entries": [
-          "Będąc na tym planie, stworzenia nie mogą być {@condition frightened||Przestraszony} ani {@condition poisoned||Zatruty} oraz są niewrażliwe na choroby i trucizny."
+          "Będąc na tym planie, stworzenia nie mogą być {@condition frightened||Przestraszonym} ani {@condition poisoned||Zatrutym} oraz są niewrażliwe na choroby i trucizny."
         ]
       }
     ],
@@ -8938,7 +8938,7 @@
         "type": "entries",
         "name": "Kupowanie i Sprzedawanie",
         "entries": [
-          "Postacie mogą używać swojego pieniężnego skarbu, by kupować cokolwiek z list ekwipunku w rozdziale 5 {@book Podręcznika Gracza|PHB|5}. Dodatkowo, Adventurers League pozwala postaciom kupować eliksiry i zwoje zaklęć, jak opisano poniżej. {@item spell scroll} może kupić tylko postać zdolna rzucić dane zaklęcie.",
+          "Postacie mogą używać swojego pieniężnego skarbu, by kupować cokolwiek z list ekwipunku w rozdziale 5 {@book Podręcznika Gracza|PHB|5}. Dodatkowo, Adventurers League pozwala postaciom kupować eliksiry i zwoje zaklęć, jak opisano poniżej. {@item spell scroll||Zwój Zaklęcia} może kupić tylko postać zdolna rzucić dane zaklęcie.",
           {
             "type": "table",
             "caption": "Eliksiry na Sprzedaż",
@@ -9176,7 +9176,7 @@
             "type": "entries",
             "name": "Przypływ Adrenaliny",
             "entries": [
-              "Na początku swojej tury możesz wybrać jedno stworzenie, które widzisz w zasięgu 30 stóp od siebie. Do początku swojej następnej tury jesteś {@condition frightened||Przestraszony} tym stworzeniem, a twoja prędkość marszu jest podwojona."
+              "Na początku swojej tury możesz wybrać jedno stworzenie, które widzisz w zasięgu 30 stóp od siebie. Do początku swojej następnej tury jesteś {@condition frightened||Przestraszony} tym stworzeniem, a twoja szybkość marszu jest podwojona."
             ]
           },
           {
@@ -9242,7 +9242,7 @@
             "name": "Wymknij Się",
             "entries": [
               "{@i Wymóg wstępny: Ocalony Cichacz}",
-              "Gdy widziane przez ciebie stworzenie w zasięgu 5 stóp od ciebie trafia cię rzutem ataku i zadaje ci obrażenia atakiem, możesz użyć reakcji, by dać sobie odporność na te obrażenia. Możesz następnie poruszyć się o maksymalnie połowę swojej prędkości, nie prowokując ataków okazyjnych. Gdy użyjesz tego talentu, nie możesz go użyć ponownie, dopóki nie ukończysz krótkiego lub długiego odpoczynku."
+              "Gdy widziane przez ciebie stworzenie w zasięgu 5 stóp od ciebie trafia cię rzutem ataku i zadaje ci obrażenia atakiem, możesz użyć reakcji, by dać sobie odporność na te obrażenia. Możesz następnie poruszyć się o maksymalnie połowę swojej szybkości, nie prowokując ataków okazyjnych. Gdy użyjesz tego talentu, nie możesz go użyć ponownie, dopóki nie ukończysz krótkiego lub długiego odpoczynku."
             ]
           }
         ]
@@ -9263,7 +9263,7 @@
   "tool-proficiencies": {
     "name": "Biegłości w Narzędziach",
     "entries": [
-      "Biegłości w narzędziach to użyteczny sposób na podkreślenie pochodzenia i talentów postaci. Przy tabeli gry jednak użycie narzędzi czasem pokrywa się z użyciem umiejętności i może nie być jasne, jak używać ich razem w pewnych sytuacjach. Ta sekcja oferuje różne sposoby, w jakie narzędzia mogą być używane w grze.",
+      "Biegłości w narzędziach to użyteczny sposób na podkreślenie pochodzenia i talentów postaci. Przy stole jednak użycie narzędzi czasem pokrywa się z użyciem umiejętności i może nie być jasne, jak używać ich razem w pewnych sytuacjach. Ta sekcja oferuje różne sposoby, w jakie narzędzia mogą być używane w grze.",
       {
         "type": "entries",
         "name": "Narzędzia i Umiejętności Razem",
@@ -9284,7 +9284,7 @@
                 "type": "entries",
                 "name": "Dodatkowa Korzyść",
                 "entries": [
-                  "Dodatkowo rozważ danie postaciom, które mają zarówno odpowiednią umiejętność, jak i odpowiednią biegłość w narzędziach, dodatkową korzyść przy udanym teście. Ta korzyść może przybrać formę bardziej szczegółowych informacji lub symulować efekt innego rodzaju udanego testu. Na przykład postać biegła w {@item mason's tools|phb|Narzędzia Murarza} wykonuje udany test Mądrości ({@skill Perception}), by znaleźć tajne drzwi w kamiennej ścianie. Postać nie tylko zauważa obecność drzwi, ale decydujesz, że biegłość w narzędziach uprawnia postać do automatycznego sukcesu w teście Inteligencji ({@skill Investigation}), by ustalić, jak otworzyć drzwi."
+                  "Dodatkowo rozważ danie postaciom, które mają zarówno odpowiednią umiejętność, jak i odpowiednią biegłość w narzędziach, dodatkową korzyść przy udanym teście. Ta korzyść może przybrać formę bardziej szczegółowych informacji lub symulować efekt innego rodzaju udanego testu. Na przykład postać biegła w {@item mason's tools|phb|Narzędziach Murarza} wykonuje udany test Mądrości ({@skill Perception}), by znaleźć tajne drzwi w kamiennej ścianie. Postać nie tylko zauważa obecność drzwi, ale decydujesz, że biegłość w narzędziach uprawnia postać do automatycznego sukcesu w teście Inteligencji ({@skill Investigation}), by ustalić, jak otworzyć drzwi."
                 ]
               }
             ]
@@ -9295,7 +9295,7 @@
         "type": "entries",
         "name": "Opisy Narzędzi",
         "entries": [
-          "Poniższe sekcje szczegółowo omawiają narzędzia przedstawione w {@book Player's Handbook|PHB|5|Narzędzia}, oferując wskazówki, jak używać ich w kampanii.",
+          "Poniższe sekcje szczegółowo omawiają narzędzia przedstawione w {@book Podręczniku Gracza|PHB|5|Narzędzia}, oferując wskazówki, jak używać ich w kampanii.",
           {
             "type": "entries",
             "entries": [
@@ -9347,21 +9347,21 @@
                 "type": "entries",
                 "name": "Wiedza tajemna",
                 "entries": [
-                  "Biegłość w {@item alchemist's supplies|phb|Przybory Alchemika} pozwala odblokować więcej informacji przy testach {@skill Arcana} dotyczących eliksirów i podobnych materiałów."
+                  "Biegłość w {@item alchemist's supplies|phb|Przyborach Alchemika} pozwala odblokować więcej informacji przy testach {@skill Arcana} dotyczących eliksirów i podobnych materiałów."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Śledztwo",
                 "entries": [
-                  "Gdy sprawdzasz obszar w poszukiwaniu poszlak, biegłość w {@item alchemist's supplies|phb|Przybory Alchemika} daje dodatkowy wgląd we wszelkie chemikalia lub inne substancje, które mogły zostać użyte na tym obszarze."
+                  "Gdy sprawdzasz obszar w poszukiwaniu poszlak, biegłość w {@item alchemist's supplies|phb|Przyborach Alchemika} daje dodatkowy wgląd we wszelkie chemikalia lub inne substancje, które mogły zostać użyte na tym obszarze."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Wytwarzanie Alchemiczne",
                 "entries": [
-                  "Możesz użyć tej biegłości w narzędziach, by tworzyć przedmioty alchemiczne. Postać może wydać pieniądze, by zebrać surowce, które ważą 1 funt na każde wydane 50 sz. MG może pozwolić postaci wykonać test z użyciem wskazanej umiejętności z przewagą. W ramach długiego odpoczynku możesz użyć {@item alchemist's supplies|phb|Przybory Alchemika}, by wykonać jedną dawkę {@item acid (vial)|phb|kwas}, {@item alchemist's fire (flask)|phb|ogień alchemika}, {@item antitoxin (vial)|phb|antytoksyna}, {@item oil (flask)|phb|olej}, {@item perfume (vial)|phb|perfumy} lub {@item soap|phb|Mydło}. Odejmij połowę wartości stworzonego przedmiotu od łącznej wartości w zm surowców, które nosisz."
+                  "Możesz użyć tej biegłości w narzędziach, by tworzyć przedmioty alchemiczne. Postać może wydać pieniądze, by zebrać surowce, które ważą 1 funt na każde wydane 50 sz. MG może pozwolić postaci wykonać test z użyciem wskazanej umiejętności z przewagą. W ramach długiego odpoczynku możesz użyć {@item alchemist's supplies|phb|Przyborów Alchemika}, by wykonać jedną dawkę {@item acid (vial)|phb|kwas}, {@item alchemist's fire (flask)|phb|ogień alchemika}, {@item antitoxin (vial)|phb|antytoksyna}, {@item oil (flask)|phb|olej}, {@item perfume (vial)|phb|perfumy} lub {@item soap|phb|Mydło}. Odejmij połowę wartości stworzonego przedmiotu od łącznej wartości w zm surowców, które nosisz."
                 ]
               },
               {
@@ -9416,7 +9416,7 @@
                 "type": "entries",
                 "name": "Historia",
                 "entries": [
-                  "Biegłość w {@item brewer's supplies|phb|Przybory Piwowarskie} daje dodatkowy wgląd przy testach Inteligencji ({@skill History}) dotyczących wydarzeń, w których alkohol odgrywał istotną rolę."
+                  "Biegłość w {@item brewer's supplies|phb|Przyborach Piwowarskich} daje dodatkowy wgląd przy testach Inteligencji ({@skill History}) dotyczących wydarzeń, w których alkohol odgrywał istotną rolę."
                 ]
               },
               {
@@ -9430,7 +9430,7 @@
                 "type": "entries",
                 "name": "Perswazja",
                 "entries": [
-                  "Mocny trunek może pomóc zmiękczyć najtwardsze serce. Twoja biegłość w {@item brewer's supplies|phb|Przybory Piwowarskie} może pomóc ci poczęstować kogoś trunkiem, dając mu wystarczająco alkoholu, by złagodzić jego nastrój."
+                  "Mocny trunek może pomóc zmiękczyć najtwardsze serce. Twoja biegłość w {@item brewer's supplies|phb|Przyborach Piwowarskich} może pomóc ci poczęstować kogoś trunkiem, dając mu wystarczająco alkoholu, by złagodzić jego nastrój."
                 ]
               },
               {
@@ -9623,7 +9623,7 @@
             "type": "entries",
             "name": "Narzędzia Kartografa",
             "entries": [
-              "Używając {@item cartographer's tools|phb|Narzędzia Kartografa}, możesz tworzyć dokładne mapy, ułatwiające podróż sobie i tym, którzy przyjdą po tobie. Mapy te mogą sięgać od wielkoskalowych przedstawień pasm górskich po diagramy pokazujące układ poziomu lochu.",
+              "Używając {@item cartographer's tools|phb|Narzędzi Kartografa}, możesz tworzyć dokładne mapy, ułatwiające podróż sobie i tym, którzy przyjdą po tobie. Mapy te mogą sięgać od wielkoskalowych przedstawień pasm górskich po diagramy pokazujące układ poziomu lochu.",
               {
                 "type": "entries",
                 "name": "Elementy",
@@ -9871,7 +9871,7 @@
                 "type": "entries",
                 "name": "Stworzenie Przebrania",
                 "entries": [
-                  "W ramach długiego odpoczynku możesz stworzyć przebranie. Założenie takiego przebrania po jego stworzeniu zajmuje 1 minutę. Możesz nosić przy sobie tylko jedno takie przebranie naraz bez zwracania nadmiernej uwagi, chyba że masz {@item bag of holding||Torba Przechowywania} lub podobny sposób, by je ukryć. Każde przebranie waży 1 funt.",
+                  "W ramach długiego odpoczynku możesz stworzyć przebranie. Założenie takiego przebrania po jego stworzeniu zajmuje 1 minutę. Możesz nosić przy sobie tylko jedno takie przebranie naraz bez zwracania nadmiernej uwagi, chyba że masz {@item bag of holding||Torbę Przechowywania} lub podobny sposób, by je ukryć. Każde przebranie waży 1 funt.",
                   "W innych sytuacjach wykonanie przebrania wymagającego umiarkowanych zmian wyglądu zajmuje 10 minut, a 30 minut dla takiego, które wymaga bardziej rozległych zmian."
                 ]
               },
@@ -9940,21 +9940,21 @@
                 "type": "entries",
                 "name": "Śledztwo",
                 "entries": [
-                  "Gdy badasz przedmioty, biegłość w {@item forgery kit|phb|Zestaw Fałszerza} jest przydatna do ustalenia, jak przedmiot został wykonany i czy jest prawdziwy."
+                  "Gdy badasz przedmioty, biegłość w {@item forgery kit|phb|Zestawie Fałszerza} jest przydatna do ustalenia, jak przedmiot został wykonany i czy jest prawdziwy."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Inne Narzędzia",
                 "entries": [
-                  "Znajomość innych narzędzi sprawia, że twoje fałszerstwa są znacznie bardziej przekonujące. Na przykład możesz połączyć biegłość w {@item forgery kit|phb|Zestaw Fałszerza} z biegłością w {@item cartographer's tools|phb|Narzędzia Kartografa}, by stworzyć fałszywą mapę."
+                  "Znajomość innych narzędzi sprawia, że twoje fałszerstwa są znacznie bardziej przekonujące. Na przykład możesz połączyć biegłość w {@item forgery kit|phb|Zestawie Fałszerza} z biegłością w {@item cartographer's tools|phb|Narzędziach Kartografa}, by stworzyć fałszywą mapę."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Szybki Fałszywy Dokument",
                 "entries": [
-                  "W ramach krótkiego odpoczynku możesz wytworzyć sfałszowany dokument o długości nie większej niż jedna strona. W ramach długiego odpoczynku możesz wytworzyć dokument o długości do czterech stron. Twój test Inteligencji z użyciem {@item forgery kit|phb|Zestaw Fałszerza} ustala ST dla czyjegoś testu Inteligencji ({@skill Investigation}), by wykryć fałszerstwo."
+                  "W ramach krótkiego odpoczynku możesz wytworzyć sfałszowany dokument o długości nie większej niż jedna strona. W ramach długiego odpoczynku możesz wytworzyć dokument o długości do czterech stron. Twój test Inteligencji z użyciem {@item forgery kit|phb|Zestawu Fałszerza} ustala ST dla czyjegoś testu Inteligencji ({@skill Investigation}), by wykryć fałszerstwo."
                 ]
               },
               {
@@ -9985,12 +9985,12 @@
             "type": "entries",
             "name": "Zestaw do Gier",
             "entries": [
-              "Biegłość w {@item gaming set|PHB} odnosi się do jednego typu gry, takiego jak Antego Trzech Smoków czy gry losowe z użyciem kości.",
+              "Biegłość w {@item gaming set|PHB|Zestawie do Gier} odnosi się do jednego typu gry, takiego jak Antego Trzech Smoków czy gry losowe z użyciem kości.",
               {
                 "type": "entries",
                 "name": "Elementy",
                 "entries": [
-                  "{@item gaming set|PHB} zawiera wszystkie elementy potrzebne do rozegrania konkretnej gry lub typu gry, takie jak pełna talia kart lub plansza z żetonami."
+                  "{@item gaming set|PHB|Zestaw do Gier} zawiera wszystkie elementy potrzebne do rozegrania konkretnej gry lub typu gry, takie jak pełna talia kart lub plansza z żetonami."
                 ]
               },
               {
@@ -10042,7 +10042,7 @@
             "type": "entries",
             "name": "Narzędzia Szklarza",
             "entries": [
-              "Ktoś biegły w {@item glassblower's tools|phb|Narzędzia Szklarza} ma nie tylko zdolność do kształtowania szkła, ale też wyspecjalizowaną wiedzę o metodach używanych do produkcji szklanych przedmiotów.",
+              "Ktoś biegły w {@item glassblower's tools|phb|Narzędziach Szklarza} ma nie tylko zdolność do kształtowania szkła, ale też wyspecjalizowaną wiedzę o metodach używanych do produkcji szklanych przedmiotów.",
               {
                 "type": "entries",
                 "name": "Elementy",
@@ -10099,7 +10099,7 @@
             "type": "entries",
             "name": "Zestaw Zielarski",
             "entries": [
-              "Biegłość w {@item herbalism kit|phb|Zestaw Zielarski} pozwala identyfikować rośliny i bezpiecznie zbierać ich użyteczne elementy.",
+              "Biegłość w {@item herbalism kit|phb|Zestawie Zielarskim} pozwala identyfikować rośliny i bezpiecznie zbierać ich użyteczne elementy.",
               {
                 "type": "entries",
                 "name": "Elementy",
@@ -10170,7 +10170,7 @@
             "type": "entries",
             "name": "Narzędzia Jubilera",
             "entries": [
-              "Szkolenie z {@item jeweler's tools|phb|Narzędzia Jubilerskie} obejmuje podstawowe techniki potrzebne do upiększania klejnotów. Daje ci też ekspertyzę w identyfikacji kamieni szlachetnych.",
+              "Szkolenie z {@item jeweler's tools|phb|Narzędzi Jubilerskich} obejmuje podstawowe techniki potrzebne do upiększania klejnotów. Daje ci też ekspertyzę w identyfikacji kamieni szlachetnych.",
               {
                 "type": "entries",
                 "name": "Elementy",
@@ -10182,14 +10182,14 @@
                 "type": "entries",
                 "name": "Wiedza tajemna",
                 "entries": [
-                  "Biegłość w {@item jeweler's tools|phb|Narzędzia Jubilerskie} daje ci wiedzę o rzekomych mistycznych zastosowaniach klejnotów. Ten wgląd okazuje się przydatny przy testach {@skill Arcana} związanych z klejnotami lub przedmiotami wysadzanymi klejnotami."
+                  "Biegłość w {@item jeweler's tools|phb|Narzędziach Jubilerskich} daje ci wiedzę o rzekomych mistycznych zastosowaniach klejnotów. Ten wgląd okazuje się przydatny przy testach {@skill Arcana} związanych z klejnotami lub przedmiotami wysadzanymi klejnotami."
                 ]
               },
               {
                 "type": "entries",
                 "name": "Śledztwo",
                 "entries": [
-                  "Gdy badasz przedmioty wysadzane klejnotami, twoja biegłość w {@item jeweler's tools|phb|Narzędzia Jubilerskie} pomaga ci wyłapać poszlaki, jakie mogą zawierać."
+                  "Gdy badasz przedmioty wysadzane klejnotami, twoja biegłość w {@item jeweler's tools|phb|Narzędziach Jubilerskich} pomaga ci wyłapać poszlaki, jakie mogą zawierać."
                 ]
               },
               {
@@ -10271,7 +10271,7 @@
                     "15"
                   ],
                   [
-                    "Wzięcie ciasnego zakrętu z dużą prędkością",
+                    "Wzięcie ciasnego zakrętu z dużą szybkością",
                     "20"
                   ]
                 ]
@@ -10403,7 +10403,7 @@
             "type": "entries",
             "name": "Instrumenty Muzyczne",
             "entries": [
-              "Biegłość w {@item musical instrument|PHB} wskazuje, że znasz techniki używane do gry na nim. Znasz też niektóre pieśni powszechnie wykonywane na tym instrumencie.",
+              "Biegłość w {@item musical instrument|PHB|Instrumencie Muzycznym} wskazuje, że znasz techniki używane do gry na nim. Znasz też niektóre pieśni powszechnie wykonywane na tym instrumencie.",
               {
                 "type": "entries",
                 "name": "Historia",
@@ -10453,7 +10453,7 @@
             "type": "entries",
             "name": "Narzędzia Nawigatora",
             "entries": [
-              "Biegłość w {@item navigator's tools|phb|Narzędzia Nawigatora} pomaga ci ustalić prawdziwy kurs na podstawie obserwacji gwiazd. Daje ci też wgląd w mapy i wykresy, rozwijając twój zmysł kierunku.",
+              "Biegłość w {@item navigator's tools|phb|Narzędziach Nawigatora} pomaga ci ustalić prawdziwy kurs na podstawie obserwacji gwiazd. Daje ci też wgląd w mapy i wykresy, rozwijając twój zmysł kierunku.",
               {
                 "type": "entries",
                 "name": "Elementy",
@@ -10503,7 +10503,7 @@
             "type": "entries",
             "name": "Zestaw Malarza",
             "entries": [
-              "Biegłość w {@item painter's supplies|phb|Przybory Malarskie} reprezentuje twoją zdolność do malowania i rysowania. Zyskujesz też zrozumienie historii sztuki, co może pomóc ci przy badaniu dzieł sztuki.",
+              "Biegłość w {@item painter's supplies|phb|Przyborach Malarskich} reprezentuje twoją zdolność do malowania i rysowania. Zyskujesz też zrozumienie historii sztuki, co może pomóc ci przy badaniu dzieł sztuki.",
               {
                 "type": "entries",
                 "name": "Elementy",
@@ -10579,7 +10579,7 @@
                 "type": "entries",
                 "name": "Śledztwo, Percepcja",
                 "entries": [
-                  "Twoja wiedza o truciznach nauczyła cię ostrożnego obchodzenia się z tymi substancjami, dając ci przewagę, gdy badasz {@condition poisoned||Zatruty} przedmioty lub próbujesz wydobyć poszlaki z wydarzeń związanych z trucizną."
+                  "Twoja wiedza o truciznach nauczyła cię ostrożnego obchodzenia się z tymi substancjami, dając ci przewagę, gdy badasz {@condition poisoned||Zatrute} przedmioty lub próbujesz wydobyć poszlaki z wydarzeń związanych z trucizną."
                 ]
               },
               {
@@ -10616,7 +10616,7 @@
                 ],
                 "rows": [
                   [
-                    "Wykrycie {@condition poisoned||Zatruty} przedmiotu",
+                    "Wykrycie {@condition poisoned||Zatrutego} przedmiotu",
                     "10"
                   ],
                   [
@@ -10810,7 +10810,7 @@
             "type": "entries",
             "name": "Narzędzia Majsterkowicza",
             "entries": [
-              "Zestaw {@item tinker's tools|phb|Narzędzia Majsterkowicza} jest zaprojektowany, by pozwolić ci naprawiać wiele przyziemnych przedmiotów. Choć niewiele możesz wyprodukować za pomocą {@item tinker's tools|phb|Narzędzia Majsterkowicza}, możesz zszyć podarte ubrania, naostrzyć zużyty miecz i załatać podniszczoną kolczugę.",
+              "Zestaw {@item tinker's tools|phb|Narzędzia Majsterkowicza} jest zaprojektowany, by pozwolić ci naprawiać wiele przyziemnych przedmiotów. Choć niewiele możesz wyprodukować za pomocą {@item tinker's tools|phb|Narzędzi Majsterkowicza}, możesz zszyć podarte ubrania, naostrzyć zużyty miecz i załatać podniszczoną kolczugę.",
               {
                 "type": "entries",
                 "name": "Elementy",
@@ -11016,10 +11016,10 @@
           "Poniżej opisano każdy rodzaj oficera wraz z wartościami cech i biegłościami, które pomagają postaci celować w tej roli:",
           "{@b Kapitan}. Kapitan wydaje rozkazy. Najlepsi kapitanowie mają wysoką Inteligencję i Charyzmę, a także biegłość z pojazdami wodnymi oraz umiejętnościami {@skill Intimidation} i {@skill Persuasion}",
           "{@b Pierwszy Oficer}. Ten specjalista utrzymuje wysokie morale załogi, zapewniając nadzór, zachętę i dyscyplinę. Pierwszy oficer korzysta z wysokiej Charyzmy, a także biegłości z umiejętnościami {@skill Intimidation} i {@skill Persuasion}",
-          "{@b Bosman}. Bosman zapewnia techniczne porady kapitanowi i załodze oraz kieruje pracami naprawczymi i konserwacyjnymi. Dobry bosman ma wysoką Siłę, a także biegłość z {@item carpenter's tools|PHB|Narzędzia Cieśli} i umiejętnością {@skill Athletics}.",
-          "{@b Kwatermistrz}. Kwatermistrz wyznacza kurs statku, opierając się na znajomości map morskich oraz badaniu pogody i warunków morskich. Niezawodny kwatermistrz zwykle ma wysoką Mądrość, a także biegłość z {@item navigator's tools|PHB|Narzędzia Nawigatora} i umiejętnością {@skill Nature}.",
+          "{@b Bosman}. Bosman zapewnia techniczne porady kapitanowi i załodze oraz kieruje pracami naprawczymi i konserwacyjnymi. Dobry bosman ma wysoką Siłę, a także biegłość w {@item carpenter's tools|PHB|Narzędziach Cieśli} i umiejętnością {@skill Athletics}.",
+          "{@b Kwatermistrz}. Kwatermistrz wyznacza kurs statku, opierając się na znajomości map morskich oraz badaniu pogody i warunków morskich. Niezawodny kwatermistrz zwykle ma wysoką Mądrość, a także biegłość w {@item navigator's tools|PHB|Narzędziach Nawigatora} i umiejętnością {@skill Nature}.",
           "{@b Medyk}. Okrętowy medyk zajmuje się obrażeniami, zapobiega rozprzestrzenianiu się chorób po statku i nadzoruje warunki sanitarne. Zdolny medyk korzysta z wysokiej Inteligencji, a także biegłości z {@item Herbalism Kit|PHB|zestawami zielarskimi} i umiejętnością {@skill Medicine}",
-          "{@b Kucharz}. Okrętowy kucharz pracuje z ograniczonymi składnikami na statku, by przyrządzać posiłki. Zdolny kucharz utrzymuje morale załogi w najlepszej formie, a kiepski obniża wydajność całej załogi. Utalentowany kucharz ma wysoką Kondycję, a także biegłość z {@item brewer's supplies|PHB|Przybory Piwowarskie} i {@item cook's utensils|PHB|Przybory Kuchenne}"
+          "{@b Kucharz}. Okrętowy kucharz pracuje z ograniczonymi składnikami na statku, by przyrządzać posiłki. Zdolny kucharz utrzymuje morale załogi w najlepszej formie, a kiepski obniża wydajność całej załogi. Utalentowany kucharz ma wysoką Kondycję, a także biegłość w {@item brewer's supplies|PHB|Przyborach Piwowarskich} i {@item cook's utensils|PHB|Przyborach Kuchennych}"
         ]
       },
       {
@@ -11032,7 +11032,7 @@
             "type": "entries",
             "name": "Zasada Opcjonalna: Lojalność i Jakość",
             "entries": [
-              "W kontaktach z pojedynczym członkiem załogi przydatna może okazać się opcjonalna zasada lojalności z {@book chapter 4|DMG|4|Reguła opcjonalna: Lojalność} {@book Przewodnika Mistrza Podziemi|DMG}. Aby przeliczyć współczynnik jakości na współczynnik lojalności jednostki, dodaj 10 do współczynnika jakości załogi."
+              "W kontaktach z pojedynczym członkiem załogi przydatna może okazać się opcjonalna zasada lojalności z {@book rozdziału 4|DMG|4|Reguła opcjonalna: Lojalność} {@book Przewodnika Mistrza Podziemi|DMG}. Aby przeliczyć współczynnik jakości na współczynnik lojalności jednostki, dodaj 10 do współczynnika jakości załogi."
             ]
           },
           {
@@ -11351,98 +11351,98 @@
             "items": [
               {
                 "type": "item",
-                "name": "{@card Artifact|Tarokka Deck|CoS}",
+                "name": "{@card Artifact|Tarokka Deck|CoS|Artefakt}",
                 "entries": [
                   "Zamień swoją kartę Losu z kartą Ogniska."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Beast|Tarokka Deck|CoS}",
+                "name": "{@card Beast|Tarokka Deck|CoS|Bestia}",
                 "entries": [
                   "Każdy gracz odrzuca kartę, a następnie dobiera kartę ze Wspólnej Talii."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Broken One|Tarokka Deck|CoS}",
+                "name": "{@card Broken One|Tarokka Deck|CoS|Złamany}",
                 "entries": [
                   "Odrzuć wszystkie pozostałe karty z ręki. Następnie dobierz nową kartę ze Wspólnej Talii za każdą odrzuconą."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Darklord|Tarokka Deck|CoS}",
+                "name": "{@card Darklord|Tarokka Deck|CoS|Mroczny Władca}",
                 "entries": [
                   "Wybierz innego gracza. Spójrz na jego rękę i wybierz jedną kartę, którą ma odrzucić. Następnie dobiera on kartę ze Wspólnej Talii."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Donjon|Tarokka Deck|CoS}",
+                "name": "{@card Donjon|Tarokka Deck|CoS|Loch}",
                 "entries": [
                   "Każdy gracz musi odrzucać karty, dopóki nie zostaną mu trzy w ręce. Gra natychmiast przechodzi do Odsłonięcia."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Executioner|Tarokka Deck|CoS}",
+                "name": "{@card Executioner|Tarokka Deck|CoS|Kat}",
                 "entries": [
                   "Zachowaj tę kartę na stole przed sobą. Niezależnie od tego, kto wygra egzekucję, to ty decydujesz, czy zabić, czy ocalić kartę Ogniska."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Mists|Tarokka Deck|CoS}",
+                "name": "{@card Mists|Tarokka Deck|CoS|Mgły}",
                 "entries": [
                   "Przesuń karty Losu o jednego gracza zgodnie z ruchem wskazówek zegara."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Ghost|Tarokka Deck|CoS}",
+                "name": "{@card Ghost|Tarokka Deck|CoS|Duch}",
                 "entries": [
                   "Weź kartę ze stosu odrzuconych, a następnie odrzuć kartę."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Horseman|Tarokka Deck|CoS}",
+                "name": "{@card Horseman|Tarokka Deck|CoS|Jeździec}",
                 "entries": [
                   "Dobierz dwie karty ze Wspólnej Talii, a następnie odrzuć dwie karty."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Innocent|Tarokka Deck|CoS}",
+                "name": "{@card Innocent|Tarokka Deck|CoS|Niewinny}",
                 "entries": [
                   "Zachowaj tę kartę na stole przed sobą. Ty i twoje karty nie możecie zostać dotknięci żadnymi przyszłymi kartami Wysokiej Talii."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Marionette|Tarokka Deck|CoS}",
+                "name": "{@card Marionette|Tarokka Deck|CoS|Marionetka}",
                 "entries": [
                   "Wybierz innego gracza, który nie wykonał jeszcze tury w tej rundzie. Ten gracz musi zagrać swoją najwyżej lub najniżej numerowaną kartę, zgodnie z twoim wskazaniem."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Raven|Tarokka Deck|CoS}",
+                "name": "{@card Raven|Tarokka Deck|CoS|Kruk}",
                 "entries": [
                   "Każdy gracz wybiera kartę z ręki i przekazuje ją graczowi po swojej lewej."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Seer|Tarokka Deck|CoS}",
+                "name": "{@card Seer|Tarokka Deck|CoS|Wieszcz}",
                 "entries": [
                   "Spójrz raz na karty Losu wszystkich graczy."
                 ]
               },
               {
                 "type": "item",
-                "name": "{@card Tempter|Tarokka Deck|CoS}",
+                "name": "{@card Tempter|Tarokka Deck|CoS|Kusiciel}",
                 "entries": [
                   "Wybierz kartę ze swojej ręki i losową kartę z ręki innego gracza do zamiany."
                 ]
@@ -11664,7 +11664,7 @@
                   "type": "entries",
                   "name": "Zwiększenie Wartości Cech",
                   "entries": [
-                    "Wartość Zrc eksperta wzrasta o 2, podnosząc modyfikator o 1, więc zwiększ o 1 następujące wartości: premię do rzutu obronnego Zrc; premie do {@skill Acrobatics}, {@skill Sleight of Hand} i {@skill Stealth}; oraz premie do trafienia i obrażeń ataków bronią ekspert."
+                    "Wartość Zrc eksperta wzrasta o 2, podnosząc modyfikator o 1, więc zwiększ o 1 następujące wartości: premię do rzutu obronnego Zrc; premie do {@skill Acrobatics||Akrobatyki}, {@skill Sleight of Hand||Zwinnych dłoni} i {@skill Stealth||Skradania się}; oraz premie do trafienia i obrażeń ataków bronią ekspert."
                   ]
                 }
               ],
@@ -11818,7 +11818,7 @@
                   "type": "entries",
                   "name": "Zwiększenie Wartości Cech",
                   "entries": [
-                    "Wartość Sił wojownika wzrasta o 2, podnosząc modyfikator o 1, więc zwiększ o 1 premię do {@skill Athletics} wojownika oraz zwiększ o 1 premie do trafienia i obrażeń ataku wojownika bronią do walki wręcz."
+                    "Wartość Sił wojownika wzrasta o 2, podnosząc modyfikator o 1, więc zwiększ o 1 premię do {@skill Athletics||Atletyki} wojownika oraz zwiększ o 1 premie do trafienia i obrażeń ataku wojownika bronią do walki wręcz."
                   ]
                 }
               ],
@@ -11928,7 +11928,7 @@
               ],
               [
                 "38-40",
-                "Wir rangi 1 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Whirlpools}\")"
+                "Wir rangi 1 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Wiry}\")"
               ],
               [
                 "41-45",
@@ -12030,7 +12030,7 @@
               ],
               [
                 "41",
-                "Wir rangi 2 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Whirlpools}\")"
+                "Wir rangi 2 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Wiry}\")"
               ],
               [
                 "42-45",
@@ -12140,11 +12140,11 @@
               ],
               [
                 "33-39",
-                "Wir rangi 3 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Whirlpools}\")"
+                "Wir rangi 3 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Wiry}\")"
               ],
               [
                 "40-43",
-                "Wir rangi 4 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Whirlpools}\")"
+                "Wir rangi 4 podłączony do Planu Żywiołu Wody (patrz \"{@adventure Whirlpools|GoS|9|Wiry}\")"
               ],
               [
                 "44-45",
@@ -12379,7 +12379,7 @@
                 "rows": [
                   [
                     "1",
-                    "Lider ma wśród swoich rzeczy {@item spell scroll} z {@spell true resurrection||Prawdziwe Zmartwychwstanie}."
+                    "Lider ma wśród swoich rzeczy {@item spell scroll||Zwój Zaklęcia} z {@spell true resurrection||Prawdziwego Zmartwychwstania}."
                   ],
                   [
                     "2",
@@ -12428,7 +12428,7 @@
                   ],
                   [
                     "4",
-                    "Kiedy istota niebędąca mieszkańcem wyspy zakończy tam długi odpoczynek, musi wykonać udany rzut obronny na Mądrość {@dc 15} lub zostać {@condition blinded||Oślepiony} przez 8 godzin."
+                    "Kiedy istota niebędąca mieszkańcem wyspy zakończy tam długi odpoczynek, musi wykonać udany rzut obronny na Mądrość {@dc 15} lub zostać {@condition blinded||Oślepioną} przez 8 godzin."
                   ],
                   [
                     "5",
@@ -12496,7 +12496,7 @@
                   ],
                   [
                     "2",
-                    "Piraci zakopali na wyspie skarb o wartości {@dice 5d6 × 1,000} sz."
+                    "Piraci zakopali na wyspie skarb o wartości {@dice 5d6 × 1,000|5k6 × 1000} sz."
                   ],
                   [
                     "3",
@@ -12639,7 +12639,7 @@
                   ],
                   [
                     "2",
-                    "Lider wyspy posiada {@item headband of intellect||Opaska Intelektu}."
+                    "Lider wyspy posiada {@item headband of intellect||Opaskę Intelektu}."
                   ],
                   [
                     "3",
@@ -12794,7 +12794,7 @@
                   ],
                   [
                     "3",
-                    "Wyspa prosi o pomoc w walce z {@creature adult green dragon||Dorosły Zielony Smok}, który regularnie ją napada."
+                    "Wyspa prosi o pomoc w walce z {@creature adult green dragon||Dorosłym Zielonym Smokiem}, który regularnie ją napada."
                   ],
                   [
                     "4",
@@ -12948,7 +12948,7 @@
                   ],
                   [
                     "4",
-                    "{@hazard Razorvine||Brzytwolist} (patrz \"{@book Wilderness Hazards|DMG|5|Zagrożenia w dziczy}\" w rozdziale 5, \"{@book Adventure Environments|DMG|5|Miejsca przygód}\" {@book Przewodnik Mistrza Podziemi|DMG}) rośnie w wysokich na 10 stóp żywopłotach w kształcie zwierząt"
+                    "{@hazard Razorvine||Brzytwolist} (patrz \"{@book Zagrożenia w dziczy|DMG|5|Zagrożenia w dziczy}\" w rozdziale 5, \"{@book Adventure Environments|DMG|5|Miejsca przygód}\" {@book Przewodnik Mistrza Podziemi|DMG}) rośnie w wysokich na 10 stóp żywopłotach w kształcie zwierząt"
                   ],
                   [
                     "5",
@@ -13173,8 +13173,8 @@
         "type": "entries",
         "name": "Prądy",
         "entries": [
-          "Woda oceaniczna jest poruszana przez wiatr i pływy, tworząc stałe przepływy przypominające rzeki, zwane prądami. Prądy pływowe są zazwyczaj najsilniejsze. Zwykle można je znaleźć w promieniu 50 mil od brzegu i na głębokościach mniejszych niż 300 stóp. Prądy te mają prędkość {@dice 1d6} mil na godzinę i zmieniają się codziennie.",
-          "Prądy słabną w miarę oddalania się od morza i głębiej w oceanie. Prądy te mają prędkość {@dice 1d4}-1 mili na godzinę i zmieniają się codziennie.",
+          "Woda oceaniczna jest poruszana przez wiatr i pływy, tworząc stałe przepływy przypominające rzeki, zwane prądami. Prądy pływowe są zazwyczaj najsilniejsze. Zwykle można je znaleźć w promieniu 50 mil od brzegu i na głębokościach mniejszych niż 300 stóp. Prądy te mają szybkość {@dice 1d6} mil na godzinę i zmieniają się codziennie.",
+          "Prądy słabną w miarę oddalania się od morza i głębiej w oceanie. Prądy te mają szybkość {@dice 1d4}-1 mili na godzinę i zmieniają się codziennie.",
           {
             "type": "image",
             "href": {
@@ -13189,14 +13189,14 @@
             "type": "entries",
             "name": "Prądy i podróże",
             "entries": [
-              "Kiedy statek lub stworzenie płynie w tym samym kierunku, co prąd, prędkość tego prądu jest dodawana do tempa podróży statku lub stworzenia. Prędkość poruszającego się stworzenia lub statku pod prąd jest odejmowana od tempa podróży statku lub stworzenia. Jeśli skutkuje to ujemnym tempem podróży, statek lub stworzenie może pozwolić, aby niósł je prąd. Alternatywnie, załoga statku lub stworzenie może walczyć z prądem, wiosłując lub intensywnie pływając, poruszając się z połową normalnego tempa statku lub stworzenia. Statki i stworzenia walczące z prądem muszą wykonać rzut obronny na Kondycję na koniec każdej przebytej godziny, z premią równą jakości załogi (jeśli ją posiadają). Statki, które zawiodą, mają obniżony wynik jakości załogi o 1. Stworzenia, które zawiodą, zyskują jeden poziom {@condition exhaustion||Wyczerpania}. ST tego rzutu obronnego wynosi 10 + 1 za każdą kolejną godzinę spędzoną na walce z prądem."
+              "Kiedy statek lub stworzenie płynie w tym samym kierunku, co prąd, szybkość tego prądu jest dodawana do tempa podróży statku lub stworzenia. Szybkość poruszającego się stworzenia lub statku pod prąd jest odejmowana od tempa podróży statku lub stworzenia. Jeśli skutkuje to ujemnym tempem podróży, statek lub stworzenie może pozwolić, aby niósł je prąd. Alternatywnie, załoga statku lub stworzenie może walczyć z prądem, wiosłując lub intensywnie pływając, poruszając się z połową normalnego tempa statku lub stworzenia. Statki i stworzenia walczące z prądem muszą wykonać rzut obronny na Kondycję na koniec każdej przebytej godziny, z premią równą jakości załogi (jeśli ją posiadają). Statki, które zawiodą, mają obniżony wynik jakości załogi o 1. Stworzenia, które zawiodą, zyskują jeden poziom {@condition exhaustion||Wyczerpania}. ST tego rzutu obronnego wynosi 10 + 1 za każdą kolejną godzinę spędzoną na walce z prądem."
             ]
           },
           {
             "type": "entries",
             "name": "Zanurzony w prądach",
             "entries": [
-              "Kiedy istota bez prędkości pływania zostanie zanurzona w nurcie, musi na koniec swojej tury wykonać pomyślnie test Siły ({@skill Athletics}), w przeciwnym razie zostanie pociągnięta za stopy {@dice 1d4 × 5} w kierunku prądu. ST dla tego testu wynosi 10 + liczba mil na godzinę, z jaką porusza się prąd."
+              "Kiedy istota bez szybkości pływania zostanie zanurzona w nurcie, musi na koniec swojej tury wykonać pomyślnie test Siły ({@skill Athletics}), w przeciwnym razie zostanie pociągnięta za stopy {@dice 1d4 × 5} w kierunku prądu. ST dla tego testu wynosi 10 + liczba mil na godzinę, z jaką porusza się prąd."
             ]
           }
         ]
@@ -13220,7 +13220,7 @@
             "type": "entries",
             "name": "Ciśnienie i temperatura",
             "entries": [
-              "Ciśnienie wody, czyli ciężar wody na stworzeniu lub przedmiocie, wzrasta wraz z głębokością. I odwrotnie, temperatura maleje wraz ze wzrostem głębokości. Wpływ ciśnienia i temperatury na stworzenia nieposiadające prędkości pływania na głębokościach poniżej 100 stóp można znaleźć w sekcji \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}."
+              "Ciśnienie wody, czyli ciężar wody na stworzeniu lub przedmiocie, wzrasta wraz z głębokością. I odwrotnie, temperatura maleje wraz ze wzrostem głębokości. Wpływ ciśnienia i temperatury na stworzenia nieposiadające szybkości pływania na głębokościach poniżej 100 stóp można znaleźć w sekcji \"{@book Unusual Environments|DMG|5|Niezwykłe środowiska}\" w rozdziale 5 {@book Przewodnika Mistrza Podziemi|DMG}."
             ]
           },
           {
@@ -13391,7 +13391,7 @@
             "name": "Dzika magiczna mgła",
             "entries": [
               "Niewielu zna pochodzenie dzikiej magicznej mgły, niektórzy twierdzą, że jest to dzieło kapryśnych bogów, podczas gdy inni uważają, że jest to wynik nieudanych magicznych eksperymentów. Test Inteligencji ({@skill Arcana}) {@dc 15} ujawnia, że ta mgła jest dziką magiczną mgłą.",
-              "Ilekroć stworzenie w dzikiej magicznej mgle rzuci zaklęcie poziomu 1 lub wyższego, rzuć w tabeli {@table Wild Magic Surge|PHB} w rozdziale 3, \"{@book Classes|PHB|3}\", {@book Podręcznik Gracza|PHB}, aby stworzyć magiczny efekt."
+              "Ilekroć stworzenie w dzikiej magicznej mgle rzuci zaklęcie poziomu 1 lub wyższego, rzuć w tabeli {@table Wild Magic Surge|PHB|Przypływ Dzikiej Magii} w rozdziale 3, \"{@book Classes|PHB|3}\", {@book Podręcznik Gracza|PHB}, aby stworzyć magiczny efekt."
             ]
           }
         ]
@@ -13416,9 +13416,9 @@
         "type": "entries",
         "name": "Światła przynęty",
         "entries": [
-          "Kiedy aboleth umiera, jego dusze czasami gromadzą się w skupiska zwane światłami przynęty. Te zbiory bladych, żółtych świateł o średnicy 100 stóp można znaleźć w głębokim oceanie poniżej głębokości 1000 stóp. Świecą jasnym światłem w promieniu 100 stóp i słabym światłem w promieniu kolejnych 100 stóp.",
-          "Każde stworzenie, które widzi światła przynęty, musi wykonać rzut obronny na Mądrość {@dc 14} lub zostać {@condition charmed||Oczarowany} przez światła przez 24 godziny lub do momentu zniszczenia świateł. Stworzenie, któremu uda się wykonać rzut obronny, jest niewrażliwe na działanie świateł przynęty przez 24 godziny.",
-          "Podczas gdy {@condition charmed||Oczarowany} jest przy światłach, stworzenie nie może dobrowolnie opuścić ich pola widzenia i broni ich aż do śmierci. Jeśli zostanie siłą odsunięte od świateł, stworzenie próbuje znaleźć drogę z powrotem do nich. Będąc pod wpływem tego efektu, stworzenie nie może odpocząć ani krótko, ani długo. Po 24 godzinach stworzenie {@condition charmed||Oczarowany} zyskuje jeden poziom {@condition exhaustion||Wyczerpania} i musi powtórzyć rzut obronny, jeśli znajdzie się w zasięgu wzroku świateł, co zakończy efekt sukcesem. Jeśli w tym momencie światła nie znajdują się w zasięgu wzroku, stworzeniu automatycznie się to udaje.",
+          "Kiedy abolet umiera, jego dusze czasami gromadzą się w skupiska zwane światłami przynęty. Te zbiory bladych, żółtych świateł o średnicy 100 stóp można znaleźć w głębokim oceanie poniżej głębokości 1000 stóp. Świecą jasnym światłem w promieniu 100 stóp i słabym światłem w promieniu kolejnych 100 stóp.",
+          "Każde stworzenie, które widzi światła przynęty, musi wykonać rzut obronny na Mądrość {@dc 14} lub zostać {@condition charmed||Oczarowanym} przez światła przez 24 godziny lub do momentu zniszczenia świateł. Stworzenie, któremu uda się wykonać rzut obronny, jest niewrażliwe na działanie świateł przynęty przez 24 godziny.",
+          "Podczas gdy {@condition charmed||Oczarowany} jest przy światłach, stworzenie nie może dobrowolnie opuścić ich pola widzenia i broni ich aż do śmierci. Jeśli zostanie siłą odsunięte od świateł, stworzenie próbuje znaleźć drogę z powrotem do nich. Będąc pod wpływem tego efektu, stworzenie nie może odpocząć ani krótko, ani długo. Po 24 godzinach stworzenie {@condition charmed||Oczarowane} zyskuje jeden poziom {@condition exhaustion||Wyczerpania} i musi powtórzyć rzut obronny, jeśli znajdzie się w zasięgu wzroku świateł, co zakończy efekt sukcesem. Jeśli w tym momencie światła nie znajdują się w zasięgu wzroku, stworzeniu automatycznie się to udaje.",
           "Każda grupa świateł przynęty ma 17 KP, 100 punktów wytrzymałości i niewrażliwość na obrażenia nekrotyczne i trucizny."
         ]
       },
@@ -13505,7 +13505,7 @@
             "type": "entries",
             "name": "Wywoływanie",
             "entries": [
-              "Te gwałtowne burze niosą ze sobą pioruny, kwaśne deszcze, eksplodujące meteoryty i inne niebezpieczeństwa. Po każdym dniu sztormu każdy element na pokładzie statku otrzymuje obrażenia {@damage 1d10} od ognia, {@damage 1d10} kwasu i {@damage 1d10} od piorunem. Dodatkowo rzuć {@damage d20} i dodaj jakość załogi. Przy wartości 10 lub mniejszej jakość załogi spada o 1, a członkowie załogi {@dice 1d6} giną."
+              "Te gwałtowne burze niosą ze sobą pioruny, kwaśne deszcze, eksplodujące meteoryty i inne niebezpieczeństwa. Po każdym dniu sztormu każdy element na pokładzie statku otrzymuje obrażenia {@damage 1d10} od ognia, {@damage 1d10} kwasu i {@damage 1d10} od pioruna. Dodatkowo rzuć {@damage d20} i dodaj jakość załogi. Przy wartości 10 lub mniejszej jakość załogi spada o 1, a członkowie załogi {@dice 1d6} giną."
             ]
           },
           {
@@ -13526,7 +13526,7 @@
             "type": "entries",
             "name": "Przemiana",
             "entries": [
-              "Te gwałtownie nieprzewidywalne burze powodują, że fale wypaczają się i skręcają. Burza przekształca wodę wokół statku w mieszankę lodu, kamienia i obcych materiałów, co utrudnia podróżowanie i uszkadza statek. Kadłub statku otrzymuje obrażenia obuchowe {@damage 4d10}, a prędkość statku podczas sztormu spada o połowę."
+              "Te gwałtownie nieprzewidywalne burze powodują, że fale wypaczają się i skręcają. Burza przekształca wodę wokół statku w mieszankę lodu, kamienia i obcych materiałów, co utrudnia podróżowanie i uszkadza statek. Kadłub statku otrzymuje obrażenia obuchowe {@damage 4d10}, a szybkość statku podczas sztormu spada o połowę."
             ]
           }
         ]
@@ -13540,7 +13540,7 @@
             "type": "entries",
             "name": "Nawigacja po piaskach",
             "entries": [
-              "Mierzei piaskowe stanowią niebezpieczne przeszkody dla statków, szczególnie podczas przypływu, kiedy są mniej zauważalne. Załoga statku zmierzającego w stronę mierzei pod falami musi posiadać pasywny wynik Mądrości ({@skill Perception}) wynoszący 12 lub więcej, w przeciwnym razie nie widzi mierzei na drodze (patrz \"{@adventure Noticing Threats|GoS|9|Zauważanie zagrożeń}\"). Kiedy statek przepływa przez zanurzoną mierzeję, liczy się ona jako {@quickref difficult terrain||3} i statek musi zdać rzut obronny na Zręczność. ST tego rzutu odpowiada głębokości mielizny, zgodnie z tabelą ST. Jeśli statek nie wykona tego rzutu obronnego, utknie na mieliźnie. Statek może utknąć, wykonując akcję w celu wykonania testu Siły, z premią równą jakości załogi, w stosunku do ST mierzei.",
+              "Mierzei piaskowe stanowią niebezpieczne przeszkody dla statków, szczególnie podczas przypływu, kiedy są mniej zauważalne. Załoga statku zmierzającego w stronę mierzei pod falami musi posiadać pasywny wynik Mądrości ({@skill Perception}) wynoszący 12 lub więcej, w przeciwnym razie nie widzi mierzei na drodze (patrz \"{@adventure Zauważanie zagrożeń|GoS|9|Zauważanie zagrożeń}\"). Kiedy statek przepływa przez zanurzoną mierzeję, liczy się ona jako {@quickref difficult terrain||3} i statek musi zdać rzut obronny na Zręczność. ST tego rzutu odpowiada głębokości mielizny, zgodnie z tabelą ST. Jeśli statek nie wykona tego rzutu obronnego, utknie na mieliźnie. Statek może utknąć, wykonując akcję w celu wykonania testu Siły, z premią równą jakości załogi, w stosunku do ST mierzei.",
               {
                 "type": "table",
                 "caption": "ST mielizn",
@@ -13630,7 +13630,7 @@
               ],
               [
                 "9",
-                "{@dice 1d6} elementy z {@table Magic Item Table B} w rozdziale 7, \"{@book Treasure|DMG|7|Skarby}\", {@book Przewodnik Mistrza Podziemi|DMG}"
+                "{@dice 1d6} elementy z {@table Magic Item Table B||Tabeli Przedmiotów Magicznych B} w rozdziale 7, \"{@book Treasure|DMG|7|Skarby}\", {@book Przewodnik Mistrza Podziemi|DMG}"
               ],
               [
                 "10",
@@ -13644,10 +13644,10 @@
         "type": "entries",
         "name": "Wiry",
         "entries": [
-          "Na obszarach, gdzie burze lub przeciwstawne prądy łączą potężne wody, mogą tworzyć się gwałtowne wiry. Wanny z hydromasażem są oznaczone {@quickref difficult terrain||3}. Każdy jacuzzi ma rangę, która określa jego wielkość i siłę, jak pokazano w tabeli Ranga Wiru. Głębokość wiru jest równa połowie jego średnicy.",
+          "Na obszarach, gdzie burze lub przeciwstawne prądy łączą potężne wody, mogą tworzyć się gwałtowne wiry. Wiry stanowią {@quickref difficult terrain||3}. Każdy wir ma rangę, która określa jego wielkość i siłę, jak pokazano w tabeli Ranga Wiru. Głębokość wiru jest równa połowie jego średnicy.",
           {
             "type": "table",
-            "caption": "Ranga Whirlpoola",
+            "caption": "Ranga wiru",
             "colStyles": [
               "text-center col-2-1",
               "col-3-3",
@@ -13701,7 +13701,7 @@
                 "height": 960,
                 "credit": "Slawomir Maniak"
               },
-              "Kiedy istota porusza się do wiru lub rozpoczyna tam swoją turę, musi wykonać test Siły ({@skill Athletics}) ze ST określonym przez rangę wiru. W przypadku powodzenia istota może poruszać się normalnie. W przypadku niepowodzenia istota zostaje natychmiast przesunięta w kierunku środka wiru z prędkością wiru, a wir zostaje {@condition restrained||Unieruchomiony} aż do rozpoczęcia swojej następnej tury. Jeśli stworzenie dotrze do środka wiru, zostanie wciągnięte pod powierzchnię i albo pojawi się w specjalnym miejscu (patrz \"{@adventure Whirlpool Destinations|GoS|9|Whirlpool Destinations}\" poniżej), albo zanurzy się pod wodą na głębokość równą prędkości wiru."
+              "Kiedy istota porusza się do wiru lub rozpoczyna tam swoją turę, musi wykonać test Siły ({@skill Athletics}) ze ST określonym przez rangę wiru. W przypadku powodzenia istota może poruszać się normalnie. W przypadku niepowodzenia istota zostaje natychmiast przesunięta w kierunku środka wiru z prędkością wiru, a wir zostaje {@condition restrained||Unieruchomiona} aż do rozpoczęcia swojej następnej tury. Jeśli stworzenie dotrze do środka wiru, zostanie wciągnięte pod powierzchnię i albo pojawi się w specjalnym miejscu (patrz \"{@adventure Whirlpool Destinations|GoS|9|Cele wirów}\" poniżej), albo zanurzy się pod wodą na głębokość równą prędkości wiru."
             ]
           },
           {
@@ -13709,8 +13709,8 @@
             "name": "Statki w wirach",
             "entries": [
               "Jeżeli statek rozpoczyna swój obrót w wirze o średnicy większej niż długość statku, oficerowie i załoga statku muszą przeprowadzić grupową próbę ucieczki. Ten test grupowy działa podobnie jak specjalny test zagrożeń.",
-              "Test grupowy oznacza 5 minut pracy. ST testu jest wybierany lub ustalany losowo poprzez wyrzucenie {@dice d4} na tabelę rankingową Whirlpool. Kapitan, pierwszy oficer, bosman i kwatermistrz wykonują test cechy, jak pokazano w tabeli testu Whirlpool. Jeśli nikt nie dokona testu dla konkretnego funkcjonariusza, niepowodzenie zalicza się do testu grupowego. Rzuć także {@dice d20} dla załogi, wykorzystując jego wynik jakości jako modyfikator rzutu i porównaj ten test z ST.",
-              "Ustal, ile testów grupy - funkcjonariuszy i załogi - zakończyło się sukcesem, a następnie zapoznaj się z tabelą wyników testu Whirlpool.",
+              "Test grupowy oznacza 5 minut pracy. ST testu jest wybierany lub ustalany losowo poprzez wyrzucenie {@dice d4} w tabeli Ranga wiru. Kapitan, pierwszy oficer, bosman i kwatermistrz wykonują test cechy, jak pokazano w tabeli Testy wiru. Jeśli nikt nie dokona testu dla konkretnego funkcjonariusza, niepowodzenie zalicza się do testu grupowego. Rzuć także {@dice d20} dla załogi, wykorzystując jego wynik jakości jako modyfikator rzutu i porównaj ten test z ST.",
+              "Ustal, ile testów grupy - funkcjonariuszy i załogi - zakończyło się sukcesem, a następnie zapoznaj się z tabelą Wyniki testu wiru.",
               {
                 "type": "table",
                 "caption": "Kontrola Whirpoola",
@@ -13743,7 +13743,7 @@
               },
               {
                 "type": "table",
-                "caption": "Wyniki kontroli Whirlpool",
+                "caption": "Wyniki testu wiru",
                 "colStyles": [
                   "col-6",
                   "col-6"
@@ -13755,7 +13755,7 @@
                 "rows": [
                   [
                     "Całkowity sukces",
-                    "Statek wykorzystuje wir na swoją korzyść i zwiększa swoją prędkość o 20 stóp w swojej obecnej turze."
+                    "Statek wykorzystuje wir na swoją korzyść i zwiększa swoją szybkość o 20 stóp w swojej obecnej turze."
                   ],
                   [
                     "Sukces",
@@ -14254,8 +14254,8 @@
                 "type": "list",
                 "items": [
                   "Statek jest odporny na następujące rodzaje obrażeń: kwas, ogień, piorun i gromu, a także obuchowe, kłute i sieczne od ataków niemagicznych.",
-                  "Statek jest niewrażliwy na zimno, nekrozę, truciznę i obrażenia psychiczne.",
-                  "Statek może poruszać się przez inne stworzenia i obiekty tak, jakby były {@quickref difficult terrain||3}. Otrzymuje 5 ({@damage 1d10}) obrażeń od mocy, jeśli zakończy swoją turę wewnątrz obiektu."
+                  "Statek jest niewrażliwy na obrażenia od zimna, trucizny, nekrotyczne i psychiczne.",
+                  "Statek może poruszać się przez inne stworzenia i obiekty tak, jakby były {@quickref difficult terrain||3||trudnym terenem}. Otrzymuje 5 ({@damage 1d10}) obrażeń od mocy, jeśli zakończy swoją turę wewnątrz obiektu."
                 ]
               },
               "Członkowie załogi i oficerowie na dobrych i neutralnych statkach-widmach otrzymują {@creature Ghost||duchy}. Na statkach złych duchów członkowie załogi to 90% {@creature Skeleton||szkielety} i {@creature Zombie||zombie} (nawet mieszanka każdego z nich), 10% to {@creature Specter||widma}, a oficerowie to {@creature Wraith||widma}."
@@ -14544,13 +14544,13 @@
     "ruleType": "Zasada",
     "name": "Podróż na morzu",
     "entries": [
-      "Nie tylko piraci i potwory morskie sprawiają, że podróże morskie są tak niebezpieczne. Zła pogoda, wypadki na morzu, zakażona żywność, choroby i inne gorsze rzeczy powodują, że nawet najbardziej zdolne załogi trafiają do podwodnych grobów. Poniższe zasady pomagają w orzekaniu o podróżach morskich, w szczególności w przypadku rejsów trwających godzinę lub dłużej. Ten materiał opiera się na zasadach podróżowania zawartych w {@book Player's Handbook|PHB|8|Tempo podróży} i {@book Dungeon Master's Guide|DMG|8|Eksploracja}.",
+      "Nie tylko piraci i potwory morskie sprawiają, że podróże morskie są tak niebezpieczne. Zła pogoda, wypadki na morzu, zakażona żywność, choroby i inne gorsze rzeczy powodują, że nawet najbardziej zdolne załogi trafiają do podwodnych grobów. Poniższe zasady pomagają w orzekaniu o podróżach morskich, w szczególności w przypadku rejsów trwających godzinę lub dłużej. Ten materiał opiera się na zasadach podróżowania zawartych w {@book Podręczniku Gracza|PHB|8|Tempo podróży} i {@book Przewodnik Mistrza Podziemi|DMG|8|Eksploracja}.",
       {
         "type": "entries",
         "name": "Tempo podróży",
         "entries": [
-          "Statki poruszają się z prędkością podaną w blokach statystyk. Inaczej niż w przypadku podróży lądowych, statki nie mogą poruszać się szybciej, mogą jednak poruszać się wolniej.",
-          "Jeśli sposób poruszania się statku ulegnie uszkodzeniu, może zostać spowolniony. Za każde zmniejszenie prędkości o 10 stóp zmniejsz tempo podróży statku o 1 milę na godzinę i 24 mil dziennie."
+          "Statki poruszają się z szybkością podaną w blokach statystyk. Inaczej niż w przypadku podróży lądowych, statki nie mogą poruszać się szybciej, mogą jednak poruszać się wolniej.",
+          "Jeśli sposób poruszania się statku ulegnie uszkodzeniu, może zostać spowolniony. Za każde zmniejszenie szybkości o 10 stóp zmniejsz tempo podróży statku o 1 milę na godzinę i 24 mil dziennie."
         ]
       },
       {
@@ -14609,7 +14609,7 @@
             "type": "entries",
             "name": "Naprawa (tylko Bosman)",
             "entries": [
-              "Na koniec dnia bosman statku może wykonać test Siły za pomocą {@item carpenter's tools|PHB|Narzędzia Cieśli}. Na poziomie 15 lub wyższym każdy uszkodzony komponent odzyskuje punkty wytrzymałości równe {@dice 1d6} + wynik jakości załogi (minimum 1 punkt wytrzymałości). Komponent inny niż kadłub, który miał 0 punktów wytrzymałości, znów zaczyna działać."
+              "Na koniec dnia bosman statku może wykonać test Siły za pomocą {@item carpenter's tools|PHB|Narzędzi Cieśli}. Na poziomie 15 lub wyższym każdy uszkodzony komponent odzyskuje punkty wytrzymałości równe {@dice 1d6} + wynik jakości załogi (minimum 1 punkt wytrzymałości). Komponent inny niż kadłub, który miał 0 punktów wytrzymałości, znów zaczyna działać."
             ]
           },
           {
@@ -14630,7 +14630,7 @@
             "type": "entries",
             "name": "Kontrole grupowe",
             "entries": [
-              "Aby określić, jak statek radzi sobie z tymi zagrożeniami, każde zagrożenie wymaga od oficerów i załogi statku przeprowadzenia specjalnego testu grupowego (patrz {@book chapter 7|PHB|7|Testy grupowe} w {@book Podręczniku Gracza|PHB}, aby dowiedzieć się, jak działają testy grupowe). Opis zagrożenia określa, którzy funkcjonariusze mogą wziąć udział w teście grupowym. Opis ten określa również, jaki test cechy przeprowadza oficer. Nawet jeśli funkcjonariusze wykonują różne testy cech, ich sukcesy i porażki składają się na test jednej grupy.",
+              "Aby określić, jak statek radzi sobie z tymi zagrożeniami, każde zagrożenie wymaga od oficerów i załogi statku przeprowadzenia specjalnego testu grupowego (patrz {@book rozdział 7|PHB|7|Testy grupowe} w {@book Podręczniku Gracza|PHB}, aby dowiedzieć się, jak działają testy grupowe). Opis zagrożenia określa, którzy funkcjonariusze mogą wziąć udział w teście grupowym. Opis ten określa również, jaki test cechy przeprowadza oficer. Nawet jeśli funkcjonariusze wykonują różne testy cech, ich sukcesy i porażki składają się na test jednej grupy.",
               "Dodatkowo wszyscy członkowie załogi niebędący oficerami dokonują pojedynczego sprawdzenia, rzutu {@dice d20} zmodyfikowanego w zależności od jakości załogi. Sukces lub niepowodzenie wszystkich tych testów - zarówno funkcjonariuszy, jak i załogi - decyduje o wyniku testu grupowego.",
               "Chociaż w każdym zagrożeniu wymieniono funkcjonariuszy wyznaczonych do udziału w odprawie grupowej, każdy może w ostateczności podjąć się testu oficerskiego, z dwoma wyjątkami: po pierwsze, tylko kapitan może przeprowadzać testy związane z rolą kapitana; nikt inny nie może zająć miejsca kapitana. Po drugie, tylko jedna postać może przystąpić do testu oficerskiego; nie mogą otrzymać pomocy.",
               "Po przeprowadzeniu wszystkich testów związanych z testem grupowym ustalany jest sukces lub porażka statku. Zagrożenia oferują cztery poziomy sukcesu lub porażki określone na podstawie wyników testu grupowego statku. Całkowity sukces lub całkowita porażka ma miejsce, gdy każdy rzut w teście grupowym kończy się odpowiednio sukcesem lub porażką."
@@ -14984,11 +14984,11 @@
                   ],
                   [
                     "Awaria",
-                    "Mgła spowalnia statek, zmniejszając jego tempo i prędkość podróży o połowę w ciągu dnia."
+                    "Mgła spowalnia statek, zmniejszając jego tempo i szybkość podróży o połowę w ciągu dnia."
                   ],
                   [
                     "Całkowita porażka",
-                    "Mgła spowalnia statek i dezorientuje załogę, zmniejszając tempo i prędkość podróży statku o połowę w ciągu dnia i powodując jego poruszanie się w przypadkowym kierunku."
+                    "Mgła spowalnia statek i dezorientuje załogę, zmniejszając tempo i szybkość podróży statku o połowę w ciągu dnia i powodując jego poruszanie się w przypadkowym kierunku."
                   ]
                 ]
               }
@@ -15087,7 +15087,7 @@
                   ],
                   [
                     "Całkowita porażka",
-                    "Wynik jakości załogi spada o 1, a rozproszenie uwagi spowodowane kryzysem zmusza tego dnia statek do poruszania się z połową prędkości."
+                    "Wynik jakości załogi spada o 1, a rozproszenie uwagi spowodowane kryzysem zmusza tego dnia statek do poruszania się z połową szybkości."
                   ]
                 ]
               }
@@ -15182,7 +15182,7 @@
                   ],
                   [
                     "Awaria",
-                    "Każdy element statku otrzymuje obrażenia obuchowe {@damage 4d10}. Wynik jakości załogi spada o 1. Statek ma trudności, poruszając się tego dnia z połową prędkości."
+                    "Każdy element statku otrzymuje obrażenia obuchowe {@damage 4d10}. Wynik jakości załogi spada o 1. Statek ma trudności, poruszając się tego dnia z połową szybkości."
                   ],
                   [
                     "Całkowita porażka",
@@ -15347,7 +15347,7 @@
         "name": "Granat dymny",
         "page": 73,
         "entries": [
-          "Obszar {@variantrule Sphere [Area of Effect]|XPHB|kuli} jest przez 1 minutę {@variantrule Heavily Obscured|XPHB|całkowicie przesłonięty} dymem. Silny wiatr (np. zaklęcie {@spell Gust of Wind|XPHB|Powiew Wiatru}) rozprasza dym."
+          "Obszar {@variantrule Sphere [Area of Effect]|XPHB|kuli} jest przez 1 minutę {@variantrule Heavily Obscured|XPHB|Silnie Zasłonięty} dymem. Silny wiatr (np. zaklęcie {@spell Gust of Wind|XPHB|Powiew Wiatru}) rozprasza dym."
         ]
       },
       {
@@ -15364,7 +15364,7 @@
   "firearms": {
     "name": "Broń palna",
     "entries": [
-      "Tabela Broń palna zawiera przykłady nowoczesnej i futurystycznej broni palnej. Jeśli udostępnisz ją do kupienia (np. na fantastycznych targach Mosiężnego Miasta), traktuj przedmioty nowoczesne jak rzadkie przedmioty magiczne, a futurystyczne jak bardzo rzadkie (zob. {@book chapter 7|XDMG|6|Przedmioty Magiczne}).",
+      "Tabela Broń palna zawiera przykłady nowoczesnej i futurystycznej broni palnej. Jeśli udostępnisz ją do kupienia (np. na fantastycznych targach Mosiężnego Miasta), traktuj przedmioty nowoczesne jak rzadkie przedmioty magiczne, a futurystyczne jak bardzo rzadkie (zob. {@book rozdział 7|XDMG|6|Przedmioty Magiczne}).",
       {
         "type": "entries",
         "name": "Właściwości",
@@ -15506,7 +15506,7 @@
                 "style": "row-indent-first",
                 "row": [
                   "{@item Antimatter Rifle|XDMG|Karabin Antymaterii}",
-                  "{@dice 6d8} od nekrozy",
+                  "{@dice 6d8} nekrotyczne",
                   "{@itemProperty AF|XDMG|Amunicja} (zasięg 120/360; ogniwo energetyczne), {@itemProperty RLD|XDMG|Przeładowanie} (2 strzały), {@itemProperty 2H|XPHB|Dwuręczna}",
                   "{@itemMastery Sap}",
                   "10 funtów"
@@ -16076,7 +16076,7 @@
         ],
         "by": "Tasha"
       },
-      "Spotkanie z potworem nie musi kończyć się walką. Podarunek, np. jedzenie, może uspokoić niektóre wrogie potwory, a rozumne stworzenia często wolą rozmawiać niż sięgać po broń. Jeśli poszukiwacze przygód próbują negocjować z potworem, możesz improwizować spotkanie albo użyć {@book social interaction rules|DMG|8|Interakcje społeczne} z {@book Przewodnika Mistrza Podziemi|DMG}. Rozważ przyznanie postaciom przewagi do testów cech służących porozumieniu się ze stworzeniem, jeśli oferują mu coś, czego pragnie. Sekcja \"{@area Pragnienia potworów|377|x}\" poniżej podpowiada, co może się podobać stworzeniom danego typu.",
+      "Spotkanie z potworem nie musi kończyć się walką. Podarunek, np. jedzenie, może uspokoić niektóre wrogie potwory, a rozumne stworzenia często wolą rozmawiać niż sięgać po broń. Jeśli poszukiwacze przygód próbują negocjować z potworem, możesz improwizować spotkanie albo użyć {@book zasad interakcji społecznych|DMG|8|Interakcje społeczne} z {@book Przewodnika Mistrza Podziemi|DMG}. Rozważ przyznanie postaciom przewagi do testów cech służących porozumieniu się ze stworzeniem, jeśli oferują mu coś, czego pragnie. Sekcja \"{@area Pragnienia potworów|377|x}\" poniżej podpowiada, co może się podobać stworzeniom danego typu.",
       {
         "type": "image",
         "href": {
@@ -16287,7 +16287,7 @@
               ],
               [
                 "4",
-                "Części z adamantytu lub mithrilu"
+                "Części z adamantytu lub mithralu"
               ]
             ]
           },

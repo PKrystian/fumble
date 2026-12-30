@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Copy, List, Mic, Plus, Square, Trash2, X, Download, Undo2 } from 'lucide-react';
 import {
   Button,
@@ -37,6 +38,11 @@ export function SessionLogPage() {
   const { locale, t } = useT();
   useSeo(t('seo.pageTitles.sessionLog'), t('seo.pageDescriptions.sessionLog'), false);
   const sessions = useSessionStore((state) => state.sessions);
+  const [params] = useSearchParams();
+  useEffect(() => {
+    const id = params.get('session');
+    if (id) useSessionStore.getState().selectSession(id);
+  }, [params]);
   const selectedId = useSessionStore((state) => state.selectedSessionId);
   const revision = useSessionStore((state) => state.revision);
   const transcriptionLang = useSessionStore((state) => state.transcriptionLang);
@@ -159,7 +165,13 @@ export function SessionLogPage() {
         </div>
       </header>
       <p role="status" className="mb-4 text-xs text-ink-400">
-        {saved ? t('sessionLog.saved') : t('common.storageError')}
+        {saved
+          ? t('sessionLog.saved')
+          : t(
+              saveStatus.state === 'unsaved'
+                ? 'common.storageError'
+                : 'sessionLog.paused',
+            )}
       </p>
       {!saved && (
         <div role="alert" className="notice notice-error mb-6 space-y-3">

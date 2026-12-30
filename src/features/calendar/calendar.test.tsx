@@ -156,6 +156,73 @@ describe('campaign calendar', () => {
     expect(within(panel('Upcoming')).getByText('No upcoming events.')).toBeVisible();
   });
 
+  it('moves an event to another day while editing', () => {
+    mount();
+    state().addEvent({ day: startDay(), title: 'Council', kind: 'session', note: '' });
+    cleanup();
+    mount();
+    click('Edit Council', monthPanel());
+    const save = within(monthPanel()).getByRole('button', { name: 'Save changes' });
+    const form = within(save.closest('form')!);
+    change(form.getByLabelText('Year'), '1493');
+    change(form.getByLabelText('Month'), '6');
+    change(form.getByLabelText('Day'), '5');
+    fireEvent.click(save);
+    expect(within(monthPanel()).getByRole('heading', { level: 3 })).toHaveTextContent(
+      '5 Mirtul 1493 DR',
+    );
+    expect(within(monthPanel()).getByText('Council')).toBeVisible();
+  });
+
+  it('asks before changing the calendar and brings the dates back', async () => {
+    const last = startDay() + 364;
+    state().addEvent({ day: last, title: 'Eve', kind: 'event', note: '' });
+    state().addEvent({ day: last - 5, title: 'Feast', kind: 'event', note: '' });
+    mount();
+    const settings = () => within(panel('Calendar'));
+    const choose = async (value: string, answer: boolean) => {
+      change(settings().getByLabelText('Calendar'), value);
+      await act(async () => useDialogStore.getState().respond(answer));
+    };
+    await choose('galifar', false);
+    expect(state().preset).toBe('harptos');
+    await choose('galifar', true);
+    expect(state().preset).toBe('galifar');
+    expect(state().events.map((event) => event.day)).not.toEqual([last, last - 5]);
+    state().addEvent({ day: startDay(), title: 'New', kind: 'event', note: '' });
+    click('Undo');
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'The previous calendar and dates are back.',
+    );
+    expect(state()).toMatchObject({ preset: 'harptos', day: startDay() });
+    expect(
+      state()
+        .events.slice(0, 2)
+        .map((event) => event.day),
+    ).toEqual([last, last - 5]);
+    await choose('galifar', true);
+    act(() => state().advance(5 * 1440));
+    act(() => state().setMoment(state().day, 60));
+    click('Undo');
+    expect(state().day).not.toBe(startDay());
+  });
+
+  it('says when a journey could not be saved', () => {
+    useCalendarStore.setState({
+      events: Array.from({ length: EVENT_LIMIT }, (_, index) => ({
+        id: `e${index}`,
+        day: startDay(),
+        title: `Event ${index}`,
+        kind: 'event' as const,
+        note: '',
+      })),
+    });
+    mount();
+    click('Start the journey', panel('Journey'));
+    expect(screen.getByRole('alert')).toHaveTextContent('the journey was not saved');
+    expect(state().day).toBeGreaterThan(startDay());
+  });
+
   it('lists past events and stops at the event limit', () => {
     useCalendarStore.setState({
       events: Array.from({ length: EVENT_LIMIT }, (_, index) => ({

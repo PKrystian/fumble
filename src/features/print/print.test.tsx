@@ -26,6 +26,7 @@ import { generatedItems } from '@/features/spellbook/testCatalog';
 import { CompendiumPrintPage } from './CompendiumPrintPage';
 import { MonsterCardSet } from './MonsterCard';
 import { MonsterCardsPage } from './MonsterCardsPage';
+import { monsterBlocks } from './monsterCards';
 import { PrintStatblock } from './PrintStatblock';
 import { SpellCardSet } from './SpellCard';
 import { SpellCardsPage } from './SpellCardsPage';
@@ -419,30 +420,22 @@ describe('spell cards', () => {
   });
 
   it('splits long spells, refits after fonts load, and reports load errors', async () => {
-    let resolve!: () => void;
-    Object.defineProperty(document, 'fonts', {
-      configurable: true,
-      value: { ready: new Promise<void>((done) => (resolve = done)) },
-    });
+    const fonts = new EventTarget();
+    Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
     mocks.split = true;
     mount('/pl/spell-cards?spells=wish');
     expect(await screen.findAllByRole('article', { name: 'Życzenie' })).not.toHaveLength(
       1,
     );
     expect(screen.getAllByText('Życzenie (cd.)').length).toBeGreaterThan(0);
-    await act(async () => resolve());
+    act(() => void fonts.dispatchEvent(new Event('loadingdone')));
     cleanup();
-    let late!: () => void;
-    Object.defineProperty(document, 'fonts', {
-      configurable: true,
-      value: { ready: new Promise<void>((done) => (late = done)) },
-    });
     mocks.fail = true;
     clearSpellbookCatalog();
     mount('/spell-cards');
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     cleanup();
-    await act(async () => late());
+    fonts.dispatchEvent(new Event('loadingdone'));
     Reflect.deleteProperty(document, 'fonts');
   });
 
@@ -463,6 +456,7 @@ describe('spell cards', () => {
           entries: [{ type: 'list', items: ['Item.'] }],
         },
         { type: 'entries', entries: ['Plain.'] },
+        { type: 'table', colLabels: ['Roll'], rows: [['Sparks'], ['Smoke']] },
       ],
       entriesHigherLevel: undefined,
     } as unknown as SpellEntry;
@@ -472,8 +466,10 @@ describe('spell cards', () => {
       </MemoryRouter>,
     );
     expect(screen.getByText('Evocation cantrip (ritual)')).toBeInTheDocument();
-    for (const text of ['Lead.', 'Follow.', 'Only.', 'Item.', 'Plain.'])
+    for (const text of ['Lead.', 'Follow.', 'Only.', 'Item.', 'Plain.', 'Sparks'])
       expect(screen.getByText(text)).toBeInTheDocument();
+    expect(screen.getAllByRole('table')).toHaveLength(1);
+    expect(screen.getByText('Smoke').closest('[data-card-table]')).not.toBeNull();
   });
 });
 
@@ -562,11 +558,8 @@ describe('monster cards', () => {
   });
 
   it('splits long stat blocks, searches English names, and retries loading', async () => {
-    let resolve!: () => void;
-    Object.defineProperty(document, 'fonts', {
-      configurable: true,
-      value: { ready: new Promise<void>((done) => (resolve = done)) },
-    });
+    const fonts = new EventTarget();
+    Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
     mocks.split = true;
     mount('/pl/dm/monster-cards?monsters=lich-mm');
     expect(await screen.findAllByRole('article', { name: 'Licz' })).not.toHaveLength(1);
@@ -578,13 +571,8 @@ describe('monster cards', () => {
     expect(
       screen.getByRole('button', { name: /^Dodaj: .+ \(XMM\)$/ }),
     ).toBeInTheDocument();
-    await act(async () => resolve());
+    act(() => void fonts.dispatchEvent(new Event('loadingdone')));
     cleanup();
-    let late!: () => void;
-    Object.defineProperty(document, 'fonts', {
-      configurable: true,
-      value: { ready: new Promise<void>((done) => (late = done)) },
-    });
     mocks.fail = true;
     mount('/dm/monster-cards?monsters=ogre');
     expect(await screen.findByRole('alert')).toBeInTheDocument();
@@ -592,7 +580,7 @@ describe('monster cards', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(await screen.findAllByRole('article', { name: 'Ogre' })).not.toHaveLength(0);
     cleanup();
-    await act(async () => late());
+    fonts.dispatchEvent(new Event('loadingdone'));
     Reflect.deleteProperty(document, 'fonts');
   });
 
@@ -633,5 +621,24 @@ describe('monster cards', () => {
     expect(
       within(card).getByText('Beast', { selector: '.hb-card-subtitle' }),
     ).toBeInTheDocument();
+  });
+
+  it('prints spellcasting among the actions', () => {
+    const lich = generatedItems('bestiary').find(
+      (item) => (item as MonsterEntry).id === 'lich',
+    ) as MonsterEntry;
+    const blocks = monsterBlocks(lich).flatMap((block) =>
+      block.kind === 'heading'
+        ? [block.title]
+        : block.kind === 'section'
+          ? [block.name]
+          : [],
+    );
+    const legendary = blocks.indexOf('legendaryActions');
+    expect(blocks.indexOf('Frightening Gaze')).toBeGreaterThan(legendary);
+    expect(blocks.indexOf('Protective Magic')).toBeGreaterThan(
+      blocks.indexOf('reactions'),
+    );
+    expect(blocks.indexOf('Protective Magic')).toBeLessThan(legendary);
   });
 });

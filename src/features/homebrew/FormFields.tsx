@@ -1,3 +1,4 @@
+import { sortedDamageTypes } from '@/features/dice/damageOrder';
 import { diceText, plainDice } from '@/features/dice/diceText';
 import {
   createContext,
@@ -845,7 +846,11 @@ function ItemRules({
                       patch({ damageType: event.target.value as ItemForm['damageType'] })
                     }
                   >
-                    {DAMAGE_TYPES.map((type) => (
+                    {sortedDamageTypes(
+                      DAMAGE_TYPES,
+                      (type) => t(`dice.damageTypes.${type}`),
+                      locale,
+                    ).map((type) => (
                       <option key={type} value={type}>
                         {t(`dice.damageTypes.${type}`)}
                       </option>
@@ -1155,7 +1160,11 @@ function BackgroundRules({
           </Group>
           <Group legend={t('homebrew.form.skills')} field="skills">
             <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
-              {SKILL_IDS.map((skill) => (
+              {sortedByLabel(
+                SKILL_IDS,
+                (skill) => t(`character.sheet.skillNames.${skill}`),
+                locale,
+              ).map((skill) => (
                 <Check
                   key={skill}
                   label={t(`character.sheet.skillNames.${skill}`)}
@@ -1367,7 +1376,11 @@ function ClassRules({
             )}
             <p className="text-xs text-ink-400">{t('homebrew.form.skillOptionsHint')}</p>
             <div className="grid gap-x-4 grid-cols-1 sm:grid-cols-3">
-              {SKILL_IDS.map((skill) => (
+              {sortedByLabel(
+                SKILL_IDS,
+                (skill) => t(`character.sheet.skillNames.${skill}`),
+                locale,
+              ).map((skill) => (
                 <Check
                   key={skill}
                   label={t(`character.sheet.skillNames.${skill}`)}
@@ -1401,7 +1414,11 @@ function ClassRules({
                   {select(
                     t('homebrew.form.spellList'),
                     form.spellList,
-                    SPELL_CLASSES,
+                    sortedByLabel(
+                      SPELL_CLASSES,
+                      (cls) => classFilterLabel(cls, locale),
+                      locale,
+                    ),
                     (cls) => classFilterLabel(cls, locale),
                     (spellList) =>
                       patch({ spellList: spellList as ClassForm['spellList'] }),

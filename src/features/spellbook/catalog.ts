@@ -323,7 +323,7 @@ function classContext(
   const localizedClass = catalog?.localizedClasses.find(
     (item) => item.id === entry.classId,
   );
-  const subclass = findBookSubclass(cls, entry.subclass);
+  const subclass = findBookSubclass(cls, entry.subclass, localizedClass);
   const index = subclass ? cls!.subclasses.indexOf(subclass) : -1;
   return {
     entry,
@@ -468,13 +468,7 @@ export function defaultClassFor(
   catalog: SpellbookCatalog | null,
 ): string {
   const caster = bookContext(catalog, book).casters.find((item) =>
-    onSpellList(
-      spell,
-      item.profile!.listClass,
-      englishName(item.cls!),
-      item.subclassName,
-      item.profile!.spellList,
-    ),
+    onSpellList(spell, item.profile!, englishName(item.cls!), item.subclassName),
   );
   return caster?.entry.classId ?? '';
 }

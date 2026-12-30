@@ -16,6 +16,7 @@ import {
   EFFECT_NAME_MAX,
   EFFECT_ROLLS,
   EFFECT_TARGETS,
+  FORM_ABILITIES,
   GRANT_ARMOR,
   GRANT_WEAPONS,
   HALF_PROFICIENCY,
@@ -101,6 +102,7 @@ const featureGrants: Check = shape({
     }),
   ),
   acBonus: optional(number),
+  saveBonus: optional(number),
   cantrips: optional(
     (value) =>
       Number.isInteger(value) &&
@@ -179,6 +181,7 @@ const effectModifier: Check = shape({
   dice: (value) =>
     typeof value === 'string' && (value === '' || EFFECT_DICE_PATTERN.test(value)),
   roll: oneOf(...EFFECT_ROLLS),
+  unarmored: optional(boolean),
 });
 
 const effect: Check = shape({
@@ -317,6 +320,9 @@ const characterFields: Record<string, Check> = {
       hpMax: number,
       speed: text,
       initiativeBonus: nullable(number),
+      abilities: optional(
+        shape(Object.fromEntries(FORM_ABILITIES.map((key) => [key, optional(number)]))),
+      ),
     }),
   ),
   activeForm: nullable(text),
@@ -334,6 +340,10 @@ const characterFields: Record<string, Check> = {
   notes: text,
   contentLocale: optional(text),
   circleLand: optional(text),
+  optionalFeatures: optional(
+    (value) => isObject(value) && Object.values(value).every(boolean),
+  ),
+  ownNames: optional((value) => isObject(value) && Object.values(value).every(text)),
   createdAt: number,
   updatedAt: number,
 };

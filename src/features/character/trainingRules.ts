@@ -97,6 +97,7 @@ export interface GainStep extends Training {
   styles?: readonly string[] | 'any';
   spellChoices?: readonly SpellChoice[];
   expertiseChoice?: number;
+  originFeat?: boolean;
 }
 
 const HEAVY: GainStep = { armor: ['heavy'] };

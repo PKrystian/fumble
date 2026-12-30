@@ -2,10 +2,16 @@ import { useId, useRef, useState } from 'react';
 import { FileUp } from 'lucide-react';
 import { DDB_TEXT_LIMIT, type DdbWarning } from '@/features/character/ddbImport';
 import { useCharacterStore } from '@/features/character/store';
-import { fromVtt, readVttJson, type VttFormat } from '@/features/character/vttImport';
+import {
+  fromVtt,
+  missingNames,
+  readVttJson,
+  type VttFormat,
+} from '@/features/character/vttImport';
 import { Button } from '@/features/ui/primitives';
 import { inputClass, panelClass } from '@/features/ui/styles';
 import { Link } from '@/i18n/path';
+import { SUPPORTED_LOCALES } from '@/i18n/locales';
 import { useT } from '@/i18n/useT';
 import { loadCatalog } from './importCatalog';
 
@@ -34,12 +40,24 @@ export function VttImportPanel() {
     }
     setBusy(true);
     try {
+      let contentLocale = locale;
+      let catalog = await loadCatalog(locale);
+      const missing = missingNames(data, catalog);
+      if (missing > 0) {
+        const other = SUPPORTED_LOCALES.find(({ code }) => code !== locale)!.code;
+        const otherCatalog = await loadCatalog(other).catch(() => null);
+        if (otherCatalog && missingNames(data, otherCatalog) < missing) {
+          contentLocale = other;
+          catalog = otherCatalog;
+        }
+      }
       const { character, warnings } = fromVtt(
         data,
-        await loadCatalog(locale),
+        catalog,
         t('data.ddb.featSource'),
+        contentLocale === 'en' ? catalog : await loadCatalog('en'),
       );
-      useCharacterStore.getState().saveCharacter(character);
+      useCharacterStore.getState().saveCharacter({ ...character, contentLocale });
       setResult({
         kind: 'done',
         id: character.id,

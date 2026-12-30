@@ -28,6 +28,7 @@ import { SpellbookDataNotice } from './SpellbookDataNotice';
 import { SpellbookDialog } from './SpellbookDialog';
 import { SpellSlotsPanel } from './SpellSlotsPanel';
 import { useSpellbookStore } from './store';
+import { useSourceNames } from './useSourceNames';
 import { ShareButton } from '@/features/share/ShareButton';
 
 const TABS = ['book', 'list'] as const;
@@ -146,10 +147,9 @@ function CasterStats({
 function listsSpell(caster: ClassContext, spell: SpellEntry): boolean {
   return onSpellList(
     spell,
-    caster.profile!.listClass,
+    caster.profile!,
     englishName(caster.cls!),
     caster.subclassName,
-    caster.profile!.spellList,
   );
 }
 
@@ -164,6 +164,9 @@ function SpellbookView({ book }: { book: Spellbook }) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const tab: Tab = params.get('tab') === 'list' ? 'list' : 'book';
   const { cls, casters, classes } = context;
+  const sourceName = useSourceNames(
+    book.spells.some((spell) => spell.classId === '' && spell.source),
+  );
   const multiclass = classes.length > 1;
 
   const edition = useMemo(
@@ -255,7 +258,8 @@ function SpellbookView({ book }: { book: Spellbook }) {
             Boolean(caster) &&
             (!entry || !listsSpell(caster!, entry)),
           extra: spell.classId === '',
-          extraSource: spell.classId === '' ? spell.source : undefined,
+          extraSource:
+            spell.classId === '' && spell.source ? sourceName(spell.source) : undefined,
           preparing: caster?.profile!.kind === 'prepared',
           classLabel: multiclass ? caster?.label : undefined,
         };

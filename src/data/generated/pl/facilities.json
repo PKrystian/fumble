@@ -40,7 +40,7 @@
     "prerequisite": "",
     "facilityType": "Specjalna",
     "orders": "Wzmacnianie",
-    "space": "Zatłoczona"
+    "space": "Ciasna"
   },
   "arcane-study": {
     "name": "Pracownia Arkanów",
@@ -50,7 +50,7 @@
         "type": "entries",
         "name": "Amulet Pracowni Arkanów",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Arcane Study Charm|XDMG|Amulet Pracowni Arkanów} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Identify|XPHB|Identyfikacja} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Arcane Study Charm|XDMG|Amulet Pracowni Arkanów} (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Identify|XPHB|Identyfikację} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -65,7 +65,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Ogniskowa Arkanów. Zlecasz najemnikowi pomieszczenia wykonanie {@item Arcane Focus|XPHB}. Praca zajmuje 7 dni i nie kosztuje pieniędzy. Ogniskowa pozostaje w twoim Bastionie, dopóki jej nie odbierzesz."
+                "entry": "Ogniskowa Arkanów. Zlecasz najemnikowi pomieszczenia wykonanie {@item Arcane Focus|XPHB|Ogniska Tajemnego}. Praca zajmuje 7 dni i nie kosztuje pieniędzy. Ogniskowa pozostaje w twoim Bastionie, dopóki jej nie odbierzesz."
               },
               {
                 "type": "item",
@@ -83,7 +83,7 @@
       }
     ],
     "level": "5",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Ogniska Tajemnego lub narzędzia jako Ogniska Magicznego",
     "facilityType": "Specjalna",
     "orders": "Wytwarzanie",
     "space": "Przestronna"
@@ -160,7 +160,7 @@
         "name": "Handluj: Zaopatrz Zbrojownię",
         "entries": [
           "Gdy wydajesz rozkaz {@book Trade|XDMG|7|Handel} temu pomieszczeniu, zlecasz najemnikowi pomieszczenia zaopatrzenie Zbrojowni w zbroje, {@item Shield|XPHB|Tarcze}, broń i amunicję. Ten sprzęt kosztuje cię 100 sz plus dodatkowe 100 sz za każdego Obrońcę Bastionu w twoim Bastionie. Jeśli twój Bastion posiada {@book Smithy|XDMG|7|Kuźnia}, całkowity koszt jest zmniejszony o połowę.",
-          "Dopóki twoja Zbrojownia jest zaopatrzona, twoi Obrońcy Bastionu są trudniejsi do zabicia. Gdy jakiekolwiek wydarzenie każe ci rzucić kośćmi, by określić, czy twój Bastion traci jednego lub więcej obrońców (patrz \"{@book Bastion Events|XDMG|7|Wydarzenia Bastionu}\" na końcu tego rozdziału), rzuć {@dice 1d8} zamiast każdej {@dice d6}, którą normalnie byś rzucił. Gdy wydarzenie się kończy, sprzęt w twojej Zbrojowni zostaje zużyty niezależnie od tego, ilu masz Obrońców Bastionu lub ilu straciłeś, pozostawiając Zbrojownię wyczerpaną, dopóki nie wydasz pomieszczeniu kolejnego rozkazu Handluj i nie zapłacisz za jej ponowne zaopatrzenie."
+          "Dopóki twoja Zbrojownia jest zaopatrzona, twoi Obrońcy Bastionu są trudniejsi do zabicia. Gdy jakiekolwiek wydarzenie każe ci rzucić kośćmi, by określić, czy twój Bastion traci jednego lub więcej obrońców (patrz \"{@book Wydarzenia Bastionu|XDMG|7|Wydarzenia Bastionu}\" na końcu tego rozdziału), rzuć {@dice 1d8} zamiast każdej {@dice d6}, którą normalnie byś rzucił. Gdy wydarzenie się kończy, sprzęt w twojej Zbrojowni zostaje zużyty niezależnie od tego, ilu masz Obrońców Bastionu lub ilu straciłeś, pozostawiając Zbrojownię wyczerpaną, dopóki nie wydasz pomieszczeniu kolejnego rozkazu Handluj i nie zapłacisz za jej ponowne zaopatrzenie."
         ]
       }
     ],
@@ -171,14 +171,14 @@
     "orders": "Handel"
   },
   "artificer-s-forge": {
-    "name": "Kuźnia Artificera",
+    "name": "Kuźnia Rzemieślnika",
     "entries": [
-      "Kuźnia Artificera obejmuje dwóch najemników-magorobotników biegłych w tworzeniu magicznych przedmiotów.",
+      "Kuźnia Rzemieślnika obejmuje dwóch najemników-magorobotników biegłych w tworzeniu magicznych przedmiotów.",
       {
         "type": "entries",
         "name": "Pomocnicy Wytwarzania",
         "entries": [
-          "Jeśli {@book create a magic item|XDMG|2|Tworzenie Przedmiotu Magicznego} w swoim Bastionie, korzystając z zasad z {@book Przewodnika Mistrza Podziemi|XDMG}, jeden lub obaj najemnicy tego pomieszczenia mogą ci pomóc, skracając czas potrzebny na wytworzenie."
+          "Jeśli {@book tworzysz magiczny przedmiot|XDMG|2|Tworzenie Przedmiotu Magicznego} w swoim Bastionie, korzystając z zasad z {@book Przewodnika Mistrza Podziemi|XDMG}, jeden lub obaj najemnicy tego pomieszczenia mogą ci pomóc, skracając czas potrzebny na wytworzenie."
         ]
       },
       {
@@ -197,7 +197,7 @@
       }
     ],
     "level": "13",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Narzędzi Rzemieślniczych jako Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Wytwarzanie"
@@ -237,7 +237,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Zatłoczona, Przestronna, Ogromna"
+    "space": "Ciasna, Przestronna, Ogromna"
   },
   "cabinet-of-curiosities": {
     "name": "Gabinet Osobliwości",
@@ -322,7 +322,7 @@
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Handel"
   },
   "construct-forge": {
@@ -334,7 +334,7 @@
         "name": "Rekrutuj: Konstrukt",
         "entries": [
           "Gdy wydajesz rozkaz Rekrutuj temu pomieszczeniu, zlecasz najemnikom pomieszczenia wykonanie Konstruktu z tabeli Konstrukty Kuźni. Budowa zajmuje czas i kosztuje cię kwotę podaną w tabeli.",
-          "Konstrukty stworzone w tym pomieszczeniu liczą się jako Obrońcy Bastionu. Odejmij od swojego składu Obrońców Bastionu każdego, którego stracisz. Możesz zdecydować, by nie liczyć jednego lub więcej z tych stworzeń jako Obrońców Bastionu; w takim wypadku nie mogą zostać wezwane do obrony Bastionu. Zamiast tego działają zgodnie ze swoją naturą, korzystając ze swoich kart statystyk z {@book Podręcznika Potworów|XMM}.",
+          "Konstrukty stworzone w tym pomieszczeniu liczą się jako Obrońcy Bastionu. Odejmij od swojego składu Obrońców Bastionu każdego, którego stracisz. Możesz zdecydować, by nie liczyć jednego lub więcej z tych stworzeń jako Obrońców Bastionu; w takim wypadku nie mogą zostać wezwane do obrony Bastionu. Zamiast tego działają zgodnie ze swoją naturą, korzystając ze swoich bloków statystyk z {@book Podręcznika Potworów|XMM}.",
           {
             "type": "table",
             "caption": "Konstrukty Kuźni",
@@ -391,14 +391,14 @@
               ]
             ],
             "footnotes": [
-              "*{@creature Warforged Titan|ERLW|Karta statystyk Tytana Kuty Wojną} pojawia się w {@book Eberron: Powstanie z Ostatniej Wojny|ERLW}. Tworzenie nowych Tytanów Kutych Wojną jest nielegalne na mocy Traktatu z Korth, który zakończył Ostatnią Wojnę. Złamanie tego traktatu grozi ponownym wybuchem otwartej wojny w całym Khorvaire."
+              "*{@creature Warforged Titan|ERLW|Blok statystyk Tytana Kuty Wojną} pojawia się w {@book Eberron: Powstanie z Ostatniej Wojny|ERLW}. Tworzenie nowych Tytanów Kutych Wojną jest nielegalne na mocy Traktatu z Korth, który zakończył Ostatnią Wojnę. Złamanie tego traktatu grozi ponownym wybuchem otwartej wojny w całym Khorvaire."
             ]
           }
         ]
       }
     ],
     "level": "17",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Narzędzi Rzemieślniczych jako Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Ogromna",
     "orders": "Rekrutacja"
@@ -412,7 +412,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Zatłoczona, Przestronna, Ogromna"
+    "space": "Ciasna, Przestronna, Ogromna"
   },
   "cult-of-the-dragon-archive": {
     "name": "Archiwum Kultu Smoka",
@@ -467,7 +467,7 @@
       }
     ],
     "level": "17",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Ogniska Tajemnego lub narzędzia jako Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Ogromna",
     "orders": "Wzmacnianie"
@@ -481,7 +481,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Zatłoczona, Przestronna, Ogromna"
+    "space": "Ciasna, Przestronna, Ogromna"
   },
   "dragonmark-outpost": {
     "name": "Placówka Smoczego Znamienia",
@@ -490,7 +490,7 @@
       "Gdy dodajesz to pomieszczenie do swojego Bastionu, twój Wynik Sławy w twoim domu zwiększa się o 1.",
       {
         "type": "entries",
-        "name": "Wzmocnienie Smoczego Znamienia (Wymaga Dowolnego Talentu Smoczego Znamienia)",
+        "name": "Wzmocnienie Smoczego Znamienia (Wymaga Dowolnego Atutu Smoczego Znamienia)",
         "entries": [
           "Gdy kończysz {@variantrule Long Rest|XPHB|długi odpoczynek} w swoim Bastionie, zyskujesz jedno dodatkowe miejsce czarodziejskie 2. poziomu. Możesz użyć tego miejsca czarodziejskiego wyłącznie, by rzucić zaklęcie, które masz przygotowane dzięki {@book Dragonmark feat|EFA|2|Atuty Smoczego Znaku}."
         ]
@@ -499,12 +499,12 @@
         "type": "entries",
         "name": "Wzmocnij: Przysługa Domu",
         "entries": [
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, polecasz swojemu najemnikowi wykorzystać przysługę u twojego domu smoczoznamiennego. Możesz skorzystać z dowolnej korzyści twojego domu, jaką daje ci twój Wynik Sławy (jak opisano w {@book chapter 5|EFA|5|Renoma w Rodzie ze Smoczym Znamieniem}), a ta przysługa nie liczy się do całkowitej liczby dostępnych ci przysług. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki twój Wynik Sławy w twoim domu się nie zwiększy."
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, polecasz swojemu najemnikowi wykorzystać przysługę u twojego domu smoczoznamiennego. Możesz skorzystać z dowolnej korzyści twojego domu, jaką daje ci twój Wynik Sławy (jak opisano w {@book rozdziale 5|EFA|5|Renoma w Rodzie ze Smoczym Znamieniem}), a ta przysługa nie liczy się do całkowitej liczby dostępnych ci przysług. Gdy raz użyjesz tej cechy, nie możesz jej użyć ponownie, dopóki twój Wynik Sławy w twoim domu się nie zwiększy."
         ]
       }
     ],
     "level": "5",
-    "prerequisite": "",
+    "prerequisite": "Sława 10+ w dowolnym Rodzie ze Smoczym Znamieniem",
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Wzmacnianie"
@@ -518,7 +518,7 @@
         "name": "Rekrutuj: Stworzenie Natury",
         "entries": [
           "Gdy wydajesz rozkaz Rekrutuj temu pomieszczeniu, zapraszasz stworzenie z tabeli Stworzenia Gaju Szmaragdowej Enklawy do swojego Gaju. Rzuć dowolną kością. Jeśli wynik jest nieparzysty, stworzenie nie przyjmuje zaproszenia i nie zyskujesz żadnej korzyści z wydania rozkazu. Jeśli wynik jest parzysty, stworzenie przyjmuje zaproszenie i wprowadza się do twojego Gaju po 7 dniach. Twoi najemnicy opiekują się stworzeniem i zajmują się utrzymaniem pomieszczenia.",
-          "Stworzenia w twoim Gaju Szmaragdowej Enklawy liczą się jako Obrońcy Bastionu. Odejmij od swojego składu Obrońców Bastionu każde, które stracisz. Możesz zdecydować, by nie liczyć jednego lub więcej z tych stworzeń jako Obrońców Bastionu; w takim wypadku nie mogą zostać wezwane do obrony Bastionu. Zamiast tego działają zgodnie ze swoją naturą, korzystając ze swoich kart statystyk z {@book Podręcznika Potworów|XMM}.",
+          "Stworzenia w twoim Gaju Szmaragdowej Enklawy liczą się jako Obrońcy Bastionu. Odejmij od swojego składu Obrońców Bastionu każde, które stracisz. Możesz zdecydować, by nie liczyć jednego lub więcej z tych stworzeń jako Obrońców Bastionu; w takim wypadku nie mogą zostać wezwane do obrony Bastionu. Zamiast tego działają zgodnie ze swoją naturą, korzystając ze swoich bloków statystyk z {@book Podręcznika Potworów|XMM}.",
           {
             "type": "table",
             "caption": "Stworzenia Gaju Szmaragdowej Enklawy",
@@ -674,7 +674,7 @@
               [
                 "Ziołowy",
                 "Ogród rzadkich ziół, z których niektóre mają zastosowanie lecznicze",
-                "Zioła, z których tworzy się dziesięć {@item Healer's Kit|XPHB|Zestawów Uzdrowiciela} lub jedną {@item Potion of Healing|XDMG|Mikstura Leczenia}"
+                "Zioła, z których tworzy się dziesięć {@item Healer's Kit|XPHB|Zestawów Uzdrowiciela} lub jedną {@item Potion of Healing|XDMG|Miksturę Leczenia}"
               ],
               [
                 "Trujący",
@@ -782,7 +782,7 @@
               [
                 "Gildia Murarzy",
                 "Kamienna maska",
-                "Wyznaczasz murarzy do dodania muru obronnego do twojego Bastionu bez kosztów. Alternatywnie, możesz zlecić murarzom wykonanie tej pracy dla Bastionu innej postaci, pod warunkiem że jej Bastion znajduje się w promieniu 1 mili od twojego. Każdy 5-stopowy kwadrat muru obronnego zajmuje 1 dzień budowy zamiast 10 (patrz \"{@book Bastion Map|XDMG|7|Mapa Bastionu}\")."
+                "Wyznaczasz murarzy do dodania muru obronnego do twojego Bastionu bez kosztów. Alternatywnie, możesz zlecić murarzom wykonanie tej pracy dla Bastionu innej postaci, pod warunkiem że jej Bastion znajduje się w promieniu 1 mili od twojego. Każdy 5-stopowy kwadrat muru obronnego zajmuje 1 dzień budowy zamiast 10 (patrz \"{@book Mapa Bastionu|XDMG|7|Mapa Bastionu}\")."
               ],
               [
                 "Gildia Budowniczych Statków",
@@ -800,7 +800,7 @@
       }
     ],
     "level": "17",
-    "prerequisite": "",
+    "prerequisite": "Ekspertyza w umiejętności",
     "facilityType": "Specjalna",
     "space": "Ogromna",
     "orders": "Rekrutacja"
@@ -875,7 +875,7 @@
       }
     ],
     "level": "9",
-    "prerequisite": "",
+    "prerequisite": "Biegłość w umiejętności Medycyna",
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Wytwarzanie"
@@ -917,7 +917,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Zatłoczona, Przestronna, Ogromna"
+    "space": "Ciasna, Przestronna, Ogromna"
   },
   "kundarak-vault": {
     "name": "Skarbiec Kundarak",
@@ -940,9 +940,9 @@
       }
     ],
     "level": "9",
-    "prerequisite": "",
+    "prerequisite": "Sława 15+ w Domu Kundarak",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Handel"
   },
   "laboratory": {
@@ -961,7 +961,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Zestaw Alchemika. Najemnik pomieszczenia wytwarza dowolny przedmiot, który można wykonać za pomocą {@item Alchemist's Supplies|XPHB|Przybory Alchemika}, korzystając z zasad z {@book Podręcznika Gracza|XPHB} i {@book rozdział 7|XDMG|6} tej książki."
+                "entry": "Zestaw Alchemika. Najemnik pomieszczenia wytwarza dowolny przedmiot, który można wykonać za pomocą {@item Alchemist's Supplies|XPHB|Przyborów Alchemika}, korzystając z zasad z {@book Podręcznika Gracza|XPHB} i {@book rozdział 7|XDMG|6} tej książki."
               },
               {
                 "type": "item",
@@ -1032,12 +1032,12 @@
   "liminal-space": {
     "name": "Przestrzeń Progowa",
     "entries": [
-      "Twój Bastion łączy się z niezgłębioną półplanem, wypełnioną rozległymi, pustymi przestrzeniami i dziwnymi istotami. To pomieszczenie specjalne nie zajmuje przestrzeni w twoim Bastionie; zamiast tego wejście do niego pojawia się w schowkach, wnękach i cieniach innych podstawowych i specjalnych pomieszczeń Bastionu. Najemnik odpowiedzialny za to pomieszczenie chroni mieszkańców Bastionu przed zabłąkanymi istotami wymykającymi się z półplanu. To pomieszczenie zawsze liczy się jako Nawiedzone.",
+      "Twój Bastion łączy się z niezgłębionym półplanem, wypełnionym rozległymi, pustymi przestrzeniami i dziwnymi istotami. To pomieszczenie specjalne nie zajmuje przestrzeni w twoim Bastionie; zamiast tego wejście do niego pojawia się w schowkach, wnękach i cieniach innych podstawowych i specjalnych pomieszczeń Bastionu. Najemnik odpowiedzialny za to pomieszczenie chroni mieszkańców Bastionu przed zabłąkanymi istotami wymykającymi się z półplanu. To pomieszczenie zawsze liczy się jako Nawiedzone.",
       {
         "type": "entries",
         "name": "Mroczne Targi",
         "entries": [
-          "Możesz wejść do tego pomieszczenia i wędrować w nim przez 7 dni, konsultując się i targując z tamtejszymi dziwnymi istotami. Jeśli w tym czasie opuścisz Bastion, nie zyskujesz żadnej korzyści. Na koniec siódmego dnia zyskujesz wybrany przez siebie talent {@filter Mroczny Prezent|feats|category=DG}. Możesz posiadać tylko jeden talent z tej korzyści naraz; jeśli skorzystasz z niej, gdy masz już talent stąd zdobyty, talent zdobyty na koniec siedmiu dni zastępuje wcześniej zdobyty talent z tego pomieszczenia."
+          "Możesz wejść do tego pomieszczenia i wędrować w nim przez 7 dni, konsultując się i targując z tamtejszymi dziwnymi istotami. Jeśli w tym czasie opuścisz Bastion, nie zyskujesz żadnej korzyści. Na koniec siódmego dnia zyskujesz wybrany przez siebie atut {@filter Mroczny Prezent|feats|category=DG}. Możesz posiadać tylko jeden atut z tej korzyści naraz; jeśli skorzystasz z niej, gdy masz już atut stąd zdobyty, atut zdobyty na koniec siedmiu dni zastępuje wcześniej zdobyty atut z tego pomieszczenia."
         ]
       },
       {
@@ -1045,7 +1045,7 @@
         "name": "Rekrutuj: Nieznajomy",
         "entries": [
           "Gdy wydajesz rozkaz Rekrutuj temu pomieszczeniu, polecasz najemnikowi pomieszczenia przeprowadzić rytuał i błagać istotę z półplanu o pomoc. Ten rytuał zajmuje 7 dni i kosztuje 1000 sz. Na koniec rytuału rzuć dowolną kością. Przy nieparzystym wyniku przywołana istota odmawia twojej prośbie i zabija najemnika, a to pomieszczenie nie może być używane aż do następnej tury twojego Bastionu, kiedy to najemnik zostaje zastąpiony bez żadnych kosztów dla ciebie; przy parzystym wyniku przywołana istota zgadza się na twoją prośbę i zamieszkuje w twojej Przestrzeni Progowej.",
-          "Przebywając w twojej Przestrzeni Progowej, istota liczy się jako Obrońca Bastionu, a jeśli twój Bastion zostanie zaatakowany, każda istota w twojej Przestrzeni Progowej zmniejsza o 1 liczbę kości, które rzucasz, by określić, ilu Obrońców Bastionu zostaje utraconych w ataku. Możesz zdecydować, by nie liczyć istoty jako Obrońcy Bastionu; w takim wypadku nie możesz jej wezwać do obrony Bastionu, a zamiast tego działa zgodnie ze swoją naturą, korzystając z karty statystyk {@creature Unspeakable Horror|RHW|Niewymowny Horror}. Możesz mieć do trzech istot w swojej Przestrzeni Progowej naraz. Odejmij od swojego składu Obrońców Bastionu każdą, którą stracisz."
+          "Przebywając w twojej Przestrzeni Progowej, istota liczy się jako Obrońca Bastionu, a jeśli twój Bastion zostanie zaatakowany, każda istota w twojej Przestrzeni Progowej zmniejsza o 1 liczbę kości, które rzucasz, by określić, ilu Obrońców Bastionu zostaje utraconych w ataku. Możesz zdecydować, by nie liczyć istoty jako Obrońcy Bastionu; w takim wypadku nie możesz jej wezwać do obrony Bastionu, a zamiast tego działa zgodnie ze swoją naturą, korzystając z bloku statystyk {@creature Unspeakable Horror|RHW|Niewymowny Horror}. Możesz mieć do trzech istot w swojej Przestrzeni Progowej naraz. Odejmij od swojego składu Obrońców Bastionu każdą, którą stracisz."
         ]
       }
     ],
@@ -1079,20 +1079,20 @@
   "lyrandar-helm": {
     "name": "Ster Lyrandar",
     "entries": [
-      "Ster Lyrandar pozwala mobilnemu Bastionowi zbudowanemu w żywiołakowym sterowcu lub żywiołakowym galeonie podróżować. Najemnik tego pomieszczenia jest {@book dragonmarked heir of House Lyrandar|EFA|5|Dom Lyrandar}. Na żywiołakowym sterowcu stanowisko załogi {@book Helm|EFA|7|Ster} statku stanowi część tego pomieszczenia (patrz {@book chapter 7|EFA|7|Członkowie załogi i stacje}).",
+      "Ster Lyrandar pozwala mobilnemu Bastionowi zbudowanemu w żywiołakowym sterowcu lub żywiołakowym galeonie podróżować. Najemnik tego pomieszczenia jest {@book naznaczonym smoczym znamieniem dziedzicem Domu Lyrandar|EFA|5|Dom Lyrandar}. Na żywiołakowym sterowcu stanowisko załogi {@book Helm|EFA|7|Ster} statku stanowi część tego pomieszczenia (patrz {@book rozdział 7|EFA|7|Członkowie załogi i stacje}).",
       {
         "type": "entries",
         "name": "Wzmocnij: Podróż",
         "entries": [
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, polecasz jego najemnikowi pokierować Bastionem do wskazanego celu. Bastion podróżuje z prędkością pojazdu, 8 godzin dziennie, przez czas trwania tury Bastionu. Bastion zatrzymuje się wcześniej, gdy osiągnie wskazany cel lub jeśli coś przerwie podróż.",
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, MG rzuca na {@book Bastion Events table|XDMG|7|Wydarzenia Bastionu}, tak jakbyś wydał swojemu Bastionowi rozkaz Utrzymuj."
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, polecasz jego najemnikowi pokierować Bastionem do wskazanego celu. Bastion podróżuje z szybkością pojazdu, 8 godzin dziennie, przez czas trwania tury Bastionu. Bastion zatrzymuje się wcześniej, gdy osiągnie wskazany cel lub jeśli coś przerwie podróż.",
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, MG rzuca na {@book tabelę Wydarzenia Bastionu|XDMG|7|Wydarzenia Bastionu}, tak jakbyś wydał swojemu Bastionowi rozkaz Utrzymuj."
         ]
       }
     ],
     "level": "13",
-    "prerequisite": "",
+    "prerequisite": "Sława 25+ w Domu Lyrandar",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Wzmacnianie"
   },
   "manifest-zone": {
@@ -1103,11 +1103,11 @@
         "type": "entries",
         "name": "Wzmocnij: Amulet Manifestacji",
         "entries": [
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, najemnik pomieszczenia przeprowadza magiczne obrzędy przez kolejne 7 dni. Na koniec tego okresu zyskujesz specjalny {@filter Amulet|rewards|type=charm}, (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book Przewodniku Mistrza Podziemi|XDMG}) zwany Amuletem Manifestacji, który trwa, dopóki go nie użyjesz. Nie musisz przebywać w Bastionie podczas wykonywania obrzędów, by zyskać ich korzyść. Efekty Amuletu zależą od planu powiązanego z pomieszczeniem:",
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, najemnik pomieszczenia przeprowadza magiczne obrzędy przez kolejne 7 dni. Na koniec tego okresu zyskujesz specjalny {@filter Amulet|rewards|type=charm}, (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book Przewodniku Mistrza Podziemi|XDMG}) zwany Amuletem Manifestacji, który trwa, dopóki go nie użyjesz. Nie musisz przebywać w Bastionie podczas wykonywania obrzędów, by zyskać ich korzyść. Efekty Amuletu zależą od planu powiązanego z pomieszczeniem:",
           {
             "type": "list",
             "items": [
-              "{@reward Manifest Charm of Daanvi, the Perfect Order|EFA|Manifestacyjny Talizman Daanvi, Doskonałego Porządku} ({@book Daanvi, the Perfect Order|ERLW|10|Daanvi, doskonały porządek})",
+              "{@reward Manifest Charm of Daanvi, the Perfect Order|EFA|Manifestacyjny Talizman Daanvi, Doskonałego Porządku} ({@book Daanvi, Doskonały Porządek|ERLW|10|Daanvi, doskonały porządek})",
               "{@reward Manifest Charm of Dolurrh, the Realm of the Dead|EFA|Manifestacyjny Talizman Dolurrh, Krainy Zmarłych} ({@book Dolurrh, the Realm of the Dead|ERLW|10|Dolurrh, Kraina Umarłych})",
               "{@reward Manifest Charm of Fernia, the Sea of Fire|EFA|Manifestacyjny Talizman Fernii, Morza Ognia} ({@book Fernia, the Sea of Fire|ERLW|10|Fernia, Morze Ognia})",
               "{@reward Manifest Charm of Irian, the Eternal Dawn|EFA|Manifestacyjny Talizman Irian, Wiecznego Świtu} ({@book Irian, the Eternal Dawn|ERLW|10|Irian, Wieczny Świt})",
@@ -1125,7 +1125,7 @@
       }
     ],
     "level": "13",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Ogromna",
     "orders": "Wzmacnianie"
@@ -1189,7 +1189,7 @@
     "level": "13",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Wzmacnianie"
   },
   "menagerie": {
@@ -1201,7 +1201,7 @@
         "name": "Rekrutuj: Stworzenie",
         "entries": [
           "Gdy wydajesz rozkaz {@book Recruit|XDMG|7|Rekrutacja} temu pomieszczeniu, zlecasz najemnikom pomieszczenia dodanie stworzenia z tabeli Stworzenia Menażerii do twojej Menażerii. Rekrutacja zajmuje 7 dni i kosztuje cię kwotę podaną w tabeli. Najemnicy opiekują się stworzeniem.",
-          "Stworzenia w twojej Menażerii liczą się jako Obrońcy Bastionu. Odejmij od swojego składu Obrońców Bastionu każde, które stracisz. Możesz zdecydować, by nie liczyć jednego lub więcej z tych stworzeń jako Obrońców Bastionu; w takim wypadku nie mogą zostać wezwane do obrony Bastionu. Zamiast tego działają zgodnie ze swoją naturą, korzystając ze swoich kart statystyk z {@book Podręcznika Potworów|XMM}.",
+          "Stworzenia w twojej Menażerii liczą się jako Obrońcy Bastionu. Odejmij od swojego składu Obrońców Bastionu każde, które stracisz. Możesz zdecydować, by nie liczyć jednego lub więcej z tych stworzeń jako Obrońców Bastionu; w takim wypadku nie mogą zostać wezwane do obrony Bastionu. Zamiast tego działają zgodnie ze swoją naturą, korzystając ze swoich bloków statystyk z {@book Podręcznika Potworów|XMM}.",
           {
             "type": "table",
             "caption": "Stworzenia Menażerii",
@@ -1346,7 +1346,7 @@
         "type": "entries",
         "name": "Sekrety Przeszłości",
         "entries": [
-          "Twoje Muzeum zawiera jeden skarb, który daje ci magiczny {@filter Amulet|rewards|type=charm}, (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book Przewodniku Mistrza Podziemi|XDMG}), gdy spędzisz 7 dni na jego badaniu, a następnie zakończysz Długi Odpoczynek w swoim Bastionie. Amulet trwa 7 dni lub dopóki go nie użyjesz. Nie możesz zyskać kolejnego Amuletu z tego pomieszczenia, dopóki wciąż go posiadasz. Efekt Amuletu zależy od pochodzenia skarbu w twoim Muzeum. Możesz wybrać jedną z poniższych opcji (twój MG może udostępnić więcej opcji lub ograniczyć istniejące na podstawie twoich dotychczasowych ekspedycji):",
+          "Twoje Muzeum zawiera jeden skarb, który daje ci magiczny {@filter Amulet|rewards|type=charm}, (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book Przewodniku Mistrza Podziemi|XDMG}), gdy spędzisz 7 dni na jego badaniu, a następnie zakończysz Długi Odpoczynek w swoim Bastionie. Amulet trwa 7 dni lub dopóki go nie użyjesz. Nie możesz zyskać kolejnego Amuletu z tego pomieszczenia, dopóki wciąż go posiadasz. Efekt Amuletu zależy od pochodzenia skarbu w twoim Muzeum. Możesz wybrać jedną z poniższych opcji (twój MG może udostępnić więcej opcji lub ograniczyć istniejące na podstawie twoich dotychczasowych ekspedycji):",
           {
             "type": "list",
             "items": [
@@ -1381,15 +1381,15 @@
         "type": "entries",
         "name": "Wzmocnij: Podróż",
         "entries": [
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, polecasz jego najemnikowi pokierować Bastionem do wskazanego celu. Bastion płynie z prędkością pojazdu, 8 godzin dziennie, przez czas trwania tury Bastionu. Bastion zatrzymuje się wcześniej, gdy osiągnie wskazany cel lub jeśli coś przerwie podróż.",
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, MG rzuca na {@book Bastion Events table|XDMG|7|Wydarzenia Bastionu}, tak jakbyś wydał swojemu Bastionowi rozkaz Utrzymuj."
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, polecasz jego najemnikowi pokierować Bastionem do wskazanego celu. Bastion płynie z szybkością pojazdu, 8 godzin dziennie, przez czas trwania tury Bastionu. Bastion zatrzymuje się wcześniej, gdy osiągnie wskazany cel lub jeśli coś przerwie podróż.",
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, MG rzuca na {@book tabelę Wydarzenia Bastionu|XDMG|7|Wydarzenia Bastionu}, tak jakbyś wydał swojemu Bastionowi rozkaz Utrzymuj."
         ]
       }
     ],
     "level": "9",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Wzmacnianie"
   },
   "observatory": {
@@ -1400,7 +1400,7 @@
         "type": "entries",
         "name": "Amulet Obserwatorium",
         "entries": [
-          "Możesz użyć swojego Obserwatorium, by zerknąć w odległe zakątki {@book Wildspace|XDMG|5|Dzika przestrzeń} i {@book Astral Plane|XDMG|5|Plan Astralny}. Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Obserwatorium zyskujesz magiczny {@reward Observatory Charm|XDMG|Amulet Obserwatorium} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Contact Other Plane|XPHB|Kontakt z Innym Planem} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Możesz użyć swojego Obserwatorium, by zerknąć w odległe zakątki {@book Wildspace|XDMG|5|Dzika przestrzeń} i {@book Astral Plane|XDMG|5|Plan Astralny}. Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Obserwatorium zyskujesz magiczny {@reward Observatory Charm|XDMG|Amulet Obserwatorium} (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala rzucić {@spell Contact Other Plane|XPHB|Kontakt z Innym Planem} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -1412,7 +1412,7 @@
       }
     ],
     "level": "13",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Wzmacnianie"
@@ -1439,20 +1439,20 @@
   "orien-helm": {
     "name": "Ster Orien",
     "entries": [
-      "Ster Orien pozwala mobilnemu Bastionowi zbudowanemu w wagonie Błyskawicznej Kolei podróżować. Najemnik tego pomieszczenia jest {@book dragonmarked heir of House Orien|EFA|5|Dom Orien}.",
+      "Ster Orien pozwala mobilnemu Bastionowi zbudowanemu w wagonie Błyskawicznej Kolei podróżować. Najemnik tego pomieszczenia jest {@book naznaczonym smoczym znamieniem dziedzicem Domu Orien|EFA|5|Dom Orien}.",
       {
         "type": "entries",
         "name": "Wzmocnij: Podróż",
         "entries": [
           "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, polecasz jego najemnikowi pokierować Bastionem do wskazanego celu. Bastion podróżuje z prędkością 30 mil na godzinę, 8 godzin dziennie, wzdłuż istniejącej trasy kamieni przewodzących, przez czas trwania tury Bastionu. Bastion zatrzymuje się wcześniej, gdy osiągnie wskazany cel lub jeśli coś przerwie podróż.",
-          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, MG rzuca na {@book Bastion Events table|XDMG|7|Wydarzenia Bastionu}, tak jakbyś wydał swojemu Bastionowi rozkaz Utrzymuj."
+          "Gdy wydajesz rozkaz Wzmocnij temu pomieszczeniu, MG rzuca na {@book tabelę Wydarzenia Bastionu|XDMG|7|Wydarzenia Bastionu}, tak jakbyś wydał swojemu Bastionowi rozkaz Utrzymuj."
         ]
       }
     ],
     "level": "9",
-    "prerequisite": "",
+    "prerequisite": "Sława 15+ w Domu Orien",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Wzmacnianie"
   },
   "parlor": {
@@ -1464,7 +1464,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Zatłoczona, Przestronna, Ogromna"
+    "space": "Ciasna, Przestronna, Ogromna"
   },
   "pub": {
     "name": "Tawerna",
@@ -1547,7 +1547,7 @@
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Rekrutacja",
-    "prerequisite": "Czerwoni Czarodzieje"
+    "prerequisite": "Czerwoni Czarodzieje, Możliwość używania Ogniska Magicznego"
   },
   "reliquary": {
     "name": "Relikwiarz",
@@ -1557,7 +1557,7 @@
         "type": "entries",
         "name": "Amulet Relikwiarza",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Reliquary Charm|XDMG|Amulet Relikwiarza} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Greater Restoration|XPHB|Większe Przywrócenie} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Reliquary Charm|XDMG|Amulet Relikwiarza} (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Greater Restoration|XPHB|Większe Przywrócenie} bez wydawania miejsca czarodziejskiego ani używania komponentów materialnych. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -1569,9 +1569,9 @@
       }
     ],
     "level": "13",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Świętego Symbolu lub Ogniska Druidycznego jako Ogniska Magicznego",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Zbiory"
   },
   "rookery": {
@@ -1598,7 +1598,7 @@
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Wytwarzanie"
   },
   "sacristy": {
@@ -1637,7 +1637,7 @@
       }
     ],
     "level": "9",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Świętego Symbolu lub Ogniska Druidycznego jako Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Wytwarzanie"
@@ -1650,19 +1650,19 @@
         "type": "entries",
         "name": "Amulet Sanktuarium",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Sanctuary Charm|XDMG|Amulet Sanktuarium} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Healing Word|XPHB|Słowo Leczenia} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Sanctuary Charm|XDMG|Amulet Sanktuarium} (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Healing Word|XPHB|Słowo Leczenia} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
         "type": "entries",
         "name": "Wytwórz: Świętą Ogniskową",
         "entries": [
-          "Gdy wydajesz rozkaz {@book Craft|XDMG|7|Wytwarzanie} temu pomieszczeniu, zlecasz najemnikowi pomieszczenia wykonanie {@item Druidic Focus|XPHB} ({@item wooden staff|XPHB|Drewniana Laska}) lub {@item Holy Symbol|XPHB}. Praca zajmuje 7 dni i nie kosztuje pieniędzy. Przedmiot pozostaje w twoim Bastionie, dopóki go nie odbierzesz."
+          "Gdy wydajesz rozkaz {@book Craft|XDMG|7|Wytwarzanie} temu pomieszczeniu, zlecasz najemnikowi pomieszczenia wykonanie {@item Druidic Focus|XPHB|Ogniska Druidycznego} ({@item wooden staff|XPHB|Drewniana Laska}) lub {@item Holy Symbol|XPHB|Świętego Symbolu}. Praca zajmuje 7 dni i nie kosztuje pieniędzy. Przedmiot pozostaje w twoim Bastionie, dopóki go nie odbierzesz."
         ]
       }
     ],
     "level": "5",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Świętego Symbolu lub Ogniska Druidycznego jako Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Wytwarzanie"
@@ -1675,7 +1675,7 @@
         "type": "entries",
         "name": "Amulet Sanktum",
         "entries": [
-          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Sanctum Charm|XDMG|Amulet Sanktum} (patrz \"{@book Supernatural Gifts|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Heal|XPHB|Uzdrowienie} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
+          "Po spędzeniu {@variantrule Long Rest|XPHB|długiego odpoczynku} w swoim Bastionie zyskujesz magiczny {@reward Sanctum Charm|XDMG|Amulet Sanktum} (patrz \"{@book Nadprzyrodzone dary|XDMG|2|Nadprzyrodzone dary}\" w {@book rozdziale 3|XDMG|2}), który trwa 7 dni lub dopóki go nie użyjesz. Amulet pozwala jednokrotnie rzucić {@spell Heal|XPHB|Uzdrowienie} bez wydawania miejsca czarodziejskiego. Nie możesz ponownie zyskać tego Amuletu, dopóki wciąż go posiadasz."
         ]
       },
       {
@@ -1694,7 +1694,7 @@
       }
     ],
     "level": "17",
-    "prerequisite": "",
+    "prerequisite": "Możliwość używania Świętego Symbolu lub Ogniska Druidycznego jako Ogniska Magicznego",
     "facilityType": "Specjalna",
     "space": "Przestronna",
     "orders": "Wzmacnianie"
@@ -1720,7 +1720,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Zwój Zaklęcia. Zlecasz najemnikowi pomieszczenia spisanie {@item Spell Scroll|XDMG} zawierającego jedno zaklęcie Kapłana lub Czarodzieja 3. poziomu lub niższe. Pomieszczenie posiada niezbędny {@item Calligrapher's Supplies|XPHB|Przybory Kaligraficzne}, a najemnik spełnia wszystkie wymagania potrzebne do spisania zwoju. Sekcja \"{@book Crafting Equipment|XPHB|6|Wytwarzanie Wyposażenia}\" w {@book Podręczniku Gracza|XPHB} określa czas potrzebny na spisanie zwoju oraz jego koszt, który musisz zapłacić."
+                "entry": "Zwój Zaklęcia. Zlecasz najemnikowi pomieszczenia spisanie {@item Spell Scroll|XDMG|Zwoju Zaklęcia} zawierającego jedno zaklęcie Kapłana lub Czarodzieja 3. poziomu lub niższe. Pomieszczenie posiada niezbędny {@item Calligrapher's Supplies|XPHB|Przybory Kaligraficzne}, a najemnik spełnia wszystkie wymagania potrzebne do spisania zwoju. Sekcja \"{@book Crafting Equipment|XPHB|6|Wytwarzanie Wyposażenia}\" w {@book Podręczniku Gracza|XPHB} określa czas potrzebny na spisanie zwoju oraz jego koszt, który musisz zapłacić."
               },
               {
                 "type": "item",
@@ -1753,14 +1753,14 @@
         "type": "entries",
         "name": "Rozmowa ze Zmarłymi",
         "entries": [
-          "Po spędzeniu Długiego Odpoczynku w swoim Salonie Seansów możesz natychmiast rzucić {@spell Speak with Dead|XPHB|Rozmowa ze Zmarłymi} bez wydawania miejsca czarodziejskiego ani potrzeby komponentów materialnych. Rzucając je w ten sposób, możesz celować w dowolne zmarłe stworzenie, którego imię znasz, o ile posiadasz fragment jego szczątków (na przykład prochy lub kość) lub przedmiot, który był dla tego stworzenia ważny za życia (na przykład broszkę lub charakterystyczną broń). Cel przemawia poprzez narzędzie znajdujące się w Sali Seansów, takie jak kryształowa kula lub plansza spirytystyczna."
+          "Po spędzeniu Długiego Odpoczynku w swoim Salonie Seansów możesz natychmiast rzucić {@spell Speak with Dead|XPHB|Rozmowę ze Zmarłymi} bez wydawania miejsca czarodziejskiego ani potrzeby komponentów materialnych. Rzucając je w ten sposób, możesz celować w dowolne zmarłe stworzenie, którego imię znasz, o ile posiadasz fragment jego szczątków (na przykład prochy lub kość) lub przedmiot, który był dla tego stworzenia ważny za życia (na przykład broszkę lub charakterystyczną broń). Cel przemawia poprzez narzędzie znajdujące się w Sali Seansów, takie jak kryształowa kula lub plansza spirytystyczna."
         ]
       }
     ],
     "level": "5",
     "prerequisite": "",
     "facilityType": "Specjalna",
-    "space": "Zatłoczona",
+    "space": "Ciasna",
     "orders": "Badania"
   },
   "smithy": {
@@ -1779,7 +1779,7 @@
               {
                 "type": "item",
                 "name": "Wytwórz:",
-                "entry": "Zestaw Kowala. Najemnicy pomieszczenia wytwarzają dowolny przedmiot, który można wykonać za pomocą {@item Smith's Tools|XPHB|Narzędzia Kowala}, korzystając z zasad z {@book Podręcznika Gracza|XPHB}."
+                "entry": "Zestaw Kowala. Najemnicy pomieszczenia wytwarzają dowolny przedmiot, który można wykonać za pomocą {@item Smith's Tools|XPHB|Narzędzi Kowala}, korzystając z zasad z {@book Podręcznika Gracza|XPHB}."
               },
               {
                 "type": "item",
@@ -1833,7 +1833,7 @@
   "stable": {
     "name": "Stajnia",
     "entries": [
-      "Bastion może posiadać więcej niż jedną Stajnię. Każda Stajnia dodana do twojego Bastionu jest wyposażona w jednego {@creature Riding Horse|XMM|Koń Wierzchowy} lub {@creature Camel|XMM|Wielbłąd} oraz dwa {@creature Pony|XMM|Kucyki} lub {@creature Mule|XMM|Muły}; patrz {@book Podręcznik Gracza|XPHB} lub {@book Podręcznik Potworów|XMM} po karty statystyk tych stworzeń. Pomieszczenie jest wystarczająco duże, by pomieścić trzy Duże zwierzęta. Dwa Średnie stworzenia zajmują tam tyle samo miejsca co jedno Duże. Najemnik pomieszczenia opiekuje się tymi stworzeniami.",
+      "Bastion może posiadać więcej niż jedną Stajnię. Każda Stajnia dodana do twojego Bastionu jest wyposażona w jednego {@creature Riding Horse|XMM|Konia Wierzchowego} lub {@creature Camel|XMM|Wielbłąda} oraz dwa {@creature Pony|XMM|Kucyki} lub {@creature Mule|XMM|Muły}; patrz {@book Podręcznik Gracza|XPHB} lub {@book Podręcznik Potworów|XMM} po bloki statystyk tych stworzeń. Pomieszczenie jest wystarczająco duże, by pomieścić trzy Duże zwierzęta. Dwa Średnie stworzenia zajmują tam tyle samo miejsca co jedno Duże. Najemnik pomieszczenia opiekuje się tymi stworzeniami.",
       "Gdy Bestia zdolna służyć jako wierzchowiec spędzi w tym pomieszczeniu co najmniej 14 dni, wszystkie testy Mądrości ({@skill Animal Handling|XPHB}) dotyczące jej mają {@variantrule Advantage|XPHB|przewagę}.",
       {
         "type": "entries",
@@ -1866,7 +1866,7 @@
     "prerequisite": "",
     "orders": "",
     "facilityType": "Podstawowa",
-    "space": "Zatłoczona, Przestronna, Ogromna"
+    "space": "Ciasna, Przestronna, Ogromna"
   },
   "storehouse": {
     "name": "Skład",
@@ -1897,7 +1897,7 @@
         "entries": [
           "Za każdym razem, gdy wydajesz rozkaz {@book Recruit|XDMG|7|Rekrutacja} temu pomieszczeniu, jego najemnik wysyła zaproszenie do {@variantrule Friendly [Attitude]|XPHB|Przyjaznego} BN-zaklinacza. Rzuć dowolną kością. Jeśli wynik jest nieparzysty, zaproszony odmawia, i nie zyskujesz żadnej korzyści z wydania rozkazu. Jeśli wynik jest parzysty, zaproszony przyjmuje zaproszenie i przybywa do twojego Bastionu przez twój Krąg Teleportacji.",
           "Będąc w swoim Bastionie, możesz poprosić rzucającego zaklęcia o rzucenie jednego zaklęcia Czarodzieja 4. poziomu lub niższego; jeśli masz 17. poziom lub wyższy, maksymalny poziom zaklęcia wzrasta do 8. Zakłada się, że rzucający zaklęcia ma to zaklęcie przygotowane. Jeśli zaklęcie ma komponenty materialne kosztujące pieniądze, musisz za nie zapłacić, zanim zaklęcie zostanie rzucone.",
-          "Rzucający zaklęcia zostaje na 14 dni lub dopóki nie rzuci dla ciebie zaklęcia. Rzucający zaklęcia nie będzie bronić twojego Bastionu i natychmiast odchodzi, jeśli Bastion zostanie zaatakowany (patrz \"{@book Bastion Events|XDMG|7|Wydarzenia Bastionu}\" na końcu rozdziału)."
+          "Rzucający zaklęcia zostaje na 14 dni lub dopóki nie rzuci dla ciebie zaklęcia. Rzucający zaklęcia nie będzie bronić twojego Bastionu i natychmiast odchodzi, jeśli Bastion zostanie zaatakowany (patrz \"{@book Wydarzenia Bastionu|XDMG|7|Wydarzenia Bastionu}\" na końcu rozdziału)."
         ]
       }
     ],
@@ -2038,7 +2038,7 @@
   "war-room": {
     "name": "Sala Wojenna",
     "entries": [
-      "Sala Wojenna to miejsce, w którym planujesz działania militarne w konsultacji z wewnętrznym kręgiem lojalnych poruczników, z których każdy jest zaprawionym w boju {@b Weteranem Wojownikiem} (patrz {@book Podręcznik Potworów|XMM}) o charakterze zgodnym z twoim. Zaczynasz z dwoma porucznikami, lecz możesz dodawać kolejnych, jak opisano poniżej. Jeśli twój Bastion nie ma pomieszczeń, by zakwaterować twoich poruczników, zabezpieczają sobie zakwaterowanie w gospodzie lub osadzie najbliższej twojemu Bastionowi. Porucznicy są najemnikami, nie Obrońcami Bastionu; jednak jeśli twój Bastion zostanie zaatakowany (patrz \"{@book Bastion Events|XDMG|7|Atak}\" na końcu tego rozdziału), każdy porucznik zakwaterowany w twoim Bastionie zmniejsza o 1 liczbę kości, które rzucasz, by określić, ilu Obrońców Bastionu zostaje utraconych w ataku.",
+      "Sala Wojenna to miejsce, w którym planujesz działania militarne w konsultacji z wewnętrznym kręgiem lojalnych poruczników, z których każdy jest zaprawionym w boju {@b Weteranem Wojownikiem} (patrz {@book Podręcznik Potworów|XMM}) o charakterze zgodnym z twoim. Zaczynasz z dwoma porucznikami, lecz możesz dodawać kolejnych, jak opisano poniżej. Jeśli twój Bastion nie ma pomieszczeń, by zakwaterować twoich poruczników, zabezpieczają sobie zakwaterowanie w gospodzie lub osadzie najbliższej twojemu Bastionowi. Porucznicy są najemnikami, nie Obrońcami Bastionu; jednak jeśli twój Bastion zostanie zaatakowany (patrz \"{@book Wydarzenia Bastionu|XDMG|7|Atak}\" na końcu tego rozdziału), każdy porucznik zakwaterowany w twoim Bastionie zmniejsza o 1 liczbę kości, które rzucasz, by określić, ilu Obrońców Bastionu zostaje utraconych w ataku.",
       "Sala Wojenna zawiera pamiątki wojenne oraz duży stół otoczony wystarczającą liczbą krzeseł dla ciebie i twoich poruczników.",
       {
         "type": "entries",
@@ -2065,7 +2065,7 @@
       }
     ],
     "level": "17",
-    "prerequisite": "",
+    "prerequisite": "Cecha Styl Walki lub Obrona bez Zbroi",
     "facilityType": "Specjalna",
     "space": "Ogromna",
     "orders": "Rekrutacja"
@@ -2078,7 +2078,7 @@
         "type": "entries",
         "name": "Narzędzia Rzemieślnicze",
         "entries": [
-          "Warsztat jest wyposażony w sześć różnych rodzajów {@item Artisan's Tools|XPHB}, wybranych z poniższej listy:",
+          "Warsztat jest wyposażony w sześć różnych rodzajów {@item Artisan's Tools|XPHB|Narzędzi Rzemieślniczych}, wybranych z poniższej listy:",
           {
             "type": "list",
             "columns": 3,
@@ -2132,7 +2132,7 @@
         "type": "entries",
         "name": "Powiększanie Pomieszczenia",
         "entries": [
-          "Możesz powiększyć swój Warsztat do rozmiaru Ogromnego pomieszczenia, wydając 2000 sz. Jeśli to zrobisz, Warsztat zyskuje dwóch dodatkowych najemników i trzy dodatkowe {@item Artisan's Tools|XPHB} (wybrane z powyższej listy)."
+          "Możesz powiększyć swój Warsztat do rozmiaru Ogromnego pomieszczenia, wydając 2000 sz. Jeśli to zrobisz, Warsztat zyskuje dwóch dodatkowych najemników i trzy dodatkowe {@item Artisan's Tools|XPHB|Narzędzia Rzemieślnicze} (wybrane z powyższej listy)."
         ]
       }
     ],
@@ -2145,10 +2145,10 @@
   "zhentarim-travel-station": {
     "name": "Stacja Podróżna Zhentarimów",
     "entries": [
-      "Zhentarimowie utrzymują stacje, by ułatwić bezpieczne i szybkie podróże na dalekie dystanse (patrz {@book chapter 2|XDMG|1|Podróż} {@book Przewodnik Mistrza Podziemi|XDMG}). Twoja stacja podróżna obejmuje tymczasowe stajnie dla czterech Dużych stworzeń; dwa Średnie stworzenia zajmują tam tyle samo miejsca co jedno Duże. Najemnicy pomieszczenia opiekują się tymi stworzeniami.",
+      "Zhentarimowie utrzymują stacje, by ułatwić bezpieczne i szybkie podróże na dalekie dystanse (patrz {@book rozdział 2|XDMG|1|Podróż} {@book Przewodnik Mistrza Podziemi|XDMG}). Twoja stacja podróżna obejmuje tymczasowe stajnie dla czterech Dużych stworzeń; dwa Średnie stworzenia zajmują tam tyle samo miejsca co jedno Duże. Najemnicy pomieszczenia opiekują się tymi stworzeniami.",
       {
         "type": "entries",
-        "name": "Prędkość Podróży na Dalekie Dystanse",
+        "name": "Szybkość Podróży na Dalekie Dystanse",
         "entries": [
           "Zakończenie {@variantrule Long Rest|XPHB|długiego odpoczynku} w twoim Bastionie lepiej przygotowuje cię do podróży; maksymalne tempo podróży twojej grupy zwiększa się o jeden stopień (z Wolnego na Normalne lub z Normalnego na Szybkie)."
         ]

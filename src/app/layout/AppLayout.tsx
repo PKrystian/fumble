@@ -1,3 +1,4 @@
+import { JumpLink } from '@/features/ui/JumpLink';
 import { Button, IconButton } from '@/features/ui/primitives';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
@@ -154,9 +155,9 @@ export function AppLayout() {
 
   return (
     <div className="flex h-full print:block print:h-auto">
-      <a href="#main-content" className="skip-link">
+      <JumpLink target="main-content" className="skip-link">
         {t('common.skipToContent')}
-      </a>
+      </JumpLink>
       <div
         className={[
           'hidden shrink-0 border-r border-ink-700 bg-ink-900 transition-[width] print:hidden',

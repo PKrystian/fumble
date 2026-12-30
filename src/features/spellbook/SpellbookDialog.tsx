@@ -8,6 +8,7 @@ import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
 import { LoadErrorNotice } from '@/features/generators/DataStatus';
+import { useMulticlassNote } from '@/features/campaign/useMulticlassNote';
 import { useT } from '@/i18n/useT';
 import {
   casterAbility,
@@ -242,6 +243,7 @@ export function SpellbookDialog({
   const ability = selectedClass ? casterAbility(selectedClass) : undefined;
   const profile = bookContext(catalog, form).profile;
   const total = characterLevel(form);
+  const multiclassNote = useMulticlassNote();
   const taken = new Set([form.classId, ...form.multiclass.map((entry) => entry.classId)]);
   const multiclassValid = form.multiclass.map((entry) =>
     Boolean(
@@ -459,7 +461,9 @@ export function SpellbookDialog({
                 <Button
                   size="sm"
                   disabled={
-                    total >= LEVEL_RANGE.max || form.multiclass.length >= MULTICLASS_LIMIT
+                    Boolean(multiclassNote) ||
+                    total >= LEVEL_RANGE.max ||
+                    form.multiclass.length >= MULTICLASS_LIMIT
                   }
                   onClick={() =>
                     setMulticlass([
@@ -472,6 +476,7 @@ export function SpellbookDialog({
                   {t('spellbook.multiclass.add')}
                 </Button>
               </div>
+              {multiclassNote && <p className="text-xs text-ink-300">{multiclassNote}</p>}
               <p className="text-xs text-ink-400">
                 {t('spellbook.multiclass.hint')}{' '}
                 <Link

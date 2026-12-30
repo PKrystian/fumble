@@ -7,6 +7,7 @@ import {
   clamp,
   uid,
   type AbilityKey,
+  type KnownSpell,
   type Resource,
   type ResourceReset,
 } from './model';
@@ -26,6 +27,7 @@ interface Rule {
   feature: string;
   column?: string;
   label?: string;
+  suffix?: string;
   max: (context: Context) => number;
   reset: (context: Context) => ResourceReset;
 }
@@ -173,13 +175,14 @@ const RULES: readonly Rule[] = [
     max: () => 1,
     reset: long,
   },
-  {
-    key: 'mystic-arcanum',
+  ...[6, 7, 8, 9].map((spellLevel, index): Rule => ({
+    key: `mystic-arcanum-${spellLevel}`,
     cls: 'Warlock',
     feature: 'Mystic Arcanum',
-    max: steps(11, 13, 15, 17),
+    suffix: ` ${spellLevel}`,
+    max: steps(11 + 2 * index),
     reset: long,
-  },
+  })),
   {
     key: 'mystic-arcanum-6',
     cls: 'Warlock',
@@ -307,7 +310,62 @@ const RULES: readonly Rule[] = [
     max: ({ modifier }) => Math.max(1, modifier('int')),
     reset: long,
   },
+  {
+    key: 'spell-storing-item',
+    cls: 'Artificer',
+    feature: 'Spell-Storing Item',
+    max: ({ modifier }) => 2 * Math.max(1, modifier('int')),
+    reset: long,
+  },
+  {
+    key: 'wild-resurgence',
+    cls: 'Druid',
+    feature: 'Wild Resurgence',
+    max: () => 1,
+    reset: long,
+  },
+  {
+    key: 'nature-magician',
+    cls: 'Druid',
+    feature: 'Archdruid',
+    label: 'Nature Magician',
+    max: ({ modern }) => Number(modern),
+    reset: long,
+  },
+  {
+    key: 'paladins-smite',
+    cls: 'Paladin',
+    feature: "Paladin's Smite",
+    max: () => 1,
+    reset: long,
+  },
+  {
+    key: 'faithful-steed',
+    cls: 'Paladin',
+    feature: 'Faithful Steed',
+    max: () => 1,
+    reset: long,
+  },
 ];
+
+const FREE_CASTS: Readonly<Record<string, readonly string[]>> = {
+  'paladins-smite': ['divine-smite'],
+  'faithful-steed': ['find-steed'],
+  'fey-reinforcements': ['summon-fey'],
+  'phantasmal-creatures': ['summon-beast', 'summon-fey'],
+};
+
+export function isClassFreeCast(
+  resource: Pick<Resource, 'key' | 'name'>,
+  spell: Pick<KnownSpell, 'spellId' | 'level' | 'source' | 'extra'>,
+): boolean {
+  if (!resource.key || !spell.spellId) return false;
+  return (
+    (FREE_CASTS[resource.key]?.includes(spell.spellId) ?? false) ||
+    (resource.key === `mystic-arcanum-${spell.level}` &&
+      Boolean(spell.extra && spell.source && resource.name.startsWith(spell.source)))
+  );
+}
 
 interface SubclassRule {
   key: string;
@@ -323,6 +381,7 @@ const byAbility =
   ({ modifier }: Context) =>
     Math.max(1, modifier(key));
 const fixed = (count: number) => () => count;
+const never = (): ResourceReset => 'none';
 const psionicDice = ({ level }: Context) =>
   4 + 2 * [5, 9, 13, 17].filter((from) => level >= from).length;
 
@@ -501,6 +560,7 @@ export const SUBCLASS_RULES: Readonly<Record<string, readonly SubclassRule[]>> =
     rule('misty-wanderer', 'Misty Wanderer', byAbility('wis'), long, 15),
   ],
   'Fey Wanderer|XPHB': [
+    rule('fey-reinforcements', 'Fey Reinforcements', fixed(1), long, 11),
     rule('misty-wanderer', 'Misty Wanderer', byAbility('wis'), long, 15),
   ],
   'Fiend Patron|XPHB': [
@@ -542,7 +602,10 @@ export const SUBCLASS_RULES: Readonly<Record<string, readonly SubclassRule[]>> =
     rule('detect-portal', 'Detect Portal', fixed(1), short),
     rule('ethereal-step', 'Ethereal Step', fixed(1), short, 7),
   ],
-  'Illusionist|XPHB': [rule('illusory-self', 'Illusory Self', fixed(1), short, 10)],
+  'Illusionist|XPHB': [
+    rule('phantasmal-creatures', 'Phantasmal Creatures', fixed(2), long, 6),
+    rule('illusory-self', 'Illusory Self', fixed(1), short, 10),
+  ],
   'Inquisitive|XGE': [rule('unerring-eye', 'Unerring Eye', byAbility('wis'), long, 13)],
   'Knowledge Domain|FRHoF': [
     rule('divine-foreknowledge', 'Divine Foreknowledge', fixed(1), long, 17),
@@ -732,6 +795,7 @@ export const SUBCLASS_RULES: Readonly<Record<string, readonly SubclassRule[]>> =
   'The Genie|TCE': [
     rule('bottled-respite', 'Bottled Respite', fixed(1)),
     rule('elemental-gift', 'Elemental Gift', byProficiency, long, 6),
+    rule('limited-wish', 'Limited Wish', fixed(1), never, 14),
   ],
   'The Great Old One|PHB': [rule('entropic-ward', 'Entropic Ward', fixed(1), short, 6)],
   'The Hexblade|XGE': [
@@ -740,6 +804,7 @@ export const SUBCLASS_RULES: Readonly<Record<string, readonly SubclassRule[]>> =
   ],
   'The Undead|VRGR': [
     rule('form-of-dread', 'Form of Dread', byProficiency),
+    rule('necrotic-husk', 'Necrotic Husk', fixed(1), never, 10),
     rule('spirit-projection', 'Spirit Projection', fixed(1), long, 14),
   ],
   'The Undying|SCAG': [
@@ -870,13 +935,13 @@ export function classResources(
         {
           key: rule.key,
           name:
-            (rule.label
+            ((rule.label
               ? twin(rule.label)
               : header < 0
                 ? local.features[at]?.name
                 : local.table.headers[header]) ??
-            rule.label ??
-            rule.feature,
+              rule.label ??
+              rule.feature) + (rule.suffix ?? ''),
           max: clamp(max, LIMITS.resource.min, LIMITS.resource.max),
           reset: rule.reset(context),
         },

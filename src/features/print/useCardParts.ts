@@ -3,10 +3,10 @@ import {
   activePart,
   type CardPart,
   FONT_MAX,
-  FONT_MIN,
   FONT_STEP,
   measure,
   nextParts,
+  smallestFont,
 } from './spellCards';
 
 export function useCardParts(total: number, keepWithNext?: (index: number) => boolean) {
@@ -19,7 +19,8 @@ export function useCardParts(total: number, keepWithNext?: (index: number) => bo
     const element = body.current!;
     let size = parts[active]!.size;
     let result = measure(element);
-    while (result.overflow && size - FONT_STEP >= FONT_MIN - 0.001) {
+    const smallest = smallestFont(parts[active]!, active, total);
+    while (result.overflow && size - FONT_STEP >= smallest - 0.001) {
       size = Math.round((size - FONT_STEP) * 10) / 10;
       element.style.setProperty('--hb-card-font', `${size}mm`);
       result = measure(element);

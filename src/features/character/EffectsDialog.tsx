@@ -1,15 +1,18 @@
 import { useId, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { diceText } from '@/features/dice/diceText';
 import { FormDialog } from '@/features/ui/FormDialog';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
 import { useT } from '@/i18n/useT';
 import {
+  castsPreset,
   cleanEffect,
   describeEffect,
   DICE_TARGETS,
   EFFECT_PRESETS,
   modifier,
+  presetConcentrates,
   presetEffect,
   removeEffect,
   ROLL_TARGETS,
@@ -44,9 +47,15 @@ function EffectEditor({
   onSave: (effect: ActiveEffect) => void;
   onCancel: () => void;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const id = useId();
-  const [draft, setDraft] = useState(initial);
+  const [draft, setDraft] = useState(() => ({
+    ...initial,
+    modifiers: initial.modifiers.map((entry) => ({
+      ...entry,
+      dice: diceText(entry.dice, locale),
+    })),
+  }));
   const [invalid, setInvalid] = useState(false);
   const [bonusText, setBonusText] = useState(() =>
     initial.modifiers.map((entry) => String(entry.bonus)),
@@ -172,7 +181,7 @@ function EffectEditor({
                   <span className="field-label">{t('character.effects.dice')}</span>
                   <TextInput
                     value={entry.dice}
-                    placeholder="1d4"
+                    placeholder={diceText('1d4', locale)}
                     onChange={(event) => change(index, { dice: event.target.value })}
                   />
                 </label>
@@ -253,9 +262,14 @@ export function EffectsDialog({
   update,
   onClose,
 }: SectionProps & { onClose: () => void }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const selectId = useId();
   const [preset, setPreset] = useState<EffectPresetId>('rage');
+  const [caster, setCaster] = useState<boolean | null>(null);
+  const concentrates = presetConcentrates(preset);
+  const castByOther = concentrates && (caster ?? !castsPreset(character, preset));
+  const presetName = t(`character.effects.presets.${preset}`);
+  const current = character.concentration.trim();
   const [editing, setEditing] = useState<ActiveEffect | null>(null);
   const working = new Set(activeEffects(character).map((effect) => effect.id));
   const full = character.effects.length >= EFFECT_LIMIT;
@@ -278,7 +292,10 @@ export function EffectsDialog({
             id={selectId}
             value={preset}
             data-dialog-focus
-            onChange={(event) => setPreset(event.target.value as EffectPresetId)}
+            onChange={(event) => {
+              setPreset(event.target.value as EffectPresetId);
+              setCaster(null);
+            }}
           >
             {EFFECT_PRESETS.map((entry) => (
               <option key={entry.id} value={entry.id}>
@@ -293,7 +310,7 @@ export function EffectsDialog({
             update(
               saveEffect(
                 character,
-                presetEffect(preset, character, t(`character.effects.presets.${preset}`)),
+                presetEffect(preset, character, presetName, castByOther),
               ),
             )
           }
@@ -316,6 +333,24 @@ export function EffectsDialog({
           {t('character.effects.newEffect')}
         </Button>
       </div>
+      {concentrates && (
+        <div className="mt-3 flex flex-col gap-1 text-sm">
+          <label className="flex min-h-6 items-center gap-2 text-ink-200">
+            <input
+              type="checkbox"
+              className="accent-arcane-500"
+              checked={castByOther}
+              onChange={(event) => setCaster(event.target.checked)}
+            />
+            {t('character.effects.castByOther')}
+          </label>
+          {!castByOther && current && current !== presetName && (
+            <p role="status" className="text-xs text-ember-300">
+              {t('character.effects.replaces', { name: current })}
+            </p>
+          )}
+        </div>
+      )}
       {full && (
         <p className="notice mt-3">
           {t('character.effects.limit', { max: EFFECT_LIMIT })}
@@ -364,7 +399,9 @@ export function EffectsDialog({
                       </span>
                     )}
                   </span>
-                  <span className="block text-ink-300">{describeEffect(effect, t)}</span>
+                  <span className="block text-ink-300">
+                    {describeEffect(effect, t, locale)}
+                  </span>
                   {effect.active && !working.has(effect.id) && (
                     <span className="block text-xs text-ember-300">
                       {t('character.effects.suppressed')}

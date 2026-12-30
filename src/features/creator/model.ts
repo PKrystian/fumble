@@ -51,6 +51,7 @@ import {
   grantAbilities,
   grantSpells,
   improvementCount,
+  optionId,
   SPELL_ABILITIES,
   SPELL_SOURCES,
   speciesGrant,
@@ -1233,7 +1234,8 @@ export function buildCharacter(
       notes: strike.notes,
     });
   }
-  for (const id of [...(draft.invocations ?? []), ...(draft.metamagic ?? [])]) {
+  for (const pick of [...(draft.invocations ?? []), ...(draft.metamagic ?? [])]) {
+    const id = optionId(pick);
     const option = info(context.optionInfo, id);
     features.push({
       id: makeId(),
@@ -1370,6 +1372,7 @@ export function buildCharacter(
             }),
           ],
           draft.level,
+          spells,
         ),
       ],
     ).map((resource) => ({

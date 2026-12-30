@@ -241,3 +241,14 @@ export function isSafetyBackup(
 ): value is { state: SafetyData; version: number } {
   return record(value) && value.version === SAFETY_VERSION && isSafetyData(value.state);
 }
+
+export function repeatedResponse(
+  responses: ResponseSheet[],
+  sheet: SafetySheet,
+): ResponseSheet | undefined {
+  const name = sheet.name.trim().toLowerCase();
+  if (name) return responses.find((item) => item.name.trim().toLowerCase() === name);
+  const answers = (item: SafetySheet) =>
+    JSON.stringify([item.name.trim(), item.ratings, item.custom, item.notes]);
+  return responses.find((item) => answers(item) === answers(sheet));
+}

@@ -1,6 +1,7 @@
+import { placeSpellcasting } from '@/data/compendium/spellPlaces';
 import type { Entry } from '@/data/compendium/entry';
 import type { MonsterEntry, StatBlockSection } from '@/data/compendium/types';
-import { splitEntry } from './spellCards';
+import { splitList } from './spellCards';
 
 export const PROPERTY_FIELDS = [
   ['saves', 'savingThrows'],
@@ -11,12 +12,18 @@ export const PROPERTY_FIELDS = [
   ['conditionImmunities', 'conditionImmunities'],
   ['senses', 'senses'],
   ['languages', 'languages'],
+  ['gear', 'gear'],
 ] as const;
 
 export type PropertyField = (typeof PROPERTY_FIELDS)[number][0];
 export type PropertyLabel = (typeof PROPERTY_FIELDS)[number][1];
 export type HeadingKey =
-  'actions' | 'bonusActions' | 'reactions' | 'legendaryActions' | 'lairActions';
+  | 'actions'
+  | 'bonusActions'
+  | 'reactions'
+  | 'legendaryActions'
+  | 'mythicActions'
+  | 'lairActions';
 
 export type MonsterBlock =
   | { kind: 'property'; field: PropertyField; label: PropertyLabel; value: string }
@@ -25,7 +32,7 @@ export type MonsterBlock =
   | { kind: 'entry'; entry: Entry };
 
 const entryBlocks = (entries: Entry[]): MonsterBlock[] =>
-  entries.flatMap(splitEntry).map((entry) => ({ kind: 'entry', entry }));
+  entries.flatMap(splitList).map((entry) => ({ kind: 'entry', entry }));
 
 function sectionBlocks(section: StatBlockSection): MonsterBlock[] {
   const [first, ...rest] = section.entries;
@@ -50,22 +57,20 @@ function group(
   ];
 }
 
-export function monsterBlocks(monster: MonsterEntry): MonsterBlock[] {
+export function monsterBlocks(source: MonsterEntry): MonsterBlock[] {
+  const monster = placeSpellcasting(source);
   return [
-    ...PROPERTY_FIELDS.filter(([field]) => monster[field]).map(
-      ([field, label]): MonsterBlock => ({
-        kind: 'property',
-        field,
-        label,
-        value: monster[field],
-      }),
-    ),
+    ...PROPERTY_FIELDS.flatMap(([field, label]): MonsterBlock[] => {
+      const value = monster[field];
+      return value ? [{ kind: 'property', field, label, value }] : [];
+    }),
     ...monster.traits.flatMap(sectionBlocks),
     ...monster.spellcasting.flatMap(sectionBlocks),
-    ...group('actions', monster.actions),
+    ...group('actions', monster.actions, monster.actionIntro),
     ...group('bonusActions', monster.bonusActions),
-    ...group('reactions', monster.reactions),
+    ...group('reactions', monster.reactions, monster.reactionIntro),
     ...group('legendaryActions', monster.legendaryActions, monster.legendaryIntro),
+    ...group('mythicActions', monster.mythicActions ?? [], monster.mythicIntro),
     ...(monster.lairActions.length
       ? [
           { kind: 'heading', title: 'lairActions' } as const,

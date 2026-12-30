@@ -1,3 +1,6 @@
+import { placeSpellcasting } from '@/data/compendium/spellPlaces';
+import { swarmType } from '@/features/compendium/creatureMeta';
+import type { Locale } from '@/i18n/locales';
 import type { Entry } from '@/data/compendium/entry';
 import type { MonsterEntry, StatBlockSection } from '@/data/compendium/types';
 import { CR_VALUES, crRow, type Defense } from './cr';
@@ -26,6 +29,7 @@ export const SECTION_KINDS = [
   'bonusActions',
   'reactions',
   'legendaryActions',
+  'mythicActions',
 ] as const;
 export type SectionKind = (typeof SECTION_KINDS)[number];
 
@@ -76,7 +80,12 @@ export type MonsterDraft = Record<TextField, string> & {
   saves: Ability[];
   cr: string;
   legendaryUses: number;
-  sections: Record<SectionKind, SectionDraft[]>;
+  initiative?: number | undefined;
+  proficiency?: number | undefined;
+  gear?: string | undefined;
+  sections: Record<Exclude<SectionKind, 'mythicActions'>, SectionDraft[]> & {
+    mythicActions?: SectionDraft[];
+  };
   calc: CrSettings;
   homebrewId: string;
 };
@@ -136,6 +145,14 @@ export function signed(value: number): string {
 
 export function hitDie(size: Size): number {
   return HIT_DIE[size];
+}
+
+export function draftInitiative(draft: MonsterDraft): number {
+  return draft.initiative ?? abilityMod(draft.abilities.dex);
+}
+
+export function draftProficiency(draft: MonsterDraft): number {
+  return draft.proficiency ?? crRow(draft.cr).pb;
 }
 
 export function hitPoints(draft: MonsterDraft): { average: number; formula: string } {
@@ -200,13 +217,14 @@ export function isMonsterDraft(value: unknown): value is MonsterDraft {
     new Set(value.saves).size === value.saves.length &&
     CR_VALUES.includes(value.cr as string) &&
     integer(value.legendaryUses, 1, 10) &&
+    (value.initiative === undefined || integer(value.initiative, -20, 60)) &&
+    (value.proficiency === undefined || integer(value.proficiency, 0, 20)) &&
     record(sections) &&
-    SECTION_KINDS.every(
-      (kind) =>
-        Array.isArray(sections[kind]) &&
-        (sections[kind] as unknown[]).length <= SECTION_LIMIT &&
-        (sections[kind] as unknown[]).every(isSection),
-    ) &&
+    (value.gear === undefined || text(value.gear, SHORT_LIMIT)) &&
+    SECTION_KINDS.every((kind) => {
+      const list = sections[kind] ?? (kind === 'mythicActions' ? [] : undefined);
+      return Array.isArray(list) && list.length <= SECTION_LIMIT && list.every(isSection);
+    }) &&
     isCalc(value.calc) &&
     text(value.homebrewId, 200)
   );
@@ -253,14 +271,17 @@ export function toMonsterEntry(
   labels: EntryLabels,
 ): MonsterEntry {
   const row = crRow(draft.cr);
-  const dex = abilityMod(draft.abilities.dex);
+  const pb = draftProficiency(draft);
+  const initiative = draftInitiative(draft);
   const saves = ABILITIES.filter((ability) => draft.saves.includes(ability))
     .map(
       (ability) =>
-        `${labels.abilities[ability]} ${signed(abilityMod(draft.abilities[ability]) + row.pb)}`,
+        `${labels.abilities[ability]} ${signed(abilityMod(draft.abilities[ability]) + pb)}`,
     )
     .join(', ');
   const legendary = sections(draft.sections.legendaryActions);
+  const mythic = sections(draft.sections.mythicActions ?? []);
+  const gear = draft.gear?.trim();
   const number = new Intl.NumberFormat(labels.locale);
   return {
     id,
@@ -271,7 +292,7 @@ export function toMonsterEntry(
     creatureType: draft.creatureType.trim(),
     alignment: draft.alignment.trim(),
     ac: draft.acNote.trim() ? `${draft.ac} (${draft.acNote.trim()})` : `${draft.ac}`,
-    initiative: `${signed(dex)} (${10 + dex})`,
+    initiative: `${signed(initiative)} (${10 + initiative})`,
     hp: hitPoints(draft).formula,
     speed: labels.speed(draft.speed.trim()),
     ...draft.abilities,
@@ -284,7 +305,7 @@ export function toMonsterEntry(
     senses: draft.senses.trim(),
     languages: draft.languages.trim(),
     cr: row.cr,
-    crDisplay: labels.crDisplay(row.cr, number.format(row.xp), signed(row.pb)),
+    crDisplay: labels.crDisplay(row.cr, number.format(row.xp), signed(pb)),
     habitat: '',
     treasure: '',
     traits: sections(draft.sections.traits),
@@ -294,6 +315,8 @@ export function toMonsterEntry(
     reactions: sections(draft.sections.reactions),
     legendaryActions: legendary,
     legendaryIntro: legendary.length ? labels.legendaryIntro(draft.legendaryUses) : '',
+    ...(mythic.length ? { mythicActions: mythic } : {}),
+    ...(gear ? { gear } : {}),
     lairActions: [],
     regionalEffects: [],
     entries: [],
@@ -326,6 +349,7 @@ const SAVE_PREFIX: Record<string, Ability> = {
   sił: 'str',
   dex: 'dex',
   zrę: 'dex',
+  zrc: 'dex',
   con: 'con',
   kon: 'con',
   int: 'int',
@@ -416,10 +440,15 @@ export function estimateCalc(monster: MonsterEntry, base: CrSettings): CrSetting
   };
 }
 
-export function fromMonster(monster: MonsterEntry, homebrewId = ''): MonsterDraft {
+export function fromMonster(
+  source: MonsterEntry,
+  homebrewId = '',
+  locale: Locale = 'en',
+): MonsterDraft {
+  const monster = placeSpellcasting(source);
   const base = defaultDraft();
   const size = sizeOf(monster.size);
-  const acMatch = /^(\d+)\s*(?:\((.*)\))?/.exec(monster.ac ?? '');
+  const acMatch = /^(\d+)[\s,]*(.*)$/.exec(monster.ac ?? '');
   const dice = /^(\d+)\s*\((\d+)d\d+/.exec(monster.hp ?? '');
   const saves = (monster.saves ?? '')
     .split(',')
@@ -434,15 +463,22 @@ export function fromMonster(monster: MonsterEntry, homebrewId = ''): MonsterDraf
     wis: score(monster.wis),
     cha: score(monster.cha),
   };
+  const initiative = Number(/^\s*([+-]?\d+)/.exec(monster.initiative ?? '')?.[1]);
+  const pb = Number(
+    /(?:PB|proficiency[^+]*|bieg\u0142o[^+]*)\s*\+(\d+)/i.exec(
+      monster.crDisplay ?? '',
+    )?.[1],
+  );
+  const cr = CR_VALUES.includes(monster.cr) ? monster.cr : base.cr;
   const hitDice = dice ? Math.min(100, Math.max(1, Number(dice[2]))) : base.hitDice;
   const plain = hitPoints({ ...base, size, hitDice, abilities }).average;
   return {
     ...base,
     name: short(monster.name),
     size,
-    creatureType: short(monster.creatureType),
+    creatureType: short(swarmType(monster.creatureType ?? '', monster.swarmSize, locale)),
     alignment: short(monster.alignment),
-    acNote: short(acMatch?.[2]),
+    acNote: short(acMatch?.[2]?.replace(/^\(([^()]*)\)$/, '$1')),
     speed: short(monster.speed),
     skills: short(monster.skills),
     vulnerabilities: short(monster.vulnerabilities),
@@ -451,18 +487,33 @@ export function fromMonster(monster: MonsterEntry, homebrewId = ''): MonsterDraf
     conditionImmunities: short(monster.conditionImmunities),
     senses: short(monster.senses),
     languages: short(monster.languages),
+    ...(monster.gear ? { gear: short(monster.gear) } : {}),
     ac: acMatch ? Math.min(40, Number(acMatch[1])) : base.ac,
     hitDice,
     hpExtra: dice ? Math.min(1000, Math.max(-1000, Number(dice[1]) - plain)) : 0,
     abilities,
     saves: [...new Set(saves)],
-    cr: CR_VALUES.includes(monster.cr) ? monster.cr : base.cr,
+    cr,
+    ...(integer(initiative, -20, 60) && initiative !== abilityMod(abilities.dex)
+      ? { initiative }
+      : {}),
+    ...(integer(pb, 0, 20) && pb !== crRow(cr).pb ? { proficiency: pb } : {}),
     sections: {
       traits: draftSections([...(monster.traits ?? []), ...(monster.spellcasting ?? [])]),
       actions: draftSections(monster.actions),
       bonusActions: draftSections(monster.bonusActions),
       reactions: draftSections(monster.reactions),
       legendaryActions: draftSections(monster.legendaryActions),
+      ...(monster.mythicActions?.length
+        ? {
+            mythicActions: draftSections([
+              ...(monster.mythicIntro
+                ? [{ name: '', entries: [monster.mythicIntro] }]
+                : []),
+              ...monster.mythicActions,
+            ]),
+          }
+        : {}),
     },
     calc: estimateCalc(monster, base.calc),
     homebrewId,

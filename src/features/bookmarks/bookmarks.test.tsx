@@ -19,6 +19,12 @@ import {
 import { useBookmarkStore } from './store';
 
 vi.mock('@/seo/useSeo', () => ({ useSeo: vi.fn() }));
+vi.mock('@/features/compendium/referenceHint', () => ({
+  loadReferenceNames: (id: string) =>
+    id === 'spells'
+      ? Promise.resolve(new Map([['fireball', 'Fireball']]))
+      : Promise.reject(new Error('offline')),
+}));
 
 const spell = { category: 'spells', id: 'fireball', name: 'Fireball' };
 
@@ -147,6 +153,21 @@ describe('FavoritesPage', () => {
       'href',
       '/compendium/',
     );
+  });
+
+  it('names entries in the current language', async () => {
+    useBookmarkStore.setState({
+      bookmarks: {
+        'spells/fireball': mark({ name: 'Kula Ognia' }),
+        'items/rope': mark({ category: 'items', id: 'rope', name: 'Lina' }),
+      },
+    });
+    const { unmount } = renderPage();
+    expect(await screen.findByRole('link', { name: 'Fireball' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Lina' })).toBeInTheDocument();
+    unmount();
+    renderPage().unmount();
+    await act(async () => undefined);
   });
 
   it('groups, filters, searches, and removes bookmarks', async () => {

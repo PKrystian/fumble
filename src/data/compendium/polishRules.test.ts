@@ -334,4 +334,304 @@ describe('rules in Polish texts', () => {
     expect(names['renaer-neverember'].name).toBe('Renaer Neverember');
     expect(names['walnut-dankgrass'].name).toBe('Walnut Dankgrass');
   });
+
+  it('declines names in links after a preposition or a verb', () => {
+    const files = {
+      item: 'items',
+      spell: 'spells',
+      creature: 'bestiary',
+      variantrule: 'rules',
+    } as const;
+    const names = new Map<string, Set<string>>();
+    for (const [tag, file] of Object.entries(files)) {
+      const items = JSON.parse(readFileSync(join(ROOT, `${file}.json`), 'utf8'))
+        .items as { id: string; name: string }[];
+      const overlay = JSON.parse(
+        readFileSync(join(ROOT, 'pl', `${file}.json`), 'utf8'),
+      ) as Record<string, { name?: string } | undefined>;
+      for (const { id, name } of items) {
+        const key = `${tag}:${name.toLowerCase()}`;
+        const local = overlay[id]?.name;
+        if (local) names.set(key, (names.get(key) ?? new Set()).add(local));
+      }
+    }
+    const governed =
+      /(?<!\p{L})(?:od|do|w|bez|dla|przez|trzymając|nosi|nosisz|nosząc|dzierży|rzucić|rzuca|rzucasz|używając|jedną|swoją) \{@(item|spell|creature|variantrule) ([^{}|]*)\|[^{}|]*\|([^{}|]*)\}/giu;
+    expect(
+      broken(
+        ({ id, pl }) =>
+          !id.startsWith('books') &&
+          [...pl.matchAll(governed)].some(
+            ([, tag, name, shown]) =>
+              /^\p{Lu}\p{Ll}+a(?: |$)/u.test(shown!) &&
+              !/^(?:Narzędzia|Drzewa|Prawa|Ciała)/.test(shown!) &&
+              names.get(`${tag}:${name!.toLowerCase()}`)?.has(shown!),
+          ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('agrees the Proficiency Bonus and cantrips with their words', () => {
+    expect(
+      broken(({ pl }) =>
+        /(?<!\p{L})(?:twój|swój|jego) (?:\{@variantrule Proficiency\|XPHB\|)?premia bieg|premia biegłości\}? jest podwajany|(?:jedno|dowolnym|innym|to|kolejne) sztuczk(?:a|ą|ę)(?!\p{L})/iu.test(
+          pl,
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('writes the core rules with the terms of the game', () => {
+    const terms: [RegExp, RegExp][] = [
+      [/\bshort rest|\bspeeds?\b/i, /(?<!\p{L})prędkoś/iu],
+      [/\bgrappler\b/i, /chwytak/iu],
+      [/\btable leg\b/i, /noga tabeli/iu],
+      [/\bthrown\b/i, /właściwoś\p{L}+ (?:\{@itemProperty T\|XPHB\|)?rzucan/iu],
+      [/\branged (?:spell |weapon )?attack/i, /(?<!\p{L})zasięgow/iu],
+      [/\balignment\b/i, /(?:swoje|twoje) nastawieni/iu],
+      [/\bslots?\)/i, /gniazd/iu],
+      [/\bscimitar/i, /scimitar/iu],
+      [/\bhalfling/i, /(?<!\p{L})halfling/iu],
+      [/\btiefling/i, /(?<!\p{L})tiefling/iu],
+      [/\bbeholder/i, /(?<!\p{L})beholder/iu],
+      [/\bmind flayer|\billithid/i, /(?<!\p{L})iluzyt/iu],
+      [/\baboleth/i, /(?<!\p{L})(?:oblich|aboleth|aboletys)/iu],
+      [/\bdemiplan/i, /(?<!\p{L})demiplan/iu],
+      [/\bflumph/i, /(?<!\p{L})flumph/iu],
+    ];
+    const visible = (text: string) =>
+      text.replace(/\{@\w+ ([^{}|]*)(?:\|([^{}|]*))?(?:\|([^{}|]*))?[^{}]*\}/g, '$3');
+    for (const [english, polish] of terms)
+      expect(
+        broken(
+          ({ id, en, pl }) =>
+            !id.startsWith('books') &&
+            en !== pl &&
+            english.test(plain(en)) &&
+            polish.test(visible(pl)),
+        ),
+        String(polish),
+      ).toEqual([]);
+  });
+
+  it('has no numbers with a stray leading zero', () => {
+    expect(
+      broken(
+        ({ en, pl }) =>
+          /(?<![\d.,:/-]|\d )0\d/.test(pl) && !/(?<![\d.,:/-]|\d )0\d/.test(en),
+      ),
+    ).toEqual([]);
+  });
+
+  it('does not call the Challenge Rating hit points or a save DC', () => {
+    expect(
+      broken(
+        ({ en, pl }) =>
+          /\bCR \d|\bchallenge rating of\b/i.test(plain(en)) &&
+          !/\bhit points?\b|\bHP\b/i.test(plain(en)) &&
+          /(?<!\p{L})PW \d/u.test(plain(pl)),
+      ),
+    ).toEqual([]);
+  });
+
+  it('has no words from a literal or partial translation', () => {
+    expect(
+      pairs
+        .filter(
+          ({ en, pl }) =>
+            en !== pl &&
+            !/\.webp$/.test(pl) &&
+            (/(?<!\p{L})(?:eldryck|utołowa|weszłeś|zauracz|formidabil|sweepingow|flourishami|enchanter(?:zy|ów)|liszard|jacuzzi|dodaćblo|ośinc)|Potworów Potworów|przy tabeli (?:gry|operacyjn)|Sugerowane zajęcia|5etools Uwaga/iu.test(
+              pl,
+            ) ||
+              /\|(?:minor|major) (?:beneficial|detrimental)\}/.test(pl)),
+        )
+        .map(({ id, pl }) => `${id}: ${pl.slice(0, 120)}`),
+    ).toEqual([]);
+  });
+
+  it('names the attacks of a Multiattack like the actions', () => {
+    type Action = { name?: string; entries?: unknown };
+    const text = (value: unknown): string =>
+      typeof value === 'string'
+        ? plain(value)
+        : value && typeof value === 'object'
+          ? Object.values(value).map(text).join(' ')
+          : '';
+    const bare = (name = '') => name.replace(/\s*[({].*/, '').trim();
+    const homebrew = join(process.cwd(), 'src/data/fumble-homebrew');
+    const different: string[] = [];
+    for (const root of [ROOT, homebrew]) {
+      const items = JSON.parse(readFileSync(join(root, 'bestiary.json'), 'utf8'))
+        .items as { id: string; actions?: Action[] }[];
+      const overlay = JSON.parse(
+        readFileSync(join(root, 'pl/bestiary.json'), 'utf8'),
+      ) as Record<string, { actions?: Action[] } | undefined>;
+      for (const { id, actions = [] } of items) {
+        const local = overlay[id]?.actions ?? [];
+        if (local.length !== actions.length) continue;
+        actions.forEach((action, index) => {
+          if (!action.name?.startsWith('Multiattack')) return;
+          const english = text(action.entries);
+          const polish = text(local[index]!.entries).toLowerCase();
+          actions.forEach((other, position) => {
+            const name = bare(other.name);
+            const shown = bare(local[position]!.name).toLowerCase();
+            if (position === index || !/^[A-Z][\w' -]{4,}$/.test(name) || !shown) return;
+            if (!new RegExp(`\\b${name}\\b`).test(english)) return;
+            const stems = shown
+              .split(/[^\p{L}]+/u)
+              .filter((word) => word.length > 5)
+              .map((word) => word.slice(0, 4));
+            if (stems.some((stem) => !polish.includes(stem)))
+              different.push(`${id}: ${shown}: ${polish.slice(0, 120)}`);
+          });
+        });
+      }
+    }
+    expect(different).toEqual([]);
+  });
+
+  it('uses one Polish name for monsters, classes and materials', () => {
+    const names =
+      /(?<![\p{L}/])(?:ilithid|iluzyc|iluzoń|oblih|wrock|oblex|simulakr|fylakter|mithril|tarrasque|tarrask|grimlock|maryd|eladryn|wyvern|myconid|vegepygm|artificer)\p{L}*/iu;
+    const visible = (text: string) =>
+      text.replace(/\{@\w+ ([^{}|]*)(?:\|([^{}|]*))?(?:\|([^{}|]*))?[^{}]*\}/g, '$3');
+    expect(
+      broken(
+        ({ id, en, pl }) =>
+          !id.startsWith('books') &&
+          en !== pl &&
+          !/\.webp$|\|/.test(visible(pl)) &&
+          names.test(visible(pl.replace(/\{@filter ([^{}|]*)[^{}]*\}/g, '$1'))),
+      ),
+    ).toEqual([]);
+  });
+
+  it('agrees conditions with the words around them', () => {
+    expect(
+      broken(({ pl }) =>
+        /(?:lub|albo|i) zostać \{@condition [^{}|]*\|[^{}|]*\|\p{L}+[yi]\}|\{@condition [^{}|]*\|[^{}|]*\|\p{L}+[yi]\} (?:stworzenie|istota)(?!\p{L})|(?:stworzeniem|celem) jest \{@condition/iu.test(
+          pl,
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('declines areas of effect after their size', () => {
+    expect(
+      broken(({ pl }) =>
+        /\d+-stopow(?:ym|ej) (?:\{@variantrule [^{}|]*\|[^{}|]*\|)?(?:Stożek|Linia|Sześcian|Kula|Walec|Emanacja)(?!\p{L})/iu.test(
+          pl,
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('declines the basic terms of the class texts', () => {
+    expect(
+      broken(
+        ({ id, pl }) =>
+          !id.startsWith('books') &&
+          /(?<!\p{L})(?:używać|używasz|użyć|używając) [^.]{0,80}jako ognisko magiczne|(?<!\p{L})(?:w|z) Rozdział(?!\p{L})|znasz dwa sztuczki|krótkiego lub (?:\{[^{}]*\|)?długi odpoczynek|nie zakończysz (?:\{[^{}]*\|)?krótki /iu.test(
+            pl,
+          ),
+      ),
+    ).toEqual([]);
+    expect(
+      broken(({ pl }) =>
+        /(?<!\p{L})(?:ST|MG)\.\p{Lu}|(?<!\p{L})ST (?:\{@dc|ST \d)/u.test(pl),
+      ),
+    ).toEqual([]);
+    expect(
+      broken(
+        ({ id, en, pl }) =>
+          !id.startsWith('books') &&
+          /\bfeat\b/.test(plain(en)) &&
+          !/talent/i.test(en) &&
+          /(?<!\p{L})talent(?!\p{L})/iu.test(plain(pl)),
+      ),
+    ).toEqual([]);
+  });
+
+  it('lets the target take the damage of its own saving throw', () => {
+    expect(
+      broken(({ pl }) =>
+        /(?<!\p{L})(?:musi|muszą|musisz) (?:\p{L}+ )?(?:wykonać|zdać) rzut obronny (?:[^.!?]|\.(?=\S))*?, zadając/iu.test(
+          pl,
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('ends an effect only on a success', () => {
+    expect(
+      broken(
+        ({ en, pl }) =>
+          /ending the effect on (?:itself|\w+self) on a success/i.test(en) &&
+          !/sukces|udan|powodz|pomyśln|zda /iu.test(pl),
+      ),
+    ).toEqual([]);
+  });
+
+  it('names weapon masteries as their rules do', () => {
+    const read = (file: string) =>
+      JSON.parse(readFileSync(join(ROOT, 'pl', file), 'utf8')) as Record<
+        string,
+        { name?: string; mastery?: string }
+      >;
+    const names = new Set(Object.values(read('masteries.json')).map(({ name }) => name));
+    const unknown = Object.entries(read('items.json')).flatMap(([id, { mastery }]) =>
+      (mastery ?? '')
+        .split(', ')
+        .filter((name) => name && !names.has(name))
+        .map((name) => `${id}: ${name}`),
+    );
+    expect(unknown).toEqual([]);
+  });
+
+  it('measures square areas by their side', () => {
+    const count = (text: string, pattern: RegExp) => (text.match(pattern) ?? []).length;
+    expect(
+      broken(
+        ({ en, pl }) =>
+          /\d(?:-foot| feet)[- ]square/.test(en) &&
+          count(pl, /st[oó]py? kwadratow/g) > count(en, /square f(?:ee|oo)t/g),
+      ),
+    ).toEqual([]);
+  });
+
+  it('uses the terms of the rules for saves, conditions, planes, and initiative', () => {
+    expect(
+      broken(
+        ({ id, pl }) =>
+          !id.startsWith('books') &&
+          /nie wykona rzutu obronnego|poziom\p{L}* istnienia|(?<!\p{L})posiada\p{L}* stan(?:y|u)?(?!\p{L})|liczb\p{L}* inicjatywy|nie może reagować|(?<!\p{L})(?:rozumie|zna|znasz) Otchłań?|(?<!\p{L})CT(?!\p{L})/iu.test(
+            pl,
+          ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('uses one name for obscured areas, shifters, hexbloods, and Druidic', () => {
+    expect(
+      broken(
+        ({ id, pl }) =>
+          !id.startsWith('books') &&
+          /(?<!\p{L})(?:silnie|mocno|lekko) przesłonięt|(?<!\p{L})druidzk\p{L}+|(?<![\p{L}@/|-])(?:shifter|hexblood)(?:a|ów|zy|em|owie)?(?![\p{L}|.-])/iu.test(
+            pl,
+          ),
+      ),
+    ).toEqual([]);
+  });
+
+  it('declines book titles and Difficulty Class', () => {
+    expect(
+      broken(({ pl }) =>
+        /(?<!\p{L})[wz] \{@(?:book|i|italic) (?:Podręcznik|Przewodnik|Monster Manual|Player's|Dungeon Master's|Volo's)(?!\p{L})|(?<!\p{L})(?:swojej|twojej|własnej) Stop(?:nia|niu) Trudności/iu.test(
+          pl,
+        ),
+      ),
+    ).toEqual([]);
+  });
 });

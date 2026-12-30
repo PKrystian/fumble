@@ -78,7 +78,7 @@ describe('equipment rules', () => {
     expect(savingThrowBonus(character, 'dex')).toBe(3);
     expect(armorClassBreakdown(character)).toMatchObject({
       total: 14 + 2 + 2 + 1 + 1 + 1,
-      parts: ['armor 15', 'Dex +2', 'shield +3', 'cloak +1'],
+      parts: ['armor: 15', 'Dex: +2', 'shield: +3', 'cloak: +1'],
     });
     character.unarmoredDefense = {
       base: 10,
@@ -93,10 +93,32 @@ describe('equipment rules', () => {
       (entry) => entry.armorType !== 'light',
     );
     expect(armorClassBreakdown(character).parts).toEqual([
-      'Monk 10',
-      'Dex +2',
-      'cloak +1',
+      'Monk: 10',
+      'Dex: +2',
+      'cloak: +1',
     ]);
+  });
+
+  it('shows one Armor Class value for each magic armor and shield', () => {
+    const character = createCharacter('Gorthin');
+    character.inventory = [
+      item('Plate Armor', { equipped: true, armorType: 'heavy', baseAc: 18 }),
+      item('Shield +1', {
+        equipped: true,
+        armorType: 'shield',
+        baseAc: 2,
+        bonuses: { ac: 1 },
+      }),
+    ];
+    expect(armorClassBreakdown(character)).toMatchObject({
+      total: 21,
+      parts: ['Plate Armor: 18', 'Shield +1: +3'],
+    });
+    character.inventory[1] = { ...character.inventory[1]!, attunement: true };
+    expect(armorClassBreakdown(character)).toMatchObject({
+      total: 20,
+      parts: ['Plate Armor: 18', 'Shield +1: +2'],
+    });
   });
 
   it('builds weapon and unarmed attacks', () => {
@@ -328,8 +350,8 @@ describe('compendium rows for equipment', () => {
 
   it('adds boons and character options as features', () => {
     const character = createCharacter('Mira');
-    const boon = boonRow('boons', { id: 'b', name: 'Blessing' }, 'Blessing');
-    const option = boonRow('charoptions', { id: 'o', name: 'Gift' }, 'Gift');
+    const boon = boonRow('boons', { id: 'b', name: 'Blessing' }, 'Blessing', 'en');
+    const option = boonRow('charoptions', { id: 'o', name: 'Gift' }, 'Gift', 'en');
     expect(boon).toMatchObject({ boonId: 'b', source: 'Blessing' });
     expect(option).toMatchObject({ optionId: 'o', source: 'Gift' });
     expect(ownedEntry(character, 'boons', 'b')).toBeNull();

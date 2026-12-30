@@ -1,5 +1,6 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useT } from '@/i18n/useT';
+import { sortedDamageTypes } from './damageOrder';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import {
   DAMAGE_TYPES,
@@ -11,8 +12,6 @@ import {
 import { MAX_EXPRESSION_LENGTH, validateExpression } from './engine';
 import { DamageBadge } from './DamageBadge';
 import { DamageTarget } from './DamageTarget';
-
-const PHYSICAL_DAMAGE_TYPES: DamageType[] = ['bludgeoning', 'slashing', 'piercing'];
 
 export function DamageEditor({
   components,
@@ -26,16 +25,11 @@ export function DamageEditor({
   onDefenses: (defenses: TargetDefenses) => void;
 }) {
   const { locale, t } = useT();
-  const damageTypes = [
-    ...PHYSICAL_DAMAGE_TYPES,
-    ...DAMAGE_TYPES.filter((type) => !PHYSICAL_DAMAGE_TYPES.includes(type)).sort(
-      (left, right) =>
-        t(`dice.damageTypes.${left}`).localeCompare(
-          t(`dice.damageTypes.${right}`),
-          locale,
-        ),
-    ),
-  ];
+  const damageTypes = sortedDamageTypes(
+    DAMAGE_TYPES,
+    (type) => t(`dice.damageTypes.${type}`),
+    locale,
+  );
   const update = (id: string, patch: Partial<DamageComponent>) =>
     onChange(
       components.map((component) =>

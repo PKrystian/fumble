@@ -67,3 +67,16 @@ export function sourceAbbrev(code: string): string {
   if (CORE_2024.has(`X${code}`)) return `${code}'14`;
   return code;
 }
+
+export function sharedNames(
+  items: readonly { name: string; source: string }[],
+): ReadonlySet<string> {
+  const sources = new Map<string, string>();
+  const shared = new Set<string>();
+  for (const { name, source } of items) {
+    const first = sources.get(name);
+    if (first === undefined) sources.set(name, source);
+    else if (first !== source) shared.add(name);
+  }
+  return shared;
+}

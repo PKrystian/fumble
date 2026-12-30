@@ -106,7 +106,7 @@ describe('localizeCompendiumValue', () => {
       'Reakcja, którą wykonujesz, gdy stworzenie w zasięgu zostanie zredukowane do 0 PW lub nie zda rzutu obronnego przed śmiercią',
     );
     expect(localizeCompendiumValue('24 hours or 366 days', 'pl', 'duration')).toBe(
-      '24 godzin lub 366 dni',
+      '24 godziny lub 366 dni',
     );
     expect(localizeCompendiumValue('Adventuring Gear', 'pl', 'type')).toBe(
       'Ekwipunek podróżny',
@@ -180,7 +180,7 @@ describe('localizeCompendiumValue', () => {
     expect(localizeCompendiumValue('Krwawy, Podmrocze', 'pl', 'habitat')).toBe(
       'Krwawy, Podmrok',
     );
-    expect(localizeCompendiumValue('Niezrozumiały', 'pl', 'space')).toBe('Zatłoczona');
+    expect(localizeCompendiumValue('Niezrozumiały', 'pl', 'space')).toBe('Ciasna');
     expect(localizeCompendiumValue('Umożliwiać, Zbiór', 'pl', 'orders')).toBe(
       'Wzmacnianie, Zbiory',
     );
@@ -253,10 +253,32 @@ describe('localizeCompendiumValue', () => {
     expect(localizeCompendiumValue('Carnivore, Unknown', 'pl', 'diet')).toBe(
       'Carnivore, Unknown',
     );
-    expect(localizeCompendiumValue('Self', 'pl', 'range')).toBe('Siebie');
-    expect(localizeCompendiumValue('Self (point)', 'pl', 'range')).toBe('Siebie (punkt)');
+    for (const [value, local] of [
+      ['1 minute', '1 minuta'],
+      ['1 hour', '1 godzina'],
+      ['1 day', '1 dzień'],
+      ['2 hours', '2 godziny'],
+      ['12 hours', '12 godzin'],
+      ['Concentration, up to 1 day', 'Koncentracja, do 1 dnia'],
+      ['Concentration, up to 2 hours', 'Koncentracja, do 2 godzin'],
+    ])
+      expect(localizeCompendiumValue(value, 'pl', 'duration')).toBe(local);
+    expect(localizeCompendiumValue('Self', 'pl', 'range')).toBe('Własny');
+    expect(localizeCompendiumValue('Self (point)', 'pl', 'range')).toBe('Własny');
+    expect(localizeCompendiumValue('Self (15-foot cone)', 'pl', 'range')).toBe(
+      'Własny (stożek o długości 15 stóp)',
+    );
+    expect(localizeCompendiumValue('Self (5-mile radius)', 'pl', 'range')).toBe(
+      'Własny (promień 5 mil)',
+    );
+    expect(
+      localizeCompendiumValue('Until dispelled or triggered', 'pl', 'duration'),
+    ).toBe('Do rozproszenia lub wyzwolenia');
+    expect(localizeCompendiumValue('Up to 1 hour', 'pl', 'duration')).toBe(
+      'Do 1 godziny',
+    );
     expect(localizeCompendiumValue('Touch', 'pl', 'range')).toBe('Dotyk');
-    expect(localizeCompendiumValue('Sight', 'pl', 'range')).toBe('Widoczność');
+    expect(localizeCompendiumValue('Sight', 'pl', 'range')).toBe('Zasięg wzroku');
     expect(localizeCompendiumValue('Special', 'pl', 'range')).toBe('Specjalny');
     expect(localizeCompendiumValue('Unlimited', 'pl', 'range')).toBe('Nieograniczony');
     expect(localizeCompendiumValue('Instantaneous', 'pl', 'duration')).toBe(

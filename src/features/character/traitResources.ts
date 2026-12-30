@@ -1,4 +1,5 @@
 import type { SpeciesEntry } from '@/data/compendium/types';
+import { OPTION_SPELL_LIMITS } from './optionGains';
 import { traitLabel, type ClassResource } from './classResources';
 import {
   abilityModifier,
@@ -121,6 +122,8 @@ export const FEAT_LIMITS: readonly FeatLimit[] = [
   ],
 ];
 
+const TOUCHED = /^(?:fey|shadow)-touched/;
+
 const includes = (ids: string, id: string) => ids.split(' ').includes(id);
 const slug = (text: string) =>
   text
@@ -184,13 +187,44 @@ export function speciesSpellResources(
 }
 
 export function featResources(
-  features: readonly Pick<FeatureItem, 'featId' | 'name'>[],
+  features: readonly Pick<FeatureItem, 'featId' | 'name' | 'optionalFeatureId'>[],
   level: number,
+  spells: readonly Pick<
+    KnownSpell,
+    'name' | 'level' | 'source' | 'spellId' | 'extra'
+  >[] = [],
 ): ClassResource[] {
   const found = new Map<string, ClassResource>();
-  for (const { featId, name } of features) {
+  for (const { featId, name, optionalFeatureId } of features) {
+    const limited = spells.find(
+      ({ extra, spellId }) =>
+        extra && spellId && spellId === OPTION_SPELL_LIMITS[optionalFeatureId ?? ''],
+    );
+    if (limited)
+      found.set(optionalFeatureId!, {
+        key: `feat-spell-${limited.spellId}`,
+        name: limited.name,
+        max: 1,
+        reset: 'long',
+      });
     const limit = FEAT_LIMITS.find(([, , feats]) => featId && includes(feats, featId));
     if (!limit || !featId || found.has(featId)) continue;
+    const own = TOUCHED.test(featId)
+      ? spells.filter(
+          (spell) =>
+            spell.extra && spell.level > 0 && spell.spellId && spell.source === name,
+        )
+      : [];
+    if (own.length) {
+      for (const spell of own)
+        found.set(`${featId}-${spell.spellId}`, {
+          key: `feat-spell-${spell.spellId}`,
+          name: spell.name,
+          max: 1,
+          reset: limit[1],
+        });
+      continue;
+    }
     found.set(featId, {
       key: `feat-${featId}`,
       name,

@@ -52,7 +52,7 @@ export function CombatantRow({
     ...(row.conditions.trim() ? [row.conditions.trim()] : []),
   ].join(', ');
   const commitHp = (value: string) => {
-    if (value === statText(row.hpCurrent)) {
+    if (!value.trim() || value === statText(row.hpCurrent)) {
       setHpDraft(null);
       return;
     }
@@ -132,7 +132,7 @@ export function CombatantRow({
               )}
             </div>
             {!open && summary && (
-              <p className="truncate text-sm text-ink-300">{summary}</p>
+              <p className="line-clamp-2 text-sm text-ink-300">{summary}</p>
             )}
           </div>
         </div>
@@ -167,7 +167,9 @@ export function CombatantRow({
             </div>
             {invalid && (
               <p className="text-sm text-red-300" id={id + '-hp-error'}>
-                {t('initiative.invalidHp')}
+                {row.hpMax === null
+                  ? t('initiative.invalidHp')
+                  : t('initiative.invalidHpMax', { max: row.hpMax })}
               </p>
             )}
           </div>

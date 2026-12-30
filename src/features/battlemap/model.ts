@@ -366,8 +366,12 @@ export function freeSpot(
   fromRight: boolean,
   grid: GridKind = 'square',
   spread = columns,
+  size = 1,
 ): Cell {
-  const lastColumn = Math.min(columns, spread) - 1;
+  const lastColumn = Math.max(0, Math.min(columns, spread) - size);
+  const fits = (x: number, y: number) =>
+    (grid === 'hex' || (x + size <= columns && y + size <= rows)) &&
+    tokenCells({ x, y, size }, columns, rows, grid).every((cell) => !taken.has(cell));
   const taken = new Set(
     tokens.flatMap((token) => tokenCells(token, columns, rows, grid)),
   );
@@ -375,7 +379,7 @@ export function freeSpot(
     const y = step % rows;
     const column = Math.floor(step / rows);
     const x = !fromRight ? column : column <= lastColumn ? lastColumn - column : column;
-    if (!taken.has(y * columns + x)) return { x, y };
+    if (fits(x, y)) return { x, y };
   }
   return { x: 0, y: 0 };
 }

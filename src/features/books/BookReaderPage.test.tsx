@@ -170,10 +170,9 @@ describe('BookReaderPage', () => {
   it('selects a chapter from a target page and supports previous navigation', async () => {
     renderReader('/books/test-book?chapter=ignored&page=21');
     await screen.findByRole('heading', { name: 'Second Chapter' });
-    expect(screen.getByRole('link', { name: 'First Chapter' })).toHaveAttribute(
-      'href',
-      '/books/test-book/0/',
-    );
+    const links = screen.getAllByRole('link', { name: 'First Chapter' });
+    expect(links).toHaveLength(2);
+    for (const link of links) expect(link).toHaveAttribute('href', '/books/test-book/0/');
     await waitFor(() => expect(Element.prototype.scrollIntoView).toHaveBeenCalled());
   });
 

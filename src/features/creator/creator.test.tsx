@@ -281,7 +281,7 @@ describe('character creator', () => {
     ).toBeNull();
     expect(
       screen.getByText(
-        'You also know these spells from your species and feats: Prestidigitation.',
+        'You also know these spells from your class, subclass, species, and feats: Prestidigitation.',
       ),
     ).toBeInTheDocument();
     checkIn(/^Wizard cantrips/, 'Minor Illusion', 'Ray of Frost');

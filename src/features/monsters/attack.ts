@@ -1,5 +1,4 @@
-import { abilityMod, type MonsterDraft } from './model';
-import { crRow } from './cr';
+import { abilityMod, draftProficiency, type MonsterDraft } from './model';
 
 export const DAMAGE_TYPES = [
   'acid',
@@ -32,7 +31,7 @@ export interface AttackInput {
 
 export function attackNumbers(draft: MonsterDraft, input: AttackInput) {
   const mod = abilityMod(draft.abilities[input.ability]);
-  const bonus = mod + crRow(draft.cr).pb;
+  const bonus = mod + draftProficiency(draft);
   const average = Math.max(1, Math.floor((input.count * (input.die + 1)) / 2) + mod);
   const dice =
     mod === 0

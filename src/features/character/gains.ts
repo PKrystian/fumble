@@ -1,6 +1,9 @@
+import { sourceEdition } from '@/data/compendium/sources';
+import type { Entry } from '@/data/compendium/entry';
 import type { BuilderFeatGains } from '@/data/transform/builder';
 import type { FeatEntry, ItemEntry, SpellEntry } from '@/data/compendium/types';
-import { entriesToPlainText } from '@/features/compendium/plainText';
+import { canonicalSpellSchool } from '@/features/compendium/filterValues';
+import { noteText } from '@/features/compendium/plainText';
 import {
   choiceItems,
   hasProperty,
@@ -11,10 +14,12 @@ import {
   WEAPON_SOURCE,
 } from '@/features/creator/choices';
 import type { CreatorData } from '@/features/creator/data';
+import { FEAT_PROFICIENCIES } from '@/features/creator/choices';
 import { onClassList } from '@/features/creator/grants';
 import type { Locale } from '@/i18n/locales';
-import { featRow, spellRow } from './compendiumRows';
+import { featRow, isRepeatable, spellRow } from './compendiumRows';
 import { SKILLS, uid, type AbilityKey, type FeatureItem, type KnownSpell } from './model';
+import { optionGains } from './optionGains';
 import { TOOL_ITEMS } from './trainingRules';
 import type {
   GainStep,
@@ -28,6 +33,10 @@ export const GAIN_KINDS = [
   'variant',
   'casting',
   'training',
+  'skill',
+  'tool',
+  'language',
+  'weapon',
   'expertise',
   'maneuver',
   'rune',
@@ -36,11 +45,18 @@ export const GAIN_KINDS = [
   'metamagic',
   'invocation',
   'style',
+  'feat',
   'cantrip',
   'spell',
   'save',
 ] as const;
 export type GainKind = (typeof GAIN_KINDS)[number];
+const TRAINING_KINDS: ReadonlySet<GainKind> = new Set([
+  'skill',
+  'tool',
+  'language',
+  'weapon',
+]);
 export type GainPicks = Partial<Record<string, string[]>>;
 
 const OPTION_KINDS: Readonly<Record<OptionType, GainKind>> = {
@@ -74,11 +90,12 @@ const CHOICE_LANGUAGES = [
 export interface GainOption {
   id: string;
   name: string;
-  meta?: string;
+  entries?: Entry[];
 }
 
 export interface GainGroup {
   key: string;
+  at?: number;
   kind: GainKind;
   title: string;
   max: number;
@@ -166,6 +183,46 @@ export function featSource(
   };
 }
 
+export function optionSource(
+  option: { id: string; name: string },
+  id: string,
+  level: number,
+): GainSource[] {
+  const steps = optionGains(option.id);
+  return steps.length ? [{ id, title: option.name, steps, level }] : [];
+}
+
+function originFeatSource(
+  data: CreatorData,
+  feat: FeatEntry,
+  id: string,
+  level: number,
+): GainSource[] {
+  const gains = data.builder.gains?.[feat.id];
+  const source = featSource(gains, id, feat.name, level, undefined);
+  if (source) return [source];
+  const rule = FEAT_PROFICIENCIES[feat.id];
+  return rule
+    ? [
+        {
+          id,
+          title: feat.name,
+          steps: [
+            {
+              training: [
+                {
+                  count: rule.count,
+                  tools: rule.kinds.filter((kind) => kind !== 'skill'),
+                },
+              ],
+            },
+          ],
+          level,
+        },
+      ]
+    : [];
+}
+
 function weaponChoice(
   item: ItemEntry,
   kind: NonNullable<TrainingChoice['weapons']>,
@@ -192,10 +249,20 @@ function spellMatches(
       ? spell.level <= maxSpellLevel
       : !choice.levels || choice.levels.includes(spell.level)) &&
     (!choice.lists || choice.lists.some((list) => onClassList(spell, list))) &&
-    (!choice.schools || choice.schools.includes(spell.school)) &&
+    (!choice.schools || choice.schools.includes(canonicalSpellSchool(spell.school))) &&
     (!choice.ritual || Boolean(spell.ritual)) &&
     (!choice.attack || SPELL_ATTACK.test(JSON.stringify(spell.entries)))
   );
+}
+
+function trainingKind(choice: TrainingChoice): GainKind {
+  const kinds = [
+    ...(choice.skills ? (['skill'] as const) : []),
+    ...(choice.tools || choice.items ? (['tool'] as const) : []),
+    ...(choice.weapons ? (['weapon'] as const) : []),
+    ...(choice.languages ? (['language'] as const) : []),
+  ];
+  return kinds.length === 1 ? kinds[0]! : 'training';
 }
 
 function splitNames(text: string): Set<string> {
@@ -263,8 +330,10 @@ export function resolveGains(
     return chosen;
   };
 
-  for (const source of sources) {
+  const queue = [...sources];
+  for (const source of queue) {
     let index = 0;
+    let at: number | undefined;
     const group = (
       kind: GainKind,
       max: number,
@@ -272,11 +341,12 @@ export function resolveGains(
       list?: SpellEntry[],
     ) =>
       ask({
-        key: `${source.id}:${index++}:${kind}`,
+        key: `${source.id}:${index++}:${TRAINING_KINDS.has(kind) ? 'training' : kind}`,
         kind,
         title: source.title,
         max,
         options,
+        ...(at === undefined ? {} : { at }),
         ...(list ? { spells: list } : {}),
       });
     const row = (grants: NonNullable<FeatureItem['grants']>, names: string[]) =>
@@ -329,7 +399,7 @@ export function resolveGains(
       const weapons = choice.weapons
         ? items.filter((item) => weaponChoice(item, choice.weapons!) && free(item.name))
         : [];
-      const chosen = group('training', choice.count, [
+      const chosen = group(trainingKind(choice), choice.count, [
         ...pool
           .filter((id) => !known.skills.has(id))
           .map((id) => ({ id: `skill:${id}`, name: context.skillName(id) }))
@@ -395,7 +465,7 @@ export function resolveGains(
           .map(({ id, local }) => ({
             id,
             name: local.name,
-            meta: entriesToPlainText(local.entries, locale).slice(0, 140),
+            entries: local.entries,
           })),
       );
       for (const id of chosen) {
@@ -405,9 +475,35 @@ export function resolveGains(
           id: uid(),
           name: local.name,
           source: source.title,
-          notes: entriesToPlainText(local.entries, locale),
+          notes: noteText(local.entries, locale),
           optionalFeatureId: id,
         });
+        queue.push(
+          ...optionSource({ id, name: local.name }, `${source.id}-${id}`, source.level),
+        );
+      }
+    };
+
+    const originFeat = () => {
+      const chosen = group(
+        'feat',
+        1,
+        [...data.feats.values()]
+          .filter(
+            ({ id, en }) =>
+              en.category === 'Origin' &&
+              sourceEdition(en.source) === '2024' &&
+              context.visible(id) &&
+              (!known.feats.has(id) || isRepeatable(en)),
+          )
+          .map(({ id, local }) => ({ id, name: local.name }))
+          .sort(byName),
+      );
+      for (const id of chosen) {
+        known.feats.add(id);
+        const feat = data.feats.get(id)!.local;
+        features.push(featRow(feat, source.title));
+        queue.push(...originFeatSource(data, feat, `${source.id}-${id}`, source.level));
       }
     };
 
@@ -428,6 +524,7 @@ export function resolveGains(
     };
 
     const apply = (step: GainStep, casting: readonly AbilityKey[]) => {
+      at = step.at;
       const owned = (step.tools ?? []).filter((key) => known.tools.has(toolName(key)));
       for (const key of step.tools ?? []) known.tools.add(toolName(key));
       if (step.toolFallback && owned.length)
@@ -474,6 +571,7 @@ export function resolveGains(
           features.push(featRow(data.feats.get(id)!.local as FeatEntry, source.title));
         }
       }
+      if (step.originFeat) originFeat();
       learn(step.spells ?? [], casting);
       for (const choice of step.spellChoices ?? []) {
         const list = data.spells

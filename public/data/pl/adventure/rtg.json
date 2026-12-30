@@ -781,7 +781,7 @@
                 {
                   "type": "list",
                   "items": [
-                    "Zachowaj ostatnie jajko w koszyku dla wróżki. \"Zjedzenie jajka wróżki powoduje ból brzucha utraconych możliwości\". To, czy wystąpi niestrawność, nie ma w tym momencie znaczenia. Zjedzenie ostatniego jajka jest uważane za niegrzeczne.",
+                    "Ostatnie jajko w koszyku zostaw dla wróżbity: \"Kto zje jajko wróżbity, tego przeklnie ból brzucha od utraconych możliwości\". Nieważne, czy niestrawność rzeczywiście się pojawia: zjedzenie ostatniego jajka uchodzi po prostu za nieuprzejme.",
                     "Uważa się, że jeśli \"przygotowujesz zaklęcie, ale go nie rzucasz, tracisz wspomnienie ze swojej przeszłości\". Większość Erodujących pogodziła się z możliwością zniszczenia ich wspomnień w czasie. Osoby autentycznie zainteresowane pozwalają rzucić zaklęciu i stawić czoła konsekwencjom, zamiast ryzykować utratę pamięci o ulubionej chwili lub dawno utraconej miłości.",
                     "Nawet ci, którzy nie mają daru widzącego, mogą od czasu do czasu otrzymać proroctwa. Kiedy ranna ofiara odważy się uciec w stronę myśliwego, jest to znak, że na myśliwego poluje ukryty wróg. Seniorzy ostrzegają: \"Pozwólcie przejść ofierze; zabicie jej jest przepowiednią waszego losu\". Nawet ci, którzy nie zważają na omen, mogą pozwolić ofierze przejść z szacunku dla jej odwagi lub w trosce o zdrowie zwierza."
                   ]
@@ -1695,7 +1695,7 @@
                   "name": "16. Koszary",
                   "page": 10,
                   "entries": [
-                    "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w Orc nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
+                    "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w orkowym nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
                     {
                       "type": "entries",
                       "name": "Łóżeczka dziecięce",
@@ -2298,7 +2298,7 @@
                       "page": 12,
                       "entries": [
                         "W tej komnacie zamieszkała grupa uchodźców kuo-toa. Nagłe pojawienie się drużyny zaskakuje kuo-toa, które myślało, że to miasto zostało opuszczone. Reagują ostrożnie na drużynę i, jeśli to możliwe, unikają walki.",
-                        "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać w Undercommon. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
+                        "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać we wspólnym Podmroku. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
                         "Jeśli drużyna stanie się wroga, jeszcze pięciu {@creature kuo-toa} wojownicy wypływają na powierzchnię, aby dołączyć do walki i dwa zwierzaki grupy {@creature reef shark||rekiny rafowe} zaatakuj dowolne postacie w wodzie."
                       ],
                       "id": "089"
@@ -5689,7 +5689,7 @@
               "name": "62. Izba Pomnikowa",
               "page": 27,
               "entries": [
-                "W tej zakurzonej kamiennej komnacie na ścianach od podłogi do sufitu wyrzeźbiono Orka; większość z nich wyblakła i stała się nieczytelna. Nieliczne czytelne słowa to imiona worgów, którzy polegli służąc miastu. W tłumaczeniu z Orka nazwy te to Drool Puppy, Great Claw, Howler, Quiet Step i Snoof.",
+                "W tej zakurzonej kamiennej komnacie na ścianach od podłogi do sufitu wyrzeźbiono Orka; większość z nich wyblakła i stała się nieczytelna. Nieliczne czytelne słowa to imiona worgów, którzy polegli służąc miastu. W przekładzie z orczego te imiona to Śliniący się Szczeniak, Wielki Pazur, Wyjec, Cichy Krok i Snoof.",
                 "{@spell detect magic} zaklęcie ujawnia, że czytelne nazwy emanują aurą magii iluzji. Jeśli stworzenie dotknie jednego z tych imion, dźwięk unikalnego wycia zmarłego worga wypełnia komnatę na chwilę, po czym ucichnie."
               ],
               "id": "135"
@@ -6318,7 +6318,7 @@
                   "page": 30,
                   "entries": [
                     "Wszystkie komnaty na obszarze pokazanym na mapie 11 są częścią legowiska balhannotha. Dzięki ograniczonej formie telepatii istota może wyczuwać pragnienia innych i identyfikować obrazy miejsc, w których spodziewa się spełnienia tych pragnień. Następnie balhannoth wypacza otaczającą go rzeczywistość, przekształcając otoczenie tak, aby pasowało do wyglądu miejsca, którego szuka stworzenie.",
-                    "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z horroru, jakiego doświadczają jego ofiary. Terroryzuje swoją ofiarę, używając mocy wypaczania rzeczywistości, aby maskować swoją obecność, dopóki nie będzie w stanie porwać celu. Następnie teleportuje się, aby pożywić się swoimi ofiarami.",
+                    "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z grozy, jakiej doświadczają jego ofiary. Terroryzuje swoją zdobycz, wykorzystując swoje moce wypaczania rzeczywistości, by ukryć swoją obecność, aż będzie mógł porwać cel. Następnie teleportuje się, by żywić się swoimi ofiarami.",
                     {
                       "type": "entries",
                       "name": "Uwaga przygotowawcza",
@@ -8602,7 +8602,7 @@
             {
               "type": "list",
               "items": [
-                "Zachowaj ostatnie jajko w koszyku dla wróżki. \"Zjedzenie jajka wróżki powoduje ból brzucha utraconych możliwości\". To, czy wystąpi niestrawność, nie ma w tym momencie znaczenia. Zjedzenie ostatniego jajka jest uważane za niegrzeczne.",
+                "Ostatnie jajko w koszyku zostaw dla wróżbity: \"Kto zje jajko wróżbity, tego przeklnie ból brzucha od utraconych możliwości\". Nieważne, czy niestrawność rzeczywiście się pojawia: zjedzenie ostatniego jajka uchodzi po prostu za nieuprzejme.",
                 "Uważa się, że jeśli \"przygotowujesz zaklęcie, ale go nie rzucasz, tracisz wspomnienie ze swojej przeszłości\". Większość Erodujących pogodziła się z możliwością zniszczenia ich wspomnień w czasie. Osoby autentycznie zainteresowane pozwalają rzucić zaklęciu i stawić czoła konsekwencjom, zamiast ryzykować utratę pamięci o ulubionej chwili lub dawno utraconej miłości.",
                 "Nawet ci, którzy nie mają daru widzącego, mogą od czasu do czasu otrzymać proroctwa. Kiedy ranna ofiara odważy się uciec w stronę myśliwego, jest to znak, że na myśliwego poluje ukryty wróg. Seniorzy ostrzegają: \"Pozwólcie przejść ofierze; zabicie jej jest przepowiednią waszego losu\". Nawet ci, którzy nie zważają na omen, mogą pozwolić ofierze przejść z szacunku dla jej odwagi lub w trosce o zdrowie zwierza."
               ]
@@ -9085,7 +9085,7 @@
         {
           "type": "list",
           "items": [
-            "Zachowaj ostatnie jajko w koszyku dla wróżki. \"Zjedzenie jajka wróżki powoduje ból brzucha utraconych możliwości\". To, czy wystąpi niestrawność, nie ma w tym momencie znaczenia. Zjedzenie ostatniego jajka jest uważane za niegrzeczne.",
+            "Ostatnie jajko w koszyku zostaw dla wróżbity: \"Kto zje jajko wróżbity, tego przeklnie ból brzucha od utraconych możliwości\". Nieważne, czy niestrawność rzeczywiście się pojawia: zjedzenie ostatniego jajka uchodzi po prostu za nieuprzejme.",
             "Uważa się, że jeśli \"przygotowujesz zaklęcie, ale go nie rzucasz, tracisz wspomnienie ze swojej przeszłości\". Większość Erodujących pogodziła się z możliwością zniszczenia ich wspomnień w czasie. Osoby autentycznie zainteresowane pozwalają rzucić zaklęciu i stawić czoła konsekwencjom, zamiast ryzykować utratę pamięci o ulubionej chwili lub dawno utraconej miłości.",
             "Nawet ci, którzy nie mają daru widzącego, mogą od czasu do czasu otrzymać proroctwa. Kiedy ranna ofiara odważy się uciec w stronę myśliwego, jest to znak, że na myśliwego poluje ukryty wróg. Seniorzy ostrzegają: \"Pozwólcie przejść ofierze; zabicie jej jest przepowiednią waszego losu\". Nawet ci, którzy nie zważają na omen, mogą pozwolić ofierze przejść z szacunku dla jej odwagi lub w trosce o zdrowie zwierza."
           ]
@@ -10214,7 +10214,7 @@
               "name": "16. Koszary",
               "page": 10,
               "entries": [
-                "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w Orc nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
+                "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w orkowym nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
                 {
                   "type": "entries",
                   "name": "Łóżeczka dziecięce",
@@ -10992,7 +10992,7 @@
           "name": "16. Koszary",
           "page": 10,
           "entries": [
-            "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w Orc nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
+            "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w orkowym nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
             {
               "type": "entries",
               "name": "Łóżeczka dziecięce",
@@ -11439,7 +11439,7 @@
       "name": "16. Koszary",
       "page": 10,
       "entries": [
-        "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w Orc nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
+        "Kamienny łuk na północ od tego pomieszczenia jest wyrzeźbiony z czaszek i kości. Słowa: \"Witaj Overloxowi!\" są wpisane w orkowym nad łukiem. Każdy, kto przejdzie przez łuk bez wyrecytowania tych słów, zobaczy wielki błysk i musi wykonać udany rzut obronny na Kondycję {@dc 15} lub zostać {@condition blinded} na 1 godzinę.",
         {
           "type": "entries",
           "name": "Łóżeczka dziecięce",
@@ -12207,7 +12207,7 @@
                   "page": 12,
                   "entries": [
                     "W tej komnacie zamieszkała grupa uchodźców kuo-toa. Nagłe pojawienie się drużyny zaskakuje kuo-toa, które myślało, że to miasto zostało opuszczone. Reagują ostrożnie na drużynę i, jeśli to możliwe, unikają walki.",
-                    "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać w Undercommon. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
+                    "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać we wspólnym Podmroku. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
                     "Jeśli drużyna stanie się wroga, jeszcze pięciu {@creature kuo-toa} wojownicy wypływają na powierzchnię, aby dołączyć do walki i dwa zwierzaki grupy {@creature reef shark||rekiny rafowe} zaatakuj dowolne postacie w wodzie."
                   ],
                   "id": "089"
@@ -12561,7 +12561,7 @@
               "page": 12,
               "entries": [
                 "W tej komnacie zamieszkała grupa uchodźców kuo-toa. Nagłe pojawienie się drużyny zaskakuje kuo-toa, które myślało, że to miasto zostało opuszczone. Reagują ostrożnie na drużynę i, jeśli to możliwe, unikają walki.",
-                "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać w Undercommon. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
+                "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać we wspólnym Podmroku. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
                 "Jeśli drużyna stanie się wroga, jeszcze pięciu {@creature kuo-toa} wojownicy wypływają na powierzchnię, aby dołączyć do walki i dwa zwierzaki grupy {@creature reef shark||rekiny rafowe} zaatakuj dowolne postacie w wodzie."
               ],
               "id": "089"
@@ -12648,7 +12648,7 @@
           "page": 12,
           "entries": [
             "W tej komnacie zamieszkała grupa uchodźców kuo-toa. Nagłe pojawienie się drużyny zaskakuje kuo-toa, które myślało, że to miasto zostało opuszczone. Reagują ostrożnie na drużynę i, jeśli to możliwe, unikają walki.",
-            "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać w Undercommon. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
+            "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać we wspólnym Podmroku. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
             "Jeśli drużyna stanie się wroga, jeszcze pięciu {@creature kuo-toa} wojownicy wypływają na powierzchnię, aby dołączyć do walki i dwa zwierzaki grupy {@creature reef shark||rekiny rafowe} zaatakuj dowolne postacie w wodzie."
           ],
           "id": "089"
@@ -12692,7 +12692,7 @@
       "page": 12,
       "entries": [
         "W tej komnacie zamieszkała grupa uchodźców kuo-toa. Nagłe pojawienie się drużyny zaskakuje kuo-toa, które myślało, że to miasto zostało opuszczone. Reagują ostrożnie na drużynę i, jeśli to możliwe, unikają walki.",
-        "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać w Undercommon. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
+        "Gdy drużyna wejdzie do jaskini, pięć {@creature kuo-toa} i ich przywódca, A {@creature kuo-toa archpriest} o nazwie Glipglooploop, wynurzają się z wody, aby nawiązać kontakt. Jeśli drużyna nie jest od razu wrogo nastawiona, Glipglooploop próbuje z nią porozmawiać we wspólnym Podmroku. Jeśli drużyna nie rozumie, Glipglooploop rzuca {@spell tongues} na sobie, a następnie pyta grupę, czy chcą wyrządzić jej ludziom krzywdę. Jeśli drużyna zareaguje przyjaźnie, Glipglooploop wita ich i pyta, czy drużyna byłaby skłonna pomóc w zabezpieczeniu terenu.",
         "Jeśli drużyna stanie się wroga, jeszcze pięciu {@creature kuo-toa} wojownicy wypływają na powierzchnię, aby dołączyć do walki i dwa zwierzaki grupy {@creature reef shark||rekiny rafowe} zaatakuj dowolne postacie w wodzie."
       ],
       "id": "089"
@@ -21146,7 +21146,7 @@
           "name": "62. Izba Pomnikowa",
           "page": 27,
           "entries": [
-            "W tej zakurzonej kamiennej komnacie na ścianach od podłogi do sufitu wyrzeźbiono Orka; większość z nich wyblakła i stała się nieczytelna. Nieliczne czytelne słowa to imiona worgów, którzy polegli służąc miastu. W tłumaczeniu z Orka nazwy te to Drool Puppy, Great Claw, Howler, Quiet Step i Snoof.",
+            "W tej zakurzonej kamiennej komnacie na ścianach od podłogi do sufitu wyrzeźbiono Orka; większość z nich wyblakła i stała się nieczytelna. Nieliczne czytelne słowa to imiona worgów, którzy polegli służąc miastu. W przekładzie z orczego te imiona to Śliniący się Szczeniak, Wielki Pazur, Wyjec, Cichy Krok i Snoof.",
             "{@spell detect magic} zaklęcie ujawnia, że czytelne nazwy emanują aurą magii iluzji. Jeśli stworzenie dotknie jednego z tych imion, dźwięk unikalnego wycia zmarłego worga wypełnia komnatę na chwilę, po czym ucichnie."
           ],
           "id": "135"
@@ -21274,7 +21274,7 @@
       "name": "62. Izba Pomnikowa",
       "page": 27,
       "entries": [
-        "W tej zakurzonej kamiennej komnacie na ścianach od podłogi do sufitu wyrzeźbiono Orka; większość z nich wyblakła i stała się nieczytelna. Nieliczne czytelne słowa to imiona worgów, którzy polegli służąc miastu. W tłumaczeniu z Orka nazwy te to Drool Puppy, Great Claw, Howler, Quiet Step i Snoof.",
+        "W tej zakurzonej kamiennej komnacie na ścianach od podłogi do sufitu wyrzeźbiono Orka; większość z nich wyblakła i stała się nieczytelna. Nieliczne czytelne słowa to imiona worgów, którzy polegli służąc miastu. W przekładzie z orczego te imiona to Śliniący się Szczeniak, Wielki Pazur, Wyjec, Cichy Krok i Snoof.",
         "{@spell detect magic} zaklęcie ujawnia, że czytelne nazwy emanują aurą magii iluzji. Jeśli stworzenie dotknie jednego z tych imion, dźwięk unikalnego wycia zmarłego worga wypełnia komnatę na chwilę, po czym ucichnie."
       ],
       "id": "135"
@@ -22481,7 +22481,7 @@
               "page": 30,
               "entries": [
                 "Wszystkie komnaty na obszarze pokazanym na mapie 11 są częścią legowiska balhannotha. Dzięki ograniczonej formie telepatii istota może wyczuwać pragnienia innych i identyfikować obrazy miejsc, w których spodziewa się spełnienia tych pragnień. Następnie balhannoth wypacza otaczającą go rzeczywistość, przekształcając otoczenie tak, aby pasowało do wyglądu miejsca, którego szuka stworzenie.",
-                "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z horroru, jakiego doświadczają jego ofiary. Terroryzuje swoją ofiarę, używając mocy wypaczania rzeczywistości, aby maskować swoją obecność, dopóki nie będzie w stanie porwać celu. Następnie teleportuje się, aby pożywić się swoimi ofiarami.",
+                "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z grozy, jakiej doświadczają jego ofiary. Terroryzuje swoją zdobycz, wykorzystując swoje moce wypaczania rzeczywistości, by ukryć swoją obecność, aż będzie mógł porwać cel. Następnie teleportuje się, by żywić się swoimi ofiarami.",
                 {
                   "type": "entries",
                   "name": "Uwaga przygotowawcza",
@@ -22661,7 +22661,7 @@
           "page": 30,
           "entries": [
             "Wszystkie komnaty na obszarze pokazanym na mapie 11 są częścią legowiska balhannotha. Dzięki ograniczonej formie telepatii istota może wyczuwać pragnienia innych i identyfikować obrazy miejsc, w których spodziewa się spełnienia tych pragnień. Następnie balhannoth wypacza otaczającą go rzeczywistość, przekształcając otoczenie tak, aby pasowało do wyglądu miejsca, którego szuka stworzenie.",
-            "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z horroru, jakiego doświadczają jego ofiary. Terroryzuje swoją ofiarę, używając mocy wypaczania rzeczywistości, aby maskować swoją obecność, dopóki nie będzie w stanie porwać celu. Następnie teleportuje się, aby pożywić się swoimi ofiarami.",
+            "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z grozy, jakiej doświadczają jego ofiary. Terroryzuje swoją zdobycz, wykorzystując swoje moce wypaczania rzeczywistości, by ukryć swoją obecność, aż będzie mógł porwać cel. Następnie teleportuje się, by żywić się swoimi ofiarami.",
             {
               "type": "entries",
               "name": "Uwaga przygotowawcza",
@@ -22684,7 +22684,7 @@
       "page": 30,
       "entries": [
         "Wszystkie komnaty na obszarze pokazanym na mapie 11 są częścią legowiska balhannotha. Dzięki ograniczonej formie telepatii istota może wyczuwać pragnienia innych i identyfikować obrazy miejsc, w których spodziewa się spełnienia tych pragnień. Następnie balhannoth wypacza otaczającą go rzeczywistość, przekształcając otoczenie tak, aby pasowało do wyglądu miejsca, którego szuka stworzenie.",
-        "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z horroru, jakiego doświadczają jego ofiary. Terroryzuje swoją ofiarę, używając mocy wypaczania rzeczywistości, aby maskować swoją obecność, dopóki nie będzie w stanie porwać celu. Następnie teleportuje się, aby pożywić się swoimi ofiarami.",
+        "Balhannoth żywi się strachem i rozpaczą, czerpiąc przyjemność z grozy, jakiej doświadczają jego ofiary. Terroryzuje swoją zdobycz, wykorzystując swoje moce wypaczania rzeczywistości, by ukryć swoją obecność, aż będzie mógł porwać cel. Następnie teleportuje się, by żywić się swoimi ofiarami.",
         {
           "type": "entries",
           "name": "Uwaga przygotowawcza",

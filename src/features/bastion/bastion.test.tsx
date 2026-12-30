@@ -465,6 +465,20 @@ describe('bastion page', () => {
     expect(screen.getByText('No orders issued.')).toBeInTheDocument();
   });
 
+  it('adds the recruits of a barrack to the defenders', async () => {
+    seed(keep({ defenders: 2, facilities: [facility('b', 'barrack')] }));
+    mount('/bastions/b1');
+    await screen.findByRole('heading', { name: 'Bastion turn 1' });
+    const order = screen.getByLabelText('Barrack') as HTMLSelectElement;
+    expect(screen.queryByLabelText('New defenders (Barrack)')).toBeNull();
+    fireEvent.change(order, { target: { value: order.options[1]!.value } });
+    const recruits = screen.getByLabelText('New defenders (Barrack)');
+    expect(recruits).toHaveValue('4');
+    fireEvent.change(recruits, { target: { value: '3' } });
+    fireEvent.click(screen.getByRole('button', { name: 'End bastion turn' }));
+    expect(bastionState().defenders).toBe(5);
+  });
+
   it('shows the results of each bastion event', async () => {
     const event = (value: BastionEventRecord) => value;
     seed(

@@ -1,7 +1,12 @@
 import { useId, useState, type FormEvent } from 'react';
 import type { ClassEntry } from '@/data/compendium/types';
 import { NumberField } from '@/features/character/fields';
-import { abilityModifier, abilityScore, clamp } from '@/features/character/model';
+import {
+  ownShape,
+  abilityModifier,
+  abilityScore,
+  clamp,
+} from '@/features/character/model';
 import { useCharacterStore } from '@/features/character/store';
 import { characterLabel } from '@/features/statgen/model';
 import { FormDialog } from '@/features/ui/FormDialog';
@@ -70,7 +75,7 @@ export function PlanDialog({
       name: settings.name.trim() ? settings.name : character.name.slice(0, NAME_LIMIT),
       edition,
       con: clamp(
-        abilityModifier(abilityScore(character, 'con')),
+        abilityModifier(abilityScore(ownShape(character), 'con')),
         CON_RANGE.min,
         CON_RANGE.max,
       ),

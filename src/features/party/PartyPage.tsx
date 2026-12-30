@@ -10,7 +10,8 @@ import {
 } from '@/features/character/model';
 import { walkingSpeed } from '@/features/character/situations';
 import { folderNames } from '@/features/character/organize';
-import { useCharacterList } from '@/features/character/store';
+import { useRelocalizedParty } from '@/features/character/relocalize';
+import { useCharacterList, useCharacterStore } from '@/features/character/store';
 import { useCharacterLabels } from '@/features/character/useCharacterLabels';
 import { useEncounterStore } from '@/features/dm/encounterStore';
 import { characterCombatant } from '@/features/initiative/characterCombatant';
@@ -173,6 +174,10 @@ export function PartyPage() {
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
 
   const party = useMemo(() => local.filter((item) => !isDmCharacter(item)), [local]);
+  useRelocalizedParty(
+    party,
+    useCharacterStore((state) => state.updateCharacter),
+  );
   const folders = useMemo(() => folderNames(party, locale), [party, locale]);
   const chosenFolder = folders.includes(folder) ? folder : ALL;
   const live = useMemo(

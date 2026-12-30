@@ -2,6 +2,13 @@
   "animate-hut": {
     "name": "Ożywiona Chata",
     "subtitle": "Zaklęcie 5. poziomu, przemiany",
+    "components": "W, S, M (kości nóg i stóp jednego stworzenia)",
+    "classes": [
+      "Druid",
+      "Czarownik",
+      "Wiedźma",
+      "Czarodziej"
+    ],
     "entries": [
       "Rzucając to zaklęcie, dotykasz budynku o długości i szerokości nie większej niż 30 stóp oraz wysokości nie większej niż dwa piętra. Musisz mieć do niego prawa własności lub zamieszkania albo zgodę właściciela. W przeciwnym razie zaklęcie kończy się bez efektu.",
       "Budynek staje się Konstruktem, który wykonuje twoje polecenia i działa natychmiast po twojej turze w ramach Inicjatywy. Pod budynkiem wyrastają dziesięciostopowe nogi przypominające istotę, której kości wykorzystano jako komponent materialny, albo kurze nogi, jeśli rzucono zaklęcie bez komponentów materialnych. Budynek zyskuje Szybkość 40 stóp. Może wstać albo usiąść, pokonując połowę swojej Szybkości, przy czym musi usiąść, aby obniżyć wejścia do poziomu gruntu.",
@@ -19,13 +26,20 @@
   "breath-of-belladonna": {
     "name": "Oddech Belladonny",
     "subtitle": "Zaklęcie 2. poziomu, nekromancja",
+    "components": "S, M (trzy jagody pokrzyku wilczej jagody, które zaklęcie zużywa)",
+    "classes": [
+      "Druid",
+      "Czarownik",
+      "Wiedźma",
+      "Czarodziej"
+    ],
     "entries": [
       "Zjadasz jagody belladonny użyte jako komponent materialny i otrzymujesz {@damage 3} obrażenia od trucizny, po czym wydmuchujesz chmurę trucizny. Każda istota w sześcianie o boku 15 stóp, którego źródłem jesteś ty, musi wykonać rzut obronny na Kondycję. Przy nieudanym rzucie otrzymuje {@damage 3d10} obrażeń od trucizny i do początku twojej następnej tury zyskuje stan {@condition Poisoned|XPHB}. Przy udanym rzucie otrzymuje tylko połowę tych obrażeń. Istota, która nie musi oddychać, automatycznie zdaje rzut obronny.",
       {
         "type": "entries",
         "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
-          "Jeśli rzucisz to zaklęcie, używając miejsca 3. poziomu lub wyższej, obrażenia zadawane przez zaklęcie zwiększają się o {@damage 1d10} za każdy poziom komórki powyżej 2. Otrzymywane przez ciebie obrażenia nie zwiększają się."
+          "Jeśli rzucisz to zaklęcie, używając miejsca 3. poziomu lub wyższej, obrażenia zadawane przez zaklęcie zwiększają się o {@damage 1d10} za każdy poziom miejsca zaklęcia powyżej 2. Otrzymywane przez ciebie obrażenia nie zwiększają się."
         ]
       }
     ]
@@ -33,6 +47,10 @@
   "cackle": {
     "name": "Chichot",
     "subtitle": "Sztuczka, uroki",
+    "components": "W",
+    "classes": [
+      "Wiedźma"
+    ],
     "entries": [
       "Wydajesz szalony chichot pod adresem jednej istoty w zasięgu, która może cię słyszeć, uwalniając moc swojej pogardy i wrogości. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie otrzymuje {@damage 1d8} obrażeń psychicznych i ma {@variantrule Disadvantage|XPHB|utrudnienie} w następnym teście cechy albo rzucie obronnym opartym na Sile lub Zręczności, który wykona przed początkiem twojej następnej tury."
     ],
@@ -49,6 +67,12 @@
   "call-to-the-hunter": {
     "name": "Wezwanie Łowcy",
     "subtitle": "Zaklęcie 3. poziomu, przywoływanie",
+    "components": "W, S",
+    "classes": [
+      "Druid",
+      "Łowca",
+      "Wiedźma"
+    ],
     "entries": [
       "Wzywasz sprzymierzoną Bestię, czerpiąc z wzajemnej więzi z żywymi istotami wokół ciebie. Przy przywoływaniu sprzymierzeńca wybierz jego rodzime środowisko: Powietrze, Ląd albo Woda. Stworzenie korzysta z bloku statystyk {@creature Allied Hunter|Fumble|Sprzymierzony Łowca} i przyjmuje postać zwierzęcia rodzimego dla wybranego środowiska, które określa wybrane właściwości jego bloku statystyk. Stworzenie znika, gdy jego PW spadną do 0 albo gdy zaklęcie się zakończy.",
       "W walce łowca dzieli z tobą wynik Inicjatywy, ale wykonuje swoją turę natychmiast po twojej. Wykonuje twoje werbalne polecenia, które nie wymagają od ciebie akcji. Jeśli nie wydasz żadnego, broni się przed wrogimi stworzeniami albo wykonuje akcję Unik, wykorzystując swój ruch, by uniknąć niebezpieczeństwa.",
@@ -64,6 +88,11 @@
   "cleansing-crystal": {
     "name": "Oczyszczający Kryształ",
     "subtitle": "Zaklęcie 2. poziomu, abjuracja",
+    "components": "W, S, M (klejnot o wartości co najmniej 50 sz)",
+    "classes": [
+      "Druid",
+      "Wiedźma"
+    ],
     "entries": [
       "Nasycasz kryształ magią, aby pochłaniał szkodliwe wpływy. Gdy istota niosąca kryształ miałaby otrzymać obrażenia w wyniku zaklęcia albo magicznego efektu na obszarze, na którym znajduje się na początku swojej tury, kryształ zmniejsza otrzymywane obrażenia o {@damage 2d6}.",
       "Gdy istota miałaby wykonać rzut obronny, aby uniknąć efektu zależnego od obszaru, na którym znajduje się na początku swojej tury, ma {@variantrule Advantage|XPHB|przewagę} w tym rzucie.",
@@ -80,6 +109,12 @@
   "create-poppet": {
     "name": "Stwórz Laleczkę",
     "subtitle": "Zaklęcie 3. poziomu, przemiany",
+    "components": "W, S, M (glina i gałązki wierzby)",
+    "classes": [
+      "Druid",
+      "Czarownik",
+      "Wiedźma"
+    ],
     "entries": [
       "Rzucając to zaklęcie, formujesz z komponentów materialnych małą lalkę albo wyciągasz ją z własnego cienia, jeśli rzucasz zaklęcie bez komponentów materialnych. Trzymając lalkę, możesz wykonywać następujące akcje:",
       {
@@ -108,6 +143,10 @@
   "miser-s-menace": {
     "name": "Groźba Skąpca",
     "subtitle": "Zaklęcie 8. poziomu, uroki",
+    "components": "W, S",
+    "classes": [
+      "Wiedźma"
+    ],
     "entries": [
       "Rzucając to zaklęcie, wybierz widzianą przez siebie istotę w zasięgu. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie zostaje przeklęty na czas trwania zaklęcia.",
       "Przeklęty cel jest zmuszony oddawać całe swoje bogactwo, dobytek i pozycje władzy tym, którym ich brakuje, przekazując co najmniej dziesięć procent swojego bogactwa każdej napotkanej istocie, która nie jest Bestią.",
@@ -117,6 +156,13 @@
   "spellwarping-curse": {
     "name": "Klątwa Zniekształcająca Zaklęcia",
     "subtitle": "Zaklęcie 3. poziomu, abjuracja",
+    "components": "W, S",
+    "classes": [
+      "Zaklinacz",
+      "Czarownik",
+      "Wiedźma",
+      "Czarodziej"
+    ],
     "entries": [
       "Nakładasz klątwę na stworzenie w zasięgu. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie zostaje przeklęty na czas trwania zaklęcia. Przeklęte stworzenie otrzymuje {@damage 1d8} + twój modyfikator cechy do rzucania zaklęć, minimum 1, obrażeń psychicznych za każdym razem, gdy rzuca zaklęcie albo używa magicznej cechy, która zadaje obrażenia lub zmusza stworzenie do wykonania rzutu obronnego. Rzucone przez cel na siebie zaklęcie {@spell Remove Curse|XPHB|Zdjęcie klątwy} nie może zdjąć tej klątwy.",
       {
@@ -132,6 +178,10 @@
   "swineskin": {
     "name": "Świńska Skóra",
     "subtitle": "Zaklęcie 3. poziomu, przemiany",
+    "components": "W, S",
+    "classes": [
+      "Wiedźma"
+    ],
     "entries": [
       "Wybierz widzianego albo słyszanego przez siebie humanoidalną istotę w zasięgu. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie zostaje przeklęty. Przeklęty cel przyjmuje postać Bestii na czas trwania zaklęcia. Może to być dowolna wybrana przez ciebie Bestia o skali wyzwania nie większej niż 1.",
       "Statystyki gry celu zostają zastąpione blokiem statystyk wybranej Bestii, ale cel zachowuje swoje nastawienie, osobowość, PW i Kości Wytrzymałości. Anatomia nowej postaci ogranicza akcje, które może wykonywać, a cel nie może mówić ani rzucać zaklęć.",
@@ -149,6 +199,10 @@
   "tongue-tie": {
     "name": "Pętanie Języka",
     "subtitle": "Zaklęcie 2. poziomu, uroki",
+    "components": "W, S",
+    "classes": [
+      "Wiedźma"
+    ],
     "entries": [
       "Wybierz widzianą albo słyszaną przez siebie istotę w zasięgu. Cel musi wykonać rzut obronny na Mądrość. Przy nieudanym rzucie zostaje przeklęty na czas trwania zaklęcia. Rzucając zaklęcie, wybierz temat rozmowy. Dopóki cel pozostaje przeklęty, za każdym razem, gdy próbuje mówić o wybranym temacie, o tobie albo o tym zaklęciu, z jego ust zamiast słów wydobywa się wybrane przez ciebie zjawisko:",
       {
@@ -167,7 +221,7 @@
         "type": "entries",
         "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
-          "Rzucając to zaklęcie z użyciem miejsca 3. poziomu lub wyższej, możesz obrać za cel jedną dodatkową istotę za każdy poziom komórki powyżej 2."
+          "Rzucając to zaklęcie z użyciem miejsca 3. poziomu lub wyższej, możesz obrać za cel jedną dodatkową istotę za każdy poziom miejsca zaklęcia powyżej 2."
         ]
       }
     ]
@@ -175,6 +229,11 @@
   "verdant-slumber": {
     "name": "Zielony Sen",
     "subtitle": "Zaklęcie 7. poziomu, abjuracja",
+    "components": "W, S",
+    "classes": [
+      "Druid",
+      "Wiedźma"
+    ],
     "entries": [
       "Przypływem mocy zachowujesz istotę w śmiertelnym niebezpieczeństwie w magicznym śnie. Istota natychmiast zasypia i zyskuje niewrażliwość na wszystkie obrażenia na czas trwania zaklęcia. Zyskuje stan {@condition Unconscious|XPHB} na 24 godziny, po czym budzi się tak, jakby zakończyła {@variantrule Long Rest|XPHB|długi odpoczynek}. Możesz również zakończyć zaklęcie przed czasem jako akcję, budząc istotę z 1 PW.",
       "Jeśli przeniesiesz istotę w obszar żyznej ziemi i naturalnego wzrostu, czas trwania jej snu wydłuża się do roku i dnia, gdy pokrywają ją mech i pnącza. Kiedy śpisz w promieniu 60 stóp od istoty, możesz porozumiewać się z nią w snach. Wiele zachowanych w ten sposób istot chętnie dzieli się wiedzą w zamian za późniejsze uwolnienie, a ty masz {@variantrule Advantage|XPHB|przewagę} w testach Charyzmy wykonywanych podczas rozmowy z nią.",
@@ -184,6 +243,10 @@
   "witch-s-grasp": {
     "name": "Uścisk Wiedźmy",
     "subtitle": "Zaklęcie 1. poziomu, wywoływanie",
+    "components": "W, S",
+    "classes": [
+      "Wiedźma"
+    ],
     "entries": [
       "Zaciskasz dłoń w geście chwytania w stronę istoty w zasięgu, oplatając cel wijącymi się wstęgami cienia. Cel musi wykonać rzut obronny na Siłę. Przy nieudanym rzucie zyskuje stan {@condition Grappled|XPHB} i zostaje unieruchomiony na czas trwania zaklęcia. Istota chwycona przez to zaklęcie może użyć akcji, aby wykonać wybrany przez siebie test Siły albo Zręczności przeciwko ST rzutu obronnego twoich zaklęć. Przy powodzeniu przestaje być chwycona.",
       "Jeśli cel zaatakował cię albo zmusił cię do wykonania rzutu obronnego w ciągu ostatniej minuty i nigdy nie otrzymał od ciebie obrażeń, ma {@variantrule Disadvantage|XPHB|utrudnienie} w rzucie obronnym. Przy nieudanym rzucie możesz sprawić, że cel otrzyma w ramach rzucania zaklęcia {@damage 1d8} obrażeń nekrotycznych, a następnie dodatkowe {@damage 1d8} obrażeń nekrotycznych na początku każdej swojej tury, dopóki pozostaje chwycony przez to zaklęcie.",
@@ -192,7 +255,7 @@
         "type": "entries",
         "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
-          "Rzucając to zaklęcie z użyciem miejsca 2. poziomu lub wyższej, zwiększasz początkowe obrażenia o {@damage 1d8} za każdy poziom komórki powyżej 1."
+          "Rzucając to zaklęcie z użyciem miejsca 2. poziomu lub wyższej, zwiększasz początkowe obrażenia o {@damage 1d8} za każdy poziom miejsca zaklęcia powyżej 1."
         ]
       }
     ]
@@ -200,6 +263,10 @@
   "wyrding": {
     "name": "Przemiana",
     "subtitle": "Zaklęcie 4. poziomu, przemiany",
+    "components": "S",
+    "classes": [
+      "Wiedźma"
+    ],
     "entries": [
       "W napadzie drgawek i skurczów przyjmujesz wyjątkową dla ciebie i twojej magii potworną, półhumanoidalną postać. Rzucając to zaklęcie, zyskujesz 20 {@variantrule Temporary Hit Points|XPHB|tymczasowych punktów wytrzymałości}. Opisz nową postać i wybierz jedną z poniższych korzyści:",
       {
@@ -216,7 +283,7 @@
         "type": "entries",
         "name": "Rzucanie z użyciem miejsca zaklęć wyższego poziomu",
         "entries": [
-          "Rzucając to zaklęcie z użyciem miejsca 5. poziomu lub wyższej, zwiększasz liczbę tymczasowych PW o 5, a obrażenia zadawane wręcz atakiem zaklęciem zwiększają się o {@damage 1d10} za każdy poziom komórki powyżej 4."
+          "Rzucając to zaklęcie z użyciem miejsca 5. lub wyższego poziomu, zwiększasz liczbę tymczasowych PW o 5, a obrażenia zadawane wręcz atakiem zaklęciem zwiększają się o {@damage 1d10} za każdy poziom miejsca zaklęcia powyżej 4."
         ]
       }
     ]
@@ -224,6 +291,7 @@
   "acid-burn": {
     "name": "Oparzenie kwasem",
     "subtitle": "Sztuczka, przywołanie",
+    "components": "W, S",
     "classes": [
       "Aptekarz"
     ],
@@ -235,29 +303,32 @@
   "bacterial-barrage": {
     "name": "Zapora bakteryjna",
     "subtitle": "Sztuczka, nekromancja",
+    "components": "W, S",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Atakujesz istotę w zasięgu za pomocą szybko rozprzestrzeniającej się infekcji, która wykorzystuje istniejące warunki. Wykonaj atak zaklęciem dystansowym przeciwko celowi, po trafieniu infekcja zadaje celowi obrażenia nekrotyczne {@damage 1d8}. Jeśli cel cierpi na stan lub chorobę {@condition poisoned}, zamiast tego otrzymuje obrażenia nekrotyczne {@damage 1d12}.",
+      "Atakujesz istotę w zasięgu za pomocą szybko rozprzestrzeniającej się infekcji, która wykorzystuje istniejące warunki. Wykonaj atak zaklęciem dystansowym przeciwko celowi, po trafieniu infekcja zadaje celowi obrażenia nekrotyczne {@damage 1d8}. Jeśli cel ma stan {@condition poisoned||Zatruty} lub choruje, zamiast tego otrzymuje obrażenia nekrotyczne {@damage 1d12}.",
       "Obrażenia zaklęcia zwiększają się o jedną kość, gdy osiągniesz 5 poziom ({@dice 2d8} lub {@dice 2d12}), 11 poziom ({@dice 3d8} lub {@dice 3d12}) i 17 poziom ({@dice 4d8} lub {@dice 4d12})."
     ]
   },
   "poison-needle": {
     "name": "Trująca Igła",
     "subtitle": "Sztuczka, przywołanie",
+    "components": "W, S",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
       "Wystrzeliwujesz wyczarowaną strzałkę pokrytą śmiercionośną trucizną w istotę, którą widzisz w zasięgu. Wykonaj atak zaklęciem dystansowym przeciwko celowi. Po trafieniu cel otrzymuje {@damage 1d10} obrażenia od trucizny.",
-      "Jeśli obrażenia od trucizny zmniejszą cel do 0 punktów wytrzymałości, cel jest stabilny, ale {@condition poisoned} przez 1 godzinę, nawet po odzyskaniu punktów wytrzymałości, i jest w ten sposób {@condition paralyzed}, podczas gdy {@condition poisoned}.",
+      "Jeśli obrażenia od trucizny zmniejszą cel do 0 punktów wytrzymałości, cel jest stabilny, ale {@condition poisoned} przez 1 godzinę, nawet po odzyskaniu punktów wytrzymałości, i jest {@condition paralyzed||Sparaliżowany}, dopóki jest w ten sposób {@condition poisoned||Zatruty}.",
       "Obrażenia tego zaklęcia zwiększają się o {@dice 1d10}, gdy osiągniesz 5 poziom ({@dice 2d10}), 11 poziom ({@dice 3d10}) i 17 poziom ({@dice 4d10})."
     ]
   },
   "acrid-orb": {
     "name": "Ostra Kula",
     "subtitle": "Przywołanie 1. poziomu",
+    "components": "W, S, M (fiolka kwasu żołądkowego i szczypta siarczanu)",
     "classes": [
       "Aptekarz"
     ],
@@ -277,12 +348,13 @@
   "envenom": {
     "name": "Podsycać",
     "subtitle": "Zaklęcie 1. poziomu",
+    "components": "W, S, M (fiolka podstawowej trucizny)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Wybierz stworzenie, które widzisz w zasięgu, aby zadać magiczną truciznę. Cel otrzymuje {@damage 2d4} obrażenia od trucizny i musi wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego zmienia się na {@condition poisoned} na czas trwania zaklęcia.",
-      "Podczas {@condition poisoned} w ten sposób cel musi wykonać rzut obronny na Kondycję na koniec każdej swojej tury. Przy nieudanym rzucie obronnym otrzymuje obrażenia od trucizny {@damage 2d4}. W przypadku powodzenia, zaklęcie kończy się na tym celu.",
+      "Wybierz stworzenie, które widzisz w zasięgu, aby zadać magiczną truciznę. Cel otrzymuje {@damage 2d4} obrażenia od trucizny i musi wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego jest {@condition poisoned} na czas trwania zaklęcia.",
+      "Będąc {@condition poisoned||Zatrutym} w ten sposób cel musi wykonać rzut obronny na Kondycję na koniec każdej swojej tury. Przy nieudanym rzucie obronnym otrzymuje obrażenia od trucizny {@damage 2d4}. W przypadku powodzenia, zaklęcie kończy się na tym celu.",
       "Zaklęcie {@spell lesser restoration||Mniejsze Przywrócenie} rzucone na cel kończy to zaklęcie wcześniej."
     ],
     "entriesHigherLevel": [
@@ -298,6 +370,7 @@
   "infect": {
     "name": "Infekować",
     "subtitle": "Nekromancja pierwszego poziomu",
+    "components": "W, S, M (szalka Petriego)",
     "classes": [
       "Aptekarz"
     ],
@@ -321,17 +394,19 @@
   "stream-of-consumption": {
     "name": "Strumień konsumpcji",
     "subtitle": "Nekromancja pierwszego poziomu",
+    "components": "W, S",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Na czas trwania zaklęcia twój język staje się wydłużoną linką nekrotycznej zielonej energii, której możesz użyć do wypicia witalności innych stworzeń. Jedno wybrane przez ciebie stworzenie w promieniu 60 stóp od ciebie, które widzisz, musi wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego cel zyskuje 1 poziom {@condition exhaustion}, a ty odzyskujesz punkty wytrzymałości równe {@dice 1d4} + twój modyfikator cechy rzucania zaklęć.",
+      "Na czas trwania zaklęcia twój język staje się wydłużoną linką nekrotycznej zielonej energii, której możesz użyć do wypicia witalności innych stworzeń. Jedno wybrane przez ciebie stworzenie w promieniu 60 stóp od ciebie, które widzisz, musi wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego cel zyskuje 1 poziom {@condition exhaustion||Wyczerpania}, a ty odzyskujesz punkty wytrzymałości równe {@dice 1d4} + twój modyfikator cechy rzucania zaklęć.",
       "W każdej swojej turze, aż do zakończenia zaklęcia, możesz użyć swojej akcji, aby obrać za cel to samo lub inne stworzenie, ale nie możesz obrać za cel stworzenia ponownie, jeśli udało mu się wykonać rzut obronny przeciwko temu rzuceniu strumienia spożycia"
     ]
   },
   "toxic-shield": {
     "name": "Toksyczna Tarcza",
     "subtitle": "Zaklęcie 1. poziomu",
+    "components": "S, M (kropla krwi krasnoluda)",
     "classes": [
       "Aptekarz"
     ],
@@ -354,6 +429,7 @@
   "biohazard": {
     "name": "Zagrożenie biologiczne",
     "subtitle": "Przywołanie drugiego poziomu",
+    "components": "W, S, M (zwiędły korzeń i kropla octu)",
     "classes": [
       "Aptekarz"
     ],
@@ -376,12 +452,13 @@
   "caustic-grip": {
     "name": "Żrący chwyt",
     "subtitle": "Przywołanie drugiego poziomu",
+    "components": "S",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
       "Przez czas trwania zaklęcia twoja dłoń wydziela lepki, płonący kwas, którego możesz użyć do trzymania stworzenia w bolesnym uścisku. Kiedy rzucasz to zaklęcie i jako akcję w swojej turze, aż do zakończenia zaklęcia, możesz wykonać atak zaklęciem wręcz przeciwko jednej istocie znajdującej się w promieniu 5 stóp od ciebie. Przy trafieniu zadajesz celowi obrażenia od kwasu {@damage 4d4}, a stworzenie znajduje się w twoim kwasowym uścisku do końca twojej następnej tury. Możesz atakować ten sam cel runda po rundzie lub w dowolnym momencie wybrać nowy. Jeśli zmienisz cel, zaklęcie nie będzie już miało wpływu na poprzedni cel.",
-      "Istota {@condition restrained} znajdująca się w twoim uścisku może wykorzystać swoją akcję do wykonania testu Siły przeciw ST twoich zaklęć. Jeśli się powiedzie, nie będzie to już {@condition restrained}. Za każdym razem, gdy stworzenie kończy swoją turę {@condition restrained} tym zaklęciem, otrzymuje dodatkowe obrażenia od kwasu {@damage 4d4}."
+      "Istota {@condition restrained||Unieruchomiona} znajdująca się w twoim uścisku może wykorzystać swoją akcję do wykonania testu Siły przeciw ST twoich zaklęć. Jeśli się powiedzie, nie jest już {@condition restrained}. Za każdym razem, gdy stworzenie kończy swoją turę {@condition restrained||Unieruchomione} przez to zaklęcie, otrzymuje dodatkowe obrażenia od kwasu {@damage 4d4}."
     ],
     "entriesHigherLevel": [
       {
@@ -396,6 +473,7 @@
   "grasping-ghost": {
     "name": "Chwytanie Ducha",
     "subtitle": "Nekromancja drugiego poziomu",
+    "components": "S, M (kość palca i skrawek tkaniny)",
     "classes": [
       "Aptekarz"
     ],
@@ -416,6 +494,7 @@
   "invigorate": {
     "name": "Krzepić",
     "subtitle": "Zaklęcie 2. poziomu, osłona",
+    "components": "S, M (strzykawka i próbka krwi)",
     "classes": [
       "Aptekarz"
     ],
@@ -438,11 +517,12 @@
   "ocular-necrosis": {
     "name": "Martwica oka",
     "subtitle": "Nekromancja drugiego poziomu",
+    "components": "W, S",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Wykonaj dystansowy atak zaklęciem przeciwko stworzeniu, które widzisz w zasięgu. Jeśli trafisz, zarażasz stworzenie śmiercionośną toksyną, która powoduje krwawienie jego oczu. Stworzenie otrzymuje {@damage 2d6} obrażenia nekrotyczne i pozostaje {@condition blinded} do końca twojej następnej tury."
+      "Wykonaj dystansowy atak zaklęciem przeciwko stworzeniu, które widzisz w zasięgu. Jeśli trafisz, zarażasz stworzenie śmiercionośną toksyną, która powoduje krwawienie jego oczu. Stworzenie otrzymuje {@damage 2d6} obrażenia nekrotyczne i pozostaje {@condition blinded||Oślepione} do końca twojej następnej tury."
     ],
     "entriesHigherLevel": [
       {
@@ -457,6 +537,7 @@
   "corrosive-blast": {
     "name": "Wybuch korozyjny",
     "subtitle": "Przywołanie trzeciego poziomu",
+    "components": "W, S, M (fiolka kwasu)",
     "classes": [
       "Aptekarz"
     ],
@@ -477,12 +558,13 @@
   "fetid-blade": {
     "name": "Cuchnące Ostrze",
     "subtitle": "Przywołanie trzeciego poziomu",
+    "components": "W, S, M (kropla kwasu i szczypta opiłków żelaza)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Pokrywasz broń, której dotykasz, kwaśną substancją. Do czasu zakończenia zaklęcia ataki bronią wykonane za jego pomocą zadają dodatkowe obrażenia od kwasu {@damage 2d4} przy trafieniu. Jeśli broń nie jest już bronią magiczną, na czas jej trwania staje się nią.",
-      "Dodatkowo, istota trafiona atakiem wręcz z użyciem tej broni musi wykonać rzut obronny na Kondycję. W przypadku nieudanego zapisu zmienia się na {@condition poisoned} do końca następnej tury atakującego."
+      "Pokrywasz broń, której dotykasz, kwaśną substancją. Do czasu zakończenia zaklęcia ataki wykonane tą bronią zadają dodatkowe obrażenia od kwasu {@damage 2d4} przy trafieniu. Jeśli broń nie jest już bronią magiczną, staje się nią na czas trwania zaklęcia.",
+      "Dodatkowo, istota trafiona atakiem wręcz z użyciem tej broni musi wykonać rzut obronny na Kondycję. W przypadku niepowodzenia jest {@condition poisoned||Zatruta} do końca następnej tury atakującego."
     ],
     "entriesHigherLevel": [
       {
@@ -497,6 +579,7 @@
   "pestilence": {
     "name": "Zaraza",
     "subtitle": "Nekromancja trzeciego poziomu",
+    "components": "W, S, M (zwiędły kwiat)",
     "classes": [
       "Aptekarz"
     ],
@@ -504,28 +587,30 @@
       "Aptekarz: Patogenista"
     ],
     "entries": [
-      "Zarażasz magiczną chorobą maksymalnie trzy stworzenia, które widzisz w zasięgu. Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 3d6} obrażenia nekrotyczne i zyskuje 1 poziom {@condition exhaustion}. Jeśli celowi uda się wykonać trzy z tych rzutów obronnych, zaklęcie kończy się dla tego stworzenia.",
+      "Zarażasz magiczną chorobą maksymalnie trzy stworzenia, które widzisz w zasięgu. Na początku każdej tury celu musi on wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego, istota otrzymuje {@damage 3d6} obrażenia nekrotyczne i zyskuje 1 poziom {@condition exhaustion||Wyczerpania}. Jeśli celowi uda się wykonać trzy z tych rzutów obronnych, zaklęcie kończy się dla tego stworzenia.",
       "Zaklęcie {@spell lesser restoration||Mniejsze Przywrócenie} rzucone na cel kończy to zaklęcie wcześniej dla tego stworzenia."
     ]
   },
   "purge-contamination": {
     "name": "Usuń zanieczyszczenia",
     "subtitle": "Zaklęcie 3. poziomu, osłona",
+    "components": "W, S, M (płyny alchemiczne lub woda święcona o wartości 100 sz, które zaklęcie zużywa)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Aplikujesz płyny alchemiczne lub wodę święconą na skażone humanoidalne stworzenie, recytując jednocześnie wymagającą magiczną pieśń, która usuwa dziwne zanieczyszczenia z jego ciała. Kiedy skończysz rzucać zaklęcie, wszystkie poziomy skażenia i mutacje zostaną usunięte ze stworzenia. Następnie zyskuje 1 poziom {@condition exhaustion} za każdy poziom skażenia usunięty tym zaklęciem."
+      "Aplikujesz płyny alchemiczne lub wodę święconą na skażone humanoidalne stworzenie, recytując jednocześnie wymagającą magiczną pieśń, która usuwa dziwne zanieczyszczenia z jego ciała. Kiedy skończysz rzucać zaklęcie, wszystkie poziomy skażenia i mutacje zostaną usunięte ze stworzenia. Następnie zyskuje 1 poziom {@condition exhaustion||Wyczerpania} za każdy poziom skażenia usunięty tym zaklęciem."
     ]
   },
   "tranquilizing-toxin": {
     "name": "Uspokajająca toksyna",
     "subtitle": "Przywołanie trzeciego poziomu",
+    "components": "W, S",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Jeden cel, który wybierzesz w zasięgu, musi wykonać rzut obronny na Kondycję lub otrzymać obrażenia od trucizny {@damage 8d6} i stać się {@condition poisoned||zatrutym} do końca twojej następnej tury. Podczas gdy w ten sposób {@condition poisoned}, celem jest również {@condition stunned}. Po udanym rzucie obronnym cel otrzymuje połowę obrażeń i nie jest {@condition poisoned}."
+      "Jeden cel, który wybierzesz w zasięgu, musi wykonać rzut obronny na Kondycję lub otrzymać obrażenia od trucizny {@damage 8d6} i stać się {@condition poisoned||zatrutym} do końca twojej następnej tury. Dopóki cel jest w ten sposób {@condition poisoned}, jest również {@condition stunned}. Po udanym rzucie obronnym cel otrzymuje połowę obrażeń i nie jest {@condition poisoned}."
     ],
     "entriesHigherLevel": [
       {
@@ -540,6 +625,7 @@
   "venomous-aura": {
     "name": "Jadowita aura",
     "subtitle": "Transmutacja trzeciego poziomu",
+    "components": "W, S, M (łuski lub kły jadowitego węża)",
     "classes": [
       "Aptekarz"
     ],
@@ -553,6 +639,7 @@
   "blood-worm": {
     "name": "Krwawy Robak",
     "subtitle": "Nekromancja czwartego poziomu",
+    "components": "W, S, M (słój pełen pijawek)",
     "classes": [
       "Aptekarz"
     ],
@@ -575,6 +662,7 @@
   "corpse-explosion": {
     "name": "Eksplozja zwłok",
     "subtitle": "Nekromancja czwartego poziomu",
+    "components": "W, S",
     "classes": [
       "Aptekarz"
     ],
@@ -597,11 +685,12 @@
   "corrupting-spores": {
     "name": "Niszczące zarodniki",
     "subtitle": "Nekromancja czwartego poziomu",
+    "components": "W, S, M (suszony grzyb)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Mała plama trzech trujących grzybów w magiczny sposób wyrasta na 5-stopowym kwadracie, który możesz zobaczyć w zasięgu. Grzyby wydzielają toksyczne zarodniki i każde stworzenie, które rozpoczyna swoją turę w promieniu 10 stóp od pola grzybów, musi wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje {@damage 1d8} obrażenia od trucizny za każdy grzyb w łacie i pozostaje {@condition poisoned} aż do rozpoczęcia swojej następnej tury.",
+      "Mała plama trzech trujących grzybów w magiczny sposób wyrasta na 5-stopowym kwadracie, który możesz zobaczyć w zasięgu. Grzyby wydzielają toksyczne zarodniki i każde stworzenie, które rozpoczyna swoją turę w promieniu 10 stóp od pola grzybów, musi wykonać rzut obronny na Kondycję. W przypadku nieudanego rzutu obronnego, stworzenie otrzymuje {@damage 1d8} obrażenia od trucizny za każdy grzyb w łacie i pozostaje {@condition poisoned||Zatrute} aż do rozpoczęcia swojej następnej tury.",
       "Dopóki zaklęcie się nie skończy, możesz w swojej turze skorzystać z akcji dodatkowej, która sprawi, że na grządce wyrośnie dodatkowy grzyb."
     ],
     "entriesHigherLevel": [
@@ -617,6 +706,7 @@
   "last-rites": {
     "name": "Ostatnie namaszczenie",
     "subtitle": "Zaklęcie 4. poziomu, osłona",
+    "components": "W, S, M (mały kawałek mosiądzu, płatek róży i kropla wody święconej)",
     "classes": [
       "Aptekarz"
     ],
@@ -641,12 +731,13 @@
   "poison-wave": {
     "name": "Fala trucizny",
     "subtitle": "Zaklęcie czwartego poziomu",
+    "components": "W, S, M (zwiędły korzeń i kropla octu)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
       "Emanuje z ciebie fala trujących oparów. Stworzenia w promieniu 30 stóp od ciebie muszą wykonać rzut obronny na Kondycję.",
-      "W przypadku nieudanego rzutu obronnego każde stworzenie otrzymuje {@damage 4d12} obrażenia od trucizny i pozostaje {@condition poisoned} do końca twojej następnej tury. Po udanym rzucie obronnym istota otrzymuje o połowę mniejsze obrażenia i nie staje się {@condition poisoned||zatrutym}."
+      "W przypadku nieudanego rzutu obronnego każde stworzenie otrzymuje {@damage 4d12} obrażenia od trucizny i pozostaje {@condition poisoned||Zatrute} do końca twojej następnej tury. Po udanym rzucie obronnym istota otrzymuje o połowę mniejsze obrażenia i nie staje się {@condition poisoned||zatrutym}."
     ],
     "entriesHigherLevel": [
       {
@@ -661,6 +752,7 @@
   "vitriol-ichor": {
     "name": "Witriol Ichor",
     "subtitle": "Transmutacja czwartego poziomu",
+    "components": "W, S, M (fiolka kwasu azotowego i flakon wody)",
     "classes": [
       "Aptekarz"
     ],
@@ -680,12 +772,13 @@
   "acid-rain": {
     "name": "Kwaśny deszcz",
     "subtitle": "Zaklęcie piątego poziomu",
+    "components": "W, S, M (szczypta siarki i mielony węgiel)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Dopóki zaklęcie się nie skończy, kwaśny deszcz spada w wysokim na 40 stóp cylindrze o promieniu 40 stóp, którego środek znajduje się w wybranym przez ciebie punkcie w zasięgu. Obszar jest lekko zasłonięty, a odsłonięte płomienie w tym obszarze zgaszone.",
-      "Na ziemi w okolicy gromadzą się baseny chemiczne, co utrudnia teren. Kiedy stworzenie wejdzie na obszar działania zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, otrzymuje obrażenia od kwasu {@damage 3d6} i musi wykonać rzut obronny na Zręczność. W przypadku nieudanego zapisu, {@condition prone} wpada do basenów, zadając dodatkowe obrażenia od kwasu {@damage 3d6}."
+      "Dopóki zaklęcie się nie skończy, kwaśny deszcz spada w wysokim na 40 stóp walcu o promieniu 40 stóp, którego środek znajduje się w wybranym przez ciebie punkcie w zasięgu. Obszar jest lekko zasłonięty, a odsłonięte płomienie w tym obszarze zgaszone.",
+      "Na ziemi w okolicy gromadzą się baseny chemiczne, co utrudnia teren. Kiedy stworzenie wejdzie na obszar działania zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, otrzymuje obrażenia od kwasu {@damage 3d6} i musi wykonać rzut obronny na Zręczność. W przypadku niepowodzenia wpada {@condition prone||Powalone} do kałuży i otrzymuje dodatkowe {@damage 3d6} obrażeń od kwasu."
     ],
     "entriesHigherLevel": [
       {
@@ -700,6 +793,7 @@
   "nerve-gas": {
     "name": "Gaz nerwowy",
     "subtitle": "Nekromancja piątego poziomu",
+    "components": "W, S, M (próbki fosforanu i chloru zmieszane z kroplą czystego alkoholu)",
     "classes": [
       "Aptekarz"
     ],
@@ -709,7 +803,7 @@
     "entries": [
       "Tworzysz kulę toksycznej mgły o promieniu 10 stóp, skupioną w wybranym przez ciebie punkcie w zasięgu. Mgła rozprzestrzenia się po zakrętach.",
       "Trwa przez cały czas trwania zaklęcia lub do chwili, gdy silny wiatr rozproszy mgłę, kończąc zaklęcie. Obszar mgły jest mocno zasłonięty.",
-      "Kiedy stworzenie wejdzie na obszar zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje obrażenia psychiczne {@damage 3d6} i do początku swojej następnej tury zmienia się w {@condition stunned}. Po udanym rzucie obronnym stworzenie otrzymuje o połowę mniejsze obrażenia i nie jest {@condition stunned}. Stworzenia są dotknięte nawet wtedy, gdy wstrzymują oddech lub nie muszą oddychać."
+      "Kiedy stworzenie wejdzie na obszar zaklęcia po raz pierwszy w swojej turze lub rozpocznie tam swoją turę, musi wykonać rzut obronny na Inteligencję. W przypadku nieudanego rzutu obronnego, istota otrzymuje obrażenia psychiczne {@damage 3d6} i do początku swojej następnej tury jest {@condition stunned||Oszołomiona}. Po udanym rzucie obronnym stworzenie otrzymuje o połowę mniejsze obrażenia i nie jest {@condition stunned||Oszołomione}. Stworzenia są dotknięte nawet wtedy, gdy wstrzymują oddech lub nie muszą oddychać."
     ],
     "entriesHigherLevel": [
       {
@@ -724,6 +818,7 @@
   "septic-shock": {
     "name": "Wstrząs septyczny",
     "subtitle": "Nekromancja piątego poziomu",
+    "components": "W, S, M (kawałek zgniłej wątroby)",
     "classes": [
       "Aptekarz"
     ],
@@ -732,18 +827,19 @@
     ],
     "entries": [
       "Wybierz istotę, którą widzisz w zasięgu, a która nie ma jeszcze wszystkich punktów wytrzymałości. Zarażasz rany celu gnijącymi bakteriami. Cel musi wykonać rzut obronny na Kondycję.",
-      "Jeśli pozostało mu mniej niż połowa maksymalnych punktów wytrzymałości, wykonuje rzut obronny z utrudnieniem. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia nekrotyczne {@damage 10d8} i zyskuje 1 poziom {@condition exhaustion}. Przy udanym rzucie zadaje o połowę mniejsze obrażenia i nie zyskuje żadnych poziomów {@condition exhaustion}."
+      "Jeśli pozostało mu mniej niż połowa maksymalnych punktów wytrzymałości, wykonuje rzut obronny z utrudnieniem. W przypadku nieudanego rzutu obronnego cel otrzymuje obrażenia nekrotyczne {@damage 10d8} i zyskuje 1 poziom {@condition exhaustion||Wyczerpania}. Przy udanym rzucie zadaje o połowę mniejsze obrażenia i nie zyskuje żadnych poziomów {@condition exhaustion||Wyczerpania}."
     ]
   },
   "toxic-barrage": {
     "name": "Toksyczna zapora",
     "subtitle": "Zaklęcie piątego poziomu",
+    "components": "W, S, M (cztery muchomory zielonawe)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
       "Tworzysz cztery promienie czystej trucizny i rzucasz nimi w cele w zasięgu. Można nimi rzucić w jeden lub kilka celów.",
-      "Wykonaj atak zaklęciem dystansowym dla każdego promienia. Po trafieniu cel otrzymuje {@damage 3d6} obrażenia od trucizny. Jeśli cel zostanie trafiony jednym lub większą liczbą tych promieni, musi wykonać rzut obronny na Kondycję. W przypadku nieudanego zapisu celem jest {@condition poisoned} przez 1 minutę. Podczas {@condition poisoned} w ten sposób cel może powtórzyć rzut obronny na koniec każdej swojej tury. W przypadku powodzenia nie jest to już {@condition poisoned}."
+      "Wykonaj atak zaklęciem dystansowym dla każdego promienia. Po trafieniu cel otrzymuje {@damage 3d6} obrażenia od trucizny. Jeśli cel zostanie trafiony jednym lub większą liczbą tych promieni, musi wykonać rzut obronny na Kondycję. W przypadku niepowodzenia cel jest {@condition poisoned} przez 1 minutę. Będąc {@condition poisoned||Zatrutym} w ten sposób cel może powtórzyć rzut obronny na koniec każdej swojej tury. W przypadku powodzenia nie jest już {@condition poisoned}."
     ],
     "entriesHigherLevel": [
       {
@@ -758,12 +854,13 @@
   "mephitic-vapors": {
     "name": "Opary mefitu",
     "subtitle": "Zaklęcie szóstego poziomu",
+    "components": "W, S, M (fiolka chloru)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Oblewasz obszar o promieniu 20 stóp, wyśrodkowany w punkcie, który widzisz w zasięgu, gryzącym śluzem, który pozostaje przez czas trwania zaklęcia. Obszar staje się trudnym terenem i każde stworzenie znajdujące się całkowicie w tym obszarze ma postać {@condition blinded} i nie może reagować.",
-      "Istota, która rozpoczyna swoją turę na tym obszarze, musi zdać rzut obronny na Kondycję lub otrzymać {@damage 2d8} obrażenia od trucizny i {@damage 2d8} obrażenia od kwasu i zyskać jeden poziom {@condition exhaustion}."
+      "Oblewasz obszar o promieniu 20 stóp, wyśrodkowany w punkcie, który widzisz w zasięgu, gryzącym śluzem, który pozostaje przez czas trwania zaklęcia. Obszar staje się trudnym terenem i każde stworzenie znajdujące się całkowicie w tym obszarze jest {@condition blinded||Oślepione} i nie może używać reakcji.",
+      "Istota, która rozpoczyna swoją turę na tym obszarze, musi zdać rzut obronny na Kondycję lub otrzymać {@damage 2d8} obrażenia od trucizny i {@damage 2d8} obrażenia od kwasu i zyskać jeden poziom {@condition exhaustion||Wyczerpania}."
     ],
     "entriesHigherLevel": [
       {
@@ -778,6 +875,7 @@
   "vile-necrosis": {
     "name": "Podła Nekroza",
     "subtitle": "Nekromancja szóstego poziomu",
+    "components": "W, S, M (fiolka skrzepniętej krwi)",
     "classes": [
       "Aptekarz"
     ],
@@ -791,6 +889,7 @@
   "grievous-wounds": {
     "name": "Ciężkie Rany",
     "subtitle": "Nekromancja siódmego poziomu",
+    "components": "W, S, M (igła i kilka szwów)",
     "classes": [
       "Aptekarz"
     ],
@@ -801,6 +900,7 @@
   "miasma": {
     "name": "Miazmat",
     "subtitle": "Przywołanie siódmego poziomu",
+    "components": "W, S, M (świeżo zerwana raflezja)",
     "classes": [
       "Aptekarz"
     ],
@@ -823,12 +923,13 @@
   "pandemic": {
     "name": "Pandemia",
     "subtitle": "Przywołanie 9 poziomu",
+    "components": "W, S, M (cuchnące truchło szczura zarazy)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
       "Zarażasz jedno stworzenie, które widzisz w zasięgu, śmiertelną i wysoce zakaźną chorobą, która trwa do czasu, aż zostanie wyleczona poprzez większą regenerację, uzdrowienie lub życzenie. Inne zaklęcia i efekty magiczne usuwające choroby nie leczą infekcji spowodowanej tym zaklęciem.",
-      "Zarażone stworzenie musi wykonać rzut obronny na Kondycję na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego otrzymuje obrażenia nekrotyczne {@damage 10d8} i do początku swojej następnej tury zmienia się w {@condition incapacitated}. Przy udanym zapisie zadaje o połowę mniejsze obrażenia i nie jest to {@condition incapacitated}. Zarażona istota musi wykonać rzut obronny na początku każdej swojej tury, aż do śmierci lub wyleczenia.",
+      "Zarażone stworzenie musi wykonać rzut obronny na Kondycję na początku każdej swojej tury. W przypadku nieudanego rzutu obronnego otrzymuje obrażenia nekrotyczne {@damage 10d8} i do początku swojej następnej tury jest {@condition incapacitated}. Przy udanym rzucie obronnym otrzymuje o połowę mniejsze obrażenia i nie jest {@condition incapacitated}. Zarażona istota musi wykonać rzut obronny na początku każdej swojej tury, aż do śmierci lub wyleczenia.",
       "Stworzenie, które rozpoczyna swoją turę w promieniu 10 stóp od stworzenia zarażonego tym zaklęciem, musi wykonać rzut obronny na Kondycję.",
       "W przypadku nieudanego rzutu obronnego, ta istota zaraża się infekcją.",
       "Kiedy rzucasz zaklęcie, możesz wybrać siebie i maksymalnie osiem innych stworzeń, które nie będą dotknięte infekcją spowodowaną rzuceniem tego zaklęcia."
@@ -837,6 +938,7 @@
   "touch-of-death": {
     "name": "Dotyk Śmierci",
     "subtitle": "Nekromancja 9. poziomu",
+    "components": "W, S, M (palec wiedźmy)",
     "classes": [
       "Aptekarz"
     ],
@@ -849,17 +951,19 @@
   "breath-of-nightshade": {
     "name": "Oddech Nocnego Cienia",
     "subtitle": "Zaklęcie ósmego poziomu",
+    "components": "W, S, M (para kwiatów pokrzyku wilczej jagody)",
     "classes": [
       "Aptekarz"
     ],
     "entries": [
-      "Wydychasz 60-stopowy stożek śmiercionośnej trucizny. Każde stworzenie na obszarze, w którym rzucasz zaklęcie, musi wykonać rzut obronny na Kondycję. W przypadku nieudanego zapisu stworzenie staje się {@condition poisoned||zatrutym} na 1 godzinę. Podczas gdy {@condition poisoned} jest pod wpływem tego zaklęcia, stworzeniem jest {@condition paralyzed}.",
+      "Wydychasz 60-stopowy stożek śmiercionośnej trucizny. Każde stworzenie na obszarze, w którym rzucasz zaklęcie, musi wykonać rzut obronny na Kondycję. W przypadku niepowodzenia stworzenie staje się {@condition poisoned||zatrutym} na 1 godzinę. Dopóki jest {@condition poisoned||Zatrute} przez to zaklęcie, stworzenie jest {@condition paralyzed||Sparaliżowane}.",
       "Zaklęcie kończy się, jeśli dotknięta istota otrzyma jakiekolwiek obrażenia."
     ]
   },
   "plague-wind": {
     "name": "Plaga Wiatru",
     "subtitle": "Zaklęcie ósmego poziomu",
+    "components": "W, S, M (śluz ghula)",
     "classes": [
       "Aptekarz"
     ],

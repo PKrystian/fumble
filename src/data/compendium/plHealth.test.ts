@@ -573,7 +573,8 @@ describe('pl translation health', () => {
       for (const entry of Object.values(overlay)) {
         if (entry.creatureType) {
           const base = entry.creatureType.replace(/\s*\(.*\)$/, '').trim();
-          if (!TYPES.has(base)) badTypes.push(entry.creatureType);
+          if (!base.split(' lub ').every((part) => TYPES.has(part)))
+            badTypes.push(entry.creatureType);
         }
         if (entry.size) {
           for (const word of entry.size.split(' '))

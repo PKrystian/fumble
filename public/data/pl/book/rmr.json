@@ -97,7 +97,7 @@
           ]
         },
         "Grając w D&D, wcielasz się w poszukiwacza przygód: utalentowanego wojownika, pobożnego kapłana, śmiercionośnego łotrzyka lub czarodzieja rzucającego zaklęcia. (Karty postaci zawarte w tym zestawie opisują pięciu bohaterów, na początek.) Z kilkoma przyjaciółmi i odrobiną wyobraźni wyruszasz na wielkie wyprawy i śmiałe przygody, sprawdzając się w obliczu szeregu wyzwań i krwiożerczych potworów.",
-        "Jeden z graczy wciela się w Mistrza Gry, głównego narratora i sędziego w grze. MG jest odpowiedzialny za przygodę, która pojawia się w książce przygodowej, podczas gdy bohaterowie radzą sobie z niebezpieczeństwami związanymi z przygodą i decydują, gdzie eksplorować. MG może opisać wejście do zrujnowanego zamku, a gracze decydują, czego chcą od swoich poszukiwaczy przygód. Czy odważnie podejdą do upadłej bramy, czy też spróbują się podkraść, na wypadek gdyby ktoś patrzył przez szczeliny strzał? Okrążyć zamek w poszukiwaniu innego wejścia? A może rzucić zaklęcie, aby ukryć się w niewidzialności?",
+        "Jeden z graczy wciela się w Mistrza Gry, głównego narratora i sędziego w grze. Ty prowadzisz przygodę, opisaną w książce przygody, a postacie pokonują jej zagrożenia i decydują, dokąd iść. MG może opisać wejście do zrujnowanego zamku, a gracze decydują, czego chcą od swoich poszukiwaczy przygód. Czy odważnie podejdą do upadłej bramy, czy też spróbują się podkraść, na wypadek gdyby ktoś patrzył przez szczeliny strzał? Okrążyć zamek w poszukiwaniu innego wejścia? A może rzucić zaklęcie, aby ukryć się w niewidzialności?",
         {
           "type": "inset",
           "id": "007",
@@ -114,7 +114,7 @@
               "credit": "Troy Little"
             },
             "{@comicH3 Tak i nie.}",
-            "{@comic Bycie Mistrzem Podziemi to wszystko, ale to duż {@i więcej} niż to.}",
+            "{@comic Bycie Mistrzem Gry to wszystko, ale to duż {@i więcej} niż to.}",
             "{@comic {@comicH1 gra w D&D jest dobra, ale gra wymaga całkowitego obciążenia, Morty!}}",
             "{@comic T-y-możesz zostać {@comicH3 Bóg}, Morty. Kontrolujesz poziom i pion. Mówisz graczom, co się dzieje, a potem zabawiasz ich tyłki swoim {@i blask}, Morty. Przez cały czas możesz poczuć, jak to jest być {@comicH3 Ja}. Jestem teraz twoim nauczycielem. Szkoła ci tu nie pomoże. Szkoła to {@i więzienie}. Dziewięćdziesiąt dwa procent ras we wszechświecie nawet nie wierzy w szkoły - ponieważ wiedzą. Oni już wiedzą.}",
             "{@comic Tak czy inaczej, chodzi o to, że Mistrz Gry tu rządzi, a ponieważ nie chcę, żeby ten łysiejący łajdak z {@b rysunek} znowu z nami zadzierał, oznacza to, że rządzi {@comicH3 I'm}. O-o-lub jeśli czytasz teraz tę książkę, co robisz, jeśli widzisz te słowa, to {@i jesteś} rządzi! {@b {@i {@comicH4 TY}!}} Całkowicie po prostu {@i zastępowany} cię mocą Greyhawka, czy czymkolwiek to jest.}"
@@ -235,7 +235,7 @@
               "style": "comic-speaker"
             },
             "Następnie przejrzyj resztę tej książki. Nie musisz zapamiętywać wszystkiego przed pierwszą grą, ale pomocne będzie, jeśli będziesz wiedział, gdzie znaleźć zasady podczas gry. Następnie zapoznaj się z przygodą i będziesz gotowy, aby zebrać znajomych do wspólnej zabawy.",
-            "Każdy gracz wybiera jedną postać z {@adventure five options included|RMBRE|0}. Zadaniem graczy jest przekształcenie tych pozbawionych kości postaci w ludzi poprzez nadanie im imion, opisanie ich wyglądu i ożywienie ich podczas przechodzenia przez przygodę. Jeśli masz więcej niż pięciu graczy, dopuszczalne jest, aby dwóch graczy korzystało z tej samej postaci, pod warunkiem, że różnią się one szczegółami postaci; jednym kapłanem może być wesoła kobieta imieniem Sefris, drugim zaś surowy mężczyzna imieniem Albric.",
+            "Każdy gracz wybiera jedną postać z {@adventure pięciu dołączonych|RMBRE|0}. Zadaniem graczy jest przekształcenie tych pozbawionych kości postaci w ludzi poprzez nadanie im imion, opisanie ich wyglądu i ożywienie ich podczas przechodzenia przez przygodę. Jeśli masz więcej niż pięciu graczy, dopuszczalne jest, aby dwóch graczy korzystało z tej samej postaci, pod warunkiem, że różnią się one szczegółami postaci; jednym kapłanem może być wesoła kobieta imieniem Sefris, drugim zaś surowy mężczyzna imieniem Albric.",
             {
               "type": "inset",
               "id": "00d",
@@ -869,9 +869,9 @@
                     {
                       "type": "list",
                       "items": [
-                        "Próbujesz wspiąć się na stromy lub śliski klif, uniknąć zagrożeń podczas wspinania się po ścianie lub przylgnąć do powierzchni, gdy coś próbuje cię zrzucić.",
+                        "Próbujesz wspiąć się na stromą lub śliską skałę, unikasz zagrożeń podczas wspinania się po ścianie lub trzymasz się powierzchni, gdy coś próbuje cię z niej strącić.",
                         "Próbujesz skoczyć na niezwykle dużą odległość lub wykonać akrobację w trakcie skoku.",
-                        "Masz trudności z pływaniem lub utrzymaniem się na powierzchni w zdradliwych prądach, wzburzonych falach lub obszarach porośniętych gęstymi wodorostami. Lub inne stworzenie próbuje wepchnąć lub wciągnąć cię pod wodę lub w inny sposób przeszkodzić ci w pływaniu.",
+                        "Zmagasz się z pływaniem lub utrzymaniem się na powierzchni w niebezpiecznych prądach, wzburzonych przez sztorm falach lub w gęstych wodorostach. Albo inna istota próbuje wciągnąć cię pod wodę, wypchnąć lub w inny sposób przeszkodzić ci w pływaniu.",
                         "{@comic Masz naprawdę zły dzień i musisz wsadzić sobie potwora w tyłek, i musisz go wyrwać, Morty. Trzeba brutalnej siły. Nie możesz tam zostawić śluzowatego potwora, Morty. Zrobi gniazdo.}"
                       ]
                     }
@@ -1092,7 +1092,7 @@
               "page": 13,
               "id": "03e",
               "entries": [
-                "Inteligencja mierzy bystrość umysłu, siłę zapamiętywania i zdolność rozumowania. Test Inteligencji ma zastosowanie, gdy musisz skorzystać z logiki, wykształcenia, pamięci lub rozumowania dedukcyjnego. Umiejętności {@skill Arcana}, {@skill History}, {@skill Investigation}, {@skill Nature} i {@skill Religion} odzwierciedlają uzdolnienia w określonych rodzajach testów Inteligencji.",
+                "Inteligencja mierzy bystrość umysłu, siłę zapamiętywania i zdolność rozumowania. Test Inteligencji przydaje się, gdy musisz odwołać się do logiki, wykształcenia, pamięci lub dedukcji. Umiejętności {@skill Arcana}, {@skill History}, {@skill Investigation}, {@skill Nature} i {@skill Religion} odzwierciedlają uzdolnienia w określonych rodzajach testów Inteligencji.",
                 {
                   "type": "entries",
                   "name": "Wiedza tajemna",
@@ -1351,7 +1351,7 @@
                   "page": 15,
                   "id": "053",
                   "entries": [
-                    "Twoja charyzma ({@skill Performance}) określa, jak dobrze możesz zachwycić publiczność muzyką, tańcem, grą aktorską, opowiadaniem historii lub inną formą rozrywki."
+                    "Test Charyzmy ({@skill Performance||Występy}) określa, jak dobrze potrafisz zachwycić publiczność muzyką, tańcem, aktorstwem, opowieścią lub inną formą rozrywki."
                   ]
                 },
                 {
@@ -1439,7 +1439,7 @@
           "style": "comic-speaker"
         },
         "Następnie przejrzyj resztę tej książki. Nie musisz zapamiętywać wszystkiego przed pierwszą grą, ale pomocne będzie, jeśli będziesz wiedział, gdzie znaleźć zasady podczas gry. Następnie zapoznaj się z przygodą i będziesz gotowy, aby zebrać znajomych do wspólnej zabawy.",
-        "Każdy gracz wybiera jedną postać z {@adventure five options included|RMBRE|0}. Zadaniem graczy jest przekształcenie tych pozbawionych kości postaci w ludzi poprzez nadanie im imion, opisanie ich wyglądu i ożywienie ich podczas przechodzenia przez przygodę. Jeśli masz więcej niż pięciu graczy, dopuszczalne jest, aby dwóch graczy korzystało z tej samej postaci, pod warunkiem, że różnią się one szczegółami postaci; jednym kapłanem może być wesoła kobieta imieniem Sefris, drugim zaś surowy mężczyzna imieniem Albric.",
+        "Każdy gracz wybiera jedną postać z {@adventure pięciu dołączonych|RMBRE|0}. Zadaniem graczy jest przekształcenie tych pozbawionych kości postaci w ludzi poprzez nadanie im imion, opisanie ich wyglądu i ożywienie ich podczas przechodzenia przez przygodę. Jeśli masz więcej niż pięciu graczy, dopuszczalne jest, aby dwóch graczy korzystało z tej samej postaci, pod warunkiem, że różnią się one szczegółami postaci; jednym kapłanem może być wesoła kobieta imieniem Sefris, drugim zaś surowy mężczyzna imieniem Albric.",
         {
           "type": "inset",
           "id": "00d",
@@ -2403,9 +2403,9 @@
                 {
                   "type": "list",
                   "items": [
-                    "Próbujesz wspiąć się na stromy lub śliski klif, uniknąć zagrożeń podczas wspinania się po ścianie lub przylgnąć do powierzchni, gdy coś próbuje cię zrzucić.",
+                    "Próbujesz wspiąć się na stromą lub śliską skałę, unikasz zagrożeń podczas wspinania się po ścianie lub trzymasz się powierzchni, gdy coś próbuje cię z niej strącić.",
                     "Próbujesz skoczyć na niezwykle dużą odległość lub wykonać akrobację w trakcie skoku.",
-                    "Masz trudności z pływaniem lub utrzymaniem się na powierzchni w zdradliwych prądach, wzburzonych falach lub obszarach porośniętych gęstymi wodorostami. Lub inne stworzenie próbuje wepchnąć lub wciągnąć cię pod wodę lub w inny sposób przeszkodzić ci w pływaniu.",
+                    "Zmagasz się z pływaniem lub utrzymaniem się na powierzchni w niebezpiecznych prądach, wzburzonych przez sztorm falach lub w gęstych wodorostach. Albo inna istota próbuje wciągnąć cię pod wodę, wypchnąć lub w inny sposób przeszkodzić ci w pływaniu.",
                     "{@comic Masz naprawdę zły dzień i musisz wsadzić sobie potwora w tyłek, i musisz go wyrwać, Morty. Trzeba brutalnej siły. Nie możesz tam zostawić śluzowatego potwora, Morty. Zrobi gniazdo.}"
                   ]
                 }
@@ -2626,7 +2626,7 @@
           "page": 13,
           "id": "03e",
           "entries": [
-            "Inteligencja mierzy bystrość umysłu, siłę zapamiętywania i zdolność rozumowania. Test Inteligencji ma zastosowanie, gdy musisz skorzystać z logiki, wykształcenia, pamięci lub rozumowania dedukcyjnego. Umiejętności {@skill Arcana}, {@skill History}, {@skill Investigation}, {@skill Nature} i {@skill Religion} odzwierciedlają uzdolnienia w określonych rodzajach testów Inteligencji.",
+            "Inteligencja mierzy bystrość umysłu, siłę zapamiętywania i zdolność rozumowania. Test Inteligencji przydaje się, gdy musisz odwołać się do logiki, wykształcenia, pamięci lub dedukcji. Umiejętności {@skill Arcana}, {@skill History}, {@skill Investigation}, {@skill Nature} i {@skill Religion} odzwierciedlają uzdolnienia w określonych rodzajach testów Inteligencji.",
             {
               "type": "entries",
               "name": "Wiedza tajemna",
@@ -2885,7 +2885,7 @@
               "page": 15,
               "id": "053",
               "entries": [
-                "Twoja charyzma ({@skill Performance}) określa, jak dobrze możesz zachwycić publiczność muzyką, tańcem, grą aktorską, opowiadaniem historii lub inną formą rozrywki."
+                "Test Charyzmy ({@skill Performance||Występy}) określa, jak dobrze potrafisz zachwycić publiczność muzyką, tańcem, aktorstwem, opowieścią lub inną formą rozrywki."
               ]
             },
             {
@@ -3538,9 +3538,9 @@
             {
               "type": "list",
               "items": [
-                "Próbujesz wspiąć się na stromy lub śliski klif, uniknąć zagrożeń podczas wspinania się po ścianie lub przylgnąć do powierzchni, gdy coś próbuje cię zrzucić.",
+                "Próbujesz wspiąć się na stromą lub śliską skałę, unikasz zagrożeń podczas wspinania się po ścianie lub trzymasz się powierzchni, gdy coś próbuje cię z niej strącić.",
                 "Próbujesz skoczyć na niezwykle dużą odległość lub wykonać akrobację w trakcie skoku.",
-                "Masz trudności z pływaniem lub utrzymaniem się na powierzchni w zdradliwych prądach, wzburzonych falach lub obszarach porośniętych gęstymi wodorostami. Lub inne stworzenie próbuje wepchnąć lub wciągnąć cię pod wodę lub w inny sposób przeszkodzić ci w pływaniu.",
+                "Zmagasz się z pływaniem lub utrzymaniem się na powierzchni w niebezpiecznych prądach, wzburzonych przez sztorm falach lub w gęstych wodorostach. Albo inna istota próbuje wciągnąć cię pod wodę, wypchnąć lub w inny sposób przeszkodzić ci w pływaniu.",
                 "{@comic Masz naprawdę zły dzień i musisz wsadzić sobie potwora w tyłek, i musisz go wyrwać, Morty. Trzeba brutalnej siły. Nie możesz tam zostawić śluzowatego potwora, Morty. Zrobi gniazdo.}"
               ]
             }
@@ -3558,9 +3558,9 @@
         {
           "type": "list",
           "items": [
-            "Próbujesz wspiąć się na stromy lub śliski klif, uniknąć zagrożeń podczas wspinania się po ścianie lub przylgnąć do powierzchni, gdy coś próbuje cię zrzucić.",
+            "Próbujesz wspiąć się na stromą lub śliską skałę, unikasz zagrożeń podczas wspinania się po ścianie lub trzymasz się powierzchni, gdy coś próbuje cię z niej strącić.",
             "Próbujesz skoczyć na niezwykle dużą odległość lub wykonać akrobację w trakcie skoku.",
-            "Masz trudności z pływaniem lub utrzymaniem się na powierzchni w zdradliwych prądach, wzburzonych falach lub obszarach porośniętych gęstymi wodorostami. Lub inne stworzenie próbuje wepchnąć lub wciągnąć cię pod wodę lub w inny sposób przeszkodzić ci w pływaniu.",
+            "Zmagasz się z pływaniem lub utrzymaniem się na powierzchni w niebezpiecznych prądach, wzburzonych przez sztorm falach lub w gęstych wodorostach. Albo inna istota próbuje wciągnąć cię pod wodę, wypchnąć lub w inny sposób przeszkodzić ci w pływaniu.",
             "{@comic Masz naprawdę zły dzień i musisz wsadzić sobie potwora w tyłek, i musisz go wyrwać, Morty. Trzeba brutalnej siły. Nie możesz tam zostawić śluzowatego potwora, Morty. Zrobi gniazdo.}"
           ]
         }
@@ -3918,7 +3918,7 @@
       "page": 13,
       "id": "03e",
       "entries": [
-        "Inteligencja mierzy bystrość umysłu, siłę zapamiętywania i zdolność rozumowania. Test Inteligencji ma zastosowanie, gdy musisz skorzystać z logiki, wykształcenia, pamięci lub rozumowania dedukcyjnego. Umiejętności {@skill Arcana}, {@skill History}, {@skill Investigation}, {@skill Nature} i {@skill Religion} odzwierciedlają uzdolnienia w określonych rodzajach testów Inteligencji.",
+        "Inteligencja mierzy bystrość umysłu, siłę zapamiętywania i zdolność rozumowania. Test Inteligencji przydaje się, gdy musisz odwołać się do logiki, wykształcenia, pamięci lub dedukcji. Umiejętności {@skill Arcana}, {@skill History}, {@skill Investigation}, {@skill Nature} i {@skill Religion} odzwierciedlają uzdolnienia w określonych rodzajach testów Inteligencji.",
         {
           "type": "entries",
           "name": "Wiedza tajemna",
@@ -4393,7 +4393,7 @@
           "page": 15,
           "id": "053",
           "entries": [
-            "Twoja charyzma ({@skill Performance}) określa, jak dobrze możesz zachwycić publiczność muzyką, tańcem, grą aktorską, opowiadaniem historii lub inną formą rozrywki."
+            "Test Charyzmy ({@skill Performance||Występy}) określa, jak dobrze potrafisz zachwycić publiczność muzyką, tańcem, aktorstwem, opowieścią lub inną formą rozrywki."
           ]
         },
         {
@@ -4441,7 +4441,7 @@
       "page": 15,
       "id": "053",
       "entries": [
-        "Twoja charyzma ({@skill Performance}) określa, jak dobrze możesz zachwycić publiczność muzyką, tańcem, grą aktorską, opowiadaniem historii lub inną formą rozrywki."
+        "Test Charyzmy ({@skill Performance||Występy}) określa, jak dobrze potrafisz zachwycić publiczność muzyką, tańcem, aktorstwem, opowieścią lub inną formą rozrywki."
       ]
     },
     "0:054": {
@@ -4736,7 +4736,7 @@
                   "page": 19,
                   "id": "063",
                   "entries": [
-                    "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją premiową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
+                    "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją dodatkową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
                     "Możesz wykonać tylko jedną akcję dodatkową w swojej turze, więc musisz wybrać, z której akcji dodatkowej skorzystasz, jeśli masz więcej niż jedną dostępną.",
                     "Ty decydujesz, kiedy wykonać akcję dodatkową w trakcie tury, chyba że określono czas wykonania akcji dodatkowej.",
                     {
@@ -4779,10 +4779,10 @@
                   "page": 19,
                   "id": "065",
                   "entries": [
-                    "Twoja tura może obejmować różnorodne rozkwity, które nie wymagają ani twojej akcji, ani ruchu.",
-                    "Możesz komunikować się, jak tylko potrafisz, za pomocą krótkich wypowiedzi i gestów, gdy nadejdzie twoja kolej.",
-                    "Możesz także bezpłatnie wchodzić w interakcję z jednym obiektem lub elementem otoczenia, podczas ruchu lub akcji. Na przykład możesz otworzyć drzwi podczas ruchu, gdy zbliżasz się do wroga, lub możesz wyciągnąć broń w ramach tej samej akcji, której używasz do ataku.",
-                    "Jeśli chcesz wejść w interakcję z drugim obiektem, musisz użyć swojej akcji. Użycie niektórych magicznych przedmiotów i innych obiektów specjalnych zawsze wymaga akcji, jak podano w ich opisach.",
+                    "Twoja tura może obejmować różne dodatkowe czynności, które nie wymagają ani twojej akcji, ani twojego ruchu.",
+                    "Możesz komunikować się w dowolny sposób, na jaki cię stać, poprzez krótkie wypowiedzi i gesty, wykonując swoją turę.",
+                    "Możesz również za darmo wejść w interakcję z jednym przedmiotem lub elementem otoczenia, podczas swojego ruchu lub akcji. Możesz na przykład otworzyć drzwi podczas ruchu, kierując się na wroga, albo dobyć broni w ramach tej samej akcji, którą wykorzystujesz do ataku.",
+                    "Jeśli chcesz wejść w interakcję z drugim przedmiotem, musisz użyć swojej akcji. Niektóre magiczne przedmioty i inne specjalne obiekty zawsze wymagają akcji do użycia, zgodnie z ich opisami.",
                     "MG może wymagać od ciebie użycia akcji na dowolną z tych czynności, gdy wymaga ona szczególnej ostrożności lub stanowi nietypową przeszkodę. Na przykład MG może zasadnie oczekiwać, że użyjesz akcji, by otworzyć zacięte drzwi lub obrócić korbę, by opuścić most zwodzony.",
                     {
                       "type": "inset",
@@ -5017,7 +5017,7 @@
               "id": "074",
               "entries": [
                 "Kiedy weźmiesz {@action Dash} akcji, zyskujesz dodatkowy ruch w bieżącej turze. Wzrost jest równy twojej szybkości, po zastosowaniu jakichkolwiek modyfikatorów. Na przykład przy prędkości 30 stóp możesz w swojej turze przesunąć się do 60 stóp, jeśli wykonasz doskok.",
-                "Wszelki wzrost lub spadek twojej prędkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja prędkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
+                "Wszelki wzrost lub spadek twojej szybkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja szybkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
               ]
             },
             {
@@ -5067,7 +5067,7 @@
               "id": "078",
               "entries": [
                 "Możesz pomóc innemu stworzeniu w wykonaniu zadania. Kiedy weźmiesz {@action Help} akcję, istota, której pomagasz, zyskuje przewagę w następnym teście cechy, który wykonuje w celu wykonania zadania, w którym pomagasz, pod warunkiem, że wykona test przed rozpoczęciem twojej następnej tury.",
-                "Alternatywnie możesz pomóc przyjaznemu stworowi w ataku na stwora znajdującego się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut ataku wykonywany jest z przewagą.",
+                "Alternatywnie możesz pomóc przyjaznemu stworzeniu w ataku na stworzenie znajdujące się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut ataku wykonywany jest z przewagą.",
                 {
                   "type": "inset",
                   "id": "079",
@@ -5107,7 +5107,7 @@
               "entries": [
                 "Czasami chcesz rzucić się na wroga lub zaczekać na konkretną okoliczność, zanim zaczniesz działać. Aby to zrobić, możesz wziąć {@action Ready} akcję w swojej turze, co pozwala ci działać na podstawie swojej reakcji przed rozpoczęciem następnej tury.",
                 "Najpierw decydujesz, jaka dostrzegalna okoliczność wywoła twoją reakcję. Następnie wybierasz akcję, którą wykonasz w odpowiedzi na ten wyzwalacz, lub decydujesz się przyspieszyć do swojej prędkości w odpowiedzi na to. Przykłady obejmują \"Jeśli kultysta nadepnie na zapadnię, pociągnę za dźwignię, która ją otworzy\" i {@highlight \"Jeśli goblin stanie obok mnie, odsunę się\".}",
-                "Gdy wystąpi wyzwalacz, możesz albo zareagować zaraz po zakończeniu wyzwalacza, albo zignorować go. Pamiętaj, że możesz wziąć tylko jedną reakcję na rundę.",
+                "Gdy wyzwalacz wystąpi, możesz podjąć swoją reakcję zaraz po jego zakończeniu lub zignorować wyzwalacz. Pamiętaj, że możesz wykonać tylko jedną reakcję na rundę.",
                 "Aby zaklęcie było gotowe, jego czas rzucania musi wynosić 1 akcję, a utrzymywanie magii zaklęcia do momentu uwolnienia go w wyniku reakcji wymaga koncentracji (wyjaśnione w {@book rozdziale 4|RMR|3}). Na przykład, jeśli koncentrujesz się na zaklęciu {@spell web} i masz gotowy {@spell magic missile}, twoje zaklęcie {@spell web} dobiegnie końca, a jeśli otrzymasz obrażenia przed uwolnieniem {@spell magic missile} swoją reakcją, twoja koncentracja może zostać zachwiana.",
                 {
                   "type": "inset",
@@ -5382,7 +5382,7 @@
               "page": 25,
               "id": "08e",
               "entries": [
-                "Podczas walki wszyscy nieustannie wypatrują, czy wrogowie nie opuszczą gardy. Rzadko kiedy możesz bezmyślnie przejść obok wrogów, nie narażając się na niebezpieczeństwo; prowokuje to atak okazyjny.",
+                "W walce każdy nieustannie wypatruje momentu, w którym wróg opuści gardę. Rzadko możesz przemknąć obok swoich przeciwników bez narażania się na niebezpieczeństwo; zrobienie tego prowokuje atak okazyjny.",
                 "Możesz wykonać atak okazyjny, gdy wrogie stworzenie, które widzisz, wyjdzie poza twój zasięg. Aby wykonać atak okazyjny, wykorzystujesz swoją reakcję do wykonania jednego ataku wręcz przeciwko prowokującemu stworzeniu. Atak przerywa ruch prowokującej istoty, następuje tuż przed tym, jak opuści ona twój zasięg.",
                 "Możesz uniknąć sprowokowania okazyjnego ataku, podejmując akcję {@action Disengage}. Nie prowokujesz także ataku okazyjnego, gdy się teleportujesz lub gdy ktoś lub coś cię poruszy bez użycia twojego ruchu, akcji lub reakcji. Na przykład, nie prowokujesz ataku okazyjnego, jeśli {@highlight eksplozja rzuca tobą} jest poza zasięgiem wroga lub jeśli grawitacja powoduje, że przelatujesz obok wroga.",
                 {
@@ -5413,7 +5413,7 @@
               "id": "090",
               "entries": [
                 "Kiedy weźmiesz {@action Attack} akcji i ataku lekką bronią do walki wręcz, którą trzymasz w jednej ręce, zyskujesz akcję dodatkową, której możesz użyć do ataku inną lekką bronią do walki wręcz, którą trzymasz w drugiej ręce. Nie dodajesz swojego modyfikatora cechy do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny.",
-                "Jeśli którakolwiek broń ma właściwość rzucania, możesz nią rzucić, zamiast wykonywać nią atak wręcz."
+                "Jeśli którakolwiek z broni posiada właściwość miotana, możesz rzucić tą bronią zamiast wykonywać nią atak wręcz."
               ]
             }
           ]
@@ -5505,7 +5505,7 @@
               "id": "096",
               "entries": [
                 "Punkty wytrzymałości reprezentują połączenie wytrzymałości fizycznej i psychicznej, woli życia i szczęścia. Stworzenia z większą liczbą punktów wytrzymałości są trudniejsze do zabicia. Ci, którzy mają mniej punktów wytrzymałości, są bardziej wrażliwi.",
-                "Aktualne punkty wytrzymałości stworzenia (zwykle zwane punktami wytrzymałości) mogą być dowolną liczbą, począwszy od maksymalnego punktu wytrzymałości stworzenia aż do 0. Liczba ta często się zmienia, gdy stworzenie otrzymuje obrażenia lub leczenie.",
+                "Aktualne punkty wytrzymałości stworzenia (zwykle zwane punktami wytrzymałości) mogą być dowolną liczbą, począwszy od maksimum punktów wytrzymałości stworzenia aż do 0. Liczba ta często się zmienia, gdy stworzenie otrzymuje obrażenia lub leczenie.",
                 "Ilekroć stworzenie otrzymuje obrażenia, obrażenia te są odejmowane od jego punktów wytrzymałości. Utrata punktów wytrzymałości nie ma wpływu na możliwości istoty, dopóki nie spadnie ona do 0 punktów wytrzymałości.",
                 {
                   "type": "inset",
@@ -5784,7 +5784,7 @@
                   "page": 30,
                   "id": "0a4",
                   "entries": [
-                    "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
+                    "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
                     {
                       "type": "inset",
                       "id": "0a5",
@@ -5888,7 +5888,7 @@
                       "page": 31,
                       "id": "0aa",
                       "entries": [
-                        "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości, ponosisz natychmiastową śmierć."
+                        "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości, ponosisz natychmiastową śmierć."
                       ]
                     }
                   ]
@@ -5899,8 +5899,8 @@
                   "page": 31,
                   "id": "0ab",
                   "entries": [
-                    "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie nie jest możliwe, stworzenie można przynajmniej ustabilizować, tak aby nie zginęło w wyniku nieudanego rzutu obronnego na śmierć.",
-                    "Możesz wykorzystać swoją akcję do udzielenia pierwszej pomocy {@condition unconscious} stworzenia i podjąć próbę jego ustabilizowania, co wymaga powodzenia w teście Mądrości ({@skill Medicine}) {@dc 10}.",
+                    "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie jest niedostępne, można przynajmniej ustabilizować stworzenie, by nie zabił go nieudany rzut obronny przeciw śmierci.",
+                    "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious||Nieprzytomnemu} stworzeniu i spróbować je ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o {@dc 10}.",
                     "Stworzenie {@b stabilny} nie wykonuje rzutów obronnych na śmierć, nawet jeśli ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious}. Stworzenie przestaje być stabilne i musi ponownie zacząć wykonywać rzuty obronne na śmierć, jeśli odniesie jakiekolwiek obrażenia. Stabilne stworzenie, które nie zostało wyleczone, odzyskuje 1 punkt wytrzymałości po godzinach {@dice 1d4}."
                   ]
                 }
@@ -6222,7 +6222,7 @@
               "page": 19,
               "id": "063",
               "entries": [
-                "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją premiową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
+                "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją dodatkową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
                 "Możesz wykonać tylko jedną akcję dodatkową w swojej turze, więc musisz wybrać, z której akcji dodatkowej skorzystasz, jeśli masz więcej niż jedną dostępną.",
                 "Ty decydujesz, kiedy wykonać akcję dodatkową w trakcie tury, chyba że określono czas wykonania akcji dodatkowej.",
                 {
@@ -6265,10 +6265,10 @@
               "page": 19,
               "id": "065",
               "entries": [
-                "Twoja tura może obejmować różnorodne rozkwity, które nie wymagają ani twojej akcji, ani ruchu.",
-                "Możesz komunikować się, jak tylko potrafisz, za pomocą krótkich wypowiedzi i gestów, gdy nadejdzie twoja kolej.",
-                "Możesz także bezpłatnie wchodzić w interakcję z jednym obiektem lub elementem otoczenia, podczas ruchu lub akcji. Na przykład możesz otworzyć drzwi podczas ruchu, gdy zbliżasz się do wroga, lub możesz wyciągnąć broń w ramach tej samej akcji, której używasz do ataku.",
-                "Jeśli chcesz wejść w interakcję z drugim obiektem, musisz użyć swojej akcji. Użycie niektórych magicznych przedmiotów i innych obiektów specjalnych zawsze wymaga akcji, jak podano w ich opisach.",
+                "Twoja tura może obejmować różne dodatkowe czynności, które nie wymagają ani twojej akcji, ani twojego ruchu.",
+                "Możesz komunikować się w dowolny sposób, na jaki cię stać, poprzez krótkie wypowiedzi i gesty, wykonując swoją turę.",
+                "Możesz również za darmo wejść w interakcję z jednym przedmiotem lub elementem otoczenia, podczas swojego ruchu lub akcji. Możesz na przykład otworzyć drzwi podczas ruchu, kierując się na wroga, albo dobyć broni w ramach tej samej akcji, którą wykorzystujesz do ataku.",
+                "Jeśli chcesz wejść w interakcję z drugim przedmiotem, musisz użyć swojej akcji. Niektóre magiczne przedmioty i inne specjalne obiekty zawsze wymagają akcji do użycia, zgodnie z ich opisami.",
                 "MG może wymagać od ciebie użycia akcji na dowolną z tych czynności, gdy wymaga ona szczególnej ostrożności lub stanowi nietypową przeszkodę. Na przykład MG może zasadnie oczekiwać, że użyjesz akcji, by otworzyć zacięte drzwi lub obrócić korbę, by opuścić most zwodzony.",
                 {
                   "type": "inset",
@@ -6496,7 +6496,7 @@
           "page": 19,
           "id": "063",
           "entries": [
-            "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją premiową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
+            "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją dodatkową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
             "Możesz wykonać tylko jedną akcję dodatkową w swojej turze, więc musisz wybrać, z której akcji dodatkowej skorzystasz, jeśli masz więcej niż jedną dostępną.",
             "Ty decydujesz, kiedy wykonać akcję dodatkową w trakcie tury, chyba że określono czas wykonania akcji dodatkowej.",
             {
@@ -6539,10 +6539,10 @@
           "page": 19,
           "id": "065",
           "entries": [
-            "Twoja tura może obejmować różnorodne rozkwity, które nie wymagają ani twojej akcji, ani ruchu.",
-            "Możesz komunikować się, jak tylko potrafisz, za pomocą krótkich wypowiedzi i gestów, gdy nadejdzie twoja kolej.",
-            "Możesz także bezpłatnie wchodzić w interakcję z jednym obiektem lub elementem otoczenia, podczas ruchu lub akcji. Na przykład możesz otworzyć drzwi podczas ruchu, gdy zbliżasz się do wroga, lub możesz wyciągnąć broń w ramach tej samej akcji, której używasz do ataku.",
-            "Jeśli chcesz wejść w interakcję z drugim obiektem, musisz użyć swojej akcji. Użycie niektórych magicznych przedmiotów i innych obiektów specjalnych zawsze wymaga akcji, jak podano w ich opisach.",
+            "Twoja tura może obejmować różne dodatkowe czynności, które nie wymagają ani twojej akcji, ani twojego ruchu.",
+            "Możesz komunikować się w dowolny sposób, na jaki cię stać, poprzez krótkie wypowiedzi i gesty, wykonując swoją turę.",
+            "Możesz również za darmo wejść w interakcję z jednym przedmiotem lub elementem otoczenia, podczas swojego ruchu lub akcji. Możesz na przykład otworzyć drzwi podczas ruchu, kierując się na wroga, albo dobyć broni w ramach tej samej akcji, którą wykorzystujesz do ataku.",
+            "Jeśli chcesz wejść w interakcję z drugim przedmiotem, musisz użyć swojej akcji. Niektóre magiczne przedmioty i inne specjalne obiekty zawsze wymagają akcji do użycia, zgodnie z ich opisami.",
             "MG może wymagać od ciebie użycia akcji na dowolną z tych czynności, gdy wymaga ona szczególnej ostrożności lub stanowi nietypową przeszkodę. Na przykład MG może zasadnie oczekiwać, że użyjesz akcji, by otworzyć zacięte drzwi lub obrócić korbę, by opuścić most zwodzony.",
             {
               "type": "inset",
@@ -6575,7 +6575,7 @@
       "page": 19,
       "id": "063",
       "entries": [
-        "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją premiową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
+        "Różne cechy klasowe, zaklęcia i inne zdolności pozwalają ci wykonać w swojej turze dodatkową akcję zwaną akcją dodatkową. Na przykład funkcja Przebiegłości pozwala łotrzykowi wykonać dodatkową akcję. Możesz wykonać akcję dodatkową tylko wtedy, gdy specjalna zdolność, zaklęcie lub inna cecha gry pozwala ci na wykonanie czegoś jako akcji dodatkowej. Inaczej nie masz kogo wziąć.",
         "Możesz wykonać tylko jedną akcję dodatkową w swojej turze, więc musisz wybrać, z której akcji dodatkowej skorzystasz, jeśli masz więcej niż jedną dostępną.",
         "Ty decydujesz, kiedy wykonać akcję dodatkową w trakcie tury, chyba że określono czas wykonania akcji dodatkowej.",
         {
@@ -6618,10 +6618,10 @@
       "page": 19,
       "id": "065",
       "entries": [
-        "Twoja tura może obejmować różnorodne rozkwity, które nie wymagają ani twojej akcji, ani ruchu.",
-        "Możesz komunikować się, jak tylko potrafisz, za pomocą krótkich wypowiedzi i gestów, gdy nadejdzie twoja kolej.",
-        "Możesz także bezpłatnie wchodzić w interakcję z jednym obiektem lub elementem otoczenia, podczas ruchu lub akcji. Na przykład możesz otworzyć drzwi podczas ruchu, gdy zbliżasz się do wroga, lub możesz wyciągnąć broń w ramach tej samej akcji, której używasz do ataku.",
-        "Jeśli chcesz wejść w interakcję z drugim obiektem, musisz użyć swojej akcji. Użycie niektórych magicznych przedmiotów i innych obiektów specjalnych zawsze wymaga akcji, jak podano w ich opisach.",
+        "Twoja tura może obejmować różne dodatkowe czynności, które nie wymagają ani twojej akcji, ani twojego ruchu.",
+        "Możesz komunikować się w dowolny sposób, na jaki cię stać, poprzez krótkie wypowiedzi i gesty, wykonując swoją turę.",
+        "Możesz również za darmo wejść w interakcję z jednym przedmiotem lub elementem otoczenia, podczas swojego ruchu lub akcji. Możesz na przykład otworzyć drzwi podczas ruchu, kierując się na wroga, albo dobyć broni w ramach tej samej akcji, którą wykorzystujesz do ataku.",
+        "Jeśli chcesz wejść w interakcję z drugim przedmiotem, musisz użyć swojej akcji. Niektóre magiczne przedmioty i inne specjalne obiekty zawsze wymagają akcji do użycia, zgodnie z ich opisami.",
         "MG może wymagać od ciebie użycia akcji na dowolną z tych czynności, gdy wymaga ona szczególnej ostrożności lub stanowi nietypową przeszkodę. Na przykład MG może zasadnie oczekiwać, że użyjesz akcji, by otworzyć zacięte drzwi lub obrócić korbę, by opuścić most zwodzony.",
         {
           "type": "inset",
@@ -6959,7 +6959,7 @@
           "id": "074",
           "entries": [
             "Kiedy weźmiesz {@action Dash} akcji, zyskujesz dodatkowy ruch w bieżącej turze. Wzrost jest równy twojej szybkości, po zastosowaniu jakichkolwiek modyfikatorów. Na przykład przy prędkości 30 stóp możesz w swojej turze przesunąć się do 60 stóp, jeśli wykonasz doskok.",
-            "Wszelki wzrost lub spadek twojej prędkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja prędkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
+            "Wszelki wzrost lub spadek twojej szybkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja szybkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
           ]
         },
         {
@@ -7009,7 +7009,7 @@
           "id": "078",
           "entries": [
             "Możesz pomóc innemu stworzeniu w wykonaniu zadania. Kiedy weźmiesz {@action Help} akcję, istota, której pomagasz, zyskuje przewagę w następnym teście cechy, który wykonuje w celu wykonania zadania, w którym pomagasz, pod warunkiem, że wykona test przed rozpoczęciem twojej następnej tury.",
-            "Alternatywnie możesz pomóc przyjaznemu stworowi w ataku na stwora znajdującego się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut ataku wykonywany jest z przewagą.",
+            "Alternatywnie możesz pomóc przyjaznemu stworzeniu w ataku na stworzenie znajdujące się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut ataku wykonywany jest z przewagą.",
             {
               "type": "inset",
               "id": "079",
@@ -7049,7 +7049,7 @@
           "entries": [
             "Czasami chcesz rzucić się na wroga lub zaczekać na konkretną okoliczność, zanim zaczniesz działać. Aby to zrobić, możesz wziąć {@action Ready} akcję w swojej turze, co pozwala ci działać na podstawie swojej reakcji przed rozpoczęciem następnej tury.",
             "Najpierw decydujesz, jaka dostrzegalna okoliczność wywoła twoją reakcję. Następnie wybierasz akcję, którą wykonasz w odpowiedzi na ten wyzwalacz, lub decydujesz się przyspieszyć do swojej prędkości w odpowiedzi na to. Przykłady obejmują \"Jeśli kultysta nadepnie na zapadnię, pociągnę za dźwignię, która ją otworzy\" i {@highlight \"Jeśli goblin stanie obok mnie, odsunę się\".}",
-            "Gdy wystąpi wyzwalacz, możesz albo zareagować zaraz po zakończeniu wyzwalacza, albo zignorować go. Pamiętaj, że możesz wziąć tylko jedną reakcję na rundę.",
+            "Gdy wyzwalacz wystąpi, możesz podjąć swoją reakcję zaraz po jego zakończeniu lub zignorować wyzwalacz. Pamiętaj, że możesz wykonać tylko jedną reakcję na rundę.",
             "Aby zaklęcie było gotowe, jego czas rzucania musi wynosić 1 akcję, a utrzymywanie magii zaklęcia do momentu uwolnienia go w wyniku reakcji wymaga koncentracji (wyjaśnione w {@book rozdziale 4|RMR|3}). Na przykład, jeśli koncentrujesz się na zaklęciu {@spell web} i masz gotowy {@spell magic missile}, twoje zaklęcie {@spell web} dobiegnie końca, a jeśli otrzymasz obrażenia przed uwolnieniem {@spell magic missile} swoją reakcją, twoja koncentracja może zostać zachwiana.",
             {
               "type": "inset",
@@ -7121,7 +7121,7 @@
       "id": "074",
       "entries": [
         "Kiedy weźmiesz {@action Dash} akcji, zyskujesz dodatkowy ruch w bieżącej turze. Wzrost jest równy twojej szybkości, po zastosowaniu jakichkolwiek modyfikatorów. Na przykład przy prędkości 30 stóp możesz w swojej turze przesunąć się do 60 stóp, jeśli wykonasz doskok.",
-        "Wszelki wzrost lub spadek twojej prędkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja prędkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
+        "Wszelki wzrost lub spadek twojej szybkości zmienia ten dodatkowy ruch o tę samą wartość. Jeśli twoja szybkość wynosząca 30 stóp zostanie zmniejszona do 15 stóp, na przykład, możesz poruszyć się o 30 stóp w tej turze, jeśli biegniesz."
       ]
     },
     "1:075": {
@@ -7171,7 +7171,7 @@
       "id": "078",
       "entries": [
         "Możesz pomóc innemu stworzeniu w wykonaniu zadania. Kiedy weźmiesz {@action Help} akcję, istota, której pomagasz, zyskuje przewagę w następnym teście cechy, który wykonuje w celu wykonania zadania, w którym pomagasz, pod warunkiem, że wykona test przed rozpoczęciem twojej następnej tury.",
-        "Alternatywnie możesz pomóc przyjaznemu stworowi w ataku na stwora znajdującego się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut ataku wykonywany jest z przewagą.",
+        "Alternatywnie możesz pomóc przyjaznemu stworzeniu w ataku na stworzenie znajdujące się w promieniu 5 stóp od ciebie. Zwodzisz, rozpraszasz cel lub w inny sposób współdziałasz, by uczynić atak twojego sojusznika bardziej skutecznym. Jeśli twój sojusznik zaatakuje cel przed twoją następną turą, pierwszy rzut ataku wykonywany jest z przewagą.",
         {
           "type": "inset",
           "id": "079",
@@ -7211,7 +7211,7 @@
       "entries": [
         "Czasami chcesz rzucić się na wroga lub zaczekać na konkretną okoliczność, zanim zaczniesz działać. Aby to zrobić, możesz wziąć {@action Ready} akcję w swojej turze, co pozwala ci działać na podstawie swojej reakcji przed rozpoczęciem następnej tury.",
         "Najpierw decydujesz, jaka dostrzegalna okoliczność wywoła twoją reakcję. Następnie wybierasz akcję, którą wykonasz w odpowiedzi na ten wyzwalacz, lub decydujesz się przyspieszyć do swojej prędkości w odpowiedzi na to. Przykłady obejmują \"Jeśli kultysta nadepnie na zapadnię, pociągnę za dźwignię, która ją otworzy\" i {@highlight \"Jeśli goblin stanie obok mnie, odsunę się\".}",
-        "Gdy wystąpi wyzwalacz, możesz albo zareagować zaraz po zakończeniu wyzwalacza, albo zignorować go. Pamiętaj, że możesz wziąć tylko jedną reakcję na rundę.",
+        "Gdy wyzwalacz wystąpi, możesz podjąć swoją reakcję zaraz po jego zakończeniu lub zignorować wyzwalacz. Pamiętaj, że możesz wykonać tylko jedną reakcję na rundę.",
         "Aby zaklęcie było gotowe, jego czas rzucania musi wynosić 1 akcję, a utrzymywanie magii zaklęcia do momentu uwolnienia go w wyniku reakcji wymaga koncentracji (wyjaśnione w {@book rozdziale 4|RMR|3}). Na przykład, jeśli koncentrujesz się na zaklęciu {@spell web} i masz gotowy {@spell magic missile}, twoje zaklęcie {@spell web} dobiegnie końca, a jeśli otrzymasz obrażenia przed uwolnieniem {@spell magic missile} swoją reakcją, twoja koncentracja może zostać zachwiana.",
         {
           "type": "inset",
@@ -7484,7 +7484,7 @@
           "page": 25,
           "id": "08e",
           "entries": [
-            "Podczas walki wszyscy nieustannie wypatrują, czy wrogowie nie opuszczą gardy. Rzadko kiedy możesz bezmyślnie przejść obok wrogów, nie narażając się na niebezpieczeństwo; prowokuje to atak okazyjny.",
+            "W walce każdy nieustannie wypatruje momentu, w którym wróg opuści gardę. Rzadko możesz przemknąć obok swoich przeciwników bez narażania się na niebezpieczeństwo; zrobienie tego prowokuje atak okazyjny.",
             "Możesz wykonać atak okazyjny, gdy wrogie stworzenie, które widzisz, wyjdzie poza twój zasięg. Aby wykonać atak okazyjny, wykorzystujesz swoją reakcję do wykonania jednego ataku wręcz przeciwko prowokującemu stworzeniu. Atak przerywa ruch prowokującej istoty, następuje tuż przed tym, jak opuści ona twój zasięg.",
             "Możesz uniknąć sprowokowania okazyjnego ataku, podejmując akcję {@action Disengage}. Nie prowokujesz także ataku okazyjnego, gdy się teleportujesz lub gdy ktoś lub coś cię poruszy bez użycia twojego ruchu, akcji lub reakcji. Na przykład, nie prowokujesz ataku okazyjnego, jeśli {@highlight eksplozja rzuca tobą} jest poza zasięgiem wroga lub jeśli grawitacja powoduje, że przelatujesz obok wroga.",
             {
@@ -7515,7 +7515,7 @@
           "id": "090",
           "entries": [
             "Kiedy weźmiesz {@action Attack} akcji i ataku lekką bronią do walki wręcz, którą trzymasz w jednej ręce, zyskujesz akcję dodatkową, której możesz użyć do ataku inną lekką bronią do walki wręcz, którą trzymasz w drugiej ręce. Nie dodajesz swojego modyfikatora cechy do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny.",
-            "Jeśli którakolwiek broń ma właściwość rzucania, możesz nią rzucić, zamiast wykonywać nią atak wręcz."
+            "Jeśli którakolwiek z broni posiada właściwość miotana, możesz rzucić tą bronią zamiast wykonywać nią atak wręcz."
           ]
         }
       ]
@@ -7861,7 +7861,7 @@
       "page": 25,
       "id": "08e",
       "entries": [
-        "Podczas walki wszyscy nieustannie wypatrują, czy wrogowie nie opuszczą gardy. Rzadko kiedy możesz bezmyślnie przejść obok wrogów, nie narażając się na niebezpieczeństwo; prowokuje to atak okazyjny.",
+        "W walce każdy nieustannie wypatruje momentu, w którym wróg opuści gardę. Rzadko możesz przemknąć obok swoich przeciwników bez narażania się na niebezpieczeństwo; zrobienie tego prowokuje atak okazyjny.",
         "Możesz wykonać atak okazyjny, gdy wrogie stworzenie, które widzisz, wyjdzie poza twój zasięg. Aby wykonać atak okazyjny, wykorzystujesz swoją reakcję do wykonania jednego ataku wręcz przeciwko prowokującemu stworzeniu. Atak przerywa ruch prowokującej istoty, następuje tuż przed tym, jak opuści ona twój zasięg.",
         "Możesz uniknąć sprowokowania okazyjnego ataku, podejmując akcję {@action Disengage}. Nie prowokujesz także ataku okazyjnego, gdy się teleportujesz lub gdy ktoś lub coś cię poruszy bez użycia twojego ruchu, akcji lub reakcji. Na przykład, nie prowokujesz ataku okazyjnego, jeśli {@highlight eksplozja rzuca tobą} jest poza zasięgiem wroga lub jeśli grawitacja powoduje, że przelatujesz obok wroga.",
         {
@@ -7892,7 +7892,7 @@
       "id": "090",
       "entries": [
         "Kiedy weźmiesz {@action Attack} akcji i ataku lekką bronią do walki wręcz, którą trzymasz w jednej ręce, zyskujesz akcję dodatkową, której możesz użyć do ataku inną lekką bronią do walki wręcz, którą trzymasz w drugiej ręce. Nie dodajesz swojego modyfikatora cechy do obrażeń dodatkowego ataku, chyba że ten modyfikator jest ujemny.",
-        "Jeśli którakolwiek broń ma właściwość rzucania, możesz nią rzucić, zamiast wykonywać nią atak wręcz."
+        "Jeśli którakolwiek z broni posiada właściwość miotana, możesz rzucić tą bronią zamiast wykonywać nią atak wręcz."
       ]
     },
     "1:091": {
@@ -7982,7 +7982,7 @@
           "id": "096",
           "entries": [
             "Punkty wytrzymałości reprezentują połączenie wytrzymałości fizycznej i psychicznej, woli życia i szczęścia. Stworzenia z większą liczbą punktów wytrzymałości są trudniejsze do zabicia. Ci, którzy mają mniej punktów wytrzymałości, są bardziej wrażliwi.",
-            "Aktualne punkty wytrzymałości stworzenia (zwykle zwane punktami wytrzymałości) mogą być dowolną liczbą, począwszy od maksymalnego punktu wytrzymałości stworzenia aż do 0. Liczba ta często się zmienia, gdy stworzenie otrzymuje obrażenia lub leczenie.",
+            "Aktualne punkty wytrzymałości stworzenia (zwykle zwane punktami wytrzymałości) mogą być dowolną liczbą, począwszy od maksimum punktów wytrzymałości stworzenia aż do 0. Liczba ta często się zmienia, gdy stworzenie otrzymuje obrażenia lub leczenie.",
             "Ilekroć stworzenie otrzymuje obrażenia, obrażenia te są odejmowane od jego punktów wytrzymałości. Utrata punktów wytrzymałości nie ma wpływu na możliwości istoty, dopóki nie spadnie ona do 0 punktów wytrzymałości.",
             {
               "type": "inset",
@@ -8261,7 +8261,7 @@
               "page": 30,
               "id": "0a4",
               "entries": [
-                "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
+                "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
                 {
                   "type": "inset",
                   "id": "0a5",
@@ -8365,7 +8365,7 @@
                   "page": 31,
                   "id": "0aa",
                   "entries": [
-                    "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości, ponosisz natychmiastową śmierć."
+                    "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości, ponosisz natychmiastową śmierć."
                   ]
                 }
               ]
@@ -8376,8 +8376,8 @@
               "page": 31,
               "id": "0ab",
               "entries": [
-                "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie nie jest możliwe, stworzenie można przynajmniej ustabilizować, tak aby nie zginęło w wyniku nieudanego rzutu obronnego na śmierć.",
-                "Możesz wykorzystać swoją akcję do udzielenia pierwszej pomocy {@condition unconscious} stworzenia i podjąć próbę jego ustabilizowania, co wymaga powodzenia w teście Mądrości ({@skill Medicine}) {@dc 10}.",
+                "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie jest niedostępne, można przynajmniej ustabilizować stworzenie, by nie zabił go nieudany rzut obronny przeciw śmierci.",
+                "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious||Nieprzytomnemu} stworzeniu i spróbować je ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o {@dc 10}.",
                 "Stworzenie {@b stabilny} nie wykonuje rzutów obronnych na śmierć, nawet jeśli ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious}. Stworzenie przestaje być stabilne i musi ponownie zacząć wykonywać rzuty obronne na śmierć, jeśli odniesie jakiekolwiek obrażenia. Stabilne stworzenie, które nie zostało wyleczone, odzyskuje 1 punkt wytrzymałości po godzinach {@dice 1d4}."
               ]
             }
@@ -8500,7 +8500,7 @@
       "id": "096",
       "entries": [
         "Punkty wytrzymałości reprezentują połączenie wytrzymałości fizycznej i psychicznej, woli życia i szczęścia. Stworzenia z większą liczbą punktów wytrzymałości są trudniejsze do zabicia. Ci, którzy mają mniej punktów wytrzymałości, są bardziej wrażliwi.",
-        "Aktualne punkty wytrzymałości stworzenia (zwykle zwane punktami wytrzymałości) mogą być dowolną liczbą, począwszy od maksymalnego punktu wytrzymałości stworzenia aż do 0. Liczba ta często się zmienia, gdy stworzenie otrzymuje obrażenia lub leczenie.",
+        "Aktualne punkty wytrzymałości stworzenia (zwykle zwane punktami wytrzymałości) mogą być dowolną liczbą, począwszy od maksimum punktów wytrzymałości stworzenia aż do 0. Liczba ta często się zmienia, gdy stworzenie otrzymuje obrażenia lub leczenie.",
         "Ilekroć stworzenie otrzymuje obrażenia, obrażenia te są odejmowane od jego punktów wytrzymałości. Utrata punktów wytrzymałości nie ma wpływu na możliwości istoty, dopóki nie spadnie ona do 0 punktów wytrzymałości.",
         {
           "type": "inset",
@@ -8925,7 +8925,7 @@
           "page": 30,
           "id": "0a4",
           "entries": [
-            "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
+            "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
             {
               "type": "inset",
               "id": "0a5",
@@ -9029,7 +9029,7 @@
               "page": 31,
               "id": "0aa",
               "entries": [
-                "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości, ponosisz natychmiastową śmierć."
+                "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości, ponosisz natychmiastową śmierć."
               ]
             }
           ]
@@ -9040,8 +9040,8 @@
           "page": 31,
           "id": "0ab",
           "entries": [
-            "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie nie jest możliwe, stworzenie można przynajmniej ustabilizować, tak aby nie zginęło w wyniku nieudanego rzutu obronnego na śmierć.",
-            "Możesz wykorzystać swoją akcję do udzielenia pierwszej pomocy {@condition unconscious} stworzenia i podjąć próbę jego ustabilizowania, co wymaga powodzenia w teście Mądrości ({@skill Medicine}) {@dc 10}.",
+            "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie jest niedostępne, można przynajmniej ustabilizować stworzenie, by nie zabił go nieudany rzut obronny przeciw śmierci.",
+            "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious||Nieprzytomnemu} stworzeniu i spróbować je ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o {@dc 10}.",
             "Stworzenie {@b stabilny} nie wykonuje rzutów obronnych na śmierć, nawet jeśli ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious}. Stworzenie przestaje być stabilne i musi ponownie zacząć wykonywać rzuty obronne na śmierć, jeśli odniesie jakiekolwiek obrażenia. Stabilne stworzenie, które nie zostało wyleczone, odzyskuje 1 punkt wytrzymałości po godzinach {@dice 1d4}."
           ]
         }
@@ -9053,7 +9053,7 @@
       "page": 30,
       "id": "0a4",
       "entries": [
-        "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
+        "Ogromne obrażenia mogą cię natychmiast zabić. Kiedy obrażenia redukują cię do 0 punktów wytrzymałości, a obrażenia jeszcze pozostały, umierasz, jeśli pozostałe obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości. Na przykład kapłan z maksymalnie 12 punktami wytrzymałości ma obecnie 6 punktów wytrzymałości. Jeśli otrzyma 18 obrażeń w wyniku ataku, jej wytrzymałość zostanie zmniejszona do 0, ale pozostanie 12 obrażeń. Ponieważ pozostałe obrażenia są równe jej maksymalnej liczbie punktów wytrzymałości, kapłan umiera.",
         {
           "type": "inset",
           "id": "0a5",
@@ -9157,7 +9157,7 @@
           "page": 31,
           "id": "0aa",
           "entries": [
-            "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości, ponosisz natychmiastową śmierć."
+            "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości, ponosisz natychmiastową śmierć."
           ]
         }
       ]
@@ -9177,7 +9177,7 @@
       "page": 31,
       "id": "0aa",
       "entries": [
-        "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksymalnego punktu wytrzymałości, ponosisz natychmiastową śmierć."
+        "Jeśli otrzymasz jakiekolwiek obrażenia, mając 0 punktów wytrzymałości, rzut obronny na śmierć zakończy się niepowodzeniem. Jeśli obrażenia wynikają z trafienia krytycznego, zamiast tego otrzymujesz dwie porażki. Jeśli obrażenia są równe lub większe od twojego maksimum punktów wytrzymałości, ponosisz natychmiastową śmierć."
       ]
     },
     "1:0ab": {
@@ -9186,8 +9186,8 @@
       "page": 31,
       "id": "0ab",
       "entries": [
-        "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie nie jest możliwe, stworzenie można przynajmniej ustabilizować, tak aby nie zginęło w wyniku nieudanego rzutu obronnego na śmierć.",
-        "Możesz wykorzystać swoją akcję do udzielenia pierwszej pomocy {@condition unconscious} stworzenia i podjąć próbę jego ustabilizowania, co wymaga powodzenia w teście Mądrości ({@skill Medicine}) {@dc 10}.",
+        "Najlepszym sposobem na uratowanie stworzenia, które ma 0 punktów wytrzymałości, jest jego wyleczenie. Jeśli leczenie jest niedostępne, można przynajmniej ustabilizować stworzenie, by nie zabił go nieudany rzut obronny przeciw śmierci.",
+        "Możesz użyć swojej akcji, by udzielić pierwszej pomocy {@condition unconscious||Nieprzytomnemu} stworzeniu i spróbować je ustabilizować, co wymaga udanego testu Mądrości ({@skill Medicine}) o {@dc 10}.",
         "Stworzenie {@b stabilny} nie wykonuje rzutów obronnych na śmierć, nawet jeśli ma 0 punktów wytrzymałości, ale pozostaje {@condition unconscious}. Stworzenie przestaje być stabilne i musi ponownie zacząć wykonywać rzuty obronne na śmierć, jeśli odniesie jakiekolwiek obrażenia. Stabilne stworzenie, które nie zostało wyleczone, odzyskuje 1 punkt wytrzymałości po godzinach {@dice 1d4}."
       ]
     },
@@ -9571,7 +9571,7 @@
               ],
               "style": "comic-speaker"
             },
-            "Punkty doświadczenia (PD) to abstrakcyjna miara nauki i rozwoju postaci w grze. W miarę postępów w przygodzie postacie otrzymują PD za pokonanie potworów, ukończenie kamieni milowych i pokonanie innych wyzwań. Nagroda XP dla drużyny jest dzielona równo pomiędzy postacie.",
+            "Punkty doświadczenia (PD) to abstrakcyjna miara nauki i rozwoju postaci w grze. W miarę postępów w przygodzie postacie otrzymują PD za pokonanie potworów, ukończenie kamieni milowych i pokonanie innych wyzwań. Nagroda PD dla drużyny jest dzielona równo pomiędzy postacie.",
             {
               "type": "table",
               "colLabels": [
@@ -9639,9 +9639,9 @@
               "page": 35,
               "id": "0c4",
               "entries": [
-                "Zwykłe monety występują w kilku różnych nominałach w zależności od względnej wartości metalu, z którego są wykonane. Trzy najpopularniejsze monety to moneta złota (gp), moneta srebrna (sp) i moneta miedziana (cp).",
+                "Zwykłe monety występują w kilku różnych nominałach, w zależności od względnej wartości metalu, z którego są wykonane. Trzy najczęstsze monety to sztuka złota (sz), sztuka srebra (ss) i sztuka miedzi (sm).",
                 "Jedna sztuka złota jest warta dziesięć sztuk srebra, co jest najpopularniejszą monetą wśród zwykłych ludzi. Jedna sztuka srebra jest warta dziesięć sztuk miedzi, które są powszechne wśród robotników i żebraków.",
-                "W skarbcach czasami pojawiają się niezwykłe monety wykonane z innych metali szlachetnych. Kawałek elektrum (ep) i kawałek platyny (pp) pochodzą z upadłych imperiów i zaginionych królestw. Kawałek elektrum jest wart pięć sztuk srebra, a kawałek platyny jest wart dziesięć sztuk złota.",
+                "W skarbcach czasami pojawiają się niezwykłe monety wykonane z innych metali szlachetnych. Kawałek elektrum (se) i kawałek platyny (sp) pochodzą z upadłych imperiów i zaginionych królestw. Kawałek elektrum jest wart pięć sztuk srebra, a kawałek platyny jest wart dziesięć sztuk złota.",
                 "Standardowa moneta waży około jednej trzeciej uncji, więc pięćdziesiąt monet waży funt."
               ]
             },
@@ -9715,7 +9715,7 @@
           "id": "0ca",
           "entries": [
             "Poszukiwacze przygód mają dostęp do szerokiej gamy typów zbroi. Pancerz w grze dzieli się na trzy kategorie: zbroja lekka, zbroja średnia i zbroja ciężka. Wielu wojowników uzupełnia swoją zbroję tarczą.",
-            "Poszukiwacze przygód przedstawieni na {@adventure the character sheets|RMBRE|0} są już wyposażeni w zbroję, a klasa pancerza każdej postaci jest obliczana na podstawie informacji zawartych w tym rozdziale. Możesz wykorzystać te informacje, aby ulepszyć zbroję swojej postaci w miarę zdobywania skarbów.",
+            "Poszukiwacze przygód przedstawieni na {@adventure kartach postaci|RMBRE|0} są już wyposażeni w zbroję, a klasa pancerza każdej postaci jest obliczana na podstawie informacji zawartych w tym rozdziale. Możesz wykorzystać te informacje, aby ulepszyć zbroję swojej postaci w miarę zdobywania skarbów.",
             {
               "type": "inset",
               "id": "0cb",
@@ -10045,7 +10045,7 @@
                       "page": 38,
                       "id": "0da",
                       "entries": [
-                        "Wykonując atak bronią finezyjną, używasz wybranego przez siebie modyfikatora Siły lub Zręczności do rzutów ataku i obrażeń. W obu przypadkach musisz użyć tego samego modyfikatora."
+                        "Gdy atakujesz bronią finezyjną, w testach ataku i rzutach na obrażenia używasz modyfikatora Siły lub Zręczności, według swojego wyboru. W obu przypadkach musisz użyć tego samego modyfikatora."
                       ]
                     },
                     {
@@ -10090,7 +10090,7 @@
                       "page": 38,
                       "id": "0df",
                       "entries": [
-                        "Jeśli broń ma właściwość rzucania, możesz nią rzucić, aby wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i rzutu na obrażenia używasz tego samego modyfikatora cechy, którego użyłbyś do ataku wręcz tą bronią. Na przykład, jeśli rzucisz toporem ręcznym, użyjesz swojej Siły, ale jeśli rzucisz sztyletem, możesz użyć albo swojej Siły, albo Zręczności, ponieważ sztylet ma właściwość finezji."
+                        "Jeśli broń ma właściwość Miotana, możesz rzucić nią, by wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i obrażenia używasz tego samego modyfikatora cechy co podczas ataku wręcz tą bronią. Na przykład, rzucając toporem ręcznym, używasz Siły, lecz rzucając sztyletem, możesz użyć Siły albo Zręczności, ponieważ sztylet ma właściwość Finezja."
                       ]
                     },
                     {
@@ -10108,7 +10108,7 @@
                       "page": 39,
                       "id": "0e1",
                       "entries": [
-                        "Broni tej można używać jedną lub dwiema rękami. Wartość obrażeń w nawiasach pojawia się wraz z właściwością - obrażenia, gdy broń jest używana obiema rękami do wykonania ataku wręcz."
+                        "Tej broni można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń, które broń zadaje, gdy używasz jej obiema rękami do wykonania ataku wręcz."
                       ]
                     }
                   ]
@@ -10864,7 +10864,7 @@
                       "page": 40,
                       "id": "0f0",
                       "entries": [
-                        "Użycie łomu zapewnia przewagę w testach Siły, gdzie można zastosować dźwignię łomu.",
+                        "Użycie łomu daje przewagę na testach Siły, w których można wykorzystać dźwignię łomu.",
                         {
                           "type": "inset",
                           "id": "0f1",
@@ -10893,7 +10893,7 @@
                       "page": 40,
                       "id": "0f2",
                       "entries": [
-                        "Zestaw ten to skórzany woreczek zawierający bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. W ramach akcji możesz wydać jedno użycie zestawu, aby ustabilizować istotę, która ma 0 punktów wytrzymałości, bez konieczności wykonywania Mądrości ({@skill Medicine}).",
+                        "Ten zestaw to skórzana sakiewka zawierająca bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. Jako akcję możesz zużyć jedno z jego zastosowań, by ustabilizować stworzenie, które ma 0 punktów wytrzymałości, bez konieczności wykonywania testu Mądrości ({@skill Medicine}).",
                         {
                           "type": "image",
                           "href": {
@@ -10994,7 +10994,7 @@
                       "page": 42,
                       "id": "0fb",
                       "entries": [
-                        "Lina, niezależnie od tego, czy jest wykonana z konopi, czy jedwabiu, ma 2 punkty wytrzymałości i może zostać rozerwana za pomocą test Siły {@dc 17}."
+                        "Lina, wykonana z konopi lub jedwabiu, ma 2 punkty wytrzymałości i może zostać zerwana testem Siły o {@dc 17}."
                       ]
                     },
                     {
@@ -11003,7 +11003,7 @@
                       "page": 42,
                       "id": "0fc",
                       "entries": [
-                        "Niezbędna dla czarodziejów księga zaklęć to oprawiona w skórę księga zawierająca 100 pustych stron welinowych, odpowiednich do zapisywania zaklęć.",
+                        "Niezbędna dla czarodziejów, księga zaklęć to oprawiony w skórę tom ze 100 pustymi pergaminowymi stronami odpowiednimi do zapisywania zaklęć.",
                         {
                           "type": "inset",
                           "id": "0fd",
@@ -11032,7 +11032,7 @@
                       "page": 42,
                       "id": "0fe",
                       "entries": [
-                        "Ten zestaw narzędzi zawiera mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowym uchwycie, zestaw nożyczek o wąskich ostrzach i parę szczypiec. Biegłość w posługiwaniu się tymi narzędziami pozwala ci dodać premię biegłości do wszelkich testów cech wykonywanych w celu rozbrajania pułapek lub otwierania zamków."
+                        "Ten zestaw narzędzi obejmuje mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowej rączce, nożyczki o wąskich ostrzach oraz szczypce. Biegłość w tych narzędziach pozwala ci dodawać swoją premię biegłości do wszelkich testów cechy wykonywanych, by rozbroić pułapki lub otworzyć zamki."
                       ]
                     },
                     {
@@ -11041,7 +11041,7 @@
                       "page": 42,
                       "id": "0ff",
                       "entries": [
-                        "W tym małym pojemniku znajduje się krzemień, stal ogniotrwała i hubka (zwykle sucha szmatka nasączona lekkim olejem) używana do rozpalania ognia. Użycie go do zapalenia pochodni - lub czegokolwiek innego z dużą ilością odsłoniętego paliwa - wymaga akcji. Rozpalenie dowolnego innego ognia zajmuje 1 minutę.",
+                        "Ten mały pojemnik zawiera krzemień, stalkę i hubkę (zwykle suchą tkaninę nasączoną lekkim olejem) używane do rozniecania ognia. Użycie go, by zapalić pochodnię - lub cokolwiek innego z obfitym, odsłoniętym paliwem - zajmuje akcję. Zapalenie jakiegokolwiek innego ognia zajmuje 1 minutę.",
                         {
                           "type": "image",
                           "href": {
@@ -11817,7 +11817,7 @@
           ],
           "style": "comic-speaker"
         },
-        "Punkty doświadczenia (PD) to abstrakcyjna miara nauki i rozwoju postaci w grze. W miarę postępów w przygodzie postacie otrzymują PD za pokonanie potworów, ukończenie kamieni milowych i pokonanie innych wyzwań. Nagroda XP dla drużyny jest dzielona równo pomiędzy postacie.",
+        "Punkty doświadczenia (PD) to abstrakcyjna miara nauki i rozwoju postaci w grze. W miarę postępów w przygodzie postacie otrzymują PD za pokonanie potworów, ukończenie kamieni milowych i pokonanie innych wyzwań. Nagroda PD dla drużyny jest dzielona równo pomiędzy postacie.",
         {
           "type": "table",
           "colLabels": [
@@ -11885,9 +11885,9 @@
           "page": 35,
           "id": "0c4",
           "entries": [
-            "Zwykłe monety występują w kilku różnych nominałach w zależności od względnej wartości metalu, z którego są wykonane. Trzy najpopularniejsze monety to moneta złota (gp), moneta srebrna (sp) i moneta miedziana (cp).",
+            "Zwykłe monety występują w kilku różnych nominałach, w zależności od względnej wartości metalu, z którego są wykonane. Trzy najczęstsze monety to sztuka złota (sz), sztuka srebra (ss) i sztuka miedzi (sm).",
             "Jedna sztuka złota jest warta dziesięć sztuk srebra, co jest najpopularniejszą monetą wśród zwykłych ludzi. Jedna sztuka srebra jest warta dziesięć sztuk miedzi, które są powszechne wśród robotników i żebraków.",
-            "W skarbcach czasami pojawiają się niezwykłe monety wykonane z innych metali szlachetnych. Kawałek elektrum (ep) i kawałek platyny (pp) pochodzą z upadłych imperiów i zaginionych królestw. Kawałek elektrum jest wart pięć sztuk srebra, a kawałek platyny jest wart dziesięć sztuk złota.",
+            "W skarbcach czasami pojawiają się niezwykłe monety wykonane z innych metali szlachetnych. Kawałek elektrum (se) i kawałek platyny (sp) pochodzą z upadłych imperiów i zaginionych królestw. Kawałek elektrum jest wart pięć sztuk srebra, a kawałek platyny jest wart dziesięć sztuk złota.",
             "Standardowa moneta waży około jednej trzeciej uncji, więc pięćdziesiąt monet waży funt."
           ]
         },
@@ -11977,7 +11977,7 @@
       "id": "0ca",
       "entries": [
         "Poszukiwacze przygód mają dostęp do szerokiej gamy typów zbroi. Pancerz w grze dzieli się na trzy kategorie: zbroja lekka, zbroja średnia i zbroja ciężka. Wielu wojowników uzupełnia swoją zbroję tarczą.",
-        "Poszukiwacze przygód przedstawieni na {@adventure the character sheets|RMBRE|0} są już wyposażeni w zbroję, a klasa pancerza każdej postaci jest obliczana na podstawie informacji zawartych w tym rozdziale. Możesz wykorzystać te informacje, aby ulepszyć zbroję swojej postaci w miarę zdobywania skarbów.",
+        "Poszukiwacze przygód przedstawieni na {@adventure kartach postaci|RMBRE|0} są już wyposażeni w zbroję, a klasa pancerza każdej postaci jest obliczana na podstawie informacji zawartych w tym rozdziale. Możesz wykorzystać te informacje, aby ulepszyć zbroję swojej postaci w miarę zdobywania skarbów.",
         {
           "type": "inset",
           "id": "0cb",
@@ -12528,7 +12528,7 @@
                   "page": 38,
                   "id": "0da",
                   "entries": [
-                    "Wykonując atak bronią finezyjną, używasz wybranego przez siebie modyfikatora Siły lub Zręczności do rzutów ataku i obrażeń. W obu przypadkach musisz użyć tego samego modyfikatora."
+                    "Gdy atakujesz bronią finezyjną, w testach ataku i rzutach na obrażenia używasz modyfikatora Siły lub Zręczności, według swojego wyboru. W obu przypadkach musisz użyć tego samego modyfikatora."
                   ]
                 },
                 {
@@ -12573,7 +12573,7 @@
                   "page": 38,
                   "id": "0df",
                   "entries": [
-                    "Jeśli broń ma właściwość rzucania, możesz nią rzucić, aby wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i rzutu na obrażenia używasz tego samego modyfikatora cechy, którego użyłbyś do ataku wręcz tą bronią. Na przykład, jeśli rzucisz toporem ręcznym, użyjesz swojej Siły, ale jeśli rzucisz sztyletem, możesz użyć albo swojej Siły, albo Zręczności, ponieważ sztylet ma właściwość finezji."
+                    "Jeśli broń ma właściwość Miotana, możesz rzucić nią, by wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i obrażenia używasz tego samego modyfikatora cechy co podczas ataku wręcz tą bronią. Na przykład, rzucając toporem ręcznym, używasz Siły, lecz rzucając sztyletem, możesz użyć Siły albo Zręczności, ponieważ sztylet ma właściwość Finezja."
                   ]
                 },
                 {
@@ -12591,7 +12591,7 @@
                   "page": 39,
                   "id": "0e1",
                   "entries": [
-                    "Broni tej można używać jedną lub dwiema rękami. Wartość obrażeń w nawiasach pojawia się wraz z właściwością - obrażenia, gdy broń jest używana obiema rękami do wykonania ataku wręcz."
+                    "Tej broni można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń, które broń zadaje, gdy używasz jej obiema rękami do wykonania ataku wręcz."
                   ]
                 }
               ]
@@ -13013,7 +13013,7 @@
               "page": 38,
               "id": "0da",
               "entries": [
-                "Wykonując atak bronią finezyjną, używasz wybranego przez siebie modyfikatora Siły lub Zręczności do rzutów ataku i obrażeń. W obu przypadkach musisz użyć tego samego modyfikatora."
+                "Gdy atakujesz bronią finezyjną, w testach ataku i rzutach na obrażenia używasz modyfikatora Siły lub Zręczności, według swojego wyboru. W obu przypadkach musisz użyć tego samego modyfikatora."
               ]
             },
             {
@@ -13058,7 +13058,7 @@
               "page": 38,
               "id": "0df",
               "entries": [
-                "Jeśli broń ma właściwość rzucania, możesz nią rzucić, aby wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i rzutu na obrażenia używasz tego samego modyfikatora cechy, którego użyłbyś do ataku wręcz tą bronią. Na przykład, jeśli rzucisz toporem ręcznym, użyjesz swojej Siły, ale jeśli rzucisz sztyletem, możesz użyć albo swojej Siły, albo Zręczności, ponieważ sztylet ma właściwość finezji."
+                "Jeśli broń ma właściwość Miotana, możesz rzucić nią, by wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i obrażenia używasz tego samego modyfikatora cechy co podczas ataku wręcz tą bronią. Na przykład, rzucając toporem ręcznym, używasz Siły, lecz rzucając sztyletem, możesz użyć Siły albo Zręczności, ponieważ sztylet ma właściwość Finezja."
               ]
             },
             {
@@ -13076,7 +13076,7 @@
               "page": 39,
               "id": "0e1",
               "entries": [
-                "Broni tej można używać jedną lub dwiema rękami. Wartość obrażeń w nawiasach pojawia się wraz z właściwością - obrażenia, gdy broń jest używana obiema rękami do wykonania ataku wręcz."
+                "Tej broni można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń, które broń zadaje, gdy używasz jej obiema rękami do wykonania ataku wręcz."
               ]
             }
           ]
@@ -13103,7 +13103,7 @@
           "page": 38,
           "id": "0da",
           "entries": [
-            "Wykonując atak bronią finezyjną, używasz wybranego przez siebie modyfikatora Siły lub Zręczności do rzutów ataku i obrażeń. W obu przypadkach musisz użyć tego samego modyfikatora."
+            "Gdy atakujesz bronią finezyjną, w testach ataku i rzutach na obrażenia używasz modyfikatora Siły lub Zręczności, według swojego wyboru. W obu przypadkach musisz użyć tego samego modyfikatora."
           ]
         },
         {
@@ -13148,7 +13148,7 @@
           "page": 38,
           "id": "0df",
           "entries": [
-            "Jeśli broń ma właściwość rzucania, możesz nią rzucić, aby wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i rzutu na obrażenia używasz tego samego modyfikatora cechy, którego użyłbyś do ataku wręcz tą bronią. Na przykład, jeśli rzucisz toporem ręcznym, użyjesz swojej Siły, ale jeśli rzucisz sztyletem, możesz użyć albo swojej Siły, albo Zręczności, ponieważ sztylet ma właściwość finezji."
+            "Jeśli broń ma właściwość Miotana, możesz rzucić nią, by wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i obrażenia używasz tego samego modyfikatora cechy co podczas ataku wręcz tą bronią. Na przykład, rzucając toporem ręcznym, używasz Siły, lecz rzucając sztyletem, możesz użyć Siły albo Zręczności, ponieważ sztylet ma właściwość Finezja."
           ]
         },
         {
@@ -13166,7 +13166,7 @@
           "page": 39,
           "id": "0e1",
           "entries": [
-            "Broni tej można używać jedną lub dwiema rękami. Wartość obrażeń w nawiasach pojawia się wraz z właściwością - obrażenia, gdy broń jest używana obiema rękami do wykonania ataku wręcz."
+            "Tej broni można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń, które broń zadaje, gdy używasz jej obiema rękami do wykonania ataku wręcz."
           ]
         }
       ]
@@ -13187,7 +13187,7 @@
       "page": 38,
       "id": "0da",
       "entries": [
-        "Wykonując atak bronią finezyjną, używasz wybranego przez siebie modyfikatora Siły lub Zręczności do rzutów ataku i obrażeń. W obu przypadkach musisz użyć tego samego modyfikatora."
+        "Gdy atakujesz bronią finezyjną, w testach ataku i rzutach na obrażenia używasz modyfikatora Siły lub Zręczności, według swojego wyboru. W obu przypadkach musisz użyć tego samego modyfikatora."
       ]
     },
     "2:0db": {
@@ -13232,7 +13232,7 @@
       "page": 38,
       "id": "0df",
       "entries": [
-        "Jeśli broń ma właściwość rzucania, możesz nią rzucić, aby wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i rzutu na obrażenia używasz tego samego modyfikatora cechy, którego użyłbyś do ataku wręcz tą bronią. Na przykład, jeśli rzucisz toporem ręcznym, użyjesz swojej Siły, ale jeśli rzucisz sztyletem, możesz użyć albo swojej Siły, albo Zręczności, ponieważ sztylet ma właściwość finezji."
+        "Jeśli broń ma właściwość Miotana, możesz rzucić nią, by wykonać atak dystansowy. Jeśli jest to broń do walki wręcz, do rzutu ataku i obrażenia używasz tego samego modyfikatora cechy co podczas ataku wręcz tą bronią. Na przykład, rzucając toporem ręcznym, używasz Siły, lecz rzucając sztyletem, możesz użyć Siły albo Zręczności, ponieważ sztylet ma właściwość Finezja."
       ]
     },
     "2:0e0": {
@@ -13250,7 +13250,7 @@
       "page": 39,
       "id": "0e1",
       "entries": [
-        "Broni tej można używać jedną lub dwiema rękami. Wartość obrażeń w nawiasach pojawia się wraz z właściwością - obrażenia, gdy broń jest używana obiema rękami do wykonania ataku wręcz."
+        "Tej broni można używać jedną albo obiema rękami. Przy tej właściwości w nawiasie podano wartość obrażeń, które broń zadaje, gdy używasz jej obiema rękami do wykonania ataku wręcz."
       ]
     },
     "2:0e2": {
@@ -14000,7 +14000,7 @@
                   "page": 40,
                   "id": "0f0",
                   "entries": [
-                    "Użycie łomu zapewnia przewagę w testach Siły, gdzie można zastosować dźwignię łomu.",
+                    "Użycie łomu daje przewagę na testach Siły, w których można wykorzystać dźwignię łomu.",
                     {
                       "type": "inset",
                       "id": "0f1",
@@ -14029,7 +14029,7 @@
                   "page": 40,
                   "id": "0f2",
                   "entries": [
-                    "Zestaw ten to skórzany woreczek zawierający bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. W ramach akcji możesz wydać jedno użycie zestawu, aby ustabilizować istotę, która ma 0 punktów wytrzymałości, bez konieczności wykonywania Mądrości ({@skill Medicine}).",
+                    "Ten zestaw to skórzana sakiewka zawierająca bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. Jako akcję możesz zużyć jedno z jego zastosowań, by ustabilizować stworzenie, które ma 0 punktów wytrzymałości, bez konieczności wykonywania testu Mądrości ({@skill Medicine}).",
                     {
                       "type": "image",
                       "href": {
@@ -14130,7 +14130,7 @@
                   "page": 42,
                   "id": "0fb",
                   "entries": [
-                    "Lina, niezależnie od tego, czy jest wykonana z konopi, czy jedwabiu, ma 2 punkty wytrzymałości i może zostać rozerwana za pomocą test Siły {@dc 17}."
+                    "Lina, wykonana z konopi lub jedwabiu, ma 2 punkty wytrzymałości i może zostać zerwana testem Siły o {@dc 17}."
                   ]
                 },
                 {
@@ -14139,7 +14139,7 @@
                   "page": 42,
                   "id": "0fc",
                   "entries": [
-                    "Niezbędna dla czarodziejów księga zaklęć to oprawiona w skórę księga zawierająca 100 pustych stron welinowych, odpowiednich do zapisywania zaklęć.",
+                    "Niezbędna dla czarodziejów, księga zaklęć to oprawiony w skórę tom ze 100 pustymi pergaminowymi stronami odpowiednimi do zapisywania zaklęć.",
                     {
                       "type": "inset",
                       "id": "0fd",
@@ -14168,7 +14168,7 @@
                   "page": 42,
                   "id": "0fe",
                   "entries": [
-                    "Ten zestaw narzędzi zawiera mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowym uchwycie, zestaw nożyczek o wąskich ostrzach i parę szczypiec. Biegłość w posługiwaniu się tymi narzędziami pozwala ci dodać premię biegłości do wszelkich testów cech wykonywanych w celu rozbrajania pułapek lub otwierania zamków."
+                    "Ten zestaw narzędzi obejmuje mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowej rączce, nożyczki o wąskich ostrzach oraz szczypce. Biegłość w tych narzędziach pozwala ci dodawać swoją premię biegłości do wszelkich testów cechy wykonywanych, by rozbroić pułapki lub otworzyć zamki."
                   ]
                 },
                 {
@@ -14177,7 +14177,7 @@
                   "page": 42,
                   "id": "0ff",
                   "entries": [
-                    "W tym małym pojemniku znajduje się krzemień, stal ogniotrwała i hubka (zwykle sucha szmatka nasączona lekkim olejem) używana do rozpalania ognia. Użycie go do zapalenia pochodni - lub czegokolwiek innego z dużą ilością odsłoniętego paliwa - wymaga akcji. Rozpalenie dowolnego innego ognia zajmuje 1 minutę.",
+                    "Ten mały pojemnik zawiera krzemień, stalkę i hubkę (zwykle suchą tkaninę nasączoną lekkim olejem) używane do rozniecania ognia. Użycie go, by zapalić pochodnię - lub cokolwiek innego z obfitym, odsłoniętym paliwem - zajmuje akcję. Zapalenie jakiegokolwiek innego ognia zajmuje 1 minutę.",
                     {
                       "type": "image",
                       "href": {
@@ -14883,7 +14883,7 @@
               "page": 40,
               "id": "0f0",
               "entries": [
-                "Użycie łomu zapewnia przewagę w testach Siły, gdzie można zastosować dźwignię łomu.",
+                "Użycie łomu daje przewagę na testach Siły, w których można wykorzystać dźwignię łomu.",
                 {
                   "type": "inset",
                   "id": "0f1",
@@ -14912,7 +14912,7 @@
               "page": 40,
               "id": "0f2",
               "entries": [
-                "Zestaw ten to skórzany woreczek zawierający bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. W ramach akcji możesz wydać jedno użycie zestawu, aby ustabilizować istotę, która ma 0 punktów wytrzymałości, bez konieczności wykonywania Mądrości ({@skill Medicine}).",
+                "Ten zestaw to skórzana sakiewka zawierająca bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. Jako akcję możesz zużyć jedno z jego zastosowań, by ustabilizować stworzenie, które ma 0 punktów wytrzymałości, bez konieczności wykonywania testu Mądrości ({@skill Medicine}).",
                 {
                   "type": "image",
                   "href": {
@@ -15013,7 +15013,7 @@
               "page": 42,
               "id": "0fb",
               "entries": [
-                "Lina, niezależnie od tego, czy jest wykonana z konopi, czy jedwabiu, ma 2 punkty wytrzymałości i może zostać rozerwana za pomocą test Siły {@dc 17}."
+                "Lina, wykonana z konopi lub jedwabiu, ma 2 punkty wytrzymałości i może zostać zerwana testem Siły o {@dc 17}."
               ]
             },
             {
@@ -15022,7 +15022,7 @@
               "page": 42,
               "id": "0fc",
               "entries": [
-                "Niezbędna dla czarodziejów księga zaklęć to oprawiona w skórę księga zawierająca 100 pustych stron welinowych, odpowiednich do zapisywania zaklęć.",
+                "Niezbędna dla czarodziejów, księga zaklęć to oprawiony w skórę tom ze 100 pustymi pergaminowymi stronami odpowiednimi do zapisywania zaklęć.",
                 {
                   "type": "inset",
                   "id": "0fd",
@@ -15051,7 +15051,7 @@
               "page": 42,
               "id": "0fe",
               "entries": [
-                "Ten zestaw narzędzi zawiera mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowym uchwycie, zestaw nożyczek o wąskich ostrzach i parę szczypiec. Biegłość w posługiwaniu się tymi narzędziami pozwala ci dodać premię biegłości do wszelkich testów cech wykonywanych w celu rozbrajania pułapek lub otwierania zamków."
+                "Ten zestaw narzędzi obejmuje mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowej rączce, nożyczki o wąskich ostrzach oraz szczypce. Biegłość w tych narzędziach pozwala ci dodawać swoją premię biegłości do wszelkich testów cechy wykonywanych, by rozbroić pułapki lub otworzyć zamki."
               ]
             },
             {
@@ -15060,7 +15060,7 @@
               "page": 42,
               "id": "0ff",
               "entries": [
-                "W tym małym pojemniku znajduje się krzemień, stal ogniotrwała i hubka (zwykle sucha szmatka nasączona lekkim olejem) używana do rozpalania ognia. Użycie go do zapalenia pochodni - lub czegokolwiek innego z dużą ilością odsłoniętego paliwa - wymaga akcji. Rozpalenie dowolnego innego ognia zajmuje 1 minutę.",
+                "Ten mały pojemnik zawiera krzemień, stalkę i hubkę (zwykle suchą tkaninę nasączoną lekkim olejem) używane do rozniecania ognia. Użycie go, by zapalić pochodnię - lub cokolwiek innego z obfitym, odsłoniętym paliwem - zajmuje akcję. Zapalenie jakiegokolwiek innego ognia zajmuje 1 minutę.",
                 {
                   "type": "image",
                   "href": {
@@ -15143,7 +15143,7 @@
           "page": 40,
           "id": "0f0",
           "entries": [
-            "Użycie łomu zapewnia przewagę w testach Siły, gdzie można zastosować dźwignię łomu.",
+            "Użycie łomu daje przewagę na testach Siły, w których można wykorzystać dźwignię łomu.",
             {
               "type": "inset",
               "id": "0f1",
@@ -15172,7 +15172,7 @@
           "page": 40,
           "id": "0f2",
           "entries": [
-            "Zestaw ten to skórzany woreczek zawierający bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. W ramach akcji możesz wydać jedno użycie zestawu, aby ustabilizować istotę, która ma 0 punktów wytrzymałości, bez konieczności wykonywania Mądrości ({@skill Medicine}).",
+            "Ten zestaw to skórzana sakiewka zawierająca bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. Jako akcję możesz zużyć jedno z jego zastosowań, by ustabilizować stworzenie, które ma 0 punktów wytrzymałości, bez konieczności wykonywania testu Mądrości ({@skill Medicine}).",
             {
               "type": "image",
               "href": {
@@ -15273,7 +15273,7 @@
           "page": 42,
           "id": "0fb",
           "entries": [
-            "Lina, niezależnie od tego, czy jest wykonana z konopi, czy jedwabiu, ma 2 punkty wytrzymałości i może zostać rozerwana za pomocą test Siły {@dc 17}."
+            "Lina, wykonana z konopi lub jedwabiu, ma 2 punkty wytrzymałości i może zostać zerwana testem Siły o {@dc 17}."
           ]
         },
         {
@@ -15282,7 +15282,7 @@
           "page": 42,
           "id": "0fc",
           "entries": [
-            "Niezbędna dla czarodziejów księga zaklęć to oprawiona w skórę księga zawierająca 100 pustych stron welinowych, odpowiednich do zapisywania zaklęć.",
+            "Niezbędna dla czarodziejów, księga zaklęć to oprawiony w skórę tom ze 100 pustymi pergaminowymi stronami odpowiednimi do zapisywania zaklęć.",
             {
               "type": "inset",
               "id": "0fd",
@@ -15311,7 +15311,7 @@
           "page": 42,
           "id": "0fe",
           "entries": [
-            "Ten zestaw narzędzi zawiera mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowym uchwycie, zestaw nożyczek o wąskich ostrzach i parę szczypiec. Biegłość w posługiwaniu się tymi narzędziami pozwala ci dodać premię biegłości do wszelkich testów cech wykonywanych w celu rozbrajania pułapek lub otwierania zamków."
+            "Ten zestaw narzędzi obejmuje mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowej rączce, nożyczki o wąskich ostrzach oraz szczypce. Biegłość w tych narzędziach pozwala ci dodawać swoją premię biegłości do wszelkich testów cechy wykonywanych, by rozbroić pułapki lub otworzyć zamki."
           ]
         },
         {
@@ -15320,7 +15320,7 @@
           "page": 42,
           "id": "0ff",
           "entries": [
-            "W tym małym pojemniku znajduje się krzemień, stal ogniotrwała i hubka (zwykle sucha szmatka nasączona lekkim olejem) używana do rozpalania ognia. Użycie go do zapalenia pochodni - lub czegokolwiek innego z dużą ilością odsłoniętego paliwa - wymaga akcji. Rozpalenie dowolnego innego ognia zajmuje 1 minutę.",
+            "Ten mały pojemnik zawiera krzemień, stalkę i hubkę (zwykle suchą tkaninę nasączoną lekkim olejem) używane do rozniecania ognia. Użycie go, by zapalić pochodnię - lub cokolwiek innego z obfitym, odsłoniętym paliwem - zajmuje akcję. Zapalenie jakiegokolwiek innego ognia zajmuje 1 minutę.",
             {
               "type": "image",
               "href": {
@@ -15397,7 +15397,7 @@
       "page": 40,
       "id": "0f0",
       "entries": [
-        "Użycie łomu zapewnia przewagę w testach Siły, gdzie można zastosować dźwignię łomu.",
+        "Użycie łomu daje przewagę na testach Siły, w których można wykorzystać dźwignię łomu.",
         {
           "type": "inset",
           "id": "0f1",
@@ -15426,7 +15426,7 @@
       "page": 40,
       "id": "0f2",
       "entries": [
-        "Zestaw ten to skórzany woreczek zawierający bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. W ramach akcji możesz wydać jedno użycie zestawu, aby ustabilizować istotę, która ma 0 punktów wytrzymałości, bez konieczności wykonywania Mądrości ({@skill Medicine}).",
+        "Ten zestaw to skórzana sakiewka zawierająca bandaże, maści i szyny. Zestaw ma dziesięć zastosowań. Jako akcję możesz zużyć jedno z jego zastosowań, by ustabilizować stworzenie, które ma 0 punktów wytrzymałości, bez konieczności wykonywania testu Mądrości ({@skill Medicine}).",
         {
           "type": "image",
           "href": {
@@ -15527,7 +15527,7 @@
       "page": 42,
       "id": "0fb",
       "entries": [
-        "Lina, niezależnie od tego, czy jest wykonana z konopi, czy jedwabiu, ma 2 punkty wytrzymałości i może zostać rozerwana za pomocą test Siły {@dc 17}."
+        "Lina, wykonana z konopi lub jedwabiu, ma 2 punkty wytrzymałości i może zostać zerwana testem Siły o {@dc 17}."
       ]
     },
     "2:0fc": {
@@ -15536,7 +15536,7 @@
       "page": 42,
       "id": "0fc",
       "entries": [
-        "Niezbędna dla czarodziejów księga zaklęć to oprawiona w skórę księga zawierająca 100 pustych stron welinowych, odpowiednich do zapisywania zaklęć.",
+        "Niezbędna dla czarodziejów, księga zaklęć to oprawiony w skórę tom ze 100 pustymi pergaminowymi stronami odpowiednimi do zapisywania zaklęć.",
         {
           "type": "inset",
           "id": "0fd",
@@ -15565,7 +15565,7 @@
       "page": 42,
       "id": "0fe",
       "entries": [
-        "Ten zestaw narzędzi zawiera mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowym uchwycie, zestaw nożyczek o wąskich ostrzach i parę szczypiec. Biegłość w posługiwaniu się tymi narzędziami pozwala ci dodać premię biegłości do wszelkich testów cech wykonywanych w celu rozbrajania pułapek lub otwierania zamków."
+        "Ten zestaw narzędzi obejmuje mały pilnik, zestaw wytrychów, małe lusterko zamontowane na metalowej rączce, nożyczki o wąskich ostrzach oraz szczypce. Biegłość w tych narzędziach pozwala ci dodawać swoją premię biegłości do wszelkich testów cechy wykonywanych, by rozbroić pułapki lub otworzyć zamki."
       ]
     },
     "2:0ff": {
@@ -15574,7 +15574,7 @@
       "page": 42,
       "id": "0ff",
       "entries": [
-        "W tym małym pojemniku znajduje się krzemień, stal ogniotrwała i hubka (zwykle sucha szmatka nasączona lekkim olejem) używana do rozpalania ognia. Użycie go do zapalenia pochodni - lub czegokolwiek innego z dużą ilością odsłoniętego paliwa - wymaga akcji. Rozpalenie dowolnego innego ognia zajmuje 1 minutę.",
+        "Ten mały pojemnik zawiera krzemień, stalkę i hubkę (zwykle suchą tkaninę nasączoną lekkim olejem) używane do rozniecania ognia. Użycie go, by zapalić pochodnię - lub cokolwiek innego z obfitym, odsłoniętym paliwem - zajmuje akcję. Zapalenie jakiegokolwiek innego ognia zajmuje 1 minutę.",
         {
           "type": "image",
           "href": {
@@ -15964,7 +15964,7 @@
           "page": 45,
           "id": "107",
           "entries": [
-            "Zaklęcie to odrębny efekt magiczny, pojedyncze kształtowanie magicznych energii, które nadają multiwersum specyficzną, ograniczoną ekspresję. Rzucając zaklęcie, postać ostrożnie wyrywa niewidzialne pasma surowej magii wypełniającej świat, unieruchamia je w określony sposób, wprawia w wibrację w określony sposób, a następnie uwalnia je, aby uwolnić pożądany efekt - w większości przypadków wszystko to w ciągu kilku sekund.",
+            "Zaklęcie to odrębny efekt magiczny: jednorazowe ukształtowanie energii magicznych, które przenikają wieloświat, w konkretny, ograniczony przejaw. Rzucając zaklęcie, postać ostrożnie wyrywa niewidzialne pasma surowej magii wypełniającej świat, unieruchamia je w określony sposób, wprawia w wibrację w określony sposób, a następnie uwalnia je, aby uwolnić pożądany efekt - w większości przypadków wszystko to w ciągu kilku sekund.",
             "Zaklęcia mogą być wszechstronnymi narzędziami, bronią lub osłonami ochronnymi. Mogą zadawać lub cofać obrażenia, nakładać lub usuwać warunki (patrz {@book dodatek A|RMR|4}), wysysać energię życiową i przywracać życie zmarłym.",
             {
               "type": "inset",
@@ -15992,7 +15992,7 @@
               "page": 45,
               "id": "109",
               "entries": [
-                "Każde zaklęcie w tym zestawie ma poziom od 0 do 3. Poziom zaklęcia jest ogólnym wskaźnikiem jego mocy, z niewielkim (ale wciąż imponującym) poziomem mocy. {@spell magic missile} na pierwszym poziomie i niszczycielski {@spell fireball} o 3. (W świecie istnieją zaklęcia wyższych poziomów, aż do 9., ale nie są uwzględnione w tym zestawie.) Sztuczki - proste, ale potężne zaklęcia, które postać może rzucać niemal na pamięć - mają poziom 0. Im wyższy poziom zaklęcia, tym wyższy poziom musi posiadać rzucający, aby go użyć.",
+                "Każde zaklęcie w tym zestawie ma poziom od 0 do 3. Poziom ogólnie wskazuje, jak potężne jest zaklęcie: skromny (ale wciąż imponujący) {@spell magic missile||magiczny pocisk} ma 1. poziom, a niszczycielska {@spell fireball||kula ognia} 3. (Zaklęcia wyższych poziomów, do 9., istnieją, ale nie ma ich w tym zestawie). Sztuczki, czyli proste, ale mocne zaklęcia, które postacie rzucają niemal odruchowo, mają poziom 0. Im wyższy poziom zaklęcia, tym wyższy poziom musi mieć ten, kto je rzuca.",
                 "Poziom zaklęć i poziom postaci nie odpowiadają bezpośrednio. Zwykle postać musi mieć co najmniej 5., a nie 3. poziom, aby rzucić zaklęcie 3. poziomu."
               ]
             },
@@ -16075,7 +16075,7 @@
               "page": 46,
               "id": "10f",
               "entries": [
-                "Sztuczka to zaklęcie, które można rzucić według własnego uznania, bez korzystania z miejsca zaklęć i bez wcześniejszego przygotowania. Powtarzająca się praktyka utrwaliła zaklęcie w umyśle rzucającego i napełniła go magią potrzebną do ciągłego wywoływania efektu. Poziom sztuczki wynosi 0.",
+                "Sztuczka to zaklęcie, które można rzucać do woli, bez zużywania miejsca zaklęć i bez wcześniejszego przygotowania. Powtarzająca się praktyka utrwaliła zaklęcie w umyśle rzucającego i napełniła go magią potrzebną do ciągłego wywoływania efektu. Poziom sztuczki wynosi 0.",
                 {
                   "type": "inset",
                   "id": "110",
@@ -16288,7 +16288,7 @@
                       "type": "inset",
                       "id": "121",
                       "entries": [
-                        "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Podziemi powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
+                        "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Gry powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
                       ]
                     },
                     {
@@ -17447,7 +17447,7 @@
       "page": 45,
       "id": "107",
       "entries": [
-        "Zaklęcie to odrębny efekt magiczny, pojedyncze kształtowanie magicznych energii, które nadają multiwersum specyficzną, ograniczoną ekspresję. Rzucając zaklęcie, postać ostrożnie wyrywa niewidzialne pasma surowej magii wypełniającej świat, unieruchamia je w określony sposób, wprawia w wibrację w określony sposób, a następnie uwalnia je, aby uwolnić pożądany efekt - w większości przypadków wszystko to w ciągu kilku sekund.",
+        "Zaklęcie to odrębny efekt magiczny: jednorazowe ukształtowanie energii magicznych, które przenikają wieloświat, w konkretny, ograniczony przejaw. Rzucając zaklęcie, postać ostrożnie wyrywa niewidzialne pasma surowej magii wypełniającej świat, unieruchamia je w określony sposób, wprawia w wibrację w określony sposób, a następnie uwalnia je, aby uwolnić pożądany efekt - w większości przypadków wszystko to w ciągu kilku sekund.",
         "Zaklęcia mogą być wszechstronnymi narzędziami, bronią lub osłonami ochronnymi. Mogą zadawać lub cofać obrażenia, nakładać lub usuwać warunki (patrz {@book dodatek A|RMR|4}), wysysać energię życiową i przywracać życie zmarłym.",
         {
           "type": "inset",
@@ -17475,7 +17475,7 @@
           "page": 45,
           "id": "109",
           "entries": [
-            "Każde zaklęcie w tym zestawie ma poziom od 0 do 3. Poziom zaklęcia jest ogólnym wskaźnikiem jego mocy, z niewielkim (ale wciąż imponującym) poziomem mocy. {@spell magic missile} na pierwszym poziomie i niszczycielski {@spell fireball} o 3. (W świecie istnieją zaklęcia wyższych poziomów, aż do 9., ale nie są uwzględnione w tym zestawie.) Sztuczki - proste, ale potężne zaklęcia, które postać może rzucać niemal na pamięć - mają poziom 0. Im wyższy poziom zaklęcia, tym wyższy poziom musi posiadać rzucający, aby go użyć.",
+            "Każde zaklęcie w tym zestawie ma poziom od 0 do 3. Poziom ogólnie wskazuje, jak potężne jest zaklęcie: skromny (ale wciąż imponujący) {@spell magic missile||magiczny pocisk} ma 1. poziom, a niszczycielska {@spell fireball||kula ognia} 3. (Zaklęcia wyższych poziomów, do 9., istnieją, ale nie ma ich w tym zestawie). Sztuczki, czyli proste, ale mocne zaklęcia, które postacie rzucają niemal odruchowo, mają poziom 0. Im wyższy poziom zaklęcia, tym wyższy poziom musi mieć ten, kto je rzuca.",
             "Poziom zaklęć i poziom postaci nie odpowiadają bezpośrednio. Zwykle postać musi mieć co najmniej 5., a nie 3. poziom, aby rzucić zaklęcie 3. poziomu."
           ]
         },
@@ -17558,7 +17558,7 @@
           "page": 46,
           "id": "10f",
           "entries": [
-            "Sztuczka to zaklęcie, które można rzucić według własnego uznania, bez korzystania z miejsca zaklęć i bez wcześniejszego przygotowania. Powtarzająca się praktyka utrwaliła zaklęcie w umyśle rzucającego i napełniła go magią potrzebną do ciągłego wywoływania efektu. Poziom sztuczki wynosi 0.",
+            "Sztuczka to zaklęcie, które można rzucać do woli, bez zużywania miejsca zaklęć i bez wcześniejszego przygotowania. Powtarzająca się praktyka utrwaliła zaklęcie w umyśle rzucającego i napełniła go magią potrzebną do ciągłego wywoływania efektu. Poziom sztuczki wynosi 0.",
             {
               "type": "inset",
               "id": "110",
@@ -17638,7 +17638,7 @@
       "page": 45,
       "id": "109",
       "entries": [
-        "Każde zaklęcie w tym zestawie ma poziom od 0 do 3. Poziom zaklęcia jest ogólnym wskaźnikiem jego mocy, z niewielkim (ale wciąż imponującym) poziomem mocy. {@spell magic missile} na pierwszym poziomie i niszczycielski {@spell fireball} o 3. (W świecie istnieją zaklęcia wyższych poziomów, aż do 9., ale nie są uwzględnione w tym zestawie.) Sztuczki - proste, ale potężne zaklęcia, które postać może rzucać niemal na pamięć - mają poziom 0. Im wyższy poziom zaklęcia, tym wyższy poziom musi posiadać rzucający, aby go użyć.",
+        "Każde zaklęcie w tym zestawie ma poziom od 0 do 3. Poziom ogólnie wskazuje, jak potężne jest zaklęcie: skromny (ale wciąż imponujący) {@spell magic missile||magiczny pocisk} ma 1. poziom, a niszczycielska {@spell fireball||kula ognia} 3. (Zaklęcia wyższych poziomów, do 9., istnieją, ale nie ma ich w tym zestawie). Sztuczki, czyli proste, ale mocne zaklęcia, które postacie rzucają niemal odruchowo, mają poziom 0. Im wyższy poziom zaklęcia, tym wyższy poziom musi mieć ten, kto je rzuca.",
         "Poziom zaklęć i poziom postaci nie odpowiadają bezpośrednio. Zwykle postać musi mieć co najmniej 5., a nie 3. poziom, aby rzucić zaklęcie 3. poziomu."
       ]
     },
@@ -17731,7 +17731,7 @@
       "page": 46,
       "id": "10f",
       "entries": [
-        "Sztuczka to zaklęcie, które można rzucić według własnego uznania, bez korzystania z miejsca zaklęć i bez wcześniejszego przygotowania. Powtarzająca się praktyka utrwaliła zaklęcie w umyśle rzucającego i napełniła go magią potrzebną do ciągłego wywoływania efektu. Poziom sztuczki wynosi 0.",
+        "Sztuczka to zaklęcie, które można rzucać do woli, bez zużywania miejsca zaklęć i bez wcześniejszego przygotowania. Powtarzająca się praktyka utrwaliła zaklęcie w umyśle rzucającego i napełniła go magią potrzebną do ciągłego wywoływania efektu. Poziom sztuczki wynosi 0.",
         {
           "type": "inset",
           "id": "110",
@@ -17942,7 +17942,7 @@
                   "type": "inset",
                   "id": "121",
                   "entries": [
-                    "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Podziemi powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
+                    "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Gry powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
                   ]
                 },
                 {
@@ -18352,7 +18352,7 @@
               "type": "inset",
               "id": "121",
               "entries": [
-                "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Podziemi powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
+                "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Gry powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
               ]
             },
             {
@@ -18424,7 +18424,7 @@
           "type": "inset",
           "id": "121",
           "entries": [
-            "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Podziemi powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
+            "{@comicH1 (M)} {@comic {@b {@i {@comicH4 NIKT NIE ŚLEDZE KRUSZTEK KURU I KĘPEK MCHU}.}}} {@comic nie bądź takim facetem, Morty. Mistrz Gry powie ci, kiedy zaklęcie zawiera składniki, za które warto zapłacić. Reszta to po prostu fajne symbole dłoni i powiedzenie {@comicH3 BŁADOWIE!} (patrz poniżej).}"
           ]
         },
         {

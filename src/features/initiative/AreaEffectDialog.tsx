@@ -4,6 +4,7 @@ import { ABILITY_KEYS, type AbilityKey } from '@/features/character/model';
 import { useRollStore } from '@/features/dice/rollStore';
 import { Button, IconButton, Select, TextInput } from '@/features/ui/primitives';
 import { panelClass } from '@/features/ui/styles';
+import { diceText } from '@/features/dice/diceText';
 import { useT } from '@/i18n/useT';
 import {
   DAMAGE_SCALES,
@@ -44,7 +45,7 @@ export function AreaEffectDialog({
   onClose: () => void;
   onApplied: (count: number) => void;
 }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   const id = useId();
   const roll = useRollStore((state) => state.roll);
   const updateCombatants = useInitiativeStore((state) => state.updateCombatants);
@@ -134,7 +135,7 @@ export function AreaEffectDialog({
             id={id + '-damage'}
             value={damageText}
             maxLength={100}
-            placeholder="8d6"
+            placeholder={diceText('8d6', locale)}
             aria-describedby={id + '-damage-hint'}
             aria-invalid={(attempted && total === null) || undefined}
             onChange={(event) => {

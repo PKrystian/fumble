@@ -72,7 +72,7 @@ describe('result dock', () => {
 
     it('lists discarded dice', () => {
       show(rollExpression('1d20', 'advantage', faces(20, 7, 15))!);
-      expect(screen.getByText('dice.droppedDice')).toBeVisible();
+      expect(screen.getByText(/dice\.modeAdvantage\. dice\.droppedDice/)).toBeVisible();
       expect(screen.queryByText(/=/)).not.toBeInTheDocument();
     });
 

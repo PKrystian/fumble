@@ -37,11 +37,35 @@ import type {
   SpellEntry,
   StatBlockSection,
   VehicleEntry,
+  VehicleGroup,
 } from '../compendium/types';
 import { SPELL_SCHOOLS, proficiencyBonus, slugify, stripMarkup } from './util';
 import type { Locale } from '../../i18n/locales';
 import { interpolateVariantEntries, variantInherits } from '../compendium/itemVariants';
 import { itemMechanics } from './itemMechanics';
+import {
+  type RawAbility,
+  abilityHeading,
+  featAbilityText,
+  speciesAbilityText,
+  withFeatAbility,
+} from './abilityText';
+import {
+  type RawTrapDetails,
+  type RawVehicleParts,
+  cultEntries,
+  formatDeityNames,
+  formatDishTypes,
+  formatAllergens,
+  formatGear,
+  formatHazardRating,
+  recipeExtras,
+  trapEntries,
+  vehicleArmor,
+  vehicleGroups,
+  vehicleHitPoints,
+} from './sourceDetails';
+import { spellcastingSections, type RawSpellcasting } from './spellcasting';
 import {
   crToProficiency,
   formatAbilityChoices,
@@ -54,7 +78,6 @@ import {
   formatComponents,
   formatConditionList,
   formatCostGp,
-  formatDailyLabel,
   formatDamageTypes,
   formatDiet,
   formatDimensions,
@@ -94,12 +117,15 @@ import {
   formatSpeed,
   formatStringList,
   formatValue,
+  formatCargo,
+  formatSpeciesSize,
   formatVehicleCapacity,
   formatVehicleType,
   formatWeaponDamage,
   formatWeaponRange,
   formatWeight,
   hasConcentration,
+  type RawMonsterType,
 } from './format';
 
 export interface FluffData {
@@ -204,6 +230,7 @@ export function normalizeCondition(
 }
 
 export interface RawSpecies {
+  sizeEntry?: { entries?: string[] };
   name: string;
   source: string;
   page?: number;
@@ -211,7 +238,18 @@ export interface RawSpecies {
   size?: string[];
   speed?: Parameters<typeof formatSpeed>[0];
   creatureTypes?: string[];
+  ability?: RawAbility[];
   entries?: Entry[];
+}
+
+function withSpeciesAbility(
+  entries: Entry[],
+  ability: RawAbility[] | undefined,
+  locale: Locale,
+): Entry[] {
+  const text = speciesAbilityText(ability, locale);
+  if (!text) return entries;
+  return [{ type: 'entries', name: abilityHeading(locale), entries: [text] }, ...entries];
 }
 
 function extractSpeeds(speed: RawSpecies['speed']): {
@@ -241,6 +279,7 @@ export function normalizeSpecies(
   fluff: Map<string, string> = EMPTY_IMAGES,
   locale: Locale = 'en',
 ): SpeciesEntry {
+  const sizeText = formatSpeciesSize(raw.sizeEntry?.entries?.join(' '), locale);
   return {
     ...baseFields(raw),
     ...imageField(fluff, raw.name, raw.source),
@@ -250,8 +289,9 @@ export function normalizeSpecies(
     creatureType: (raw.creatureTypes ?? ['Humanoid'])
       .map((t) => formatMonsterType(t, locale))
       .join(', '),
+    ...(sizeText ? { sizeText } : {}),
     parentRace: '',
-    entries: raw.entries ?? [],
+    entries: withSpeciesAbility(raw.entries ?? [], raw.ability, locale),
   };
 }
 
@@ -265,7 +305,28 @@ export interface RawSubrace {
   size?: string[];
   speed?: RawSpecies['speed'];
   creatureTypes?: string[];
+  ability?: RawAbility[];
+  overwrite?: { ability?: boolean };
   entries?: Entry[];
+}
+
+function mergeAbility(parent: RawAbility[] = [], own: RawAbility[] = []): RawAbility[] {
+  const longer = parent.length > own.length ? parent : own;
+  return longer.map((_, index) => ({ ...parent[index], ...own[index] }));
+}
+
+export function mergeUnnamedSubraces(
+  races: readonly RawSpecies[],
+  subraces: readonly RawSubrace[],
+): RawSpecies[] {
+  return races.map((race) => {
+    const extra = subraces.find(
+      (sub) => !sub.name && findParentRace(races, sub) === race && sub.ability,
+    );
+    return extra?.ability
+      ? { ...race, ability: mergeAbility(race.ability, extra.ability) }
+      : race;
+  });
 }
 
 function replacedTrait(entry: Entry): string | undefined {
@@ -342,8 +403,12 @@ export function normalizeSubrace(
             .join(', ')
         : '',
     parentRace: raw.raceName,
-    entries: inheritedTraits(inherited, own).map(({ from, index }) =>
-      from === 'own' ? own[index]! : inherited[index]!,
+    entries: withSpeciesAbility(
+      inheritedTraits(inherited, own).map(({ from, index }) =>
+        from === 'own' ? own[index]! : inherited[index]!,
+      ),
+      raw.overwrite?.ability ? raw.ability : mergeAbility(parent?.ability, raw.ability),
+      locale,
     ),
   };
 }
@@ -355,6 +420,7 @@ export interface RawFeat {
   srd52?: boolean;
   category?: string;
   prerequisite?: Array<Record<string, unknown>>;
+  ability?: RawAbility[];
   entries?: Entry[];
 }
 
@@ -368,7 +434,11 @@ export function normalizeFeat(
     ...imageField(fluff, raw.name, raw.source),
     category: formatFeatCategory(raw.category, locale),
     prerequisite: formatPrerequisite(raw.prerequisite, locale),
-    entries: raw.entries ?? [],
+    entries: withFeatAbility(
+      raw.entries ?? [],
+      featAbilityText(raw.ability, locale),
+      locale,
+    ),
   };
 }
 
@@ -377,6 +447,7 @@ export interface RawBackground {
   source: string;
   page?: number;
   srd52?: boolean;
+  prerequisite?: Array<Record<string, unknown>>;
   ability?: Array<Record<string, unknown>>;
   feats?: Array<Record<string, unknown>>;
   skillProficiencies?: Array<Record<string, unknown>>;
@@ -389,9 +460,11 @@ export function normalizeBackground(
   fluff: Map<string, string> = EMPTY_IMAGES,
   locale: Locale = 'en',
 ): BackgroundEntry {
+  const prerequisite = formatPrerequisite(raw.prerequisite, locale);
   return {
     ...baseFields(raw),
     ...imageField(fluff, raw.name, raw.source),
+    ...(prerequisite ? { prerequisite } : {}),
     abilityScores: formatAbilityChoices(raw.ability, locale),
     skills: formatProficiencies(raw.skillProficiencies, locale),
     tools: formatProficiencies(raw.toolProficiencies, locale),
@@ -466,19 +539,11 @@ export function normalizeItem(
       : {}),
     ...itemMechanics(raw),
     ...(raw.variant ? { variant: raw.variant } : {}),
-    entries: interpolateVariantEntries(raw.entries, variantInherits(raw.variant)),
+    entries: [
+      ...interpolateVariantEntries(raw.entries, variantInherits(raw.variant)),
+      ...((raw.additionalEntries as Entry[] | undefined) ?? []),
+    ],
   };
-}
-
-type RawSpellRef = string | { entry: string; hidden?: boolean };
-
-interface RawSpellcasting {
-  name?: string;
-  headerEntries?: Entry[];
-  footerEntries?: Entry[];
-  will?: RawSpellRef[];
-  daily?: Record<string, RawSpellRef[]>;
-  spells?: Record<string, { slots?: number; spells?: RawSpellRef[] }>;
 }
 
 export interface RawMonster {
@@ -487,10 +552,12 @@ export interface RawMonster {
   page?: number;
   srd52?: boolean;
   size?: string[];
-  type?: string | { type?: string; tags?: string[] };
+  type?: RawMonsterType;
   alignment?: unknown[];
-  ac?: Array<number | { ac?: number }>;
-  initiative?: number | { proficiency?: number; initiative?: number };
+  alignmentPrefix?: string;
+  reactionNote?: string;
+  ac?: Parameters<typeof formatMonsterAc>[0];
+  initiative?: Parameters<typeof formatInitiative>[1];
   hp?: { average?: number; formula?: string; special?: string };
   speed?: Parameters<typeof formatSpeed>[0];
   str?: number;
@@ -508,9 +575,11 @@ export interface RawMonster {
   senses?: string[];
   passive?: number;
   languages?: string[];
-  cr?: string | { cr?: string; xp?: number; xpLair?: number };
+  cr?: Parameters<typeof formatMonsterCrDisplay>[0];
+  pbNote?: string;
   environment?: string[];
   treasure?: string[];
+  gear?: Array<string | { item: string; quantity?: number }>;
   trait?: RawSection[];
   action?: RawSection[];
   bonus?: RawSection[];
@@ -519,53 +588,14 @@ export interface RawMonster {
   legendaryActions?: number;
   legendaryActionsLair?: number;
   legendaryGroup?: { name: string; source: string };
+  mythic?: RawSection[];
+  actionNote?: string;
+  reactionHeader?: string[];
+  legendaryHeader?: string[];
+  mythicHeader?: string[];
+  variant?: RawSection[];
   spellcasting?: RawSpellcasting[];
   hasToken?: boolean;
-}
-
-function spellNames(list: readonly RawSpellRef[] | undefined): string {
-  return (list ?? [])
-    .flatMap((spell) =>
-      typeof spell === 'string' ? [spell] : spell.hidden ? [] : [spell.entry],
-    )
-    .join(', ');
-}
-
-function spellcastingSections(
-  list: RawSpellcasting[] | undefined,
-  locale: Locale = 'en',
-): StatBlockSection[] {
-  if (!list?.length) return [];
-  return list.map((sc) => {
-    const entries: Entry[] = [...(sc.headerEntries ?? [])];
-    const will = spellNames(sc.will);
-    if (will) entries.push(`${locale === 'pl' ? 'Na żądanie' : 'At will'}: ${will}`);
-    for (const [key, spells] of Object.entries(sc.daily ?? {})) {
-      const names = Array.isArray(spells) ? spellNames(spells) : '';
-      if (names) entries.push(`${formatDailyLabel(key, locale)}: ${names}`);
-    }
-    for (const [level, data] of Object.entries(sc.spells ?? {})) {
-      const names = spellNames(data.spells);
-      if (names) {
-        const label =
-          level === '0'
-            ? locale === 'pl'
-              ? 'Sztuczki (na żądanie)'
-              : 'Cantrips (at will)'
-            : `${locale === 'pl' ? 'Krąg' : 'Level'} ${level}${
-                data.slots
-                  ? ` (${data.slots} ${locale === 'pl' ? 'miejsc' : 'slots'})`
-                  : ''
-              }`;
-        entries.push(`${label}: ${names}`);
-      }
-    }
-    if (sc.footerEntries?.length) entries.push(...sc.footerEntries);
-    return {
-      name: sc.name ?? (locale === 'pl' ? 'Rzucanie zaklęć' : 'Spellcasting'),
-      entries,
-    };
-  });
 }
 
 export function normalizeMonster(
@@ -583,8 +613,8 @@ export function normalizeMonster(
   const image = fluffImage ?? tokenImage;
 
   const legendarySections = toSections(raw.legendary);
-  let legendaryIntro = '';
-  if (legendarySections.length) {
+  let legendaryIntro = (raw.legendaryHeader ?? []).join(' ');
+  if (legendarySections.length && !legendaryIntro) {
     const uses = raw.legendaryActions ?? 3;
     const lair = raw.legendaryActionsLair;
     legendaryIntro =
@@ -605,14 +635,23 @@ export function normalizeMonster(
       )
     : undefined;
 
+  const gear = formatGear(raw.gear);
+  const swarmSize = typeof raw.type === 'object' ? raw.type.swarmSize : undefined;
+  const reactionIntro = [...(raw.reactionHeader ?? []), raw.reactionNote]
+    .filter(Boolean)
+    .join(' ');
+  const mythicIntro = (raw.mythicHeader ?? []).join(' ');
+
   return {
     ...baseFields(raw),
     ...(image ? { image } : {}),
     ...(tokenImage ? { token: tokenImage } : {}),
     size: formatSize(raw.size, locale),
     creatureType: formatMonsterType(raw.type, locale),
+    ...(swarmSize ? { swarmSize: formatSize([swarmSize], locale) } : {}),
     alignment: formatAlignment(raw.alignment, locale),
-    ac: formatMonsterAc(raw.ac),
+    ...(raw.alignmentPrefix ? { typicalAlignment: true } : {}),
+    ac: formatMonsterAc(raw.ac, locale),
     initiative: formatInitiative(raw.dex ?? 10, raw.initiative, pb),
     hp: formatMonsterHp(raw.hp),
     speed: formatSpeed(raw.speed, locale),
@@ -643,16 +682,22 @@ export function normalizeMonster(
     senses: formatSenses(raw.senses, raw.passive, locale),
     languages: formatLanguages(raw.languages, locale),
     cr: crStr,
-    crDisplay: formatMonsterCrDisplay(raw.cr, locale),
+    crDisplay: formatMonsterCrDisplay(raw.cr, locale, raw.pbNote),
     habitat: formatStringList(raw.environment, locale, 'habitat'),
     treasure: formatStringList(raw.treasure, locale, 'treasure'),
+    ...(gear ? { gear } : {}),
     traits: toSections(raw.trait),
     spellcasting: spellcastingSections(raw.spellcasting, locale),
+    ...(raw.actionNote ? { actionIntro: raw.actionNote } : {}),
     actions: toSections(raw.action),
     bonusActions: toSections(raw.bonus),
+    ...(reactionIntro ? { reactionIntro } : {}),
     reactions: toSections(raw.reaction),
     legendaryActions: legendarySections,
     legendaryIntro,
+    ...(mythicIntro ? { mythicIntro } : {}),
+    ...(raw.mythic?.length ? { mythicActions: toSections(raw.mythic) } : {}),
+    ...(raw.variant?.length ? { variants: toSections(raw.variant) } : {}),
     lairActions: group?.lairActions ?? [],
     regionalEffects: group?.regionalEffects ?? [],
   };
@@ -664,14 +709,26 @@ export interface RawAction {
   page?: number;
   srd52?: boolean;
   time?: Parameters<typeof formatCastingTime>[0];
+  fromVariant?: string;
   entries?: Entry[];
+}
+
+function variantNote(rule: string | undefined, locale: Locale): Entry[] {
+  if (!rule) return [];
+  const [name = '', source = 'DMG'] = rule.split('|');
+  const link = `{@variantrule ${name}|${source}}`;
+  return [
+    locale === 'pl'
+      ? `Ta akcja jest dodatkiem do gry z opcjonalnej zasady: ${link}.`
+      : `This action is an optional addition to the game, from the optional rule: ${link}.`,
+  ];
 }
 
 export function normalizeAction(raw: RawAction, locale: Locale = 'en'): ActionEntry {
   return {
     ...baseFields(raw),
     time: raw.time ? formatCastingTime(raw.time, locale) : '',
-    entries: raw.entries ?? [],
+    entries: [...(raw.entries ?? []), ...variantNote(raw.fromVariant, locale)],
   };
 }
 
@@ -706,12 +763,28 @@ export interface RawDeity {
   alignment?: unknown[];
   domains?: string[];
   symbol?: string;
+  symbolImg?: { href?: { path?: string } };
+  title?: string;
+  category?: string;
+  province?: string;
+  altNames?: string[];
+  worshipers?: string;
+  plane?: string;
   entries?: Entry[];
 }
 
 export function normalizeDeity(raw: RawDeity, locale: Locale = 'en'): DeityEntry {
+  const image = raw.symbolImg?.href?.path;
+  const altNames = formatDeityNames(raw.altNames);
   return {
     ...baseFields(raw),
+    ...(image ? { image } : {}),
+    ...(raw.title ? { title: raw.title } : {}),
+    ...(raw.category ? { category: raw.category } : {}),
+    ...(raw.province ? { province: raw.province } : {}),
+    ...(altNames ? { altNames } : {}),
+    ...(raw.worshipers ? { worshipers: raw.worshipers } : {}),
+    ...(raw.plane ? { plane: raw.plane } : {}),
     pantheon: raw.pantheon ?? '',
     alignment: formatAlignment(raw.alignment, locale),
     domains: formatDomains(raw.domains, locale),
@@ -720,7 +793,7 @@ export function normalizeDeity(raw: RawDeity, locale: Locale = 'en'): DeityEntry
   };
 }
 
-export interface RawHazard {
+export interface RawHazard extends RawTrapDetails {
   name: string;
   source: string;
   page?: number;
@@ -734,10 +807,12 @@ export function normalizeHazard(
   fallback: string,
   locale: Locale = 'en',
 ): HazardEntry {
+  const rating = formatHazardRating(raw.rating, locale);
   return {
     ...baseFields(raw),
     hazardType: formatHazardType(raw.trapHazType, fallback, locale),
-    entries: raw.entries ?? [],
+    ...(rating ? { rating } : {}),
+    entries: [...(raw.entries ?? []), ...trapEntries(raw, locale)],
   };
 }
 
@@ -747,11 +822,50 @@ export interface RawReward {
   page?: number;
   srd52?: boolean;
   type?: string;
+  rarity?: string;
   entries?: Entry[];
 }
 
-export function normalizeBoon(raw: RawReward): BoonEntry {
-  return { ...baseFields(raw), boonType: raw.type ?? 'Boon', entries: raw.entries ?? [] };
+export function normalizeBoon(raw: RawReward, locale: Locale = 'en'): BoonEntry {
+  return {
+    ...baseFields(raw),
+    boonType: raw.type ?? 'Boon',
+    ...(raw.rarity ? { rarity: formatRarity(raw.rarity, locale) } : {}),
+    entries: (raw.entries ?? []).map((entry) => inlineStatBlock(entry, locale)),
+  };
+}
+
+function inlineStatBlock(entry: Entry, locale: Locale): Entry {
+  if (typeof entry === 'string' || entry.type !== 'statblockInline') return entry;
+  const data = entry.data as RawObject & { creatureType?: string };
+  const { name, size, hp, ac, speed, immune, conditionImmunities } = normalizeObject(
+    data,
+    locale,
+  );
+  const pl = locale === 'pl';
+  const rows = [
+    [pl ? 'Rozmiar:' : 'Size:', size],
+    [pl ? 'KP:' : 'AC:', ac],
+    [pl ? 'PW:' : 'HP:', hp],
+    [pl ? 'Szybkość:' : 'Speed:', speed],
+    [pl ? 'Niewrażliwości:' : 'Immunities:', immune],
+    [pl ? 'Niewrażliwości na stany:' : 'Condition Immunities:', conditionImmunities],
+  ].filter((row): row is [string, string] => Boolean(row[1]));
+  return {
+    type: 'inset',
+    name,
+    entries: [
+      {
+        type: 'list',
+        style: 'list-hang-notitle',
+        items: rows.map(([label, value]) => ({
+          type: 'item',
+          name: label,
+          entry: value,
+        })),
+      },
+    ],
+  };
 }
 
 export interface RawSkill {
@@ -791,6 +905,8 @@ export interface RawLanguage {
   type?: string;
   script?: string;
   typicalSpeakers?: string[];
+  origin?: string;
+  dialects?: string[];
   entries?: Entry[];
 }
 
@@ -803,6 +919,8 @@ export function normalizeLanguage(
     languageType: formatLanguageType(raw.type, locale),
     script: formatLanguageScript(raw.script, locale),
     typicalSpeakers: formatStringList(raw.typicalSpeakers, locale),
+    ...(raw.origin ? { origin: raw.origin } : {}),
+    ...(raw.dialects?.length ? { dialects: raw.dialects.join(', ') } : {}),
     entries: raw.entries ?? [],
   };
 }
@@ -813,15 +931,23 @@ export interface RawCultBoon {
   page?: number;
   srd52?: boolean;
   type?: string;
+  goal?: { entry?: string };
+  cultists?: { entry?: string };
+  signatureSpells?: { entry?: string };
+  ability?: { entry?: string };
   entries?: Entry[];
 }
 
-export function normalizeCultBoon(raw: RawCultBoon, kind: string): CultBoonEntry {
+export function normalizeCultBoon(
+  raw: RawCultBoon,
+  kind: string,
+  locale: Locale = 'en',
+): CultBoonEntry {
   return {
     ...baseFields(raw),
     kind,
     category: raw.type ?? kind,
-    entries: raw.entries ?? [],
+    entries: [...cultEntries(raw, locale), ...(raw.entries ?? [])],
   };
 }
 
@@ -895,14 +1021,19 @@ export interface RawRecipe {
   type?: string;
   serves?: { exact?: number; min?: number; max?: number; note?: string };
   diet?: string | string[];
+  makes?: string | number;
+  allergenGroups?: string[];
+  dishTypes?: string[];
   ingredients?: Array<string | ({ entry?: string } & Record<string, unknown>)>;
+  equipment?: Array<string | ({ entry?: string } & Record<string, unknown>)>;
   instructions?: Entry[];
+  noteCook?: Entry[];
   entries?: Entry[];
 }
 
-function resolveIngredient(
-  ing: string | ({ entry?: string } & Record<string, unknown>),
-): Entry {
+type RawIngredient = NonNullable<RawRecipe['ingredients']>[number];
+
+function resolveIngredient(ing: RawIngredient): Entry {
   if (typeof ing === 'string') return ing;
   const text = ing.entry ?? '';
   return text.replace(/\{=(\w+)[^}]*\}/g, (_, key: string) => {
@@ -911,32 +1042,67 @@ function resolveIngredient(
   });
 }
 
+function ingredientEntries(list: RawIngredient[]): Entry[] {
+  const out: Entry[] = [];
+  let items: Entry[] = [];
+  const close = () => {
+    if (items.length) out.push({ type: 'list', items });
+    items = [];
+  };
+  for (const ingredient of list) {
+    if (typeof ingredient === 'object' && Array.isArray(ingredient.entries)) {
+      close();
+      out.push({
+        type: 'entries',
+        ...(typeof ingredient.name === 'string' ? { name: ingredient.name } : {}),
+        entries: ingredientEntries(ingredient.entries as RawIngredient[]),
+      });
+    } else items.push(resolveIngredient(ingredient));
+  }
+  close();
+  return out;
+}
+
 function recipeEntries(raw: RawRecipe, locale: Locale = 'en'): Entry[] {
   const out: Entry[] = [];
   if (raw.ingredients?.length) {
     out.push({
       type: 'entries',
       name: locale === 'pl' ? 'Składniki' : 'Ingredients',
-      entries: [{ type: 'list', items: raw.ingredients.map(resolveIngredient) }],
+      entries: ingredientEntries(raw.ingredients),
     });
   }
+  const extras = recipeExtras(
+    {
+      equipment: (raw.equipment ?? []).map(resolveIngredient),
+      notes: raw.noteCook ?? [],
+    },
+    locale,
+  );
+  out.push(...extras.equipment);
   if (raw.instructions?.length) {
     out.push({
       type: 'entries',
       name: locale === 'pl' ? 'Instrukcje' : 'Instructions',
-      entries: [{ type: 'list', items: raw.instructions }],
+      entries: [{ type: 'list', style: 'list-decimal', items: raw.instructions }],
     });
   }
   if (raw.entries?.length) out.push(...raw.entries);
+  out.push(...extras.notes);
   return out;
 }
 
 export function normalizeRecipe(raw: RawRecipe, locale: Locale = 'en'): RecipeEntry {
+  const allergens = formatAllergens(raw.allergenGroups, locale);
+  const dishTypes = formatDishTypes(raw.dishTypes, locale);
   return {
     ...baseFields(raw),
     recipeType: raw.type ?? 'Recipe',
     serves: formatServes(raw.serves, locale),
+    ...(raw.makes ? { makes: String(raw.makes) } : {}),
     diet: formatDiet(raw.diet, locale),
+    ...(allergens ? { allergens } : {}),
+    ...(dishTypes ? { dishTypes } : {}),
     entries: recipeEntries(raw, locale),
   };
 }
@@ -956,11 +1122,47 @@ export interface RawObject {
   int?: number;
   wis?: number;
   cha?: number;
+  speed?: Parameters<typeof formatSpeed>[0];
+  vulnerable?: unknown[];
+  resist?: unknown[];
   immune?: unknown[];
+  conditionImmune?: unknown[];
   senses?: string[];
   passive?: number;
+  entries?: Entry[];
   actionEntries?: RawSection[];
   hasToken?: boolean;
+}
+
+const ABILITY_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'] as const;
+
+function abilityScores(
+  raw: Partial<Record<(typeof ABILITY_KEYS)[number], number>>,
+): Partial<Record<(typeof ABILITY_KEYS)[number], number>> {
+  return Object.fromEntries(
+    ABILITY_KEYS.flatMap((key) => (raw[key] == null ? [] : [[key, raw[key]]])),
+  );
+}
+
+function defenses(
+  raw: { vulnerable?: unknown[]; resist?: unknown[]; conditionImmune?: unknown[] },
+  locale: Locale,
+) {
+  const damage = (list: unknown[] | undefined) =>
+    formatDamageTypes(list as Parameters<typeof formatDamageTypes>[0], locale);
+  return Object.fromEntries(
+    [
+      ['vulnerabilities', damage(raw.vulnerable)],
+      ['resistances', damage(raw.resist)],
+      [
+        'conditionImmunities',
+        formatConditionList(
+          raw.conditionImmune as Parameters<typeof formatConditionList>[0],
+          locale,
+        ),
+      ],
+    ].filter(([, value]) => value),
+  ) as { vulnerabilities?: string; resistances?: string; conditionImmunities?: string };
 }
 
 export function normalizeObject(raw: RawObject, locale: Locale = 'en'): ObjectEntry {
@@ -977,19 +1179,17 @@ export function normalizeObject(raw: RawObject, locale: Locale = 'en'): ObjectEn
     : undefined;
   return {
     ...baseFields(raw),
-    ...(image ? { image } : {}),
+    ...(image ? { image, token: image } : {}),
     size: formatSize(raw.size, locale),
     objectType: formatObjectType(raw.objectType, locale),
     ac,
     hp,
-    str: raw.str ?? 10,
-    dex: raw.dex ?? 10,
-    con: raw.con ?? 10,
-    int: raw.int ?? 10,
-    wis: raw.wis ?? 10,
-    cha: raw.cha ?? 10,
+    ...(raw.speed == null ? {} : { speed: formatSpeed(raw.speed, locale) }),
+    ...abilityScores(raw),
+    ...defenses(raw, locale),
     immune: formatImmunities(raw.immune, locale),
     senses: formatSenses(raw.senses, raw.passive, locale),
+    ...(raw.entries?.length ? { entries: raw.entries } : {}),
     actions: toSections(raw.actionEntries),
   };
 }
@@ -1004,7 +1204,7 @@ interface RawWeapon {
   action?: RawSection[];
 }
 
-export interface RawVehicle {
+export interface RawVehicle extends RawVehicleParts {
   name: string;
   source: string;
   page?: number;
@@ -1014,15 +1214,34 @@ export interface RawVehicle {
   dimensions?: string[];
   terrain?: string[];
   capCrew?: number;
+  capCrewNote?: string;
+  weight?: number;
   capPassenger?: number;
   capCargo?: number | string;
   pace?: number | Record<string, number>;
   speed?: number | Record<string, number | boolean>;
   cost?: number;
   ac?: number | { ac?: number };
-  hp?: number | { hp?: number; average?: number; formula?: string; special?: string };
-  hull?: { ac?: number; hp?: number };
+  hp?:
+    | number
+    | {
+        hp?: number;
+        average?: number;
+        formula?: string;
+        special?: string;
+        dt?: number;
+        mt?: number;
+      };
+  hull?: { ac?: number; hp?: number; dt?: number };
+  capCreature?: number;
+  str?: number;
+  dex?: number;
+  con?: number;
+  int?: number;
+  wis?: number;
+  cha?: number;
   immune?: unknown[];
+  conditionImmune?: unknown[];
   entries?: Entry[];
   weapon?: RawWeapon[];
   hasToken?: boolean;
@@ -1062,6 +1281,7 @@ interface RawClassFeature {
   classSource?: string;
   level: number;
   subclassShortName?: string;
+  isClassFeatureVariant?: boolean;
   entries?: Entry[];
 }
 
@@ -1277,16 +1497,36 @@ function expandFeatureRefs(
       }
       continue;
     }
-    if (Array.isArray(node.entries)) {
-      out.push({
-        ...node,
-        entries: expandFeatureRefs(node.entries, classIndex, subIndex, depth + 1),
-      });
-      continue;
-    }
-    out.push(entry);
+    const expand = (list: Entry[]) =>
+      expandFeatureRefs(list, classIndex, subIndex, depth + 1);
+    out.push({
+      ...node,
+      ...(Array.isArray(node.entries) ? { entries: expand(node.entries) } : {}),
+      ...(node.type === 'list' && Array.isArray(node.items)
+        ? {
+            items: node.items.flatMap((item) =>
+              /^ref/.test((item as EntryNode | null)?.type ?? '')
+                ? expand([item]).map((found) => ({
+                    ...(found as EntryNode),
+                    type: 'item',
+                  }))
+                : expand([item]),
+            ),
+          }
+        : {}),
+    });
   }
   return out;
+}
+
+function optionalFields(
+  feature: RawClassFeature,
+): Pick<ClassFeature, 'optional' | 'replaces'> {
+  if (!feature.isClassFeatureVariant) return {};
+  const [note] = feature.entries ?? [];
+  const replaces =
+    typeof note === 'string' ? /replaces the (.+?) feature/.exec(note)?.[1] : undefined;
+  return { optional: true, ...(replaces ? { replaces } : {}) };
 }
 
 function resolveFeatures(
@@ -1313,6 +1553,7 @@ function resolveFeatures(
         level,
         name: found.name,
         entries: expandFeatureRefs(found.entries, classIndex, subIndex),
+        ...optionalFields(found),
       });
     }
   }
@@ -1435,6 +1676,14 @@ function buildSubclasses(
     .sort((a, b) => a.name.localeCompare(b.name) || a.source.localeCompare(b.source));
 }
 
+function itemNames<T>(list: T[] | undefined): T[] | undefined {
+  return list?.map((entry) =>
+    typeof entry === 'string'
+      ? (entry.replace(/\{@item ([^|}]+)[^}]*\}/g, '$1') as T)
+      : entry,
+  );
+}
+
 export function normalizeClasses(
   data: RawClassFile,
   fluff: Map<string, string> = EMPTY_IMAGES,
@@ -1475,7 +1724,10 @@ export function normalizeClasses(
       proficiencies: formatStartingProficiencies(raw.startingProficiencies, locale),
 
       armorProficiencies: formatProfList(raw.startingProficiencies?.armor, locale),
-      weaponProficiencies: formatProfList(raw.startingProficiencies?.weapons, locale),
+      weaponProficiencies: formatProfList(
+        itemNames(raw.startingProficiencies?.weapons),
+        locale,
+      ),
       toolProficiencies: formatProfList(raw.startingProficiencies?.tools, locale),
       subclassTitle: raw.subclassTitle ?? (locale === 'pl' ? 'Podklasa' : 'Subclass'),
       ...(equipment ? { startingEquipment: equipment } : {}),
@@ -1670,29 +1922,41 @@ export function normalizeVehicle(
   locale: Locale = 'en',
 ): VehicleEntry {
   const size = Array.isArray(raw.size) ? raw.size : raw.size ? [raw.size] : undefined;
-  const acValue = raw.hull?.ac ?? (typeof raw.ac === 'number' ? raw.ac : raw.ac?.ac);
-  const hpValue =
-    raw.hull?.hp ??
-    (typeof raw.hp === 'number' ? raw.hp : (raw.hp?.hp ?? raw.hp?.average));
   const fluffImage = fluff.get(`${raw.name.toLowerCase()}|${raw.source}`);
-  const image =
-    fluffImage ??
-    (raw.hasToken ? `vehicles/tokens/${raw.source}/${raw.name}.webp` : undefined);
+  const token = raw.hasToken
+    ? `vehicles/tokens/${raw.source}/${raw.name}.webp`
+    : undefined;
+  const image = fluffImage ?? token;
+  const groups: VehicleGroup[] = vehicleGroups(raw, locale);
+  const { conditionImmunities } = defenses(raw, locale);
   return {
     ...baseFields(raw),
     ...(image ? { image } : {}),
+    ...(token ? { token } : {}),
     vehicleType: formatVehicleType(raw.vehicleType, locale),
     size: size ? formatSize(size, locale) : '',
+    ...(raw.weight ? { weight: formatCargo(raw.weight, true, locale) } : {}),
     dimensions: formatDimensions(raw.dimensions),
     terrain: formatStringList(raw.terrain, locale, 'terrain'),
-    capacity: formatVehicleCapacity(raw.capCrew, raw.capPassenger, raw.capCargo, locale),
+    capacity: formatVehicleCapacity(
+      raw.capCrew,
+      raw.capPassenger,
+      raw.capCargo,
+      locale,
+      raw.vehicleType === 'INFWAR',
+      raw.capCreature,
+      raw.capCrewNote,
+    ),
     pace: formatPace(raw.pace, locale),
     speed: formatSpeed(raw.speed, locale),
     cost: formatCostGp(raw.cost, locale),
-    ac: acValue != null ? `${acValue}` : '',
-    hp: hpValue != null ? `${hpValue}` : '',
+    ac: vehicleArmor(raw, locale),
+    hp: vehicleHitPoints(raw, locale),
+    ...abilityScores(raw),
     immune: formatImmunities(raw.immune, locale),
+    ...(conditionImmunities ? { conditionImmunities } : {}),
     entries: raw.entries ?? [],
     weapons: (raw.weapon ?? []).map((weapon) => weaponSection(weapon, locale)),
+    ...(groups.length ? { groups } : {}),
   };
 }

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SourceDataEntry } from '@/data/compendium/types';
 import { generatedItems } from '@/features/spellbook/testCatalog';
 import english from '@/data/generated/lifegen.json';
+import polish from '@/data/generated/pl/lifegen.json';
 import {
   availableCards,
   DECK_HISTORY_LIMIT,
@@ -63,6 +64,31 @@ function seeded(seed: number) {
     let next = Math.imul(value ^ (value >>> 15), 1 | value);
     next = (next + Math.imul(next ^ (next >>> 7), 61 | next)) ^ next;
     return ((next ^ (next >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function settledTexts(local: LifeTables) {
+  const text = (key: string, row: number, rolls: number[], children?: LifeLine[]) =>
+    lineText(local, {
+      label: 'x',
+      ref: [key, row],
+      rolls,
+      ...(children ? { children } : {}),
+    });
+  return {
+    enemy: [text('life-events', 3, [1]), text('life-events', 3, [2])],
+    possessed: text('supernatural-events', 9, [2]),
+    ended: [text('tragedies', 9, [3]), text('tragedies', 9, [4])],
+    murdered: [
+      text('tragedies', 10, [1], [{ label: 'c', ref: ['cause-of-death', 1] }]),
+      text('tragedies', 10, [1], [{ label: 'c', ref: ['cause-of-death', 2] }]),
+      text('tragedies', 10, [2], [{ label: 'c', ref: ['cause-of-death', 1] }]),
+    ],
+    years: [1, 3, 5, 12, 22].map((roll) => text('boons', 9, [roll])),
+    weeks: text('weird-stuff', 0, [1]),
+    scars: text('adventures', 0, [1, 2]),
+    gold: text('adventures', 9, [51]),
+    fortune: text('arcane-matters', 9, []),
   };
 }
 
@@ -327,10 +353,7 @@ describe('life tables', () => {
     expect(lineText(half, { label: 'x', ref: ['cause', 0], half: 0 })).toBe('A sword');
     expect(lineText(half, { label: 'x', ref: ['cause', 0], half: 1 })).toBe('A fall');
     const met: LifeLine = { label: 'x', ref: ['next', 0] };
-    expect(lineText(half, met)).toContain('Roll on the Friends table.');
-    expect(lineText(half, { ...met, children: [{ label: 'y' }] })).toBe(
-      'You met a friend.',
-    );
+    expect(lineText(half, met)).toBe('You met a friend.');
 
     const rng = seeded(11);
     const halves = new Set<unknown>();
@@ -343,6 +366,113 @@ describe('life tables', () => {
         });
     }
     expect([...halves].sort()).toEqual([0, 1]);
+  });
+
+  it.each([
+    ['en', tables],
+    ['pl', mergeLifeTables(tables, polish as never)],
+  ])('rolls every die left in the %s texts', (_, local) => {
+    const rng = seeded(21);
+    for (let index = 0; index < 400; index++) {
+      const result = generateLife(tables, DEFAULT_LIFE_OPTIONS, rng);
+      expect(isLifeResult(result)).toBe(true);
+      for (const section of [result.origins, result.decisions, result.events])
+        walk(section, (line) => {
+          if (line.ref?.[0] === 'life-events-by-age') return;
+          expect(lineText(local, line)).not.toMatch(/@dice|Roll|Rzuć |rzuć /);
+        });
+    }
+  });
+
+  it('settles the rolls inside the texts', () => {
+    expect(settledTexts(tables)).toMatchInlineSnapshot(`
+      {
+        "ended": [
+          "A romantic relationship ended. It ended with bad feelings.",
+          "A romantic relationship ended. It ended amicably.",
+        ],
+        "enemy": [
+          "You made an enemy of an adventurer. You are to blame for the rift.",
+          "You made an enemy of an adventurer. You are blameless.",
+        ],
+        "fortune": "Your fortune was read by a diviner. The DM picks one event as a portent of your future (which might or might not come true).",
+        "gold": "You found a considerable amount of treasure on your adventure. You have 51 gp left from your share of it.",
+        "murdered": [
+          "A current or prospective romantic partner of yours died. You were responsible, whether directly or indirectly.",
+          "A current or prospective romantic partner of yours died.",
+          "A current or prospective romantic partner of yours died.",
+        ],
+        "possessed": "You were briefly possessed. What kind of creature possessed you: devil.",
+        "scars": "You nearly died. You have nasty scars on your body, and you are missing an ear, 1 finger, or 2 toes.",
+        "weeks": "You were turned into a toad and remained in that form for 1 week.",
+        "years": [
+          "A distant relative left you a stipend that enables you to live at the comfortable lifestyle for 1 year. If you choose to live at a higher lifestyle, you reduce the price of the lifestyle by 2 gp during that time period.",
+          "A distant relative left you a stipend that enables you to live at the comfortable lifestyle for 3 years. If you choose to live at a higher lifestyle, you reduce the price of the lifestyle by 2 gp during that time period.",
+          "A distant relative left you a stipend that enables you to live at the comfortable lifestyle for 5 years. If you choose to live at a higher lifestyle, you reduce the price of the lifestyle by 2 gp during that time period.",
+          "A distant relative left you a stipend that enables you to live at the comfortable lifestyle for 12 years. If you choose to live at a higher lifestyle, you reduce the price of the lifestyle by 2 gp during that time period.",
+          "A distant relative left you a stipend that enables you to live at the comfortable lifestyle for 22 years. If you choose to live at a higher lifestyle, you reduce the price of the lifestyle by 2 gp during that time period.",
+        ],
+      }
+    `);
+    expect(settledTexts(mergeLifeTables(tables, polish as never))).toMatchInlineSnapshot(`
+      {
+        "ended": [
+          "Skończył się twój związek. Rozstaliście się w złości.",
+          "Skończył się twój związek. Rozstaliście się w zgodzie.",
+        ],
+        "enemy": [
+          "Zyskałeś wroga wśród poszukiwaczy przygód. To ty zawiniłeś.",
+          "Zyskałeś wroga wśród poszukiwaczy przygód. Jesteś bez winy.",
+        ],
+        "fortune": "Wróżbita odczytał twój los. MG wybiera jedno z tych wydarzeń jako zapowiedź twojej przyszłości (która może się spełnić lub nie).",
+        "gold": "Podczas przygody znalazłeś sporo skarbów. Z twojej części zostało ci 51 sz.",
+        "murdered": [
+          "Zmarł twój obecny lub przyszły partner. To ty ponosisz winę, bezpośrednio lub pośrednio.",
+          "Zmarł twój obecny lub przyszły partner.",
+          "Zmarł twój obecny lub przyszły partner.",
+        ],
+        "possessed": "Na krótko zostałeś opętany. Co cię opętało: diabeł.",
+        "scars": "Niemal zginąłeś. Masz na ciele paskudne blizny i brakuje ci ucha, 1 palca u rąk albo 2 palców u stóp.",
+        "weeks": "Zamieniono cię w ropuchę i pozostałeś w tej postaci przez 1 tydzień.",
+        "years": [
+          "Daleki krewny zostawił ci rentę, która pozwala ci przez 1 rok prowadzić wygodny styl życia. Jeśli wybierzesz wyższy styl życia, przez ten czas płacisz za niego o 2 sz mniej.",
+          "Daleki krewny zostawił ci rentę, która pozwala ci przez 3 lata prowadzić wygodny styl życia. Jeśli wybierzesz wyższy styl życia, przez ten czas płacisz za niego o 2 sz mniej.",
+          "Daleki krewny zostawił ci rentę, która pozwala ci przez 5 lat prowadzić wygodny styl życia. Jeśli wybierzesz wyższy styl życia, przez ten czas płacisz za niego o 2 sz mniej.",
+          "Daleki krewny zostawił ci rentę, która pozwala ci przez 12 lat prowadzić wygodny styl życia. Jeśli wybierzesz wyższy styl życia, przez ten czas płacisz za niego o 2 sz mniej.",
+          "Daleki krewny zostawił ci rentę, która pozwala ci przez 22 lata prowadzić wygodny styl życia. Jeśli wybierzesz wyższy styl życia, przez ten czas płacisz za niego o 2 sz mniej.",
+        ],
+      }
+    `);
+  });
+
+  it('checks stored rolls', () => {
+    const result = generateLife(tables, DEFAULT_LIFE_OPTIONS, seeded(3));
+    const withRolls = (rolls: unknown) => ({
+      ...result,
+      events: [{ label: 'event', rolls }],
+    });
+    expect(isLifeResult(withRolls([1, 6]))).toBe(true);
+    for (const rolls of ['1', [1.5], [1, 2, 3, 4, 5, 6]])
+      expect(isLifeResult(withRolls(rolls))).toBe(false);
+    expect(
+      lineText(tables, { label: 'x', ref: ['adventures', 0], rolls: [2] }),
+    ).toContain('or  toes');
+  });
+
+  it('gives a met adventurer a class', () => {
+    const rng = seeded(4);
+    let met = 0;
+    for (let index = 0; index < 200; index++)
+      walk(generateLife(tables, DEFAULT_LIFE_OPTIONS, rng).events, (line) => {
+        if (line.ref?.[0] !== 'life-events' || ![3, 4].includes(line.ref[1])) return;
+        if (!line.children) return;
+        met++;
+        expect(line.children[0]!.children![1]).toMatchObject({
+          ref: ['occupation', 1],
+          children: [{ label: 'class' }],
+        });
+      });
+    expect(met).toBeGreaterThan(0);
   });
 
   it('writes the result as text', () => {

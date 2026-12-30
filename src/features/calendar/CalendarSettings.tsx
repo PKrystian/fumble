@@ -16,9 +16,10 @@ import {
   SUFFIX_LIMIT,
   WEEKDAY_LIMIT,
 } from './model';
+import { confirmDialog } from '@/features/ui/confirmStore';
 import { useCalendarStore } from './store';
 
-type Notify = (text: string, tone: 'success' | 'error') => void;
+type Notify = (text: string, tone: 'success' | 'error', undo?: () => void) => void;
 
 function splitNames(text: string): string[] {
   return text
@@ -41,10 +42,23 @@ export function CalendarSettings({ notify }: { notify: Notify }) {
       (n) => t('calendar.settings.defaultDay', { n }),
     );
 
-  const choose = (next: Preset) => {
+  const change = (next: Preset, base: CustomCalendar, text: string) => {
+    const before = useCalendarStore.getState();
+    before.setCalendar(next, base);
+    notify(text, 'success', () => useCalendarStore.getState().restoreCalendar(before));
+  };
+  const choose = async (next: Preset) => {
+    const { events, weather } = useCalendarStore.getState();
+    if (
+      events.length + weather.length > 0 &&
+      !(await confirmDialog(t('calendar.settings.changeConfirm'), {
+        confirmLabel: t('calendar.settings.change'),
+      }))
+    )
+      return;
     const untouched = JSON.stringify(custom) === JSON.stringify(defaultCustom());
     const base = next === 'custom' && untouched ? localDefault() : custom;
-    useCalendarStore.getState().setCalendar(next, base);
+    change(next, base, t('calendar.settings.changed'));
     setDraft(base);
     setWeekdays(base.weekdays.join(', '));
   };
@@ -62,7 +76,7 @@ export function CalendarSettings({ notify }: { notify: Notify }) {
       <SelectField
         label={t('calendar.settings.calendar')}
         value={preset}
-        onChange={(value) => choose(value as Preset)}
+        onChange={(value) => void choose(value as Preset)}
       >
         {PRESETS.map((item) => (
           <option key={item} value={item}>
@@ -76,8 +90,7 @@ export function CalendarSettings({ notify }: { notify: Notify }) {
           className="flex flex-col gap-3"
           onSubmit={(event) => {
             event.preventDefault();
-            useCalendarStore.getState().setCalendar('custom', candidate);
-            notify(t('calendar.settings.saved'), 'success');
+            change('custom', candidate, t('calendar.settings.saved'));
           }}
         >
           <h3 className="text-sm font-semibold text-ink-100">

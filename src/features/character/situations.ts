@@ -1,5 +1,6 @@
 import { grantsInitiativeAdvantage } from '@/features/initiative/initiativeRoll';
 import {
+  activeForm,
   LEGACY_SYNC,
   abilityScore,
   combineRolls,
@@ -116,6 +117,23 @@ export function addedItem(character: Character, item: InventoryItem): InventoryI
     : item;
 }
 
+export function wearItem(
+  inventory: readonly InventoryItem[],
+  id: string,
+): InventoryItem[] {
+  const worn = inventory.find((item) => item.id === id);
+  if (!worn?.armorType) return [...inventory];
+  const shield = worn.armorType === 'shield';
+  return inventory.map((item) =>
+    item.id !== id &&
+    item.equipped &&
+    item.armorType &&
+    (item.armorType === 'shield') === shield
+      ? { ...item, equipped: false }
+      : item,
+  );
+}
+
 export function heavyArmorPenalty(character: Character): number {
   const armor = wornArmor(character);
   return armor?.strength &&
@@ -158,8 +176,12 @@ export function situationRoll(character: Character, kind: RollKind): EffectRoll 
 }
 
 export function walkingSpeed(character: Character): number {
-  const speed =
-    character.speed.walk + effectBonus(character, 'speed') - heavyArmorPenalty(character);
+  const formSpeed = /\d+/.exec(activeForm(character)?.speed ?? '');
+  const speed = formSpeed
+    ? Number(formSpeed[0]) + effectBonus(character, 'speed')
+    : character.speed.walk +
+      effectBonus(character, 'speed') -
+      heavyArmorPenalty(character);
   const { exhaustion } = character;
   const old = isOld(character);
   if (has(character, NO_SPEED) || (old && has(character, ['stunned']))) return 0;

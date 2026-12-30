@@ -1,3 +1,4 @@
+import { sharedNames, sourceAbbrev } from '@/data/compendium/sources';
 import { allNavItems, compendiumNavItem } from '@/app/navigation';
 import type { BookIndexEntry, CompendiumEntryBase } from '@/data/compendium/types';
 import { classFilterLabel } from '@/features/compendium/classNames';
@@ -20,7 +21,11 @@ import type { ContentMode } from '@/features/ui/contentModeStore';
 import type { WikiData } from '@/features/wiki/types';
 import { translate } from '@/i18n/useT';
 import type { Locale } from '@/i18n/locales';
-import { matchedWords, normalizeSearchText } from '@/data/compendium/searchText';
+import {
+  matchedWords,
+  normalizeSearchText,
+  typoDistance,
+} from '@/data/compendium/searchText';
 import { searchAliases } from './searchAliases';
 import {
   fumbleHomebrewItems,
@@ -31,7 +36,7 @@ import {
   type FumbleHomebrewItem,
 } from '@/features/homebrew/fumbleIndex';
 
-export type SearchKind = 'tool' | 'compendium' | 'homebrew' | 'wiki' | 'library';
+export type SearchKind = 'tool' | 'compendium' | 'homebrew' | 'wiki' | 'library' | 'own';
 
 export interface SearchResult {
   kind: SearchKind;
@@ -298,12 +303,19 @@ export function buildPool(
   const t = translator(locale);
   const compendium = index.categories.flatMap((cat) => {
     const category = getCategory(cat.id);
-    return applyContentMode(cat.items, mode, fumbleVisible).map((item) =>
+    const items = applyContentMode(cat.items, mode, fumbleVisible);
+    const repeated = sharedNames(items);
+    return items.map((item) =>
       toResult(
         'compendium',
         item,
         cat.id,
-        category ? category.subtitle(item, t, locale) : '',
+        [
+          category ? category.subtitle(item, t, locale) : '',
+          repeated.has(item.name) ? sourceAbbrev(item.source) : '',
+        ]
+          .filter(Boolean)
+          .join(', '),
         cat.label,
       ),
     );
@@ -376,6 +388,7 @@ const EXACT_SCORE = 100;
 const isCraft = ({ to }: SearchResult) =>
   /^\/compendium\/(?:recipes|homecrafts)\//.test(to);
 const PARTIAL_SCORE = 10;
+const CRAFT_WEIGHT = 0.5;
 
 export function scoreResult(result: SearchResult, term: string): number {
   const name = normalizeSearchText(result.name);
@@ -414,6 +427,21 @@ export function scoreResult(result: SearchResult, term: string): number {
   return words >= 0.5 ? PARTIAL_SCORE * words : 0;
 }
 
+function misspelled(pool: SearchResult[], term: string) {
+  const distance = typoDistance(term);
+  if (!distance) return [];
+  return pool.flatMap((result) => {
+    const typos = Math.min(
+      ...[result.name, result.englishName ?? ''].map((name) =>
+        distance(normalizeSearchText(name)),
+      ),
+    );
+    if (typos === Infinity) return [];
+    const score = (PARTIAL_SCORE - typos) * (isCraft(result) ? CRAFT_WEIGHT : 1);
+    return [{ result, score }];
+  });
+}
+
 export function searchResults(
   pool: SearchResult[],
   query: string,
@@ -423,11 +451,12 @@ export function searchResults(
   if (!term) return [];
   const scored: Array<{ result: SearchResult; score: number }> = [];
   for (const result of pool) {
-    const score = scoreResult(result, term);
+    const score = scoreResult(result, term) * (isCraft(result) ? CRAFT_WEIGHT : 1);
     if (score > 0) scored.push({ result, score });
   }
   const full = scored.filter((entry) => entry.score >= PARTIAL_SCORE);
-  const listed = full.length ? full : scored;
+  const close = full.length ? [] : misspelled(pool, term);
+  const listed = full.length ? full : close.length ? close : scored;
   const exact = ({ score }: { score: number }) => Number(score === EXACT_SCORE);
   listed.sort((a, b) => {
     if (exact(a) !== exact(b)) return exact(b) - exact(a);
@@ -436,6 +465,8 @@ export function searchResults(
     if (a.score !== b.score) return b.score - a.score;
     const craft = Number(isCraft(a.result)) - Number(isCraft(b.result));
     if (craft !== 0) return craft;
+    const own = Number(b.result.kind === 'own') - Number(a.result.kind === 'own');
+    if (own !== 0) return own;
     if (a.result.name.length !== b.result.name.length) {
       return a.result.name.length - b.result.name.length;
     }

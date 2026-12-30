@@ -70,7 +70,7 @@ test('personal Homebrew reflows at 320 px, searches both languages and opens a s
   await dialog.getByRole('option', { name: 'Czarodziej', exact: true }).first().click();
   await dialog.getByRole('textbox', { name: 'Nazwa podklasy' }).fill('Szkoła popiołu');
   await dialog.getByRole('textbox', { name: /^Cechy/ }).fill('Cecha testowa');
-  await dialog.getByRole('button', { name: 'Stwórz podklasę' }).click();
+  await dialog.getByRole('button', { name: 'Utwórz podklasę' }).click();
   await expect(dialog).toHaveCount(0);
   await search.fill('szkola popiolu');
   const link = page.getByRole('link', { name: 'Szkoła popiołu', exact: true });

@@ -25,7 +25,7 @@ for (const locale of ['', '/pl']) {
     await page.goto(`${locale}/dice/`);
     await page.addStyleTag({ content: '.ui-chip { letter-spacing: 1px; }' });
     const labels = locale
-      ? ['Normalny', 'Przewaga', 'Utrudnienie']
+      ? ['Zwykły', 'Przewaga', 'Utrudnienie']
       : ['Normal', 'Advantage', 'Disadvantage'];
     for (const label of labels) {
       const mode = page.getByRole('button', { name: label, exact: true });

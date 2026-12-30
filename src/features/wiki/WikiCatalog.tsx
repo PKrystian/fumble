@@ -93,9 +93,9 @@ export function WikiCatalog({
         <nav aria-label={t('wiki.allPages')}>
           {[...grouped].map(([name, pages]) => (
             <section key={name} className="mb-5">
-              <h3 className="mb-2 text-sm font-semibold text-ink-300">
+              <h2 className="mb-2 text-sm font-semibold text-ink-300">
                 {name || t('wiki.general')}
-              </h3>
+              </h2>
               {pages.map((entry) => (
                 <Link
                   key={entry.slug}

@@ -6,6 +6,7 @@ import type { PersistOptions } from 'zustand/middleware';
 import { validateBackupEntry } from './backupValidation';
 import { createBackup } from './backupFile';
 import { CHARACTERS_KEY, serializeCharacters } from '@/features/character/characterData';
+import { modifier } from '@/features/character/effects';
 import { createCharacter } from '@/features/character/model';
 import {
   HOMEBREW_KEY,
@@ -18,7 +19,7 @@ import { TABLES_KEY, serializeTables } from '@/features/tables/model';
 import { useTablesStore } from '@/features/tables/store';
 import { PLANS_KEY, serializePlans } from '@/features/planner/model';
 import { usePlansStore } from '@/features/planner/store';
-import { BASTIONS_KEY, serializeBastions } from '@/features/bastion/model';
+import { BASTIONS_KEY, createBastion, serializeBastions } from '@/features/bastion/model';
 import { useBastionStore } from '@/features/bastion/store';
 import { INITIATIVE_KEY, serializeInitiative } from '@/features/initiative/model';
 import { useInitiativeStore } from '@/features/initiative/store';
@@ -31,6 +32,7 @@ import { useBookReading } from '@/features/books/readingStore';
 import { SOUNDBOARD_KEY, serializeSoundboard } from '@/features/soundboard/persistence';
 import { SESSIONS_KEY } from '@/features/session-log/persistence';
 import { serializeSessions } from '@/features/session-log/store';
+import { blankProfile } from '@/features/campaign/model';
 import { useCampaignStore } from '@/features/campaign/store';
 import { useContentModeStore } from '@/features/ui/contentModeStore';
 import { useReadingStore } from '@/features/ui/readingStore';
@@ -339,6 +341,76 @@ describe('stored tool data and full backups', () => {
     const { key, value } = savedValue(stores.useCreatorStore!);
     expect(() => validateBackupEntry(key, value)).not.toThrow();
     useCreatorStore.getState().reset();
+  });
+
+  it('accepts values written by newer sheets and tools', () => {
+    const check = (key: string, text: string) =>
+      expect(() => validateBackupEntry(key, JSON.parse(text))).not.toThrow();
+    const form = {
+      id: 'wolf',
+      name: 'Wolf',
+      kind: 'form' as const,
+      monsterId: 'wolf',
+      ac: 12,
+      hpCurrent: 5,
+      hpMax: 11,
+      speed: '40 ft.',
+      notes: '',
+      initiativeBonus: 2,
+      abilities: { str: 14, dex: 15, con: 12 },
+    };
+    const hero = {
+      ...createCharacter('Kira'),
+      className: 'hb-1',
+      ownNames: { 'hb-1': 'Rune Smith' },
+      companions: [form],
+      activeForm: 'wolf',
+      features: [
+        { id: 'b', name: 'Boon', source: '', notes: '', grants: { saveBonus: 1 } },
+      ],
+      effects: [
+        {
+          id: 'e',
+          name: 'Mage Armor',
+          active: true,
+          concentration: false,
+          modifiers: [modifier('ac', { bonus: 3, unarmored: true })],
+        },
+      ],
+    };
+    check(
+      CHARACTERS_KEY,
+      serializeCharacters({ characters: { [hero.id]: hero }, order: [hero.id] }),
+    );
+    const bastion = createBastion({ name: 'Keep', characterId: '', level: 5 }, 'b', 1);
+    check(
+      BASTIONS_KEY,
+      serializeBastions({
+        bastions: [
+          {
+            ...bastion,
+            draft: {
+              maintain: false,
+              orders: [{ facility: 'f', order: 'recruit' as const, defenders: 4 }],
+            },
+          },
+        ],
+      }),
+    );
+    useCampaignStore.getState().activate(null);
+    useContentModeStore.setState({ mode: '2014' });
+    const id = useCampaignStore
+      .getState()
+      .create({ ...blankProfile('Barovia'), edition: '2024' })!;
+    useCampaignStore.getState().activate(id);
+    expect(useCampaignStore.getState().priorMode).toBe('2014');
+    const campaigns = savedValue(stores.useCampaignStore!);
+    expect(() => validateBackupEntry(campaigns.key, campaigns.value)).not.toThrow();
+    useCampaignStore.getState().activate(null);
+    expect(useContentModeStore.getState().mode).toBe('2014');
+    useMonsterBuilderStore.getState().update({ initiative: 4, proficiency: 3 });
+    const monster = savedValue(stores.useMonsterBuilderStore!);
+    expect(() => validateBackupEntry(monster.key, monster.value)).not.toThrow();
   });
 
   it('keeps the Discord webhook out of full backups', () => {

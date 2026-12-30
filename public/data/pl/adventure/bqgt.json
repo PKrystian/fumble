@@ -160,7 +160,7 @@
                     {
                       "type": "item",
                       "name": "Gatunek, Pochodzenie i Klasa",
-                      "entry": "Każda postać w D&D ma swój gatunek, {@book background|XPHB|4|Opisy Pochodzeń} i {@book class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                      "entry": "Każda postać w D&D ma swój gatunek, {@book pochodzenie|XPHB|4|Opisy Pochodzeń} i {@book klasę|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
                     },
                     {
                       "type": "item",
@@ -727,7 +727,7 @@
                   "id": "034",
                   "entries": [
                     "Vonnet i Dilly nie atakują, jeśli postacie ich nie atakują. Gdy tylko któryś z bandytów odniesie obrażenia, uciekają z jaskiń.",
-                    "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Oferują podział nagrody pieniężnej. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
+                    "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Proponują podział nagrody. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
                     "Skarb. Jeśli postacie walczą i pokonają dwóch bandytów, za każdego bandytę otrzymują 60 sz.",
                     {
                       "type": "inset",
@@ -737,7 +737,7 @@
                         "Vonnet i Dilly to para złodziei, którym zależy tylko na pieniądzach. Podejmowane przez nich decyzje lub decyzje, które ty za nich podejmujesz, powinny mieć na uwadze ich cele. Ale co z ich cechami fizycznymi i osobowością?",
                         "To zależy od ciebie! Czy są podobne czy różne? Czy jeden jest liderem, a drugi naśladowcą? Czy się lubią, czy może rodzi się między nimi jakaś wrogość? Możesz dodać ich dowolną ilość do historii.",
                         "Wcześniej w tekście w ramce Dilly jest opisana jako ludzka kobieta i mniejszy z dwóch bandytów, podczas gdy Vonnet jest orką. To jedyna rzecz, o której powinieneś pamiętać. W przeciwnym razie możesz je różnicować w dowolny sposób.",
-                        "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz zapyta innych graczy o potencjalne manipulowanie nimi, możesz zdecydować, że między nimi powstanie {@i Jest} animosity, aby ułatwić manipulowanie nimi. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
+                        "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz pyta innych graczy, czy może nimi manipulować, możesz uznać, że między nimi {@i naprawdę} narasta wrogość, dzięki której łatwiej nimi manipulować. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
                       ]
                     }
                   ]
@@ -1146,7 +1146,7 @@
                 {
                   "type": "item",
                   "name": "Gatunek, Pochodzenie i Klasa",
-                  "entry": "Każda postać w D&D ma swój gatunek, {@book background|XPHB|4|Opisy Pochodzeń} i {@book class|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
+                  "entry": "Każda postać w D&D ma swój gatunek, {@book pochodzenie|XPHB|4|Opisy Pochodzeń} i {@book klasę|XPHB|3}, które pomagają określić, kim jest dana postać i co robi najlepiej. Inne informacje na karcie postaci opierają się na tych trzech elementach."
                 },
                 {
                   "type": "item",
@@ -1931,7 +1931,7 @@
               "id": "034",
               "entries": [
                 "Vonnet i Dilly nie atakują, jeśli postacie ich nie atakują. Gdy tylko któryś z bandytów odniesie obrażenia, uciekają z jaskiń.",
-                "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Oferują podział nagrody pieniężnej. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
+                "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Proponują podział nagrody. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
                 "Skarb. Jeśli postacie walczą i pokonają dwóch bandytów, za każdego bandytę otrzymują 60 sz.",
                 {
                   "type": "inset",
@@ -1941,7 +1941,7 @@
                     "Vonnet i Dilly to para złodziei, którym zależy tylko na pieniądzach. Podejmowane przez nich decyzje lub decyzje, które ty za nich podejmujesz, powinny mieć na uwadze ich cele. Ale co z ich cechami fizycznymi i osobowością?",
                     "To zależy od ciebie! Czy są podobne czy różne? Czy jeden jest liderem, a drugi naśladowcą? Czy się lubią, czy może rodzi się między nimi jakaś wrogość? Możesz dodać ich dowolną ilość do historii.",
                     "Wcześniej w tekście w ramce Dilly jest opisana jako ludzka kobieta i mniejszy z dwóch bandytów, podczas gdy Vonnet jest orką. To jedyna rzecz, o której powinieneś pamiętać. W przeciwnym razie możesz je różnicować w dowolny sposób.",
-                    "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz zapyta innych graczy o potencjalne manipulowanie nimi, możesz zdecydować, że między nimi powstanie {@i Jest} animosity, aby ułatwić manipulowanie nimi. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
+                    "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz pyta innych graczy, czy może nimi manipulować, możesz uznać, że między nimi {@i naprawdę} narasta wrogość, dzięki której łatwiej nimi manipulować. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
                   ]
                 }
               ]
@@ -2193,7 +2193,7 @@
           "id": "034",
           "entries": [
             "Vonnet i Dilly nie atakują, jeśli postacie ich nie atakują. Gdy tylko któryś z bandytów odniesie obrażenia, uciekają z jaskiń.",
-            "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Oferują podział nagrody pieniężnej. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
+            "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Proponują podział nagrody. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
             "Skarb. Jeśli postacie walczą i pokonają dwóch bandytów, za każdego bandytę otrzymują 60 sz.",
             {
               "type": "inset",
@@ -2203,7 +2203,7 @@
                 "Vonnet i Dilly to para złodziei, którym zależy tylko na pieniądzach. Podejmowane przez nich decyzje lub decyzje, które ty za nich podejmujesz, powinny mieć na uwadze ich cele. Ale co z ich cechami fizycznymi i osobowością?",
                 "To zależy od ciebie! Czy są podobne czy różne? Czy jeden jest liderem, a drugi naśladowcą? Czy się lubią, czy może rodzi się między nimi jakaś wrogość? Możesz dodać ich dowolną ilość do historii.",
                 "Wcześniej w tekście w ramce Dilly jest opisana jako ludzka kobieta i mniejszy z dwóch bandytów, podczas gdy Vonnet jest orką. To jedyna rzecz, o której powinieneś pamiętać. W przeciwnym razie możesz je różnicować w dowolny sposób.",
-                "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz zapyta innych graczy o potencjalne manipulowanie nimi, możesz zdecydować, że między nimi powstanie {@i Jest} animosity, aby ułatwić manipulowanie nimi. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
+                "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz pyta innych graczy, czy może nimi manipulować, możesz uznać, że między nimi {@i naprawdę} narasta wrogość, dzięki której łatwiej nimi manipulować. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
               ]
             }
           ]
@@ -2288,7 +2288,7 @@
       "id": "034",
       "entries": [
         "Vonnet i Dilly nie atakują, jeśli postacie ich nie atakują. Gdy tylko któryś z bandytów odniesie obrażenia, uciekają z jaskiń.",
-        "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Oferują podział nagrody pieniężnej. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
+        "Jeśli zamiast tego bohaterowie porozmawiają, Vonnet i Dilly proponują połączenie sił, aby odzyskać miskę. Proponują podział nagrody. Postać, która wykona udany test Mądrości ({@skill Insight|XPHB}) {@dc 15} zdaje sobie sprawę, że para może teraz wydawać się szczera, ale nie jest godna zaufania.",
         "Skarb. Jeśli postacie walczą i pokonają dwóch bandytów, za każdego bandytę otrzymują 60 sz.",
         {
           "type": "inset",
@@ -2298,7 +2298,7 @@
             "Vonnet i Dilly to para złodziei, którym zależy tylko na pieniądzach. Podejmowane przez nich decyzje lub decyzje, które ty za nich podejmujesz, powinny mieć na uwadze ich cele. Ale co z ich cechami fizycznymi i osobowością?",
             "To zależy od ciebie! Czy są podobne czy różne? Czy jeden jest liderem, a drugi naśladowcą? Czy się lubią, czy może rodzi się między nimi jakaś wrogość? Możesz dodać ich dowolną ilość do historii.",
             "Wcześniej w tekście w ramce Dilly jest opisana jako ludzka kobieta i mniejszy z dwóch bandytów, podczas gdy Vonnet jest orką. To jedyna rzecz, o której powinieneś pamiętać. W przeciwnym razie możesz je różnicować w dowolny sposób.",
-            "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz zapyta innych graczy o potencjalne manipulowanie nimi, możesz zdecydować, że między nimi powstanie {@i Jest} animosity, aby ułatwić manipulowanie nimi. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
+            "Czasami najlepszym rozwiązaniem jest zaczekanie, aby zobaczyć, jak bohaterowie wchodzą w interakcję z nimi, ponieważ możesz wtedy dostosować ich osobowości i działania, aby opowiedzieć najlepszą historię. Jeśli na przykład gracz pyta innych graczy, czy może nimi manipulować, możesz uznać, że między nimi {@i naprawdę} narasta wrogość, dzięki której łatwiej nimi manipulować. A może jeden z bandytów jest dawno zaginionym znajomym jednego z bohaterów! Jeśli nie masz mało czasu, zagłębienie się w historię dotyczącą związku z postacią lub postaciami może być niezapomnianą opowieścią!"
           ]
         }
       ]

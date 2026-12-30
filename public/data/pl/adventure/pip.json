@@ -418,7 +418,7 @@
               "type": "insetReadaloud",
               "page": 5,
               "entries": [
-                "Postać Noorah Eldenfield ma atak z krótkiego łuku, który mówi: \"{@hit 5} trafić.\" Kiedy Noorah atakuje krótkim łukiem, gracz Noory rzuca {@dice d20} i dodaje 5 do liczby wyrzuconej na kostce. Powiem ci, jeśli ten atak trafi potwora. Jeśli tak się stanie, atak z krótkiego łuku Noory również wyświetli komunikat \"Obrażenia {@dice 1d6 + 3}.\" Gracz rzuca sześciościenną kością i dodaje 3, aby określić obrażenia zadane przez atak."
+                "Postać Noorah Eldenfield ma atak z krótkiego łuku, który mówi: \"{@hit 5} trafić.\" Kiedy Noorah atakuje krótkim łukiem, gracz Noory rzuca {@dice d20} i dodaje 5 do liczby wyrzuconej na kostce. Powiem ci, jeśli ten atak trafi potwora. Jeśli tak jest, przy ataku krótkim łukiem Noorah jest też napis \"Obrażenia {@dice 1d6 + 3||1k6 + 3}\". Gracz rzuca sześciościenną kością i dodaje 3, aby określić obrażenia zadane przez atak."
               ],
               "id": "01c"
             },
@@ -579,7 +579,7 @@
                   ],
                   "id": "026"
                 },
-                "Stronę, którą Kapitan Kole podaje bohaterom, można znaleźć w dodatku A. Zawiera ona tłumaczenia Draconic, języka smoków, na wspólny język, który znają postacie. Bohaterowie nie muszą go teraz czytać, ale informacje te przydadzą się w przygodzie."
+                "Stronę, którą Kapitan Kole podaje bohaterom, można znaleźć w dodatku A. Zawiera ona tłumaczenia ze smoczego, języka smoków, na wspólny język, który znają postacie. Bohaterowie nie muszą go teraz czytać, ale informacje te przydadzą się w przygodzie."
               ],
               "id": "025"
             },
@@ -589,7 +589,7 @@
               "page": 7,
               "entries": [
                 "Po wyjściu Kapitana Kole'a bohaterowie powinni podjąć próbę znalezienia pożywienia dla smoka. Możesz zwrócić uwagę, że wszystkie postacie mają racje żywnościowe wymienione na swoich kartach postaci w sekcji \"Inne wyposażenie\". Alternatywnie Shalefire może stworzyć {@dc 10} {@skill Survival} test lub Gallantine może wykonać {@dc 10} {@skill Nature} sprawdź, czy znajdziesz jagody i orzechy, które smok może zjeść. Przypomnij graczom, jak to zrobić {@dice d20} rzuty w razie potrzeby.",
-                "Po nakarmieniu smok mówi jedno słowo: \"Nytha\". Postacie dowiedzą się tego dopiero później, ale dziecko po prostu nazwało je \"Mamą\" w Draconic.",
+                "Po nakarmieniu smok mówi jedno słowo: \"Nytha\". Postacie dowiedzą się tego dopiero później, ale dziecko po prostu nazwało je \"Mamą\" w smoczym.",
                 "Gdy smok zje, ożywia się i podąża za postaciami. Mogą nosić smoka, który cieszy się uwagą. Smok też uwielbia głaskanie po brzuchu!"
               ],
               "id": "027"
@@ -2360,7 +2360,7 @@
           "type": "insetReadaloud",
           "page": 5,
           "entries": [
-            "Postać Noorah Eldenfield ma atak z krótkiego łuku, który mówi: \"{@hit 5} trafić.\" Kiedy Noorah atakuje krótkim łukiem, gracz Noory rzuca {@dice d20} i dodaje 5 do liczby wyrzuconej na kostce. Powiem ci, jeśli ten atak trafi potwora. Jeśli tak się stanie, atak z krótkiego łuku Noory również wyświetli komunikat \"Obrażenia {@dice 1d6 + 3}.\" Gracz rzuca sześciościenną kością i dodaje 3, aby określić obrażenia zadane przez atak."
+            "Postać Noorah Eldenfield ma atak z krótkiego łuku, który mówi: \"{@hit 5} trafić.\" Kiedy Noorah atakuje krótkim łukiem, gracz Noory rzuca {@dice d20} i dodaje 5 do liczby wyrzuconej na kostce. Powiem ci, jeśli ten atak trafi potwora. Jeśli tak jest, przy ataku krótkim łukiem Noorah jest też napis \"Obrażenia {@dice 1d6 + 3||1k6 + 3}\". Gracz rzuca sześciościenną kością i dodaje 3, aby określić obrażenia zadane przez atak."
           ],
           "id": "01c"
         },
@@ -2553,7 +2553,7 @@
               ],
               "id": "026"
             },
-            "Stronę, którą Kapitan Kole podaje bohaterom, można znaleźć w dodatku A. Zawiera ona tłumaczenia Draconic, języka smoków, na wspólny język, który znają postacie. Bohaterowie nie muszą go teraz czytać, ale informacje te przydadzą się w przygodzie."
+            "Stronę, którą Kapitan Kole podaje bohaterom, można znaleźć w dodatku A. Zawiera ona tłumaczenia ze smoczego, języka smoków, na wspólny język, który znają postacie. Bohaterowie nie muszą go teraz czytać, ale informacje te przydadzą się w przygodzie."
           ],
           "id": "025"
         },
@@ -2563,7 +2563,7 @@
           "page": 7,
           "entries": [
             "Po wyjściu Kapitana Kole'a bohaterowie powinni podjąć próbę znalezienia pożywienia dla smoka. Możesz zwrócić uwagę, że wszystkie postacie mają racje żywnościowe wymienione na swoich kartach postaci w sekcji \"Inne wyposażenie\". Alternatywnie Shalefire może stworzyć {@dc 10} {@skill Survival} test lub Gallantine może wykonać {@dc 10} {@skill Nature} sprawdź, czy znajdziesz jagody i orzechy, które smok może zjeść. Przypomnij graczom, jak to zrobić {@dice d20} rzuty w razie potrzeby.",
-            "Po nakarmieniu smok mówi jedno słowo: \"Nytha\". Postacie dowiedzą się tego dopiero później, ale dziecko po prostu nazwało je \"Mamą\" w Draconic.",
+            "Po nakarmieniu smok mówi jedno słowo: \"Nytha\". Postacie dowiedzą się tego dopiero później, ale dziecko po prostu nazwało je \"Mamą\" w smoczym.",
             "Gdy smok zje, ożywia się i podąża za postaciami. Mogą nosić smoka, który cieszy się uwagą. Smok też uwielbia głaskanie po brzuchu!"
           ],
           "id": "027"
@@ -2626,7 +2626,7 @@
           ],
           "id": "026"
         },
-        "Stronę, którą Kapitan Kole podaje bohaterom, można znaleźć w dodatku A. Zawiera ona tłumaczenia Draconic, języka smoków, na wspólny język, który znają postacie. Bohaterowie nie muszą go teraz czytać, ale informacje te przydadzą się w przygodzie."
+        "Stronę, którą Kapitan Kole podaje bohaterom, można znaleźć w dodatku A. Zawiera ona tłumaczenia ze smoczego, języka smoków, na wspólny język, który znają postacie. Bohaterowie nie muszą go teraz czytać, ale informacje te przydadzą się w przygodzie."
       ],
       "id": "025"
     },
@@ -2636,7 +2636,7 @@
       "page": 7,
       "entries": [
         "Po wyjściu Kapitana Kole'a bohaterowie powinni podjąć próbę znalezienia pożywienia dla smoka. Możesz zwrócić uwagę, że wszystkie postacie mają racje żywnościowe wymienione na swoich kartach postaci w sekcji \"Inne wyposażenie\". Alternatywnie Shalefire może stworzyć {@dc 10} {@skill Survival} test lub Gallantine może wykonać {@dc 10} {@skill Nature} sprawdź, czy znajdziesz jagody i orzechy, które smok może zjeść. Przypomnij graczom, jak to zrobić {@dice d20} rzuty w razie potrzeby.",
-        "Po nakarmieniu smok mówi jedno słowo: \"Nytha\". Postacie dowiedzą się tego dopiero później, ale dziecko po prostu nazwało je \"Mamą\" w Draconic.",
+        "Po nakarmieniu smok mówi jedno słowo: \"Nytha\". Postacie dowiedzą się tego dopiero później, ale dziecko po prostu nazwało je \"Mamą\" w smoczym.",
         "Gdy smok zje, ożywia się i podąża za postaciami. Mogą nosić smoka, który cieszy się uwagą. Smok też uwielbia głaskanie po brzuchu!"
       ],
       "id": "027"

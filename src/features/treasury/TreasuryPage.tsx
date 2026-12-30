@@ -205,7 +205,7 @@ export function TreasuryPage() {
                     updateItem(entry.id, { item: { ...entry.item, quantity } })
                   }
                 />
-                <div className="flex min-w-0 flex-1 basis-48 flex-col gap-2 pt-5 sm:pt-0">
+                <div className="order-first flex min-w-0 flex-1 basis-full flex-col gap-2 sm:order-none sm:basis-48">
                   <TextField
                     label={t('character.sheet.inventoryTab.nameLabel')}
                     hideLabel

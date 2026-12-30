@@ -1,4 +1,6 @@
 import { XP_BY_CR } from '../../features/dm/xp';
+import { polishArmorNote } from './armorNotes';
+import { PL_SHAPES } from './rangeShapes';
 import { stripMarkup } from './util';
 import type { Locale } from '../../i18n/locales';
 
@@ -157,16 +159,19 @@ export function formatRange(range: Range | undefined, locale: Locale = 'en'): st
 
   switch (dist.type) {
     case 'self':
-      return shapeSuffix(locale === 'pl' ? 'Siebie' : 'Self', range, locale);
+      return dist.amount == null || range.type === 'point'
+        ? selfLabel(locale)
+        : `${selfLabel(locale)} (${shapeLabel(range.type, 'feet', dist.amount, locale)})`;
     case 'touch':
       return locale === 'pl' ? 'Dotyk' : 'Touch';
     case 'sight':
-      return locale === 'pl' ? 'Widoczność' : 'Sight';
+      return locale === 'pl' ? 'Zasięg wzroku' : 'Sight';
     case 'unlimited':
       return locale === 'pl' ? 'Nieograniczony' : 'Unlimited';
     default: {
-      const measure = formatDistance(dist.type, dist.amount, locale);
-      return range.type === 'point' ? measure : shapeSuffix(measure, range, locale);
+      return range.type === 'point'
+        ? formatDistance(dist.type, dist.amount, locale)
+        : `${selfLabel(locale)} (${shapeLabel(range.type, dist.type, dist.amount, locale)})`;
     }
   }
 }
@@ -180,13 +185,20 @@ const PL_RANGE_TYPES: Record<string, string> = {
   sphere: 'sfera',
 };
 
-function shapeSuffix(prefix: string, range: Range, locale: Locale): string {
-  const amount = range.distance?.amount;
-  const type = locale === 'pl' ? (PL_RANGE_TYPES[range.type] ?? range.type) : range.type;
-  if (amount == null) return `${prefix} (${type})`;
-  return locale === 'pl'
-    ? `${prefix} (${type}, ${amount} stóp)`
-    : `${prefix} (${amount}-foot ${type})`;
+function selfLabel(locale: Locale): string {
+  return locale === 'pl' ? 'Własny' : 'Self';
+}
+
+function shapeLabel(
+  shape: string,
+  unit: string,
+  amount: number | undefined,
+  locale: Locale,
+): string {
+  if (amount == null) return locale === 'pl' ? (PL_RANGE_TYPES[shape] ?? shape) : shape;
+  if (locale === 'pl')
+    return `${PL_SHAPES[shape] ?? shape} ${formatDistance(unit, amount, locale)}`;
+  return `${amount}-${formatDistance(unit, 1, locale).slice(2)} ${shape}`;
 }
 
 export function formatWeaponRange(
@@ -234,8 +246,26 @@ export function formatComponents(components: Components | undefined): string {
 
 interface Duration {
   type: string;
-  duration?: { type: string; amount?: number };
+  duration?: { type: string; amount?: number; upTo?: boolean };
   concentration?: boolean;
+  ends?: string[];
+}
+
+const PL_DURATION_LIMITS: Record<string, [string, string]> = {
+  round: ['rundy', 'rund'],
+  minute: ['minuty', 'minut'],
+  hour: ['godziny', 'godzin'],
+  day: ['dnia', 'dni'],
+  week: ['tygodnia', 'tygodni'],
+  month: ['miesiąca', 'miesięcy'],
+  year: ['roku', 'lat'],
+};
+
+function permanentDuration(ends: string[] | undefined, locale: Locale): string {
+  const triggered = ends?.includes('trigger');
+  if (locale === 'pl')
+    return triggered ? 'Do rozproszenia lub wyzwolenia' : 'Do rozproszenia';
+  return triggered ? 'Until dispelled or triggered' : 'Until dispelled';
 }
 
 export function formatDuration(
@@ -249,7 +279,7 @@ export function formatDuration(
         case 'instant':
           return locale === 'pl' ? 'Natychmiastowa' : 'Instantaneous';
         case 'permanent':
-          return locale === 'pl' ? 'Do rozproszenia' : 'Until dispelled';
+          return permanentDuration(d.ends, locale);
         case 'special':
           return locale === 'pl' ? 'Specjalna' : 'Special';
         case 'timed': {
@@ -258,11 +288,17 @@ export function formatDuration(
           if (locale === 'pl' && units) {
             const [singular, plural] = units;
             const measure = `${d.duration.amount} ${d.duration.amount === 1 ? singular : plural}`;
-            return d.concentration ? `Koncentracja, do ${measure}` : measure;
+            const limits = PL_DURATION_LIMITS[d.duration.type];
+            const limit = limits
+              ? `${d.duration.amount} ${d.duration.amount === 1 ? limits[0] : limits[1]}`
+              : measure;
+            if (d.concentration) return `Koncentracja, do ${limit}`;
+            return d.duration.upTo ? `Do ${limit}` : measure;
           }
           const unit = d.duration.amount === 1 ? d.duration.type : `${d.duration.type}s`;
           const measure = `${d.duration.amount} ${unit}`;
-          return d.concentration ? `Concentration, up to ${measure}` : measure;
+          if (d.concentration) return `Concentration, up to ${measure}`;
+          return d.duration.upTo ? `Up to ${measure}` : measure;
         }
         default:
           return capitalize(d.type);
@@ -508,7 +544,7 @@ const PREREQUISITE_FEATURES: Record<string, string> = {
 };
 
 export type PrerequisiteName = (
-  kind: 'feat' | 'race' | 'background',
+  kind: 'feat' | 'race' | 'background' | 'optionalfeature' | 'class',
   ref: string,
 ) => string;
 
@@ -562,6 +598,11 @@ function prerequisiteExtras(
         )
         .join(or),
     );
+  const options = Array.isArray(req.optionalfeature)
+    ? (req.optionalfeature as string[])
+    : [];
+  if (options.length)
+    parts.push(options.map((ref) => name('optionalfeature', ref)).join(or));
   const features = Array.isArray(req.feature) ? (req.feature as string[]) : [];
   if (features.length)
     parts.push(
@@ -577,8 +618,43 @@ function prerequisiteExtras(
     parts.push(
       locale === 'pl' ? 'Dowolny atut smoczego znamienia' : 'Any Dragonmark feat',
     );
+  if (Array.isArray(req.exclusiveFeatCategory) && req.exclusiveFeatCategory.includes('D'))
+    parts.push(
+      locale === 'pl'
+        ? 'Brak innego atutu smoczego znamienia'
+        : "Can't have another Dragonmark feat",
+    );
+  if (Array.isArray(req.item)) parts.push(...(req.item as string[]));
+  if (Array.isArray(req.campaign) && req.campaign.length)
+    parts.push(
+      locale === 'pl'
+        ? `Kampania: ${(req.campaign as string[]).join(or)}`
+        : `${(req.campaign as string[]).join(or)} campaign`,
+    );
   return parts;
 }
+
+const PL_SPELL_REQUIREMENTS: Record<string, string> = {
+  'eldritch blast#c': 'Sztuczka Upiorny Wybuch',
+  'hex/curse#x': 'Zaklęcie Urok lub cecha Czarownika, która przeklina',
+};
+
+function spellRequirement(value: string, locale: Locale): string {
+  if (locale === 'pl' && PL_SPELL_REQUIREMENTS[value])
+    return PL_SPELL_REQUIREMENTS[value];
+  const [label = '', kind] = value.split('#');
+  if (kind === 'c') return `${titleCase(label)} cantrip`;
+  if (kind === 'x')
+    return `${titleCase(label.split('/')[0]!)} spell or a warlock feature that curses`;
+  return titleCase(label.split('|')[0]!);
+}
+
+const PL_PACTS: Record<string, string> = {
+  Blade: 'Ostrza',
+  Chain: 'Łańcucha',
+  Talisman: 'Talizmanu',
+  Tome: 'Księgi',
+};
 
 export function formatPrerequisite(
   prereq: Array<Record<string, unknown>> | undefined,
@@ -586,6 +662,19 @@ export function formatPrerequisite(
   name: PrerequisiteName = referenceName,
 ): string {
   if (!prereq?.length) return '';
+
+  const shared = JSON.stringify(prereq[0]!.campaign);
+  if (
+    prereq.length > 1 &&
+    shared &&
+    prereq.every((req) => JSON.stringify(req.campaign) === shared)
+  ) {
+    const own = prereq.map(({ campaign: _, ...req }) => req);
+    return [
+      formatPrerequisite(own, locale, name),
+      formatPrerequisite([{ campaign: prereq[0]!.campaign }], locale, name),
+    ].join(', ');
+  }
 
   const groups = prereq.map((req) => {
     const parts: string[] = [];
@@ -616,19 +705,28 @@ export function formatPrerequisite(
         level?: number;
         class?: { name?: string };
       }>) {
-        const cls = lvl.class?.name ? ` ${lvl.class.name}` : '';
+        const label = lvl.class?.name ? name('class', lvl.class.name) : '';
+        const cls = label && (locale === 'pl' ? ` (${label})` : ` ${label}`);
         parts.push(`${locale === 'pl' ? 'Poziom' : 'Level'} ${lvl.level}+${cls}`);
       }
     }
     if (typeof req.pact === 'string')
-      parts.push(locale === 'pl' ? `Pakt ${req.pact}` : `Pact of the ${req.pact}`);
+      parts.push(
+        locale === 'pl'
+          ? `Pakt ${PL_PACTS[req.pact] ?? req.pact}`
+          : `Pact of the ${req.pact}`,
+      );
     if (typeof req.patron === 'string')
       parts.push(locale === 'pl' ? `patron: ${req.patron}` : `${req.patron} patron`);
     if (Array.isArray(req.spell)) {
       const summaries = (
         req.spell as Array<string | { entrySummary?: string; entry?: string }>
       )
-        .map((s) => (typeof s === 'string' ? s : (s.entrySummary ?? s.entry ?? '')))
+        .map((s) =>
+          typeof s === 'string'
+            ? spellRequirement(s, locale)
+            : (s.entrySummary ?? s.entry ?? ''),
+        )
         .filter(Boolean);
       if (summaries.length) parts.push(summaries.join(', '));
     }
@@ -641,7 +739,9 @@ export function formatPrerequisite(
       parts.push(locale === 'pl' ? 'Cecha rzucania zaklęć' : 'Spellcasting feature');
     }
     if (typeof req.other === 'string') parts.push(req.other);
-    return parts.join(', ');
+    const summary = req.otherSummary as { entry?: string } | undefined;
+    if (summary?.entry) parts.push(stripTags(summary.entry));
+    return parts.filter(Boolean).join(', ');
   });
   return groups.filter(Boolean).join(locale === 'pl' ? ' lub ' : ' or ');
 }
@@ -667,13 +767,13 @@ export function formatOptionalFeatureType(
     .map((value) =>
       locale === 'pl'
         ? value
-            .replace('Eldritch Invocation', 'Inwokacja nadnaturalna')
+            .replace('Eldritch Invocation', 'Mroczna Inwokacja')
             .replace('Metamagic', 'Metamagia')
             .replace('Maneuver', 'Manewr')
             .replace('Fighting Style', 'Styl walki')
             .replace('Pact Boon', 'Dar paktu')
-            .replace('Artificer Infusion', 'Infuzja artificera')
-            .replace('Rune', 'Run')
+            .replace('Artificer Infusion', 'Infuzja rzemieślnika')
+            .replace('Rune', 'Runa')
         : value,
     )
     .join(', ');
@@ -874,11 +974,11 @@ const PL_ITEM_TYPES: Record<string, string> = {
   OTH: 'Inne',
   P: 'Mikstura',
   R: 'Broń dystansowa',
-  RD: 'Pręt',
+  RD: 'Berło',
   RG: 'Pierścień',
   S: 'Tarcza',
   SC: 'Zwój',
-  SCF: 'Ognisko rzucania zaklęć',
+  SCF: 'Ognisko magiczne',
   SHP: 'Pojazd (wodny)',
   SPC: 'Pojazd (kosmiczny)',
   T: 'Narzędzie',
@@ -904,7 +1004,7 @@ const ITEM_PROPERTIES: Record<string, string> = {
   S: 'Special',
   T: 'Thrown',
   V: 'Versatile',
-  Vst: 'Versatile',
+  Vst: 'Vestige of Divergence',
 };
 
 const PL_ITEM_PROPERTIES: Record<string, string> = {
@@ -919,9 +1019,9 @@ const PL_ITEM_PROPERTIES: Record<string, string> = {
   R: 'Zasięg',
   RLD: 'Przeładowanie',
   S: 'Specjalna',
-  T: 'Rzucana',
+  T: 'Miotana',
   V: 'Wszechstronna',
-  Vst: 'Uniwersalna',
+  Vst: 'Relikt Rozbieżności',
 };
 
 const DAMAGE_TYPES: Record<string, string> = {
@@ -1121,30 +1221,44 @@ const ALIGNMENT_GROUPS: Record<string, [english: string, polish: string]> = {
   'NX NY N': ['Any Neutral Alignment', 'Dowolny neutralny charakter'],
 };
 
+interface MonsterTypeTag {
+  tag?: string;
+  prefix?: string;
+  prefixHidden?: boolean;
+}
+
+export type RawMonsterType =
+  | string
+  | {
+      type?: string | { choose?: string[] };
+      tags?: Array<string | MonsterTypeTag>;
+      swarmSize?: string;
+    };
+
+function typeTag(tag: string | MonsterTypeTag, locale: Locale): string {
+  const name = typeof tag === 'string' ? tag : (tag.tag ?? '');
+  const label =
+    locale === 'pl'
+      ? (PL_CREATURE_TAGS[name.toLowerCase()] ?? titleCase(name))
+      : titleCase(name);
+  return typeof tag === 'object' && tag.prefix && !tag.prefixHidden
+    ? `${tag.prefix} ${label}`
+    : label;
+}
+
 export function formatMonsterType(
-  type:
-    | string
-    | { type?: string | { choose?: string[] }; tags?: Array<string | { tag?: string }> }
-    | undefined,
+  type: RawMonsterType | undefined,
   locale: Locale = 'en',
 ): string {
   if (!type) return '';
   if (typeof type === 'string') return localizeMonsterType(type, locale);
 
   const rawType = type.type;
-  const base =
-    typeof rawType === 'string'
-      ? localizeMonsterType(rawType, locale)
-      : localizeMonsterType(rawType?.choose?.[0] ?? '', locale);
+  const base = (typeof rawType === 'string' ? [rawType] : (rawType?.choose ?? []))
+    .map((name) => localizeMonsterType(name, locale))
+    .join(locale === 'pl' ? ' lub ' : ' or ');
 
-  const tags = (type.tags ?? [])
-    .map((t) => (typeof t === 'string' ? t : (t.tag ?? '')))
-    .filter(Boolean)
-    .map((tag) =>
-      locale === 'pl'
-        ? (PL_CREATURE_TAGS[tag.toLowerCase()] ?? titleCase(tag))
-        : titleCase(tag),
-    );
+  const tags = (type.tags ?? []).map((tag) => typeTag(tag, locale)).filter(Boolean);
 
   return tags.length ? `${base} (${tags.join(', ')})` : base;
 }
@@ -1162,9 +1276,21 @@ export function formatAlignment(
   for (const part of alignment) {
     if (typeof part === 'string') words.push(names[part] ?? part);
     else if (part && typeof part === 'object') {
-      const obj = part as { special?: string; alignment?: string[] };
+      const obj = part as {
+        special?: string;
+        alignment?: string[];
+        chance?: number;
+        note?: string;
+      };
       if (obj.special) words.push(obj.special);
-      else if (obj.alignment) options.push(formatAlignment(obj.alignment, locale));
+      else if (obj.alignment) {
+        const detail = obj.chance
+          ? `${obj.chance}%`
+          : obj.note?.replace(/^\((.*)\)$/, '$1');
+        options.push(
+          `${formatAlignment(obj.alignment, locale)}${detail ? ` (${detail})` : ''}`,
+        );
+      }
     }
   }
   return [...words, options.join(locale === 'pl' ? ' lub ' : ' or ')]
@@ -1172,11 +1298,40 @@ export function formatAlignment(
     .join(' ');
 }
 
-export function formatMonsterAc(ac: Array<number | { ac?: number }> | undefined): string {
-  if (!ac?.length) return '-';
-  const first = ac[0];
-  if (typeof first === 'number') return `${first}`;
-  return first?.ac != null ? `${first.ac}` : '-';
+interface MonsterAc {
+  ac?: number;
+  from?: string[];
+  condition?: string;
+  braces?: boolean;
+  special?: string;
+}
+
+function armorNote(text: string, locale: Locale): string {
+  const plain = stripMarkup(text);
+  return locale === 'pl' ? polishArmorNote(plain) : plain;
+}
+
+function acPart(entry: number | MonsterAc, locale: Locale): string {
+  if (typeof entry === 'number') return `${entry}`;
+  if (entry.ac == null) return entry.special ? armorNote(entry.special, locale) : '';
+  const from = (entry.from ?? []).map((part) => armorNote(part, locale)).join(', ');
+  const condition = entry.condition ? armorNote(entry.condition, locale) : '';
+  return [`${entry.ac}`, from && `(${from})`, condition].filter(Boolean).join(' ');
+}
+
+export function formatMonsterAc(
+  ac: Array<number | MonsterAc> | undefined,
+  locale: Locale = 'en',
+): string {
+  let text = '';
+  for (const entry of ac ?? []) {
+    const part = acPart(entry, locale);
+    if (!part) continue;
+    if (!text) text = part;
+    else if (typeof entry === 'object' && entry.braces) text += ` (${part})`;
+    else text += `, ${part}`;
+  }
+  return text || '-';
 }
 
 export function formatMonsterHp(
@@ -1195,19 +1350,20 @@ export function formatKeyedBonuses(
   locale: Locale = 'en',
 ): string {
   if (!record) return '';
-  return Object.entries(record)
-    .filter(([, value]) => typeof value === 'string')
-    .map(([key, value]) => {
-      const label = abbreviate
-        ? locale === 'pl'
-          ? (PL_ABILITIES[key] ?? titleCase(key))
-          : (ABILITY_ABBR[key] ?? titleCase(key))
-        : locale === 'pl'
-          ? (PL_ABILITIES[key] ?? titleCase(key))
-          : titleCase(key);
-      return `${label} ${value as string}`;
-    })
-    .join(', ');
+  const pl = locale === 'pl';
+  const label = (key: string) =>
+    (pl ? PL_ABILITIES[key] : abbreviate ? ABILITY_ABBR[key] : undefined) ??
+    titleCase(key);
+  const list = (values: Record<string, unknown>) =>
+    Object.entries(values)
+      .filter(([, value]) => typeof value === 'string')
+      .map(([key, value]) => `${label(key)} ${value as string}`)
+      .join(', ');
+  const choices = (Array.isArray(record.other) ? record.other : []).flatMap(
+    (entry: { oneOf?: Record<string, unknown> }) =>
+      entry.oneOf ? [`${pl ? 'jedna z' : 'one of'}: ${list(entry.oneOf)}`] : [],
+  );
+  return [list(record), ...choices].filter(Boolean).join('; ');
 }
 
 export function formatSenses(
@@ -1245,7 +1401,10 @@ export function crToProficiency(cr: string): number {
   return Math.max(2, Math.floor((n - 1) / 4) + 2);
 }
 
-type InitiativeRaw = number | { proficiency?: number; initiative?: number } | undefined;
+type InitiativeRaw =
+  | number
+  | { proficiency?: number; initiative?: number; advantageMode?: string }
+  | undefined;
 
 export function formatInitiative(
   dex: number,
@@ -1258,14 +1417,21 @@ export function formatInitiative(
     bonus = initiative.initiative;
   else bonus = abilityModifier(dex) + (initiative?.proficiency ?? 0) * pb;
   const sign = bonus >= 0 ? `+${bonus}` : `${bonus}`;
-  return `${sign} (${10 + bonus})`;
+  const mode = typeof initiative === 'object' ? initiative.advantageMode : undefined;
+  const shift = mode === 'adv' ? 5 : mode === 'dis' ? -5 : 0;
+  const note = mode === 'adv' ? ', Advantage' : mode === 'dis' ? ', Disadvantage' : '';
+  return `${sign} (${10 + bonus + shift})${note}`;
 }
 
 export function formatMonsterCrDisplay(
-  cr: string | { cr?: string; xp?: number; xpLair?: number } | undefined,
+  cr:
+    | string
+    | { cr?: string; lair?: string; coven?: string; xp?: number; xpLair?: number }
+    | undefined,
   locale: Locale = 'en',
+  pbNote?: string,
 ): string {
-  if (cr == null) return '-';
+  if (cr == null) return pbNote ? `- (${proficiencyNote(pbNote, locale)})` : '-';
   const crStr = typeof cr === 'string' ? cr : (cr.cr ?? '-');
   const pb = crToProficiency(crStr);
   const xp = typeof cr === 'object' && cr.xp != null ? cr.xp : XP_BY_CR[crStr.trim()];
@@ -1281,8 +1447,37 @@ export function formatMonsterCrDisplay(
           : ''),
     );
   }
-  parts.push(`${locale === 'pl' ? 'Premia biegłości' : 'PB'} +${pb}`);
-  return `${crStr} (${parts.join('; ')})`;
+  parts.push(
+    pbNote
+      ? proficiencyNote(pbNote, locale)
+      : `${locale === 'pl' ? 'Premia biegłości' : 'PB'} +${pb}`,
+  );
+  const other =
+    typeof cr === 'object'
+      ? [
+          crVariant(cr.lair, locale === 'pl' ? 'w legowisku' : 'in lair', locale),
+          crVariant(cr.coven, locale === 'pl' ? 'w sabacie' : 'in a coven', locale),
+        ].join('')
+      : '';
+  return `${crStr} (${parts.join('; ')})${other}`;
+}
+
+function crVariant(cr: string | undefined, where: string, locale: Locale): string {
+  if (!cr) return '';
+  const xp = XP_BY_CR[cr.trim()];
+  const amount =
+    xp == null
+      ? ''
+      : ` (${locale === 'pl' ? 'PD' : 'XP'} ${xp.toLocaleString(locale === 'pl' ? 'pl-PL' : 'en-US')})`;
+  return `${locale === 'pl' ? ' lub' : ', or'} ${cr} ${where}${amount}`;
+}
+
+function proficiencyNote(note: string, locale: Locale): string {
+  if (/^[+-]?\d+$/.test(note))
+    return `${locale === 'pl' ? 'Premia biegłości' : 'PB'} ${note}`;
+  return locale === 'pl'
+    ? 'Premia biegłości równa twojej'
+    : 'PB equals your Proficiency Bonus';
 }
 
 interface DamageGroup {
@@ -1290,8 +1485,24 @@ interface DamageGroup {
   immune?: string[];
   vulnerable?: string[];
   note?: string;
+  preNote?: string;
   cond?: boolean;
   special?: string;
+}
+
+const PL_DAMAGE_NOTES: Record<string, string> = {
+  nonmagical: 'niemagiczne',
+  'one of the following:': 'jedno z poniższych:',
+};
+
+function withNotes(
+  joined: string,
+  entry: { note?: string; preNote?: string },
+  locale: Locale,
+): string {
+  const note = (value: string | undefined) =>
+    value && locale === 'pl' ? (PL_DAMAGE_NOTES[value] ?? value) : value;
+  return [note(entry.preNote), joined, note(entry.note)].filter(Boolean).join(' ');
 }
 
 function localizeDamageType(value: string, locale: Locale): string {
@@ -1308,12 +1519,18 @@ export function formatDamageTypes(
     .map((entry) => {
       if (typeof entry === 'string') return localizeDamageType(entry, locale);
       if (entry.special) return entry.special;
-      const inner = entry.resist ?? entry.immune ?? entry.vulnerable ?? [];
+      const inner = (entry.resist ?? entry.immune ?? entry.vulnerable ?? []) as Array<
+        string | DamageGroup
+      >;
       const joined = inner
-        .map((i) => (typeof i === 'string' ? localizeDamageType(i, locale) : ''))
+        .map((i) =>
+          typeof i === 'string'
+            ? localizeDamageType(i, locale)
+            : formatDamageTypes([i], locale),
+        )
         .filter(Boolean)
         .join(', ');
-      return entry.note ? `${joined} ${entry.note}` : joined;
+      return withNotes(joined, entry, locale);
     })
     .filter(Boolean)
     .join('; ');
@@ -1321,7 +1538,15 @@ export function formatDamageTypes(
 
 export function formatConditionList(
   list:
-    | Array<string | { conditionImmune?: string[]; note?: string; special?: string }>
+    | Array<
+        | string
+        | {
+            conditionImmune?: string[];
+            note?: string;
+            preNote?: string;
+            special?: string;
+          }
+      >
     | undefined,
   locale: Locale = 'en',
 ): string {
@@ -1333,7 +1558,7 @@ export function formatConditionList(
       const joined = (entry.conditionImmune ?? [])
         .map((condition) => localizeCondition(condition, locale))
         .join(', ');
-      return entry.note ? `${joined} ${entry.note}` : joined;
+      return withNotes(joined, entry, locale);
     })
     .filter(Boolean)
     .join('; ');
@@ -1341,38 +1566,24 @@ export function formatConditionList(
 
 const PL_CONDITIONS: Record<string, string> = {
   blinded: 'oślepiony',
-  charmed: 'zauroczony',
+  charmed: 'oczarowany',
   deafened: 'ogłuchły',
-  frightened: 'przerażony',
-  grappled: 'pochwycony',
-  incapacitated: 'obezwładniony',
+  exhaustion: 'wyczerpanie',
+  frightened: 'przestraszony',
+  grappled: 'chwycony',
+  incapacitated: 'bezradny',
   invisible: 'niewidzialny',
   paralyzed: 'sparaliżowany',
   petrified: 'skamieniały',
   poisoned: 'zatruty',
-  prone: 'leżący',
+  prone: 'powalony',
   restrained: 'unieruchomiony',
-  stunned: 'ogłuszony',
+  stunned: 'oszołomiony',
   unconscious: 'nieprzytomny',
 };
 
 function localizeCondition(value: string, locale: Locale): string {
   return locale === 'pl' ? (PL_CONDITIONS[value.toLowerCase()] ?? value) : value;
-}
-
-const DAILY_LABELS: Record<string, string> = {
-  '1': '1/day',
-  '1e': '1/day each',
-  '2': '2/day',
-  '2e': '2/day each',
-  '3': '3/day',
-  '3e': '3/day each',
-};
-
-export function formatDailyLabel(key: string, locale: Locale = 'en'): string {
-  if (locale === 'en') return DAILY_LABELS[key] ?? `${key}/day`;
-  const suffix = key.endsWith('e') ? 'każdy dzień' : 'dzień';
-  return `${key.replace(/e$/, '')}/${suffix}`;
 }
 
 const PL_LANGUAGES: Record<string, string> = {
@@ -1458,7 +1669,7 @@ const PL_STRING_LISTS: Record<string, Record<string, string>> = {
     urban: 'Miejski',
     upper: 'Wyższe Plany',
   },
-  space: { cramped: 'Zatłoczona', roomy: 'Przestronna', vast: 'Ogromna' },
+  space: { cramped: 'Ciasna', roomy: 'Przestronna', vast: 'Ogromna' },
   orders: {
     empower: 'Wzmacnianie',
     craft: 'Wytwarzanie',
@@ -1533,9 +1744,15 @@ export function formatStringList(
 }
 
 const RECIPE_DIETS: Record<string, string> = {
-  C: 'Contains meat',
-  V: 'Vegetarian',
-  X: 'Vegan',
+  C: 'Vegetarian',
+  V: 'Vegan',
+  X: 'Contains meat',
+};
+
+const PL_RECIPE_DIETS: Record<string, string> = {
+  C: 'Wegetariańskie',
+  V: 'Wegańskie',
+  X: 'Zawiera mięso',
 };
 
 export function formatDiet(
@@ -1545,13 +1762,7 @@ export function formatDiet(
   if (!diet) return '';
   const codes = Array.isArray(diet) ? diet : [diet];
   return codes
-    .map((d) =>
-      locale === 'pl'
-        ? ({ C: 'Zawiera mięso', V: 'Wegetariańskie', X: 'Wegańskie' }[d] ??
-          RECIPE_DIETS[d] ??
-          d)
-        : (RECIPE_DIETS[d] ?? d),
-    )
+    .map((d) => (locale === 'pl' ? (PL_RECIPE_DIETS[d] ?? d) : (RECIPE_DIETS[d] ?? d)))
     .join(', ');
 }
 
@@ -1598,6 +1809,43 @@ export function formatFacilityType(
       : 'Facility';
 }
 
+const POLISH_FACILITY_SKILLS: Readonly<Record<string, string>> = {
+  medicine: 'Medycyna',
+};
+
+const FACILITY_FOCI: Readonly<Record<string, readonly [string, string]>> = {
+  arcane: ['an Arcane Focus', 'Ogniska Tajemnego'],
+  tool: ['a tool', 'narzędzia'],
+  holy: ['a Holy Symbol', 'Świętego Symbolu'],
+  druid: ['a Druidic Focus', 'Ogniska Druidycznego'],
+  artisansTool: ["Artisan's Tools", 'Narzędzi Rzemieślniczych'],
+};
+
+function facilityFocus(focus: unknown, locale: Locale): string {
+  if (focus === true)
+    return locale === 'pl'
+      ? 'Możliwość używania Ogniska Magicznego'
+      : 'Ability to use a Spellcasting Focus';
+  if (!Array.isArray(focus) || !focus.length) return '';
+  const names = (focus as string[]).map(
+    (kind) => FACILITY_FOCI[kind]?.[locale === 'pl' ? 1 : 0] ?? titleCase(kind),
+  );
+  return locale === 'pl'
+    ? `Możliwość używania ${names.join(' lub ')} jako Ogniska Magicznego`
+    : `Ability to use ${names.join(' or ')} as a Spellcasting Focus`;
+}
+
+function facilitySkills(proficiency: unknown): string[] {
+  return Array.isArray(proficiency)
+    ? (proficiency as Array<{ skill?: unknown }>).flatMap(({ skill }) =>
+        Array.isArray(skill) ? (skill as string[]) : [],
+      )
+    : [];
+}
+
+const stripTags = (text: string) =>
+  text.replace(/\{@\w+ ([^|}]+)[^}]*\}/g, (_, label: string) => label);
+
 export function formatFacilityPrereq(
   prereq: Array<Record<string, unknown>> | undefined,
   locale: Locale = 'en',
@@ -1610,6 +1858,20 @@ export function formatFacilityPrereq(
         parts.push(`${locale === 'pl' ? 'Poziom' : 'Level'} ${req.level}+`);
       if (Array.isArray(req.membership))
         parts.push((req.membership as string[]).join(', '));
+      const focus = facilityFocus(req.spellcastingFocus, locale);
+      if (focus) parts.push(focus);
+      if (req.expertise)
+        parts.push(
+          locale === 'pl' ? 'Ekspertyza w umiejętności' : 'Expertise in a skill',
+        );
+      for (const skill of facilitySkills(req.proficiency))
+        parts.push(
+          locale === 'pl'
+            ? `Biegłość w umiejętności ${POLISH_FACILITY_SKILLS[skill] ?? titleCase(skill)}`
+            : `Proficiency in the ${titleCase(skill)} skill`,
+        );
+      const summary = req.otherSummary as { entry?: unknown } | undefined;
+      if (typeof summary?.entry === 'string') parts.push(stripTags(summary.entry));
       if (typeof req.other === 'string') parts.push(req.other);
       return parts.join(', ');
     })
@@ -1700,20 +1962,72 @@ export function formatPace(
     .join(', ');
 }
 
+function creatureCount(count: number, locale: Locale): string {
+  if (locale !== 'pl') return `${count} Medium ${count === 1 ? 'creature' : 'creatures'}`;
+  if (count === 1) return '1 średnie stworzenie';
+  return /(?<!1)[2-4]$/.test(String(count))
+    ? `${count} średnie stworzenia`
+    : `${count} średnich stworzeń`;
+}
+
+export function formatCargo(amount: number, pounds: boolean, locale: Locale): string {
+  const value = amount.toLocaleString(locale === 'pl' ? 'pl-PL' : 'en-US');
+  if (pounds) return `${value} ${locale === 'pl' ? 'funtów' : 'lb.'}`;
+  if (locale !== 'pl') return `${value} ${amount === 1 ? 'ton' : 'tons'}`;
+  if (amount === 1) return `${value} tona`;
+  if (!Number.isInteger(amount)) return `${value} tony`;
+  return `${value} ${/(?<!1)[2-4]$/.test(String(amount)) ? 'tony' : 'ton'}`;
+}
+
+const PL_CREW_NOTES: Record<string, string> = {
+  '(plus the treant)': '(oraz drzewiec)',
+  '(beholders)': '(obserwatorzy)',
+};
+
+function polishCrewNote(note: string, locale: Locale): string {
+  return locale === 'pl' ? (PL_CREW_NOTES[note] ?? note) : note;
+}
+
+const PL_SPECIES_SIZE: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\bMedium\b/g, 'Średni'],
+  [/\bSmall\b/g, 'Mały'],
+  [/\(about ([\d-]+) feet tall\)/g, '(wzrost około $1 stóp)'],
+  [/ or /g, ' lub '],
+  [/, chosen when you select this species/g, ', do wyboru wraz z gatunkiem'],
+];
+
+export function formatSpeciesSize(
+  text: string | undefined,
+  locale: Locale = 'en',
+): string {
+  if (!text || locale !== 'pl') return text ?? '';
+  return PL_SPECIES_SIZE.reduce(
+    (value, [pattern, replacement]) => value.replace(pattern, replacement),
+    text.replace(/\u2013/g, '-'),
+  );
+}
+
 export function formatVehicleCapacity(
   crew: number | undefined,
   passenger: number | undefined,
   cargo: number | string | undefined,
   locale: Locale = 'en',
+  pounds = false,
+  creatures?: number,
+  crewNote?: string,
 ): string {
   const parts: string[] = [];
-  if (crew != null) parts.push(`${locale === 'pl' ? 'Załoga' : 'Crew'} ${crew}`);
+  if (creatures != null) parts.push(creatureCount(creatures, locale));
+  if (crew != null) {
+    const note = crewNote ? ` ${polishCrewNote(stripMarkup(crewNote), locale)}` : '';
+    parts.push(`${locale === 'pl' ? 'Załoga' : 'Crew'} ${crew}${note}`);
+  }
   if (passenger != null)
     parts.push(`${locale === 'pl' ? 'Pasażerowie' : 'Passengers'} ${passenger}`);
   if (cargo != null) {
     parts.push(
       `${locale === 'pl' ? 'Ładunek' : 'Cargo'} ${
-        typeof cargo === 'number' ? `${cargo} ${locale === 'pl' ? 'ton' : 'tons'}` : cargo
+        typeof cargo === 'number' ? formatCargo(cargo, pounds, locale) : cargo
       }`,
     );
   }

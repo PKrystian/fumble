@@ -24,6 +24,21 @@ const SAVANT_SCHOOLS: Readonly<Record<string, string>> = {
   Evoker: 'Evocation',
   Illusionist: 'Illusion',
 };
+const MAGICAL_SECRETS_LEVEL = 10;
+const MAGICAL_SECRETS: Readonly<Record<SpellbookEdition, readonly string[]>> = {
+  '2014': [
+    'Artificer',
+    'Cleric',
+    'Druid',
+    'Paladin',
+    'Ranger',
+    'Sorcerer',
+    'Warlock',
+    'Wizard',
+  ],
+  '2024': ['Cleric', 'Druid', 'Wizard'],
+};
+const EXPANDED_LISTS = /^(Warlock: The |Sorcerer: Divine Soul$)/;
 const HALF_LEVEL_PREPARERS = new Set(['Paladin', 'Artificer']);
 const SLOT_HEADERS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 const THIRD_SLOTS: number[][] = [
@@ -67,6 +82,7 @@ export interface CastingProfile {
   maxSpellLevel: number;
   listClass: string;
   spellList: string[] | null;
+  secretLists: readonly string[];
 }
 
 export function englishName(entry: { name: string; englishName?: string }): string {
@@ -111,8 +127,11 @@ export function subclassValue(subclass: { name: string; source: string }): strin
 export function findBookSubclass(
   cls: ClassEntry | undefined,
   value: string,
+  localized?: ClassEntry,
 ): ClassSubclass | undefined {
-  return cls?.subclasses.find((sub) => subclassValue(sub) === value);
+  const at = (entry: ClassEntry | undefined) =>
+    entry?.subclasses.findIndex((sub) => subclassValue(sub) === value) ?? -1;
+  return cls?.subclasses[at(cls)] ?? cls?.subclasses[at(localized)];
 }
 
 function columnValue(
@@ -171,10 +190,9 @@ export function castingProfile(
   if (third) {
     if (!subclass || englishName(subclass) !== third) return null;
     const slots = padSlots(THIRD_SLOTS[level - 1]!);
-    const extra = third === 'Arcane Trickster' ? 1 : 0;
     return {
       ...base,
-      cantrips: level < 3 ? 0 : (level < 10 ? 2 : 3) + extra,
+      cantrips: level < 3 ? 0 : level < 10 ? 2 : 3,
       kind: edition === '2014' ? 'known' : 'prepared',
       limit: THIRD_SPELLS[level - 1]!,
       spellbookSize: null,
@@ -184,6 +202,7 @@ export function castingProfile(
       maxSpellLevel: highestSlot(slots),
       listClass: 'Wizard',
       spellList: null,
+      secretLists: [],
     };
   }
 
@@ -230,6 +249,10 @@ export function castingProfile(
     maxSpellLevel,
     listClass: cls.spellListClass ?? className,
     spellList: classSpellList(cls),
+    secretLists:
+      className === 'Bard' && level >= MAGICAL_SECRETS_LEVEL
+        ? MAGICAL_SECRETS[edition]
+        : [],
   };
 }
 
@@ -254,12 +277,17 @@ export function spellForEdition<T extends CompendiumEntryBase>(
 
 export function onSpellList(
   spell: SpellEntry,
-  listClass: string,
+  {
+    listClass,
+    spellList,
+    secretLists,
+  }: Pick<CastingProfile, 'listClass' | 'spellList' | 'secretLists'>,
   className: string,
   subclassName: string | undefined,
-  spellList: readonly string[] | null = null,
 ): boolean {
-  if ((spell._englishClasses ?? spell.classes ?? []).includes(listClass)) return true;
+  const classes = spell._englishClasses ?? spell.classes ?? [];
+  if (classes.includes(listClass)) return true;
+  if (spell.level > 0 && secretLists.some((name) => classes.includes(name))) return true;
   if (
     spellList &&
     [spell.id, ...(spell.otherVersions ?? []).map((version) => version.id)].some((id) =>
@@ -267,8 +295,8 @@ export function onSpellList(
     )
   )
     return true;
-  if (!subclassName) return false;
   const key = `${className}: ${subclassName}`;
+  if (!EXPANDED_LISTS.test(key)) return false;
   return (spell._englishSubclasses ?? spell.subclasses ?? []).some(
     (value) => value === key || value.startsWith(`${key} (`),
   );

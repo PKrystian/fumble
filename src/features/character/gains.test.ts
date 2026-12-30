@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type {
   ClassEntry,
@@ -403,6 +405,31 @@ describe('choices from subclasses and feats', () => {
     }
   });
 
+  it('offers the same choices of every feat in Polish and in English', async () => {
+    vi.stubGlobal('fetch', (url: string) =>
+      Promise.resolve(new Response(readFileSync(join(process.cwd(), url), 'utf8'))),
+    );
+    const polish = await loadCreatorData('pl');
+    vi.unstubAllGlobals();
+    const offered = (from: CreatorData, locale: 'en' | 'pl', id: string) => {
+      const source = featSource(from.builder.gains![id]!, 'source', id, 20, 'wis');
+      if (!source) return [];
+      return resolveGains([source], {}, context({ data: from, locale })).groups.map(
+        (group) => [
+          group.key,
+          group.max,
+          (group.spells ?? group.options).map((entry) => entry.id).sort(),
+        ],
+      );
+    };
+    const different = Object.keys(data.builder.gains!).filter(
+      (id) =>
+        JSON.stringify(offered(data, 'en', id)) !==
+        JSON.stringify(offered(polish, 'pl', id)),
+    );
+    expect(different).toEqual([]);
+  });
+
   it('asks for skills with expertise, languages, and spells of a list', () => {
     const steps = subclassGains({ name: 'Knowledge Domain', source: 'PHB' });
     const { result } = fill({ id: 'k', title: 'Knowledge', steps, level: 1 }, context());
@@ -424,7 +451,7 @@ describe('choices from subclasses and feats', () => {
     );
     expect(nature.complete).toBe(false);
     expect(nature.groups.map((group) => [group.kind, group.max])).toEqual([
-      ['training', 1],
+      ['skill', 1],
       ['cantrip', 1],
     ]);
     expect(nature.groups[0]!.options.map((entry) => entry.id)).toEqual([
@@ -457,7 +484,7 @@ describe('choices from subclasses and feats', () => {
     expect(taken.features[0]).toMatchObject({ grants: { saves: ['cha'] }, notes: 'cha' });
     expect(
       groups('Purple Dragon Knight (Banneret)', 'SCAG', { skills: ['persuasion'] }),
-    ).toMatchObject({ expertise: ['persuasion'], groups: [{ kind: 'training' }] });
+    ).toMatchObject({ expertise: ['persuasion'], groups: [{ kind: 'skill' }] });
     expect(
       groups('Drakewarden', 'FTD', { languages: 'Common, Draconic' }).groups,
     ).toHaveLength(1);

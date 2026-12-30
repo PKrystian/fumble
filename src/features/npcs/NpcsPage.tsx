@@ -21,7 +21,7 @@ import {
 import { useNpcsStore } from './store';
 
 export function NpcsPage() {
-  const { t } = useT();
+  const { t, locale } = useT();
   useSeo(t('npcs.title'), t('npcs.seoDescription'));
   const npcs = useNpcsStore((state) => state.npcs);
   const activeId = useNpcsStore((state) => state.activeId);
@@ -193,7 +193,11 @@ export function NpcsPage() {
               <span className="text-sm text-ink-300">
                 {[
                   t(`npcs.statuses.${active!.status}`),
-                  t(`factions.attitudes.${active!.attitude}`),
+                  t('npcs.details.attitudeLine', {
+                    attitude: t(
+                      `npcs.details.attitudes.${active!.attitude}`,
+                    ).toLocaleLowerCase(locale),
+                  }),
                   factionOf(active!.factionId)?.name,
                 ]
                   .filter(Boolean)

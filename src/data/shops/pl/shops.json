@@ -20,7 +20,7 @@
       "m": "emerytowany poszukiwacz przygód z drewnianą nogą i masą opowieści",
       "f": "emerytowana poszukiwaczka przygód z drewnianą nogą i masą opowieści"
     },
-    "diablę, które mówi cicho i nigdy nie zapomina twarzy",
+    "diabelstwo, które mówi cicho i nigdy nie zapomina twarzy",
     {
       "m": "smokorodzony, który waży każdą monetę na malutkiej wadze",
       "f": "smokorodzona, która waży każdą monetę na malutkiej wadze"
@@ -71,7 +71,7 @@
   "kinds": {
     "magic": {
       "word": "Osobliwości",
-      "patterns": ["Pod {sign}", "{word} pod {sign}", "Cudowności mistrza {keeper}"],
+      "patterns": ["Pod {sign}", "{word} pod {sign}", "{keeper}: cudowności"],
       "descriptions": [
         "Szklane gabloty cicho brzęczą, a każdy przedmiot ma odręczną metkę z historią.",
         "Półki sięgają od podłogi do sufitu, a z belek klientów obserwuje mechaniczna sowa.",
@@ -83,7 +83,7 @@
       "word": "Skryptorium",
       "patterns": [
         "Skryptorium pod {sign}",
-        "Zwoje i mapy mistrza {keeper}",
+        "{keeper}: zwoje i mapy",
         "Zwoje i mapy pod {sign}"
       ],
       "descriptions": [
@@ -95,11 +95,7 @@
     },
     "alchemist": {
       "word": "Apteka",
-      "patterns": [
-        "Apteka pod {sign}",
-        "Remedia mistrza {keeper}",
-        "Pod Bulgoczącym Kotłem"
-      ],
+      "patterns": ["Apteka pod {sign}", "{keeper}: remedia", "Pod Bulgoczącym Kotłem"],
       "descriptions": [
         "Ściany zdobią butelki w każdym kolorze, a nad niebieskim płomieniem zawsze coś się warzy.",
         "Z sufitu zwisają suszone zioła, a obok wagi na składniki śpi kot.",
@@ -111,7 +107,7 @@
       "word": "Kuźnia",
       "patterns": [
         "Kuźnia pod {sign}",
-        "Broń i zbroje mistrza {keeper}",
+        "{keeper}: broń i zbroje",
         "Pod Dzwoniącym Kowadłem"
       ],
       "descriptions": [
@@ -125,7 +121,7 @@
       "word": "Zaopatrzenie",
       "patterns": [
         "Faktoria pod {sign}",
-        "Towary mistrza {keeper}",
+        "{keeper}: towary wszelkie",
         "Zaopatrzenie pod {sign}"
       ],
       "descriptions": [
@@ -137,7 +133,7 @@
     },
     "tavern": {
       "word": "Zajazd",
-      "patterns": ["Karczma pod {sign}", "Zajazd pod {sign}", "Gospoda mistrza {keeper}"],
+      "patterns": ["Karczma pod {sign}", "Zajazd pod {sign}", "{keeper}: gospoda"],
       "descriptions": [
         "Huczący kominek, lepkie stoły i bard, który zna dokładnie trzy piosenki.",
         "Z belek zwisają kołyszące się latarnie, a w izbie pachnie gulaszem i fajkowym dymem.",

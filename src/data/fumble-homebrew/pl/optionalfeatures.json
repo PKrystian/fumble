@@ -5,7 +5,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy rzucasz obrażeniami dla mocy, możesz zyskać odkształcenie równe połowie kręgu mocy (minimum 1 odkształcenie), aby połowa rzuconych kości obrażeń zadała maksymalną wartość kości, a nie wyrzuconą liczbę."
+      "Kiedy rzucasz obrażeniami dla mocy, możesz zyskać obciążenie równe połowie kręgu mocy (minimum 1 punkt obciążenia), aby połowa rzuconych kości obrażeń zadała maksymalną wartość kości, a nie wyrzuconą liczbę."
     ]
   },
   "dynamic-power": {
@@ -14,7 +14,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy średnie lub mniejsze stworzenie zostanie trafione rzutem ataku dla manifestowanej przez ciebie mocy lub nie powiedzie się rzut obronny przeciwko manifestowanej przez ciebie mocy, możesz zyskać 2 obciążenie, aby przesunąć cel na odległość do 15 stóp w dowolnym kierunku lub powalić go {@condition prone}. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 3 Wysiłek, aby wpłynąć na Duże stworzenie, lub 4 Wysiłek, aby wpłynąć na Wielkie stworzenie."
+      "Kiedy średnie lub mniejsze stworzenie zostanie trafione rzutem ataku dla manifestowanej przez ciebie mocy lub nie powiedzie się rzut obronny przeciwko manifestowanej przez ciebie mocy, możesz zyskać 2 punkty obciążenia, aby przesunąć cel na odległość do 15 stóp w dowolnym kierunku lub powalić go {@condition prone}. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 3 punkty obciążenia, aby wpłynąć na Duże stworzenie, lub 4 punkty obciążenia, aby wpłynąć na Wielkie stworzenie."
     ]
   },
   "expanded-power": {
@@ -23,7 +23,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który tworzy obszar efektu, możesz uzyskać obciążenie równe rozkazowi mocy, aby podwoić wszystkie wymiary obszaru efektu."
+      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który tworzy obszar efektu, możesz uzyskać obciążenie równe kręgowi mocy, aby podwoić wszystkie wymiary obszaru efektu."
     ]
   },
   "fascinating-power": {
@@ -32,8 +32,8 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stworzenie ma skalę wyzwania równą twojemu poziomowi talentu lub niższą (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 2 szczepy, a celem jest dla ciebie {@condition charmed} przez 1 minutę lub do czasu, gdy ty lub twoi towarzysze zrobicie mu coś szkodliwego. Jeśli stworzenie ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszone.",
-      "Stworzenie {@condition charmed} jest w ten sposób dla ciebie przyjazne. Kiedy stan celu zakończy się, będą wiedzieć, że został on przez ciebie {@condition charmed}."
+      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stworzenie ma skalę wyzwania równą twojemu poziomowi talentu lub niższą (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 2 punkty obciążenia, a cel jest przez ciebie {@condition charmed} przez 1 minutę lub do czasu, gdy ty lub twoi towarzysze zrobicie mu coś szkodliwego. Jeśli stworzenie ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego obciążenia, a na cel to nie działa.",
+      "Stworzenie {@condition charmed||Oczarowane} jest w ten sposób dla ciebie przyjazne. Kiedy stan celu zakończy się, będą wiedzieć, że został on przez ciebie {@condition charmed}."
     ]
   },
   "halting-power": {
@@ -42,7 +42,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy średniemu lub mniejszemu stworzeniu nie powiedzie się rzut obronny na moc, którą manifestujesz, możesz zyskać 2 odkształcenia, aby cel stał się {@condition restrained||unieruchomionym} do początku twojej następnej tury. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 4 Wysiłek, aby wpłynąć na Duże stworzenie."
+      "Kiedy średniemu lub mniejszemu stworzeniu nie powiedzie się rzut obronny na moc, którą manifestujesz, możesz zyskać 2 punkty obciążenia, aby cel stał się {@condition restrained||unieruchomionym} do początku twojej następnej tury. Dzięki tej opcji Wysiłku Psionicznego możesz zyskać 4 punkty obciążenia, aby wpłynąć na Duże stworzenie."
     ]
   },
   "magnified-power": {
@@ -51,8 +51,8 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który trwa 1 minutę lub dłużej, możesz zyskać 1 szczep, aby podwoić jego czas trwania, maksymalnie do 24 godzin.",
-      "Alternatywnie, po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifestowanie mocy} o zasięgu 5 stóp lub większym, możesz zyskać 1 szczep, aby podwoić zakres mocy. Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który ma zasięg dotyku, możesz zyskać 1 obciążenie, aby zasięg mocy wynosił 30 stóp."
+      "Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który trwa 1 minutę lub dłużej, możesz zyskać 1 punkt obciążenia, aby podwoić jego czas trwania, maksymalnie do 24 godzin.",
+      "Alternatywnie, po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifestowanie mocy} o zasięgu 5 stóp lub większym, możesz zyskać 1 punkt obciążenia, aby podwoić zakres mocy. Po wykonaniu testu manifestacji dla {@action Manifest a Power|TalPsi|manifestowanie mocy}, który ma zasięg dotyku, możesz zyskać 1 punkt obciążenia, aby zasięg mocy wynosił 30 stóp."
     ]
   },
   "overwhelming-power": {
@@ -61,7 +61,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz zyskać napięcie równe rozkazowi tej mocy, aby zmusić stworzenie do ponownego rzutu obronnego z karą równą twojej premii biegłości. Stworzenie musi skorzystać z nowego rzutu."
+      "Kiedy stworzeniu powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz zyskać obciążenie równe kręgowi tej mocy, aby zmusić stworzenie do ponownego rzutu obronnego z karą równą twojej premii biegłości. Stworzenie musi skorzystać z nowego rzutu."
     ]
   },
   "shared-power": {
@@ -70,7 +70,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifestowanie mocy}, który może obrać za cel tylko jedno stworzenie i nie tworzy obszaru działania, możesz zyskać napięcie równe rozkazowi mocy, aby obrać za cel drugie stworzenie w zasięgu z tą samą mocą."
+      "Po wykonaniu testu manifestacji na {@action Manifest a Power|TalPsi|manifestowanie mocy}, który może obrać za cel tylko jedno stworzenie i nie tworzy obszaru działania, możesz zyskać obciążenie równe kręgowi mocy, aby obrać za cel drugie stworzenie w zasięgu z tą samą mocą."
     ]
   },
   "terrifying-power": {
@@ -79,7 +79,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stworzenie ma skalę wyzwania równą twojemu poziomowi talentu lub niższą (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 3 szczepy, a celem jest dla ciebie {@condition frightened} na 1 minutę. Jeśli stworzenie ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego wysiłku, a cel pozostaje nienaruszone.",
+      "Kiedy stworzeniu nie powiedzie się rzut obronny przeciwko mocy, którą manifestujesz, możesz aktywować tę opcję Wysiłku Psionicznego. Jeśli stworzenie ma skalę wyzwania równą twojemu poziomowi talentu lub niższą (lub jeśli jego poziom jest równy lub niższy od twojego poziomu talentu, w przypadku stworzeń, które nie mają skali wyzwania), zyskujesz 3 punkty obciążenia, a cel jest {@condition frightened} przez ciebie na 1 minutę. Jeśli stworzenie ma skalę wyzwania lub poziom wyższy niż twój poziom talentu, nie zyskujesz żadnego obciążenia, a na cel to nie działa.",
       "Ilekroć przestraszona w ten sposób istota otrzyma obrażenia, wykonuje rzut obronny na Mądrość przeciwko ST obronności twojego talentu, kończąc nałożony na nią warunek sukcesem."
     ]
   },
@@ -344,7 +344,7 @@
     "featureType": "Teoria Ezoteryczna",
     "prerequisite": "",
     "entries": [
-      "Kiedy rzucasz zaklęcie aptekarskie, które przywraca stworzeniu punkty wytrzymałości, przed lub po rzuceniu tego zaklęcia, możesz zwiększyć swoją prędkość bez prowokowania ataków okazyjnych."
+      "Kiedy rzucasz zaklęcie aptekarskie, które przywraca stworzeniu punkty wytrzymałości, przed lub po rzuceniu tego zaklęcia, możesz zwiększyć swoją szybkość bez prowokowania ataków okazyjnych."
     ]
   },
   "routine-procedure": {

@@ -8,7 +8,12 @@ export function parseHitPoints(
   max: number | null,
 ): number | null | undefined {
   const change = /^\s*([+-])\s*(\d+)\s*$/.exec(value);
-  if (!change) return parseCombatStat(value);
+  if (!change) {
+    const typed = parseCombatStat(value);
+    return typeof typed === 'number' && max !== null && typed > max && typed !== current
+      ? undefined
+      : typed;
+  }
   if (current === null) return undefined;
   const amount = Number(change[2]);
   if (change[1] === '-') return Math.max(0, current - amount);

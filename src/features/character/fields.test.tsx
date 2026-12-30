@@ -140,4 +140,33 @@ describe('character fields', () => {
     );
     expect(screen.getByText('Visible body')).toBeInTheDocument();
   });
+
+  it('says that a rejected value was replaced by the saved one', () => {
+    wrap(
+      <>
+        <NumberField label="Level" value={3} min={1} max={20} onChange={vi.fn()} />
+        <NumberField
+          label="Weight"
+          value={1.5}
+          min={0}
+          max={9}
+          decimal
+          onChange={vi.fn()}
+        />
+      </>,
+    );
+    for (const [name, text] of [
+      ['Level', /1 to 20.*previous value/],
+      ['Weight', /0 to 9.*previous value/],
+    ] as const) {
+      const input = screen.getByRole('textbox', { name });
+      const before = (input as HTMLInputElement).value;
+      fireEvent.change(input, { target: { value: '99' } });
+      fireEvent.blur(input);
+      expect(input).toHaveValue(before);
+      expect(input).toHaveAccessibleDescription(text);
+      fireEvent.change(input, { target: { value: '2' } });
+      expect(input).not.toHaveAccessibleDescription(text);
+    }
+  });
 });

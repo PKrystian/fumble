@@ -13,6 +13,7 @@ import { Button, Select } from '@/features/ui/primitives';
 import { sendLiveLoot, useLiveCharacters } from '@/features/live/hostStore';
 import { noCoins } from '@/features/treasury/model';
 import { Link } from '@/i18n/path';
+import type { Locale } from '@/i18n/locales';
 import { useT } from '@/i18n/useT';
 import { LIMITS, type Character } from './model';
 import { NumberField } from './fields';
@@ -21,6 +22,7 @@ import {
   featRow,
   isVariantRow,
   itemRow,
+  isRepeatable,
   ownedEntry,
   spellRow,
   type CompendiumKind,
@@ -48,13 +50,14 @@ function addPatch(
   entry: Entry,
   quantity: number,
   source: string,
+  locale: Locale,
 ): Partial<Character> {
   if (kind === 'spells')
     return { spells: [...character.spells, spellRow(entry as SpellEntry)] };
   if (kind === 'feats')
     return { features: [...character.features, featRow(entry as FeatEntry, source)] };
   if (kind === 'boons' || kind === 'charoptions')
-    return { features: [...character.features, boonRow(kind, entry, source)] };
+    return { features: [...character.features, boonRow(kind, entry, source, locale)] };
   const existing = character.inventory.find(
     (item) => item.itemId === entry.id && !isVariantRow(item, entry as ItemEntry),
   );
@@ -120,7 +123,8 @@ function AddDialog({
   const character = characters.find((item) => item.id === characterId)!;
   const name = characterName(character, t('character.unnamed'));
   const owned = ownedEntry(character, kind, entry.id);
-  const blocked = Boolean(owned) && kind !== 'items';
+  const repeatable = kind === 'feats' && isRepeatable(entry as FeatEntry);
+  const blocked = Boolean(owned) && kind !== 'items' && !repeatable;
 
   const isLive = live.includes(character);
 
@@ -140,7 +144,14 @@ function AddDialog({
       .getState()
       .updateCharacter(
         character.id,
-        addPatch(character, kind, entry, quantity, sourceLabel(kind, entry, locale, t)),
+        addPatch(
+          character,
+          kind,
+          entry,
+          quantity,
+          sourceLabel(kind, entry, locale, t),
+          locale,
+        ),
       );
     onAdded(character, null);
   };
@@ -197,7 +208,9 @@ function AddDialog({
           <p role="status" className="notice">
             {kind === 'items'
               ? t('character.add.ownedItems', { name, count: owned.count })
-              : t('character.add.owned', { name })}
+              : t(repeatable ? 'character.add.ownedRepeat' : 'character.add.owned', {
+                  name,
+                })}
           </p>
         )}
       </form>

@@ -17,6 +17,7 @@ import { characterLabel } from '@/features/statgen/model';
 import { Button, Select, TextInput } from '@/features/ui/primitives';
 import { Link } from '@/i18n/path';
 import { useNavigate } from '@/i18n/pathUtils';
+import { useMulticlassNote } from '@/features/campaign/useMulticlassNote';
 import { useT } from '@/i18n/useT';
 import { useSeo } from '@/seo/useSeo';
 import {
@@ -86,7 +87,11 @@ function LevelCard({
   const level = plan.levels[index]!;
   const classLevel = classLevelAt(plan.levels, index);
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-  const options = planClasses(choices, plan.edition, collator);
+  const multiclassNote = useMulticlassNote();
+  const others = plan.levels.flatMap((item, at) => (at === index ? [] : item.classId));
+  const options = planClasses(choices, plan.edition, collator).filter(
+    (item) => !multiclassNote || !others.length || others.includes(item.id),
+  );
   const features = levelFeatures(
     catalog,
     level.classId,
@@ -215,7 +220,11 @@ function PlanView({ plan }: { plan: Plan }) {
   const store = usePlansStore.getState();
   const name = plan.name.trim() || t('planner.untitled');
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
-  const options = choices ? planClasses(choices, plan.edition, collator) : [];
+  const multiclassNote = useMulticlassNote();
+  const taken = plan.levels.map((level) => level.classId);
+  const options = (choices ? planClasses(choices, plan.edition, collator) : []).filter(
+    (item) => !multiclassNote || !taken.length || taken.includes(item.id),
+  );
   const last = plan.levels[plan.levels.length - 1]?.classId;
   const next =
     options.find((item) => item.id === nextClass)?.id ?? last ?? options[0]?.id ?? '';
@@ -382,6 +391,7 @@ function PlanView({ plan }: { plan: Plan }) {
               <Minus size={16} aria-hidden="true" /> {t('planner.removeLevel')}
             </Button>
           </div>
+          {multiclassNote && <p className="text-xs text-ink-300">{multiclassNote}</p>}
         </div>
       )}
 
