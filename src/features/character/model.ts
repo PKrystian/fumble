@@ -986,8 +986,11 @@ export function armorClassBreakdown(
       ? armor
       : undefined;
 
+  const ownBonus = (item: InventoryItem) =>
+    isActiveItem(item) ? (item.bonuses?.ac ?? 0) : 0;
+
   if (wearing?.armorType && wearing.armorType !== 'shield') {
-    const base = wearing.baseAc ?? 10;
+    const base = (wearing.baseAc ?? 10) + ownBonus(wearing);
     const dexBonus = armorDex(wearing.armorType);
     total = base + dexBonus;
     parts.push(`${wearing.name} ${base}`);
@@ -1010,16 +1013,14 @@ export function armorClassBreakdown(
 
   const shieldAllowed = wearing || !defense || defense.allowShield;
   if (shield && shieldAllowed) {
-    const bonus = shield.baseAc ?? 2;
+    const bonus = (shield.baseAc ?? 2) + ownBonus(shield);
     total += bonus;
     parts.push(`${shield.name} ${formatModifier(bonus)}`);
   }
 
   for (const item of character.inventory) {
     const bonus = item.bonuses?.ac;
-    if (!bonus || !isActiveItem(item)) continue;
-    if (item.armorType === 'shield' && !(shield === item && shieldAllowed)) continue;
-    if (item.armorType && item.armorType !== 'shield' && item !== wearing) continue;
+    if (!bonus || !isActiveItem(item) || item.armorType) continue;
     if (item.bonusWhen && (shield || (item.bonusWhen === 'unarmored' && armor))) continue;
     total += bonus;
     parts.push(`${item.name} ${formatModifier(bonus)}`);
